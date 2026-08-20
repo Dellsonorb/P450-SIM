@@ -1,0 +1,966 @@
+{
+  "DUPLICATE_IGNORED": 0,
+  "approach_pose": {
+    "frame_id": "odom",
+    "orientation": [
+      0.0,
+      0.0,
+      0.8433941355503937,
+      0.5372953862813306
+    ],
+    "position": [
+      1.7710322948294595,
+      -0.5616266677690642,
+      0.0
+    ],
+    "seq": 1,
+    "stamp_ns": 42408000000,
+    "yaw": 2.0071386518911396
+  },
+  "approach_status": {
+    "reason": "TIMEOUT",
+    "stamp": 132.412,
+    "state": "NAVIGATION_FAILED"
+  },
+  "approach_success": false,
+  "brick_lift": -0.0009949856008547517,
+  "bridge_status": {
+    "audit_viewpoint_state": "SAMPLING:hard_02_left_yaw25",
+    "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+    "measurement_stamp_nsecs": 880000000,
+    "measurement_stamp_secs": 31,
+    "output_seq": 1,
+    "publication_wall_time": 1786956042.4302802,
+    "quality_viewpoint": "hard_02_left_yaw25",
+    "reason": "VALID",
+    "source_frame": "world",
+    "source_seq": 1,
+    "state": "PUBLISHED",
+    "status_ros_time": 32.452,
+    "status_wall_time": 1786956042.4302945,
+    "target_frame": "odom",
+    "x": 1.4244778795049544,
+    "y": 0.18154224790158632,
+    "yaw": 0.43634232509624304,
+    "z": 0.0282077136960904
+  },
+  "bridge_status_history": [
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 37.912,
+      "status_wall_time": 1786956047.9124467,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 37.96,
+      "status_wall_time": 1786956047.9594612,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.02,
+      "status_wall_time": 1786956048.0214107,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.084,
+      "status_wall_time": 1786956048.0855687,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.132,
+      "status_wall_time": 1786956048.1328924,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.18,
+      "status_wall_time": 1786956048.180838,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.24,
+      "status_wall_time": 1786956048.2399573,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.292,
+      "status_wall_time": 1786956048.2939982,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.348,
+      "status_wall_time": 1786956048.3482537,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.392,
+      "status_wall_time": 1786956048.3926828,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.444,
+      "status_wall_time": 1786956048.445771,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.504,
+      "status_wall_time": 1786956048.5058205,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.564,
+      "status_wall_time": 1786956048.5643687,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.608,
+      "status_wall_time": 1786956048.609349,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.668,
+      "status_wall_time": 1786956048.669382,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.724,
+      "status_wall_time": 1786956048.7243185,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.772,
+      "status_wall_time": 1786956048.773959,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.82,
+      "status_wall_time": 1786956048.8211937,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.884,
+      "status_wall_time": 1786956048.8869076,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.936,
+      "status_wall_time": 1786956048.9389424,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 38.984,
+      "status_wall_time": 1786956048.9873261,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.032,
+      "status_wall_time": 1786956049.0326357,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.088,
+      "status_wall_time": 1786956049.0915139,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.14,
+      "status_wall_time": 1786956049.1418066,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.188,
+      "status_wall_time": 1786956049.189805,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.236,
+      "status_wall_time": 1786956049.2377295,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.296,
+      "status_wall_time": 1786956049.2982798,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.352,
+      "status_wall_time": 1786956049.3536754,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.412,
+      "status_wall_time": 1786956049.416088,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.492,
+      "status_wall_time": 1786956049.4958332,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.556,
+      "status_wall_time": 1786956049.5602815,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.624,
+      "status_wall_time": 1786956049.6275516,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.68,
+      "status_wall_time": 1786956049.6836221,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.736,
+      "status_wall_time": 1786956049.7420473,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.788,
+      "status_wall_time": 1786956049.7941968,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.836,
+      "status_wall_time": 1786956049.8437686,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.88,
+      "status_wall_time": 1786956049.8879387,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.932,
+      "status_wall_time": 1786956049.9377465,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 39.984,
+      "status_wall_time": 1786956049.991462,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.044,
+      "status_wall_time": 1786956050.0541801,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.096,
+      "status_wall_time": 1786956050.1030746,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.152,
+      "status_wall_time": 1786956050.165239,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.2,
+      "status_wall_time": 1786956050.213321,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.252,
+      "status_wall_time": 1786956050.2653017,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.296,
+      "status_wall_time": 1786956050.3089435,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.352,
+      "status_wall_time": 1786956050.3634095,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.404,
+      "status_wall_time": 1786956050.415086,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.456,
+      "status_wall_time": 1786956050.4669123,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.512,
+      "status_wall_time": 1786956050.523713,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.564,
+      "status_wall_time": 1786956050.576559,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.62,
+      "status_wall_time": 1786956050.6307821,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.68,
+      "status_wall_time": 1786956050.6935968,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.736,
+      "status_wall_time": 1786956050.749053,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.784,
+      "status_wall_time": 1786956050.796773,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.844,
+      "status_wall_time": 1786956050.8574307,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.904,
+      "status_wall_time": 1786956050.9176662,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 40.96,
+      "status_wall_time": 1786956050.9728808,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.028,
+      "status_wall_time": 1786956051.0392604,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.088,
+      "status_wall_time": 1786956051.1010492,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.14,
+      "status_wall_time": 1786956051.1514218,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.2,
+      "status_wall_time": 1786956051.211686,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.264,
+      "status_wall_time": 1786956051.2751143,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.324,
+      "status_wall_time": 1786956051.334428,
+      "target_frame": "odom"
+    },
+    {
+      "audit_viewpoint_state": "FAILED:operator_abort",
+      "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+      "detail": "QUALITY_NOT_VALID",
+      "reason": "QUALITY_NOT_VALID",
+      "source_frame": "world",
+      "state": "REJECTED",
+      "status_ros_time": 41.372,
+      "status_wall_time": 1786956051.3846228,
+      "target_frame": "odom"
+    }
+  ],
+  "bridge_terminal_status": {
+    "audit_viewpoint_state": "FAILED:operator_abort",
+    "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+    "detail": "QUALITY_NOT_VALID",
+    "reason": "QUALITY_NOT_VALID",
+    "source_frame": "world",
+    "state": "REJECTED",
+    "status_ros_time": 41.372,
+    "status_wall_time": 1786956051.3846228,
+    "target_frame": "odom"
+  },
+  "coarse_perception_time": 29.130668964004144,
+  "coarse_pose_error": {
+    "position": 0.005034502906807542,
+    "xy": 0.004736025068645526,
+    "yaw": 0.0036576749037569023,
+    "z": 0.0017077136960904002
+  },
+  "coarse_publish_count": 1,
+  "difficulty": "Hard",
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "end_to_end_success": false,
+  "failure_stage": "navigation_failed",
+  "final_cmd_vel": [
+    0.0,
+    0.0
+  ],
+  "final_models": {
+    "brick": {
+      "angular_speed": 0.0,
+      "linear_speed": 0.0,
+      "position": [
+        1.4200000001324846,
+        0.17999999969479014,
+        0.025493877286077066
+      ],
+      "yaw": 0.4399999979588679
+    },
+    "bunker_aubo": {
+      "angular_speed": 0.0,
+      "linear_speed": 0.0,
+      "position": [
+        -2.4965350479290693,
+        1.3977532053131172,
+        0.36
+      ],
+      "yaw": -0.5945160939921988
+    },
+    "p450_D435i_0": {
+      "angular_speed": 3.469026663787999e-05,
+      "linear_speed": 1.7289363498855538e-06,
+      "position": [
+        1.378038769871508,
+        2.00446707089299,
+        0.044884610345029344
+      ],
+      "yaw": -1.3515965575379143
+    }
+  },
+  "final_odom_twist": [
+    0.0,
+    0.0
+  ],
+  "forwarded_count": 1,
+  "grasp_success": false,
+  "ground_discovery_status": null,
+  "ground_refine_pose_error": null,
+  "ground_task_status": {
+    "end_to_end_success": false,
+    "failure_detail": "TIMEOUT",
+    "failure_type": "navigation_failed",
+    "final_brick_z": null,
+    "fresh_pose_after_stop": false,
+    "grasp_success": false,
+    "initial_brick_z": 0.025493877286077066,
+    "navigation_success": false,
+    "perception_success": false,
+    "pick_started": false,
+    "planning_success": false,
+    "stamp": 132.412,
+    "state": "FAILED"
+  },
+  "infrastructure_complete": true,
+  "infrastructure_failure": "",
+  "initial_detection_success": true,
+  "initial_models": {
+    "brick": {
+      "angular_speed": 0.025534836433654926,
+      "linear_speed": 0.002840627551805898,
+      "position": [
+        1.4199999724291044,
+        0.17999726961007056,
+        0.026488862886931818
+      ],
+      "yaw": 0.43999999792269345
+    },
+    "bunker_aubo": null,
+    "p450_D435i_0": null
+  },
+  "navigation_error": {
+    "xy": 4.6958812284829605,
+    "yaw": 2.6016547458833386
+  },
+  "navigation_success": false,
+  "official_pose": null,
+  "p450_flight_distance": 4.397724810844704,
+  "p450_flight_time": 23.088906537974253,
+  "p450_landing": {
+    "abort_message": "safe landing requested",
+    "abort_success": true,
+    "ever_armed": true,
+    "landed_model": {
+      "angular_speed": 1.4192377954299963e-05,
+      "linear_speed": 6.917603334508755e-07,
+      "position": [
+        1.3780875094279452,
+        2.004476274567359,
+        0.04493020638000143
+      ],
+      "yaw": -1.3515966990143555
+    }
+  },
+  "phase_history": [
+    {
+      "reason": "",
+      "scenario_id": "hard_02_left_yaw25",
+      "state": "AERIAL_PERCEPTION",
+      "strategy": "aerial",
+      "wall_elapsed": 8.293352295004297
+    },
+    {
+      "reason": "",
+      "scenario_id": "hard_02_left_yaw25",
+      "state": "COARSE_RELEASED",
+      "strategy": "aerial",
+      "wall_elapsed": 47.34638104500482
+    },
+    {
+      "reason": "",
+      "scenario_id": "hard_02_left_yaw25",
+      "state": "COMMON_DOWNSTREAM",
+      "strategy": "aerial",
+      "wall_elapsed": 47.34822888497729
+    },
+    {
+      "reason": "navigation_failed",
+      "scenario_id": "hard_02_left_yaw25",
+      "state": "SCIENTIFIC_FAILURE",
+      "strategy": "aerial",
+      "wall_elapsed": 137.61186345899478
+    }
+  ],
+  "planning_success": false,
+  "preflight_status": {
+    "detail": "FAILED:operator_abort",
+    "reason": "M1_MISSION_FAILED",
+    "relay_armed": true,
+    "scenario_id": "hard_02_left_yaw25",
+    "state": "PREFLIGHT_FAILED",
+    "status_ros_time": 32.512
+  },
+  "refine_success": false,
+  "refined_pose": null,
+  "relay_status": {
+    "armed_at_ns": 5996000000,
+    "forwarded_count": 1,
+    "forwarded_source_key": {
+      "nsecs": 880000000,
+      "secs": 31,
+      "seq": 1
+    },
+    "ignored_count": 0,
+    "measurement_stamp_nsecs": 880000000,
+    "measurement_stamp_secs": 31,
+    "reason": "VALID_EXACT_PAIR",
+    "source_seq": 1,
+    "state": "FORWARDED",
+    "status_ros_time": 32.456
+  },
+  "runtime_teardown_remaining": [],
+  "scenario_hash": "f1e2c44e2ac0729297963ca3e5a2f3cb25dc195f1aa08b45af4c4e27cf739d39",
+  "scenario_id": "hard_02_left_yaw25",
+  "source_gate_reason": "",
+  "source_gate_state": "FORWARDED",
+  "source_key": {
+    "nsecs": 880000000,
+    "secs": 31,
+    "seq": 1
+  },
+  "source_pose": {
+    "frame_id": "odom",
+    "orientation": [
+      0.0,
+      0.0,
+      0.2164445013208753,
+      0.9762949236004239
+    ],
+    "position": [
+      1.4244778795049544,
+      0.18154224790158632,
+      0.0282077136960904
+    ],
+    "seq": 1,
+    "stamp_ns": 31880000000,
+    "yaw": 0.4363423250962431
+  },
+  "strategy": "aerial",
+  "terminal_recorded": true,
+  "timings": {
+    "coarse_released": 47.34637406098773
+  },
+  "total_task_time": 139.1886285939836,
+  "viewpoint_state": "FAILED:operator_abort"
+}

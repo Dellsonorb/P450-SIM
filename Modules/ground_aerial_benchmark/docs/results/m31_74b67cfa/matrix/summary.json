@@ -1,0 +1,1328 @@
+{
+  "by_condition": {
+    "O0T0": {
+      "aerial": {
+        "approach_rate": 1.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 28.85874404499191,
+          "mean": 28.805967549502384,
+          "median": 28.81926875800127,
+          "min": 28.726588637015084
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.00577117207290502,
+            "mean": 0.004590719569436137,
+            "median": 0.004538166654976746,
+            "min": 0.003515372894886035
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.005518044723745596,
+            "mean": 0.004246522432909234,
+            "median": 0.004162507248346128,
+            "min": 0.003143030511199081
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.005819385677203526,
+            "mean": 0.002748506090851782,
+            "median": 0.0023205512999692757,
+            "min": 0.0005335360862650519
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0018724445043493618,
+            "mean": 0.0017186742915967154,
+            "median": 0.001713851633760692,
+            "min": 0.0015745493945161157
+          }
+        },
+        "end_to_end_rate": 0.5,
+        "grasp_given_successful_refine": {
+          "denominator": 4,
+          "numerator": 2,
+          "rate": 0.5
+        },
+        "grasp_rate": 0.5,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.0013498324308609609,
+            "mean": 0.0013408941916667177,
+            "median": 0.001347223477019432,
+            "min": 0.0013192973817670454
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.0008861811088615035,
+            "mean": 0.0008723730820856469,
+            "median": 0.000882106838981446,
+            "min": 0.0008390975415181924
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.010693832128205296,
+            "mean": 0.00398903675007834,
+            "median": 0.0024036743313569087,
+            "min": 0.00045496620939424923
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0010183738491643425,
+            "mean": 0.0010182067346627584,
+            "median": 0.001018192926660142,
+            "min": 0.0010180672361664068
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 4,
+            "max": 0.02424952078256162,
+            "mean": 0.0234366594116227,
+            "median": 0.023271276620759243,
+            "min": 0.022954563622410693
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.02127165295897558,
+            "mean": 0.010181935836496094,
+            "median": 0.00716213402723802,
+            "min": 0.0051318223325327525
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 4,
+          "numerator": 4,
+          "rate": 1.0
+        },
+        "navigation_rate": 1.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 4.563989010968643,
+          "mean": 4.1878521710884895,
+          "median": 4.2448199031657055,
+          "min": 3.6977798670539044
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 23.042972082010238,
+          "mean": 22.304082290000224,
+          "median": 22.572463447999326,
+          "min": 21.028430181992007
+        },
+        "planning_rate": 1.0,
+        "refine_rate": 1.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 81.78470927401213,
+          "mean": 78.57211375400948,
+          "median": 77.53314321150538,
+          "min": 77.43745931901503
+        },
+        "trial_count": 4
+      },
+      "ground": {
+        "approach_rate": 1.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 34.133672922995174,
+          "mean": 33.746675066249736,
+          "median": 33.65934906899929,
+          "min": 33.53432920400519
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.0018443851082805543,
+            "mean": 0.0016022840944419263,
+            "median": 0.0015897712737404294,
+            "min": 0.0013852087220062924
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.001828163011589528,
+            "mean": 0.0015969977755519887,
+            "median": 0.0015893986607348714,
+            "min": 0.0013810307691486839
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.0061235761021242174,
+            "mean": 0.0030473537646286057,
+            "median": 0.002943832124131642,
+            "min": 0.00017817470812692138
+          },
+          "z": {
+            "count": 4,
+            "max": 0.00024408283574020237,
+            "mean": 0.00010499981079049696,
+            "median": 7.27789002177015e-05,
+            "min": 3.0358606986382458e-05
+          }
+        },
+        "end_to_end_rate": 0.75,
+        "grasp_given_successful_refine": {
+          "denominator": 4,
+          "numerator": 3,
+          "rate": 0.75
+        },
+        "grasp_rate": 0.75,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.0013586655866310818,
+            "mean": 0.0012669599135795894,
+            "median": 0.0013098458236838048,
+            "min": 0.0010894824203196663
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.0008995530956511403,
+            "mean": 0.000733840901511182,
+            "median": 0.0008240343490659601,
+            "min": 0.0003877418122616677
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.012214216716569637,
+            "mean": 0.006777251517837466,
+            "median": 0.006692598956739959,
+            "min": 0.0015095914413003112
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0010182221783088564,
+            "mean": 0.0010181742553125352,
+            "median": 0.0010181753919047444,
+            "min": 0.0010181240591317954
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 4,
+            "max": 0.02453194480778971,
+            "mean": 0.023647692891290387,
+            "median": 0.02348706479626957,
+            "min": 0.0230846971648327
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.00799174037364226,
+            "mean": 0.004346482535575222,
+            "median": 0.004074871946684044,
+            "min": 0.0012444458752905389
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 4,
+          "numerator": 4,
+          "rate": 1.0
+        },
+        "navigation_rate": 1.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "planning_rate": 1.0,
+        "refine_rate": 1.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 77.57756484099082,
+          "mean": 75.12353490350506,
+          "median": 75.17939369150554,
+          "min": 72.55778739001835
+        },
+        "trial_count": 4
+      }
+    },
+    "O0T1": {
+      "aerial": {
+        "approach_rate": 0.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 28.968456653994508,
+          "mean": 28.78815641674737,
+          "median": 28.755704750001314,
+          "min": 28.672759512992343
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.004621844732942977,
+            "mean": 0.004325953302709507,
+            "median": 0.004360679571209291,
+            "min": 0.003960609335476469
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.0042543887498459,
+            "mean": 0.003911058303276387,
+            "median": 0.0039482604613128485,
+            "min": 0.00349332354063395
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.007074106536485213,
+            "mean": 0.004364631385290738,
+            "median": 0.004719133585477681,
+            "min": 0.0009461518337223752
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0019394396452573834,
+            "mean": 0.0018435204879423892,
+            "median": 0.0018350723134424249,
+            "min": 0.0017644976796273235
+          }
+        },
+        "end_to_end_rate": 0.0,
+        "grasp_given_successful_refine": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "grasp_rate": 0.0,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 4,
+            "max": 5.569701896677741,
+            "mean": 4.709477528258474,
+            "median": 5.283003499154212,
+            "min": 2.702201218047731
+          },
+          "yaw": {
+            "count": 4,
+            "max": 3.0551232122872785,
+            "mean": 2.4668532475031237,
+            "median": 2.3642782648265706,
+            "min": 2.0837332480720754
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 4,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "navigation_rate": 0.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 5.985689560509988,
+          "mean": 4.627980774310302,
+          "median": 4.456004890381828,
+          "min": 3.614223755967563
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 26.025814380991505,
+          "mean": 23.28247154924611,
+          "median": 23.037515463496675,
+          "min": 21.02904088899959
+        },
+        "planning_rate": 0.0,
+        "refine_rate": 0.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 140.72873187399819,
+          "mean": 138.39049459175294,
+          "median": 138.50913377849793,
+          "min": 135.81497893601772
+        },
+        "trial_count": 4
+      },
+      "ground": {
+        "approach_rate": 0.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 34.38440316298511,
+          "mean": 33.857856812253885,
+          "median": 33.782870488008484,
+          "min": 33.481283110013464
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.0019506473519650773,
+            "mean": 0.001725661345216352,
+            "median": 0.0016913408279035985,
+            "min": 0.0015693163730931328
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.0019299254919994465,
+            "mean": 0.001718152620948374,
+            "median": 0.0016866927551653036,
+            "min": 0.0015692994814634424
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.006237817605321383,
+            "mean": 0.003148927919625007,
+            "median": 0.002666634017943029,
+            "min": 0.0010246260372925864
+          },
+          "z": {
+            "count": 4,
+            "max": 0.00028357130859637744,
+            "mean": 0.00013535882512622985,
+            "median": 0.00012529138004635162,
+            "min": 7.281231815838701e-06
+          }
+        },
+        "end_to_end_rate": 0.0,
+        "grasp_given_successful_refine": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "grasp_rate": 0.0,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 4,
+            "max": 5.402468166311235,
+            "mean": 3.733157020162707,
+            "median": 3.9076891185485962,
+            "min": 1.7147816772423998
+          },
+          "yaw": {
+            "count": 4,
+            "max": 2.827425071029375,
+            "mean": 2.607736452078252,
+            "median": 2.6246935440648462,
+            "min": 2.354133649153942
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 4,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "navigation_rate": 0.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "planning_rate": 0.0,
+        "refine_rate": 0.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 133.9940788219974,
+          "mean": 133.42544154699863,
+          "median": 133.34048122150125,
+          "min": 133.02672492299462
+        },
+        "trial_count": 4
+      }
+    },
+    "O1T0": {
+      "aerial": {
+        "approach_rate": 1.0,
+        "coarse_perception_time": {
+          "count": 6,
+          "max": 29.627620291983476,
+          "mean": 29.135819455827004,
+          "median": 29.0192556635011,
+          "min": 28.770303683995735
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 6,
+            "max": 0.0042174385500058946,
+            "mean": 0.0038719894530494354,
+            "median": 0.003925029816867241,
+            "min": 0.003273324580357955
+          },
+          "xy": {
+            "count": 6,
+            "max": 0.003920213072518665,
+            "mean": 0.0033866583296514857,
+            "median": 0.0034404302212736114,
+            "min": 0.0027078004303283804
+          },
+          "yaw": {
+            "count": 6,
+            "max": 0.007910939701573859,
+            "mean": 0.004918860281986856,
+            "median": 0.006003166657717635,
+            "min": 0.0004893287663528811
+          },
+          "z": {
+            "count": 6,
+            "max": 0.00220470383975873,
+            "mean": 0.0018527988874499288,
+            "median": 0.001856841154092674,
+            "min": 0.0015552226172254532
+          }
+        },
+        "end_to_end_rate": 0.3333333333333333,
+        "grasp_given_successful_refine": {
+          "denominator": 4,
+          "numerator": 2,
+          "rate": 0.5
+        },
+        "grasp_rate": 0.3333333333333333,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.09895856075932954,
+            "mean": 0.02573932207442302,
+            "median": 0.001350980471157155,
+            "min": 0.0012967665960482168
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.09895331602610331,
+            "mean": 0.02538316711281431,
+            "median": 0.0008881850622373081,
+            "min": 0.0008029823006793179
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.058230125080400263,
+            "mean": 0.014673842987482685,
+            "median": 0.00022230056720159985,
+            "min": 2.0645735127278186e-05
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0010188203943994646,
+            "mean": 0.0010182539434660971,
+            "median": 0.0010181346122410985,
+            "min": 0.001017926154982727
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 6,
+            "max": 0.02334929537626784,
+            "mean": 0.02267196740195914,
+            "median": 0.022672115332485407,
+            "min": 0.02201159411009342
+          },
+          "yaw": {
+            "count": 6,
+            "max": 0.02087084957937282,
+            "mean": 0.010364570059099376,
+            "median": 0.009492739392811811,
+            "min": 0.0005661302169026606
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1.0
+        },
+        "navigation_rate": 1.0,
+        "p450_flight_distance": {
+          "count": 6,
+          "max": 4.557729299307265,
+          "mean": 3.919325285699247,
+          "median": 3.6592609396290743,
+          "min": 3.5618881645167066
+        },
+        "p450_flight_time": {
+          "count": 6,
+          "max": 23.03337586001726,
+          "mean": 22.06313518467262,
+          "median": 22.097322647008696,
+          "min": 21.035405978007475
+        },
+        "planning_rate": 0.6666666666666666,
+        "refine_rate": 0.6666666666666666,
+        "total_task_time": {
+          "count": 6,
+          "max": 94.11228426601156,
+          "mean": 85.2848934456706,
+          "median": 85.45991237799171,
+          "min": 76.27644685900304
+        },
+        "trial_count": 6
+      },
+      "ground": {
+        "approach_rate": 0.0,
+        "coarse_perception_time": {
+          "count": 6,
+          "max": 79.46255290100817,
+          "mean": 79.27615575749951,
+          "median": 79.28952417000255,
+          "min": 79.05391182200401
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "end_to_end_rate": 0.0,
+        "grasp_given_successful_refine": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "grasp_rate": 0.0,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "initial_detection_rate": 0.0,
+        "navigation_error": {
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "navigation_rate": 0.0,
+        "p450_flight_distance": {
+          "count": 6,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "p450_flight_time": {
+          "count": 6,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "planning_rate": 0.0,
+        "refine_rate": 0.0,
+        "total_task_time": {
+          "count": 6,
+          "max": 81.06331463900278,
+          "mean": 80.91946812200574,
+          "median": 80.9179670355079,
+          "min": 80.75441826399765
+        },
+        "trial_count": 6
+      }
+    },
+    "O1T1": {
+      "aerial": {
+        "approach_rate": 0.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 29.223611288005486,
+          "mean": 28.977972674751072,
+          "median": 28.904766729508992,
+          "min": 28.878745951980818
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 4,
+            "max": 0.0052429498966958836,
+            "mean": 0.0046474129510881285,
+            "median": 0.004592315507140064,
+            "min": 0.004162070893376502
+          },
+          "xy": {
+            "count": 4,
+            "max": 0.00490561172405979,
+            "mean": 0.004240399382533946,
+            "median": 0.004188274466381837,
+            "min": 0.003679436873312321
+          },
+          "yaw": {
+            "count": 4,
+            "max": 0.010373297007840399,
+            "mean": 0.004668086546808781,
+            "median": 0.004038281554641088,
+            "min": 0.00022248607011254862
+          },
+          "z": {
+            "count": 4,
+            "max": 0.0019453992949524587,
+            "mean": 0.0018890393805505654,
+            "median": 0.0018846124808692896,
+            "min": 0.0018415332655112235
+          }
+        },
+        "end_to_end_rate": 0.0,
+        "grasp_given_successful_refine": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "grasp_rate": 0.0,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "initial_detection_rate": 1.0,
+        "navigation_error": {
+          "xy": {
+            "count": 4,
+            "max": 5.419495504347173,
+            "mean": 3.9502080717041435,
+            "median": 4.302894333853374,
+            "min": 1.7755481147626535
+          },
+          "yaw": {
+            "count": 4,
+            "max": 3.1311141711245023,
+            "mean": 2.680863135249899,
+            "median": 2.6021816874698827,
+            "min": 2.387974994935327
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 4,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "navigation_rate": 0.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 4.462979297290832,
+          "mean": 3.992035555590149,
+          "median": 3.9225093210253217,
+          "min": 3.660144283019121
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 23.056488870002795,
+          "mean": 22.29524405349366,
+          "median": 22.547845580993453,
+          "min": 21.028796181984944
+        },
+        "planning_rate": 0.0,
+        "refine_rate": 0.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 138.6226570220024,
+          "mean": 126.64803856700019,
+          "median": 137.2506295889907,
+          "min": 93.46823806801694
+        },
+        "trial_count": 4
+      },
+      "ground": {
+        "approach_rate": 0.0,
+        "coarse_perception_time": {
+          "count": 4,
+          "max": 79.40801410999848,
+          "mean": 79.21700389200123,
+          "median": 79.20475996099412,
+          "min": 79.0504815360182
+        },
+        "coarse_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "end_to_end_rate": 0.0,
+        "grasp_given_successful_refine": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "grasp_rate": 0.0,
+        "ground_refine_pose_error": {
+          "position": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "z": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "initial_detection_rate": 0.0,
+        "navigation_error": {
+          "xy": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          },
+          "yaw": {
+            "count": 0,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null
+          }
+        },
+        "navigation_given_valid_coarse": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "navigation_rate": 0.0,
+        "p450_flight_distance": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "p450_flight_time": {
+          "count": 4,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "planning_rate": 0.0,
+        "refine_rate": 0.0,
+        "total_task_time": {
+          "count": 4,
+          "max": 80.99632127099903,
+          "mean": 80.89953801625234,
+          "median": 80.91862484750163,
+          "min": 80.76458109900705
+        },
+        "trial_count": 4
+      }
+    }
+  },
+  "by_strategy": {
+    "aerial": {
+      "approach_rate": 0.5555555555555556,
+      "coarse_perception_time": {
+        "count": 18,
+        "max": 29.627620291983476,
+        "mean": 28.950183516609187,
+        "median": 28.874435324483784,
+        "min": 28.672759512992343
+      },
+      "coarse_pose_error": {
+        "position": {
+          "count": 18,
+          "max": 0.00577117207290502,
+          "mean": 0.0043049044450684274,
+          "median": 0.004144746909194419,
+          "min": 0.003273324580357955
+        },
+        "xy": {
+          "count": 18,
+          "max": 0.005518044723745596,
+          "mean": 0.003883992802932621,
+          "median": 0.003722642959621429,
+          "min": 0.0027078004303283804
+        },
+        "yaw": {
+          "count": 18,
+          "max": 0.010373297007840399,
+          "mean": 0.004257669876873686,
+          "median": 0.004719133585477681,
+          "min": 0.00022248607011254862
+        },
+        "z": {
+          "count": 18,
+          "max": 0.00220470383975873,
+          "mean": 0.0018289849980587917,
+          "median": 0.0018459013840257318,
+          "min": 0.0015552226172254532
+        }
+      },
+      "end_to_end_rate": 0.2222222222222222,
+      "grasp_given_successful_refine": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": 0.5
+      },
+      "grasp_rate": 0.2222222222222222,
+      "ground_refine_pose_error": {
+        "position": {
+          "count": 8,
+          "max": 0.09895856075932954,
+          "mean": 0.013540108133044867,
+          "median": 0.0013494769502039672,
+          "min": 0.0012967665960482168
+        },
+        "xy": {
+          "count": 8,
+          "max": 0.09895331602610331,
+          "mean": 0.013127770097449979,
+          "median": 0.0008855821386660241,
+          "min": 0.0008029823006793179
+        },
+        "yaw": {
+          "count": 8,
+          "max": 0.058230125080400263,
+          "mean": 0.009331439868780513,
+          "median": 0.0007948521153185015,
+          "min": 2.0645735127278186e-05
+        },
+        "z": {
+          "count": 8,
+          "max": 0.0010188203943994646,
+          "mean": 0.0010182303390644278,
+          "median": 0.001018192926660142,
+          "min": 0.001017926154982727
+        }
+      },
+      "initial_detection_rate": 1.0,
+      "navigation_error": {
+        "xy": {
+          "count": 18,
+          "max": 5.569701896677741,
+          "mean": 1.9371400467727065,
+          "median": 0.02379940807941473,
+          "min": 0.02201159411009342
+        },
+        "yaw": {
+          "count": 18,
+          "max": 3.1311141711245023,
+          "mean": 1.1496544830395927,
+          "median": 0.021071251269174203,
+          "min": 0.0005661302169026606
+        }
+      },
+      "navigation_given_valid_coarse": {
+        "denominator": 18,
+        "numerator": 10,
+        "rate": 0.5555555555555556
+      },
+      "navigation_rate": 0.5555555555555556,
+      "p450_flight_distance": {
+        "count": 18,
+        "max": 5.985689560509988,
+        "mean": 4.152634762119513,
+        "median": 4.119971289813085,
+        "min": 3.5618881645167066
+      },
+      "p450_flight_time": {
+        "count": 18,
+        "max": 26.025814380991505,
+        "mean": 22.43922237105532,
+        "median": 22.59108463350276,
+        "min": 21.028430181992007
+      },
+      "planning_rate": 0.4444444444444444,
+      "refine_rate": 0.4444444444444444,
+      "total_task_time": {
+        "count": 18,
+        "max": 140.72873187399819,
+        "mean": 104.786219351393,
+        "median": 93.39220200252021,
+        "min": 76.27644685900304
+      },
+      "trial_count": 18
+    },
+    "ground": {
+      "approach_rate": 0.2222222222222222,
+      "coarse_perception_time": {
+        "count": 18,
+        "max": 79.46255290100817,
+        "mean": 59.05239320150091,
+        "median": 79.0521966790111,
+        "min": 33.481283110013464
+      },
+      "coarse_pose_error": {
+        "position": {
+          "count": 8,
+          "max": 0.0019506473519650773,
+          "mean": 0.0016639727198291391,
+          "median": 0.0016336138533995458,
+          "min": 0.0013852087220062924
+        },
+        "xy": {
+          "count": 8,
+          "max": 0.0019299254919994465,
+          "mean": 0.0016575751982501814,
+          "median": 0.001631015041536169,
+          "min": 0.0013810307691486839
+        },
+        "yaw": {
+          "count": 8,
+          "max": 0.006237817605321383,
+          "mean": 0.0030981408421268063,
+          "median": 0.0029097858331391165,
+          "min": 0.00017817470812692138
+        },
+        "z": {
+          "count": 8,
+          "max": 0.00028357130859637744,
+          "mean": 0.0001201793179583634,
+          "median": 0.00011604818024002483,
+          "min": 7.281231815838701e-06
+        }
+      },
+      "end_to_end_rate": 0.16666666666666666,
+      "grasp_given_successful_refine": {
+        "denominator": 4,
+        "numerator": 3,
+        "rate": 0.75
+      },
+      "grasp_rate": 0.16666666666666666,
+      "ground_refine_pose_error": {
+        "position": {
+          "count": 4,
+          "max": 0.0013586655866310818,
+          "mean": 0.0012669599135795894,
+          "median": 0.0013098458236838048,
+          "min": 0.0010894824203196663
+        },
+        "xy": {
+          "count": 4,
+          "max": 0.0008995530956511403,
+          "mean": 0.000733840901511182,
+          "median": 0.0008240343490659601,
+          "min": 0.0003877418122616677
+        },
+        "yaw": {
+          "count": 4,
+          "max": 0.012214216716569637,
+          "mean": 0.006777251517837466,
+          "median": 0.006692598956739959,
+          "min": 0.0015095914413003112
+        },
+        "z": {
+          "count": 4,
+          "max": 0.0010182221783088564,
+          "mean": 0.0010181742553125352,
+          "median": 0.0010181753919047444,
+          "min": 0.0010181240591317954
+        }
+      },
+      "initial_detection_rate": 0.4444444444444444,
+      "navigation_error": {
+        "xy": {
+          "count": 8,
+          "max": 5.402468166311235,
+          "mean": 1.8784023565269987,
+          "median": 0.8696568110250947,
+          "min": 0.0230846971648327
+        },
+        "yaw": {
+          "count": 8,
+          "max": 2.827425071029375,
+          "mean": 1.3060414673069138,
+          "median": 1.1810626947637923,
+          "min": 0.0012444458752905389
+        }
+      },
+      "navigation_given_valid_coarse": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": 0.5
+      },
+      "navigation_rate": 0.2222222222222222,
+      "p450_flight_distance": {
+        "count": 18,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "p450_flight_time": {
+        "count": 18,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "planning_rate": 0.2222222222222222,
+      "refine_rate": 0.2222222222222222,
+      "total_task_time": {
+        "count": 18,
+        "max": 133.9940788219974,
+        "mean": 91.29504814439214,
+        "median": 80.9179670355079,
+        "min": 72.55778739001835
+      },
+      "trial_count": 18
+    }
+  },
+  "completion_count": 36,
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "failure_distribution": {
+    "O0T0": {
+      "aerial": {
+        "planning_failed": 2
+      },
+      "ground": {
+        "planning_failed": 1
+      }
+    },
+    "O0T1": {
+      "aerial": {
+        "navigation_failed": 4
+      },
+      "ground": {
+        "navigation_failed": 4
+      }
+    },
+    "O1T0": {
+      "aerial": {
+        "perception_rejected": 2,
+        "planning_failed": 2
+      },
+      "ground": {
+        "initial_detection": 6
+      }
+    },
+    "O1T1": {
+      "aerial": {
+        "navigation_failed": 4
+      },
+      "ground": {
+        "initial_detection": 4
+      }
+    }
+  },
+  "o1t0_task_benefit": true,
+  "paired_deltas": {
+    "O0T0": {
+      "end_to_end_rate": -0.25,
+      "initial_detection_rate": 0.0,
+      "mean_coarse_time": -4.940707516747352,
+      "mean_total_task_time": 3.4485788505044184
+    },
+    "O0T1": {
+      "end_to_end_rate": 0.0,
+      "initial_detection_rate": 0.0,
+      "mean_coarse_time": -5.069700395506516,
+      "mean_total_task_time": 4.965053044754313
+    },
+    "O1T0": {
+      "end_to_end_rate": 0.3333333333333333,
+      "initial_detection_rate": 1.0,
+      "mean_coarse_time": -50.140336301672505,
+      "mean_total_task_time": 4.365425323664866
+    },
+    "O1T1": {
+      "end_to_end_rate": 0.0,
+      "initial_detection_rate": 1.0,
+      "mean_coarse_time": -50.23903121725016,
+      "mean_total_task_time": 45.74850055074785
+    }
+  },
+  "provenance": {
+    "finished_utc": "2026-08-17T16:48:52.866420+00:00",
+    "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+    "m3_git_head": "74b67cfa4b7f44af62660c0b82f2ae857c36b83f",
+    "m3_package_tree": "9dd5e4489b96d6dcec741aabc4ed027f857ae06e",
+    "started_utc": "2026-08-17T15:44:13.990345+00:00"
+  },
+  "scenario_count": 18,
+  "t1_pose_only_insufficient": true
+}

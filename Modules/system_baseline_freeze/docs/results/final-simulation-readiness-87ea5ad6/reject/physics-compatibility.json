@@ -1,0 +1,11 @@
+{
+  "changed_fields": [
+    "world/physics/max_step_size",
+    "world/physics/real_time_update_rate"
+  ],
+  "effective_max_step_size": 0.001,
+  "effective_real_time_update_rate": 1000.0,
+  "reason": "AG95_NOETIC_GAZEBO11_STABILITY",
+  "source_max_step_size": 0.004,
+  "source_real_time_update_rate": 250.0
+}

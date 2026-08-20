@@ -1,0 +1,58 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+[100%] Built target roboticsgroup_gazebo_disable_link_plugin
+[100%] Built target roboticsgroup_gazebo_mimic_joint_plugin
+Base path: /ws/vendor_ws
+Source space: /ws/vendor_ws/src
+Build space: /ws/vendor_ws/build
+Devel space: /ws/vendor_ws/devel
+Install space: /ws/vendor_ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/vendor_ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/vendor_ws/build"
+####
+[ 25%] Built target grasp_geometry
+[ 50%] Built target guarded_brick_attachment
+[ 75%] Built target bunker_planar_drive_plugin
+[100%] Built target brick_pick_node
+Base path: /ws
+Source space: /ws/src/bunker_aubo_project
+Build space: /ws/build
+Devel space: /ws/devel
+Install space: /ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/build"
+####
+[1/14] forward_1m
+  success=True xy=0.0225m yaw=0.789deg t=5.8s
+[2/14] forward_left_30
+  success=True xy=0.0233m yaw=1.035deg t=6.6s
+[3/14] forward_right_m30
+  success=True xy=0.0226m yaw=0.042deg t=6.0s
+[4/14] mid_left_25
+  success=True xy=0.0226m yaw=0.218deg t=6.0s
+[5/14] mid_right_m25
+  success=True xy=0.0230m yaw=0.543deg t=5.3s
+[6/14] far_left_30
+  success=True xy=0.0244m yaw=0.826deg t=6.8s
+[7/14] far_right_m30
+  success=True xy=0.0225m yaw=0.186deg t=6.7s
+[8/14] near_left_20
+  success=True xy=0.0225m yaw=1.065deg t=8.6s
+[9/14] near_right_m20
+  success=True xy=0.0247m yaw=0.907deg t=6.1s
+[10/14] forward_15
+  success=True xy=0.0219m yaw=0.523deg t=7.9s
+[11/14] rear_left_gate
+  success=True xy=0.0216m yaw=0.063deg t=8.9s
+[12/14] rear_right_gate
+  success=True xy=0.0242m yaw=0.250deg t=9.8s
+[13/14] rear_straight_gate
+  success=True xy=0.0231m yaw=0.232deg t=9.5s
+[14/14] near_rear_reverse_allowed
+  success=True xy=0.0244m yaw=0.292deg t=8.6s
+results: /home/lu/navCarProject_ws/bunker_aubo_ws/docs/results/approach_pose/20260815_174603/navigation_matrix

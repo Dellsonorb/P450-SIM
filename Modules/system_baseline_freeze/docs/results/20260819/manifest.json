@@ -1,0 +1,29 @@
+{
+  "audit_date": "2026-08-19",
+  "conclusion": "NOT_READY_FOR_REAL_HARDWARE_EXPERIMENT",
+  "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+  "ground_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+  "runtime_commit": "e2f4f2a0",
+  "overlay": {
+    "ros_distro": "noetic",
+    "gazebo_version": "11.15.1-1~focal",
+    "replacement_source_sha256": "74e590f76e30e88790d25405414cf43bf05ca3a752a3d6353ac3ae6e09b1eb7f",
+    "runtime_binary_sha256": "96989374abdc5675c5944d2f9b1f42f0a187e57d8cc3a01ddbe79ee48bd9a388"
+  },
+  "offline_verification": {
+    "brick_aerial_perception": "35/35",
+    "aerial_ground_bridge": "145/145",
+    "task_aware_approach": "115/115",
+    "aerial_traversability": "61/61",
+    "system_baseline_freeze": "8/8",
+    "total": "364/364"
+  },
+  "runs": [
+    {"id": "clear_handoff_probe", "result_sha256": "436999b5322a434cbc8b385afd90da23d4dade223bdaddeb9f5fd048b35c3b3d", "status": "FAILED_MANIPULATION_HANDOFF"},
+    {"id": "clear_current_1", "result_sha256": "27b2cdf095eee87a913bd13f59b05da4205fd6a38b60405921e96ad60f6886ab", "status": "SAFE_REJECT_BAD_COARSE"},
+    {"id": "clear_current_2", "result_sha256": "a2b4e1f21c477c64402f162bd53556be92db399f68feebf217d77d71653bc4b8", "status": "SAFE_REJECT_TOPPLED_TARGET"},
+    {"id": "occluded_current", "result_sha256": "10b6910dce27cf67d4c9cde340c24ba337900c4d5ff8536583a7267ce153551c", "status": "SAFE_REJECT_BAD_COARSE"},
+    {"id": "no_safe_current", "result_sha256": "2af44ca07b5d603e6375fb03e594eb4140f7c2773e7181783c0f68de29983b36", "status": "INFRASTRUCTURE_TIMEOUT_ZERO_MOTION"}
+  ]
+}

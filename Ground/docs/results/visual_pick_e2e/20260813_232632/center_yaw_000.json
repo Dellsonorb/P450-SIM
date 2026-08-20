@@ -1,0 +1,31 @@
+{
+  "container_exit_code": 0,
+  "control_safe": false,
+  "end_to_end_success": true,
+  "execution_started": true,
+  "expect_pose": true,
+  "failure_detail": "",
+  "failure_type": "",
+  "final_brick_z": 0.17225414812702403,
+  "grasp_success": true,
+  "initial_brick_z": 0.0265,
+  "input_pose": {
+    "x": 0.82,
+    "y": 0.0,
+    "yaw": 0.0
+  },
+  "manipulation_success": true,
+  "official_pose_frame": "aubo_i5_base_link",
+  "perception_success": true,
+  "physical_lift_success": true,
+  "planning_success": true,
+  "pose_error": {
+    "position": 0.0010254961015303764,
+    "xy": 0.001020703916692716,
+    "yaw": 1.3804979395182215e-05,
+    "z": 9.902408142542507e-05
+  },
+  "scenario_id": "center_yaw_000",
+  "status": "POSE_PUBLISHED",
+  "wall_duration": 20.07442307472229
+}

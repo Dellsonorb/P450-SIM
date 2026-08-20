@@ -1,0 +1,26 @@
+{
+  "container_exit_code": 0,
+  "control_safe": true,
+  "end_to_end_success": false,
+  "execution_started": false,
+  "expect_pose": false,
+  "failure_detail": "timeout_no_estimate",
+  "failure_type": "perception_rejected",
+  "final_brick_z": 0.025494208000691583,
+  "grasp_success": false,
+  "initial_brick_z": 0.0265,
+  "input_pose": {
+    "x": 0.45,
+    "y": 0.4,
+    "yaw": 0.0
+  },
+  "manipulation_success": false,
+  "official_pose_frame": "",
+  "perception_success": false,
+  "physical_lift_success": false,
+  "planning_success": false,
+  "pose_error": null,
+  "scenario_id": "outside_fov_control",
+  "status": "PERCEPTION_REJECTED:timeout_no_estimate",
+  "wall_duration": 22.635591983795166
+}

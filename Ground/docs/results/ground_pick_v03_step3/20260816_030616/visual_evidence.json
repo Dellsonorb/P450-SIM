@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "gazebo_lift.png": "ad367c9da6b9d5b87225f60cac509836a3240b9dc69b65b58c4cc75f8ed587e0",
+    "rviz_lift.png": "846b346a24905210f6323a370c9647ef05c6145ddd245b564316ee22ae4dec7c",
+    "visual_brick_state.yaml": "1182aec166862acd96ae106937e7865030c17300f0d304d1df639171abf81053",
+    "visual_run.log": "fd5ef09a0d2b4992eb6fe8e9e003e4b0a5be918913eb8c6a4777dde64c172e47",
+    "visual_status.yaml": "91c6ba0b49057eaf2dd55f172d0f8331fcad320e3076fe84c4e9714f7d08267e"
+  },
+  "brick_height": {
+    "final_status_z": 0.1718568847004138,
+    "gazebo_sample_z": 0.171884320846,
+    "initial_z": 0.025493876484033565,
+    "minimum_required_lift": 0.1
+  },
+  "capture_note": "The closed loop ran headless to SUCCEEDED; gzclient and RViz were attached to the same still-running Gazebo/ROS graph only after success, so rendering load could not influence navigation or manipulation.",
+  "closed_loop_command": "roslaunch ground_pick_orchestrator ground_pick_demo.launch gui:=false rviz:=false brick_x:=2.0 brick_y:=0.0 brick_yaw:=0.0",
+  "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+  "git_branch": "feature/rear-goal-heading-gate",
+  "git_head": "b13ad1256e0276a013008efc8c4f822bf57ea32d",
+  "goal_publish_command": "rostopic pub -1 /ground_pick/known_brick_pose geometry_msgs/PoseStamped '{header: {frame_id: odom}, pose: {position: {x: 2.0, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}}'",
+  "result": {
+    "end_to_end_success": true,
+    "fresh_pose_after_stop": true,
+    "grasp_success": true,
+    "navigation_success": true,
+    "perception_success": true,
+    "planning_success": true,
+    "state": "SUCCEEDED"
+  },
+  "source_tree_sha256": "0b377c3bed9adde3fe10df92bb041e834ab540786cc9bd244677603d61c0487a",
+  "timestamp": "2026-08-16T03:22:44+08:00"
+}

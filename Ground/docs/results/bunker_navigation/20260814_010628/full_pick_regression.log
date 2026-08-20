@@ -1,0 +1,12 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+[full-pick] trial 1/5
+[full-pick] trial 1: PASS
+[full-pick] trial 2/5
+[full-pick] trial 2: PASS
+[full-pick] trial 3/5
+[full-pick] trial 3: PASS
+[full-pick] trial 4/5
+[full-pick] trial 4: PASS
+[full-pick] trial 5/5
+[full-pick] trial 5: PASS
+[full-pick] result: 5/5

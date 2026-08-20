@@ -1,0 +1,315 @@
+{
+  "approach_pose": {
+    "frame_id": "odom",
+    "seq": 1,
+    "stamp_nsecs": 453020095,
+    "stamp_secs": 1786887009,
+    "x": 2.030153086032748,
+    "y": 0.001578917157714057,
+    "yaw": 0.0007777328962190745,
+    "z": 0.0
+  },
+  "approach_status_history": [
+    "READY",
+    "APPROACH_GENERATED",
+    "NAVIGATING",
+    "ARRIVED"
+  ],
+  "approach_status_payloads": [
+    {
+      "reason": "",
+      "stamp": 1786886976.3781729,
+      "state": "READY"
+    },
+    {
+      "candidate_count": 5,
+      "candidate_id": "direct",
+      "plan_length": 2.0301943964451885,
+      "reason": "",
+      "rejected_candidates": [],
+      "safe_candidate_count": 5,
+      "score": 2.030311056379621,
+      "stamp": 1786887009.4531996,
+      "state": "APPROACH_GENERATED"
+    },
+    {
+      "candidate_id": "direct",
+      "reason": "",
+      "stamp": 1786887009.4548974,
+      "state": "NAVIGATING"
+    },
+    {
+      "candidate_id": "direct",
+      "reason": "",
+      "stamp": 1786887017.6579595,
+      "state": "ARRIVED"
+    }
+  ],
+  "armed_before_measurement": true,
+  "brick_world": {
+    "x": 3.0,
+    "y": 0.0,
+    "yaw": 0.0,
+    "z": 0.0265
+  },
+  "bridge_output": {
+    "frame_id": "odom",
+    "seq": 1,
+    "stamp_nsecs": 34917320,
+    "stamp_secs": 1786887009,
+    "x": 3.0001527926715608,
+    "y": 0.0023333179909943423,
+    "yaw": -0.01028948236798266,
+    "z": 0.02966225775069217
+  },
+  "bridge_status": {
+    "audit_viewpoint_state": "SAMPLING:center_low",
+    "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+    "measurement_stamp_nsecs": 34917320,
+    "measurement_stamp_secs": 1786887009,
+    "output_seq": 1,
+    "publication_wall_time": 1786887009.4175203,
+    "quality_viewpoint": "center_low",
+    "reason": "VALID",
+    "source_frame": "world",
+    "source_seq": 1,
+    "state": "PUBLISHED",
+    "status_ros_time": 1786887009.4175339,
+    "status_wall_time": 1786887009.4175434,
+    "target_frame": "odom",
+    "x": 3.0001527926715608,
+    "y": 0.0023333179909943423,
+    "yaw": -0.01028948236798266,
+    "z": 0.02966225775069217
+  },
+  "bunker_final_odom": {
+    "x": 2.0057503785749664,
+    "y": 0.00152504868170546,
+    "yaw": 0.001004154159687339
+  },
+  "bunker_final_world": {
+    "x": 2.0057503785749664,
+    "y": 0.00152504868170546,
+    "yaw": 0.001004154159687339,
+    "z": 0.36
+  },
+  "calibration_status": {
+    "calibration_file": "/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/config/shared_gazebo_world_map_odom.yaml",
+    "calibration_id": "shared_gazebo_world_map_odom_2026-08-16",
+    "calibration_source": "gazebo_world_equals_frozen_bunker_planar_plugin_odom",
+    "chain": [
+      "world->map",
+      "map->odom"
+    ],
+    "state": "CALIBRATION_PUBLISHED",
+    "valid_for": "p450_and_ground_shared_gazebo_simulation_only"
+  },
+  "depth_frames": 1025,
+  "failure": "",
+  "final_command": [
+    0.0,
+    0.0
+  ],
+  "final_odom_twist": [
+    0.0,
+    0.0
+  ],
+  "forbidden_nodes": [],
+  "goal_xy_error": 0.024402766914486815,
+  "goal_yaw_error": 0.00022642126346816838,
+  "heading_gate_history": [
+    "IDLE",
+    "PASS_THROUGH",
+    "IDLE"
+  ],
+  "m1_pose": {
+    "frame_id": "world",
+    "seq": 1,
+    "stamp_nsecs": 34917320,
+    "stamp_secs": 1786887009,
+    "x": 3.0001527926715608,
+    "y": 0.0023333179909943423,
+    "yaw": -0.010289482367982827,
+    "z": 0.02966225775069217
+  },
+  "m1_quality": {
+    "frames": 5,
+    "measurement_stamp": 1786887009.0349174,
+    "measurement_stamp_nsecs": 34917320,
+    "measurement_stamp_secs": 1786887009,
+    "points": 556,
+    "position_spread": 0.003896506461594278,
+    "source_image_seq": 738,
+    "source_seq": 1,
+    "state": "VALID",
+    "viewpoint": "center_low",
+    "x": 3.0001527926715608,
+    "y": 0.0023333179909943423,
+    "yaw": -0.010289482367982827,
+    "yaw_spread": 0.009026279776501278,
+    "z": 0.02966225775069217
+  },
+  "measurement_stamp_preserved": true,
+  "measurement_time_tf": {
+    "source": "world",
+    "stamp_nsecs": 34917320,
+    "stamp_secs": 1786887009,
+    "target": "odom",
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0
+  },
+  "preflight_payloads": [
+    {
+      "reason": "",
+      "relay_armed": false,
+      "scenario_id": "front_clear_3m",
+      "state": "WAITING_FOR_SYSTEM",
+      "status_ros_time": 1786886976.8103993
+    },
+    {
+      "geometry": {
+        "bunker_brick_xy": 3.0,
+        "p450_brick_xy": 2.2671568097509267,
+        "p450_bunker_xy": 1.9849433241279208,
+        "p450_path_brick_xy": 1.7,
+        "p450_path_bunker_xy": 1.3
+      },
+      "reason": "",
+      "relay_armed": true,
+      "scenario_id": "front_clear_3m",
+      "state": "MISSION_STARTED",
+      "status_ros_time": 1786886980.831399
+    },
+    {
+      "commanded_local_pose": [
+        0.0,
+        1.5,
+        1.05,
+        0.0
+      ],
+      "expected_world_pose": [
+        1.3,
+        0.0,
+        1.26,
+        0.0
+      ],
+      "p450_world_pose": [
+        1.3281755152863768,
+        0.10879056558018385,
+        1.2502036972692612,
+        -0.0026633708744941017
+      ],
+      "reason": "",
+      "relay_armed": true,
+      "scenario_id": "front_clear_3m",
+      "state": "SAMPLING_RELEASED",
+      "status_ros_time": 1786887009.1491735,
+      "visibility": {
+        "depth": 1.9007187622539639,
+        "u": 347.02927037515076,
+        "v": 417.144309006163
+      }
+    }
+  ],
+  "preflight_state": "SAMPLING_RELEASED",
+  "provenance": {
+    "gazebo_debian_version": "11.15.1-1~focal",
+    "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_source_sha256": "b32ef4145edb3f4fcda4e1b07956859cc87e78d4338787748492db05b617ad74",
+    "ground_worktree_clean": true,
+    "launch_command": "roslaunch aerial_ground_bridge m2_step2_smoke.launch gui:=true output_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/result.json provenance_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/provenance.json timeout:=150",
+    "m2_git_head": "06d5d4fb5888a9066eacf980552474d7bdaad16b",
+    "m2_package_tree": "3329c6e38dc9d858e7cb9508cf7fd3ccfc9df938",
+    "m2_worktree_clean": true,
+    "overlay_manifest_sha256": "c439eef3ae22eb89e6aebf50cfb8e2863c6b74cd6cc9f3efa4db241dcc4e76bd",
+    "ros_distro": "noetic",
+    "ubuntu_release": "20.04"
+  },
+  "relay_armed_at_ns": 1786886980826810598,
+  "relay_event_counts": {
+    "ARMED": 1,
+    "DISARMED": 1,
+    "DUPLICATE_IGNORED": 78,
+    "FORWARDED": 1,
+    "WAITING_FOR_PAIR": 79
+  },
+  "relay_first_ignored_key": {
+    "measurement_stamp_nsecs": 101835424,
+    "measurement_stamp_secs": 1786887009,
+    "source_seq": 2
+  },
+  "relay_forwarded_count": 1,
+  "relay_forwarded_status": {
+    "armed_at_ns": 1786886980826810598,
+    "forwarded_count": 1,
+    "forwarded_source_key": {
+      "nsecs": 34917320,
+      "secs": 1786887009,
+      "seq": 1
+    },
+    "ignored_count": 0,
+    "measurement_stamp_nsecs": 34917320,
+    "measurement_stamp_secs": 1786887009,
+    "reason": "VALID_EXACT_PAIR",
+    "source_seq": 1,
+    "state": "FORWARDED",
+    "status_ros_time": 1786887009.419783
+  },
+  "relay_history": [
+    "DISARMED",
+    "ARMED",
+    "WAITING_FOR_PAIR",
+    "FORWARDED",
+    "DUPLICATE_IGNORED"
+  ],
+  "relay_ignored_count": 78,
+  "relay_last_ignored_key": {
+    "measurement_stamp_nsecs": 688720944,
+    "measurement_stamp_secs": 1786887012,
+    "source_seq": 79
+  },
+  "rgb_frames": 1025,
+  "scenario_id": "front_clear_3m",
+  "source_key": {
+    "nsecs": 34917320,
+    "secs": 1786887009,
+    "seq": 1
+  },
+  "source_keys_match": true,
+  "stable_stop": true,
+  "stable_stop_duration": 1.0499522686004639,
+  "success": true,
+  "task_duration": 41.88607335090637,
+  "tf_expected_output": {
+    "x": 3.0001527926715608,
+    "y": 0.0023333179909943423,
+    "yaw": -0.01028948236798266,
+    "z": 0.02966225775069217
+  },
+  "tf_position_error": 0.0,
+  "tf_yaw_error": 0.0,
+  "timings": {
+    "approach_generated": 32.57838702201843,
+    "arrived": 40.78304982185364,
+    "bridge_output": 32.54239273071289,
+    "m1_pose": 32.539716720581055,
+    "navigation_started": 32.57991552352905,
+    "relay_forwarded": 32.54478597640991,
+    "sampling_released": 32.274205446243286,
+    "stable_stop": 41.866517782211304
+  },
+  "viewpoint_history": [
+    "IDLE",
+    "PREFLIGHT",
+    "ARMING",
+    "ENTER_COMMAND_CONTROL",
+    "TAKEOFF",
+    "MOVING:center_low",
+    "SAMPLING:center_low",
+    "LANDING"
+  ]
+}

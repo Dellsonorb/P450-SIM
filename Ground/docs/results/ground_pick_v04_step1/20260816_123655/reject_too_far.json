@@ -1,0 +1,23 @@
+{
+  "border_rejections": 0,
+  "container_exit_code": 0,
+  "detail": "search_exhausted",
+  "detected": false,
+  "expect_success": false,
+  "output_frame": null,
+  "passed": true,
+  "point_count": null,
+  "pose_count": 0,
+  "position_error": null,
+  "scenario_id": "reject_too_far",
+  "search_time": 42.755966901779175,
+  "state": "REJECTED",
+  "view": "right_far",
+  "view_index": 8,
+  "xy_error": null,
+  "xy_spread": null,
+  "yaw_error": null,
+  "yaw_spread": null,
+  "z_error": null,
+  "z_spread": null
+}

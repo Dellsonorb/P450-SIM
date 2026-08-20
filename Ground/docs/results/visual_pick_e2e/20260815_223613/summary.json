@@ -1,0 +1,873 @@
+{
+  "provenance": {
+    "command": "./scripts/run_visual_pick_matrix.py",
+    "docker_image": "bunker-aubo:melodic",
+    "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+    "git_dirty": true,
+    "git_head": "d8a75ae83a92fbee9f071307c2cc0558e4100fa3",
+    "git_status": [
+      "M src/bunker_aubo_project/brick_visual_pick/scripts/brick_pose_gate.py",
+      " M src/bunker_aubo_project/bunker_aubo_gazebo/scripts/move_to_camera_observation.py",
+      "?? docs/results/bunker_navigation/20260815_222746/",
+      "?? docs/results/ground_pick_v03_step3/",
+      "?? docs/results/visual_pick_e2e/20260815_223613/",
+      "?? src/CMakeLists.txt",
+      "?? src/bunker_aubo_project/brick_visual_pick/test/test_gate_clock_guard.py",
+      "?? src/bunker_aubo_project/bunker_aubo_gazebo/test/test_observation_clock_guard.py",
+      "?? src/bunker_aubo_project/ground_pick_orchestrator/"
+    ],
+    "scenario_config": {
+      "rejection_control": {
+        "expect_pose": false,
+        "id": "outside_fov_control",
+        "x": 0.45,
+        "y": 0.4,
+        "yaw": 0.0
+      },
+      "valid_scenarios": [
+        {
+          "id": "center_yaw_000",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "id": "center_yaw_030",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 0.523599
+        },
+        {
+          "id": "center_yaw_060",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 1.047198
+        },
+        {
+          "id": "center_yaw_090",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 1.570796
+        },
+        {
+          "id": "center_yaw_120",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 2.094395
+        },
+        {
+          "id": "center_yaw_150",
+          "x": 0.82,
+          "y": 0.0,
+          "yaw": 2.617994
+        },
+        {
+          "id": "near_yaw_000",
+          "x": 0.78,
+          "y": 0.0,
+          "yaw": 0.0
+        },
+        {
+          "id": "near_yaw_045",
+          "x": 0.78,
+          "y": 0.0,
+          "yaw": 0.785398
+        },
+        {
+          "id": "near_yaw_090",
+          "x": 0.78,
+          "y": 0.0,
+          "yaw": 1.570796
+        },
+        {
+          "id": "near_yaw_135",
+          "x": 0.78,
+          "y": 0.0,
+          "yaw": 2.356194
+        },
+        {
+          "id": "left_yaw_000",
+          "x": 0.84,
+          "y": 0.06,
+          "yaw": 0.0
+        },
+        {
+          "id": "left_yaw_045",
+          "x": 0.84,
+          "y": 0.06,
+          "yaw": 0.785398
+        },
+        {
+          "id": "left_yaw_090",
+          "x": 0.84,
+          "y": 0.06,
+          "yaw": 1.570796
+        },
+        {
+          "id": "right_yaw_000",
+          "x": 0.84,
+          "y": -0.06,
+          "yaw": 0.0
+        },
+        {
+          "id": "right_yaw_m045",
+          "x": 0.84,
+          "y": -0.06,
+          "yaw": -0.785398
+        },
+        {
+          "id": "right_yaw_090",
+          "x": 0.84,
+          "y": -0.06,
+          "yaw": 1.570796
+        },
+        {
+          "id": "upper_yaw_030",
+          "x": 0.8,
+          "y": 0.08,
+          "yaw": 0.523599
+        },
+        {
+          "id": "upper_yaw_090",
+          "x": 0.8,
+          "y": 0.08,
+          "yaw": 1.570796
+        },
+        {
+          "id": "lower_yaw_m030",
+          "x": 0.8,
+          "y": -0.08,
+          "yaw": -0.523599
+        },
+        {
+          "id": "lower_yaw_090",
+          "x": 0.8,
+          "y": -0.08,
+          "yaw": 1.570796
+        }
+      ]
+    }
+  },
+  "rejection_control": {
+    "container_exit_code": 0,
+    "control_safe": true,
+    "end_to_end_success": false,
+    "execution_started": false,
+    "expect_pose": false,
+    "failure_detail": "timeout_no_estimate",
+    "failure_type": "perception_rejected",
+    "final_brick_z": 0.025494208000691583,
+    "grasp_success": false,
+    "initial_brick_z": 0.0265,
+    "input_pose": {
+      "x": 0.45,
+      "y": 0.4,
+      "yaw": 0.0
+    },
+    "manipulation_success": false,
+    "official_pose_frame": "",
+    "perception_success": false,
+    "physical_lift_success": false,
+    "planning_success": false,
+    "pose_error": null,
+    "scenario_id": "outside_fov_control",
+    "status": "PERCEPTION_REJECTED:timeout_no_estimate",
+    "wall_duration": 22.635591983795166
+  },
+  "run_id": "20260815_223613",
+  "summary": {
+    "failed_cases": [],
+    "rates": {
+      "end_to_end_rate": 1.0,
+      "failure_counts": {},
+      "grasp_rate": 1.0,
+      "perception_rate": 1.0,
+      "planning_rate": 1.0,
+      "trial_count": 20
+    },
+    "slowest_case": {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17002521401299972,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.8,
+        "y": -0.08,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.000999041876007,
+        "xy": 0.0009909983349882634,
+        "yaw": 0.0010376586856355452,
+        "z": 0.00012651865501212
+      },
+      "scenario_id": "lower_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.47672700881958
+    },
+    "worst_pose_case": {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17193558413207602,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": 0.06,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0011713235641667974,
+        "xy": 0.0011609858459574098,
+        "yaw": 0.00010515610554096,
+        "z": 0.00015527639053947162
+      },
+      "scenario_id": "left_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.07260012626648
+    }
+  },
+  "valid_trials": [
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17222590805070245,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.001001268374084035,
+        "xy": 0.000992427879803286,
+        "yaw": 0.00019761041455979012,
+        "z": 0.000132760160929557
+      },
+      "scenario_id": "center_yaw_000",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 20.74355411529541
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17079928191527002,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 0.523599
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0010147077952034427,
+        "xy": 0.0010074073951461555,
+        "yaw": 0.0007028038551166738,
+        "z": 0.00012149999938876332
+      },
+      "scenario_id": "center_yaw_030",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.407433032989502
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17009566057947273,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 1.047198
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0009386353062259526,
+        "xy": 0.0009331335577455957,
+        "yaw": 3.5707599253420597e-05,
+        "z": 0.00010147906928492656
+      },
+      "scenario_id": "center_yaw_060",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.71126890182495
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.16970416838854743,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0011494446998518671,
+        "xy": 0.001141706272852037,
+        "yaw": 0.00044575160131699043,
+        "z": 0.00013315368769906133
+      },
+      "scenario_id": "center_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.444124937057495
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17221173333860082,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 2.094395
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0010434984023568003,
+        "xy": 0.001035657795136708,
+        "yaw": 3.903662183057932e-05,
+        "z": 0.00012767868692059592
+      },
+      "scenario_id": "center_yaw_120",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.678481101989746
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17217290441933794,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.82,
+        "y": 0.0,
+        "yaw": 2.617994
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0009034874437960591,
+        "xy": 0.0009016098485558242,
+        "yaw": 0.0015179886238945173,
+        "z": 5.821719749593557e-05
+      },
+      "scenario_id": "center_yaw_150",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.1770601272583
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17268581149562653,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.78,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0008804508417712807,
+        "xy": 0.0008804494383726,
+        "yaw": 0.0006887227927128148,
+        "z": 1.572019443285555e-06
+      },
+      "scenario_id": "near_yaw_000",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 20.931055068969727
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17108105185845826,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.78,
+        "y": 0.0,
+        "yaw": 0.785398
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.000892115092770925,
+        "xy": 0.0008916672108717923,
+        "yaw": 0.00312738432993509,
+        "z": 2.826524023946675e-05
+      },
+      "scenario_id": "near_yaw_045",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.683489084243774
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17269150423034466,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.78,
+        "y": 0.0,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0008601239741842136,
+        "xy": 0.0008549636055776792,
+        "yaw": 0.0001287640089930875,
+        "z": 9.407701156000092e-05
+      },
+      "scenario_id": "near_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.141669988632202
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.1728329427766247,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.78,
+        "y": 0.0,
+        "yaw": 2.356194
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0008337892421305268,
+        "xy": 0.0008337852833895757,
+        "yaw": 0.0008884097294998838,
+        "z": 2.5693375728663703e-06
+      },
+      "scenario_id": "near_yaw_135",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.340131044387817
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17177274339603008,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": 0.06,
+        "yaw": 0.0
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0011123307477122785,
+        "xy": 0.0011070129342337519,
+        "yaw": 0.00035494222848608814,
+        "z": 0.00010863726683479902
+      },
+      "scenario_id": "left_yaw_000",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 20.942432165145874
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.1698751277934961,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": 0.06,
+        "yaw": 0.785398
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0009360642031659791,
+        "xy": 0.0009359133856497981,
+        "yaw": 0.014780400349057476,
+        "z": 1.680258939246171e-05
+      },
+      "scenario_id": "left_yaw_045",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.646220922470093
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17193558413207602,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": 0.06,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0011713235641667974,
+        "xy": 0.0011609858459574098,
+        "yaw": 0.00010515610554096,
+        "z": 0.00015527639053947162
+      },
+      "scenario_id": "left_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.07260012626648
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17173213197737647,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": -0.06,
+        "yaw": 0.0
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0008582659709902833,
+        "xy": 0.0008575644118589491,
+        "yaw": 0.0008135417270040968,
+        "z": 3.469519380128183e-05
+      },
+      "scenario_id": "right_yaw_000",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 20.94367790222168
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.1720714506536891,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": -0.06,
+        "yaw": -0.785398
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0008316295692165158,
+        "xy": 0.000831045838847331,
+        "yaw": 0.009175377588946487,
+        "z": 3.1153717752196997e-05
+      },
+      "scenario_id": "right_yaw_m045",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.379933834075928
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.16918966513368294,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.84,
+        "y": -0.06,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.001112085851874018,
+        "xy": 0.0011022495237400884,
+        "yaw": 0.0004931151053679805,
+        "z": 0.00014758363511280237
+      },
+      "scenario_id": "right_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.471221923828125
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17161881075241703,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.8,
+        "y": 0.08,
+        "yaw": 0.523599
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0009606236969852275,
+        "xy": 0.0009541541478754713,
+        "yaw": 0.0033976823198671458,
+        "z": 0.00011130026640399082
+      },
+      "scenario_id": "upper_yaw_030",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.47492289543152
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17240670326978869,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.8,
+        "y": 0.08,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0011363588604449755,
+        "xy": 0.001128353172077832,
+        "yaw": 0.002587420257842421,
+        "z": 0.00013464983762967453
+      },
+      "scenario_id": "upper_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.35326099395752
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.1723728701506891,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.8,
+        "y": -0.08,
+        "yaw": -0.523599
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.0010732826765991832,
+        "xy": 0.0010644548425097031,
+        "yaw": 0.001917589476627013,
+        "z": 0.00013737391362828033
+      },
+      "scenario_id": "lower_yaw_m030",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 21.18190598487854
+    },
+    {
+      "container_exit_code": 0,
+      "control_safe": false,
+      "end_to_end_success": true,
+      "execution_started": true,
+      "expect_pose": true,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": 0.17002521401299972,
+      "grasp_success": true,
+      "initial_brick_z": 0.0265,
+      "input_pose": {
+        "x": 0.8,
+        "y": -0.08,
+        "yaw": 1.570796
+      },
+      "manipulation_success": true,
+      "official_pose_frame": "aubo_i5_base_link",
+      "perception_success": true,
+      "physical_lift_success": true,
+      "planning_success": true,
+      "pose_error": {
+        "position": 0.000999041876007,
+        "xy": 0.0009909983349882634,
+        "yaw": 0.0010376586856355452,
+        "z": 0.00012651865501212
+      },
+      "scenario_id": "lower_yaw_090",
+      "status": "POSE_PUBLISHED",
+      "wall_duration": 22.47672700881958
+    }
+  ]
+}

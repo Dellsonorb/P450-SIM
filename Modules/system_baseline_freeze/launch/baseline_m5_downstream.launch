@@ -1,0 +1,30 @@
+<launch>
+  <include file="$(find system_baseline_freeze)/launch/baseline_ground_downstream.launch"/>
+
+  <node name="m4_restamped_source_key_relay" pkg="task_aware_approach"
+        type="restamped_source_key_relay_node.py" output="screen" required="true">
+    <param name="source_topic" value="/m3/coarse_pose"/>
+    <param name="request_topic" value="/m2/approach_known_brick_pose"/>
+    <param name="output_topic" value="/m4/keyed_approach_known_brick_pose"/>
+    <param name="trusted_frame" value="odom"/>
+    <param name="max_ros_delay" value="60.0"/>
+    <param name="pair_timeout" value="10.0"/>
+  </node>
+
+  <node name="task_aware_approach" pkg="task_aware_approach"
+        type="task_aware_approach_multiview_node.py" output="screen"
+        required="true">
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/task_aware_approach.yaml"/>
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/m5_task_aware.yaml"/>
+    <!-- Side-up target OBB; weights and all frozen safety thresholds remain
+         loaded verbatim above. -->
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.053"/>
+    <param name="status_topic" value="/m5/internal_approach_status"/>
+  </node>
+  <node name="m5_approach_status_barrier" pkg="task_aware_approach"
+        type="m5_approach_status_barrier_node.py" output="screen"
+        required="true"/>
+</launch>

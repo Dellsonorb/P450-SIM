@@ -1,0 +1,50 @@
+expected_count: 4
+strategies: [aerial]
+expectations:
+  clear_nominal: arrived
+  direct_blocked_side_open: e2e_success
+  edge_yaw60_reachable: e2e_success
+  traversal_barrier_reject: safe_reject
+scenarios:
+  - id: clear_nominal
+    condition: O0T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.30, 0.00, 0.0265, 0.00]
+    p450_initial: [1.30, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.30, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: []
+
+  - id: direct_blocked_side_open
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.80, 0.00, 0.0265, 0.00]
+    p450_initial: [1.80, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.80, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m4_local_direct_blocker, role: traversal, pose: [1.40, 0.40, 0.40, 0.0], size: [0.18, 0.42, 0.80]}
+
+  - id: edge_yaw60_reachable
+    condition: O1T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.58, 0.18, 0.0265, 1.05]
+    p450_initial: [1.58, 1.98, 0.15, -1.350796]
+    viewpoint_world_pose: [1.58, 1.98, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m4_edge_screen, role: occlusion, pose: [1.28, 0.13, 0.41, 0.0], size: [0.08, 1.40, 0.82]}
+
+  - id: traversal_barrier_reject
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.40, 0.00, 0.0265, 0.00]
+    p450_initial: [1.40, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.40, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m4_full_traversal_barrier, role: traversal, pose: [0.72, 0.00, 0.40, 0.0], size: [0.20, 2.58, 0.80]}

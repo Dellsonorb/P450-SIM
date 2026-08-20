@@ -1,0 +1,128 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+[ 50%] Built target roboticsgroup_gazebo_disable_link_plugin
+[100%] Built target roboticsgroup_gazebo_mimic_joint_plugin
+Base path: /ws/vendor_ws
+Source space: /ws/vendor_ws/src
+Build space: /ws/vendor_ws/build
+Devel space: /ws/vendor_ws/devel
+Install space: /ws/vendor_ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/vendor_ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/vendor_ws/build"
+####
+[ 25%] Built target grasp_geometry
+[ 62%] Built target guarded_brick_attachment
+[ 75%] Built target bunker_planar_drive_plugin
+[100%] Built target brick_pick_node
+Base path: /ws
+Source space: /ws/src/bunker_aubo_project
+Build space: /ws/build
+Devel space: /ws/devel
+Install space: /ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/build"
+####
+make: Entering directory '/ws/build'
+make[1]: Entering directory '/ws/build'
+make[2]: Entering directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /ws/build/test_results/bunker_navigation
+  /usr/bin/nosetests-2.7 -P --process-timeout=60 /ws/src/bunker_aubo_project/bunker_navigation/test/test_heading_gate.py --with-xunit --xunit-file=/ws/build/test_results/bunker_navigation/nosetests-test.test_heading_gate.py.xml
+-- run_tests.py: verify result "/ws/build/test_results/bunker_navigation/nosetests-test.test_heading_gate.py.xml"
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_nosetests_test.test_heading_gate.py
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.131s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /ws/build/test_results/bunker_navigation
+  /usr/bin/nosetests-2.7 -P --process-timeout=60 /ws/src/bunker_aubo_project/bunker_navigation/test/test_costmap_sweep.py --with-xunit --xunit-file=/ws/build/test_results/bunker_navigation/nosetests-test.test_costmap_sweep.py.xml
+-- run_tests.py: verify result "/ws/build/test_results/bunker_navigation/nosetests-test.test_costmap_sweep.py.xml"
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_nosetests_test.test_costmap_sweep.py
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /ws/build/test_results/bunker_navigation
+  /usr/bin/nosetests-2.7 -P --process-timeout=60 /ws/src/bunker_aubo_project/bunker_navigation/test/test_metrics.py --with-xunit --xunit-file=/ws/build/test_results/bunker_navigation/nosetests-test.test_metrics.py.xml
+-- run_tests.py: verify result "/ws/build/test_results/bunker_navigation/nosetests-test.test_metrics.py.xml"
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_nosetests_test.test_metrics.py
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.035s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /ws/build/test_results/bunker_navigation
+  /usr/bin/nosetests-2.7 -P --process-timeout=60 /ws/src/bunker_aubo_project/bunker_navigation/test/test_configuration.py --with-xunit --xunit-file=/ws/build/test_results/bunker_navigation/nosetests-test.test_configuration.py.xml
+-- run_tests.py: verify result "/ws/build/test_results/bunker_navigation/nosetests-test.test_configuration.py.xml"
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_nosetests_test.test_configuration.py
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_nosetests
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+make[3]: Entering directory '/ws/build'
+[ERROR] [1786781106.783367]: heading gate BLOCKED: COLLISION at yaw -0.848; publishing zero velocity
+[ERROR] [1786781109.064936]: heading gate BLOCKED: COLLISION at yaw -0.848; publishing zero velocity
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-294.log
+[ROSUNIT] Outputting test results to /ws/build/test_results/bunker_navigation/rostest-test_heading_gate_lifecycle.xml
+[Testcase: testheading_gate_lifecycle] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_navigation.rosunit-heading_gate_lifecycle/test_near_obstacle_latches_blocked_and_never_rotates][passed]
+[bunker_navigation.rosunit-heading_gate_lifecycle/test_new_goal_cancel_preempt_abort_and_success_reset_safely][passed]
+[bunker_navigation.rosunit-heading_gate_lifecycle/test_obstacle_appearing_during_alignment_is_checked_and_blocks][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 3
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-294.log
+-- run_tests.py: execute commands
+  /usr/bin/python2 /opt/ros/melodic/share/rostest/cmake/../../../bin/rostest --pkgdir=/ws/src/bunker_aubo_project/bunker_navigation --package=bunker_navigation --results-filename test_heading_gate_lifecycle.xml --results-base-dir "/ws/build/test_results" /ws/src/bunker_aubo_project/bunker_navigation/test/heading_gate_lifecycle.test 
+-- run_tests.py: verify result "/ws/build/test_results/bunker_navigation/rostest-test_heading_gate_lifecycle.xml"
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_rostest_test_heading_gate_lifecycle.test
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation_rostest
+make[3]: Entering directory '/ws/build'
+make[3]: Leaving directory '/ws/build'
+Built target run_tests_bunker_navigation
+make[2]: Leaving directory '/ws/build'
+make[1]: Leaving directory '/ws/build'
+make: Leaving directory '/ws/build'
+Summary: 43 tests, 0 errors, 0 failures, 0 skipped

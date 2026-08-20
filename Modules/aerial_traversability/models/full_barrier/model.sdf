@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="full_barrier">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.25 3.60 0.60</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.25 3.60 0.60</size></box></geometry>
+        <material>
+          <ambient>0.70 0.10 0.65 1</ambient>
+          <diffuse>0.70 0.10 0.65 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

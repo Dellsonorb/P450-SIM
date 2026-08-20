@@ -1,0 +1,58 @@
+{
+  "acceptance_passed": true,
+  "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+  "runs": {
+    "complete_gui_bdb18b69": {
+      "manifest_sha256": "108e59021f696c2630f7f95b85486fd64a236ebe679812ca53d42b31711c7348",
+      "result_sha256": "54ce4627b09b4198b48d1ef206ec201a94d0ae75697f7964dd4dfd31d2d25f73",
+      "runtime_log_sha256": "2da5eb7ab3e4bdd36c3fa38fccb1d82bc2351d95d8c77307c7449417e51306eb",
+      "source_key": {"secs": 26, "nsecs": 252000000, "seq": 1},
+      "success": true,
+      "terminal_state": "SUCCESS"
+    },
+    "ground_visual_bdb18b69": {
+      "manifest_sha256": "eb016d9db041c4e40562e8caa8f3f404a579473954c77654156773907fa12927",
+      "result_sha256": "b2c086d07105bb0a230fef6998c17522c212ccb33c8fe569f61bb2dd8b5061ce",
+      "runtime_log_sha256": "caf6f74907ef1f289375916c89dc496f7e24a699554272355fa1d18e76a2f339",
+      "source_key": {"secs": 26, "nsecs": 96000000, "seq": 1},
+      "success": true,
+      "terminal_state": "SUCCESS"
+    }
+  },
+  "screenshots": {
+    "gazebo_shared_world_handoff": {
+      "capture_unix": 1786910328,
+      "height": 1536,
+      "path": "complete_gui_bdb18b69/gazebo_aerial_navigation.png",
+      "phase_interval": "MANIPULATION_HANDOFF_TO_PICKING",
+      "sha256": "9babfa994e61c81530a16560b1b4c1c6f24abe89cafe062c06fcf8374980af25",
+      "width": 2488
+    },
+    "rviz_aerial_rgbd_perception": {
+      "capture_unix": 1786910328,
+      "height": 900,
+      "path": "complete_gui_bdb18b69/rviz_aerial_perception.png",
+      "phase_interval": "MANIPULATION_HANDOFF_TO_PICKING",
+      "sha256": "e147fafa9128ab7be630a54df06bba0eb51f77fb7c552c4966678938f076d425",
+      "width": 1400
+    },
+    "gazebo_lift_and_landing": {
+      "capture_unix": 1786910571,
+      "height": 1536,
+      "path": "ground_visual_bdb18b69/gazebo_lift_landing.png",
+      "phase_interval": "POST_SUCCESS_PRE_TEARDOWN",
+      "sha256": "713a797da0d7d9cf167d9f32a59f283c615494077865d44a924fd45a2118833b",
+      "width": 2488
+    },
+    "rviz_ground_refine": {
+      "capture_unix": 1786910571,
+      "height": 900,
+      "path": "ground_visual_bdb18b69/rviz_ground_refine.png",
+      "phase_interval": "POST_SUCCESS_PRE_TEARDOWN",
+      "sha256": "3b03b1b0d65a285bf93f6f28e5aa8ec642f1b5f55dfce7c5b7b08b1cd0a8304b",
+      "width": 1400
+    }
+  },
+  "tested_m2_git_head": "bdb18b69b05ab2ff1b9782e54aa75023e3562bde"
+}

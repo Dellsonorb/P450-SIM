@@ -1,0 +1,31 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="initial_x"/><arg name="initial_y"/>
+  <arg name="initial_z"/><arg name="initial_yaw"/>
+  <arg name="viewpoint_file"/>
+  <arg name="sample_duration" default="5.0"/>
+  <arg name="brick_length" default="0.240"/>
+  <arg name="brick_width" default="0.115"/>
+  <arg name="brick_height" default="0.053"/>
+  <arg name="brick_orientation_mode" default="flat"/>
+
+  <!-- Opt-in only for M5 Step 3.  The included Step 2 wrapper and all its
+       Prometheus/PX4/sensor behavior remain unchanged. -->
+  <param name="/m1_aerial_viewpoint_mission/hold_after_last_sample"
+         value="true"/>
+  <include file="$(find task_aware_approach)/launch/p450_m5_step2_existing_gazebo.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="initial_x" value="$(arg initial_x)"/>
+    <arg name="initial_y" value="$(arg initial_y)"/>
+    <arg name="initial_z" value="$(arg initial_z)"/>
+    <arg name="initial_yaw" value="$(arg initial_yaw)"/>
+    <arg name="viewpoint_file" value="$(arg viewpoint_file)"/>
+    <arg name="sample_duration" value="$(arg sample_duration)"/>
+    <arg name="viewpoint_node_type"
+         value="aerial_viewpoint_mission_multiview.py"/>
+    <arg name="brick_length" value="$(arg brick_length)"/>
+    <arg name="brick_width" value="$(arg brick_width)"/>
+    <arg name="brick_height" value="$(arg brick_height)"/>
+    <arg name="brick_orientation_mode" value="$(arg brick_orientation_mode)"/>
+  </include>
+</launch>

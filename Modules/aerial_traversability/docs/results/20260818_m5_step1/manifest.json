@@ -1,0 +1,47 @@
+{
+  "accepted": true,
+  "artifact_sha256": {
+    "01_clear.json": "d631c40e0f0981df35aceab63b6751f3fab64e7e52d6b99c7436e003a6d2a01a",
+    "01_clear.log": "cb992a62986d962db473f0e6d3970e4dc1ac194098dd4f6f329441b57d0562ff",
+    "02_side_obstacle.json": "1ed718f72a818eafccd6255752482dfafd6666f5c27560bc73531c6c2b045ce4",
+    "02_side_obstacle.log": "979ee0007126f792ece90f4d37c161d741380bb591d2091a0f7efc39e6868963",
+    "03_corridor.json": "1cc705ca09d443e37a462a6da4c9d6400914ab13845c9cf1dcb8c8f4d6510fe9",
+    "03_corridor.log": "69b5e1fe546a001c5129b7dc287ad5a6dc7218ec97f28dacdc80cba2519b4cd1",
+    "04_fully_blocked.json": "f6dd2c00d3169ea1c0198a0ac1cff445b40b9c8bcf643f08324bc1c68ec8b29d",
+    "04_fully_blocked.log": "b2e47025890e947d57de71f7b95005f0a946057bc803dfa1ed7ec5b8e3eede6d",
+    "M5_STEP1_TEST_REPORT.md": "00c9e2c69c6ce155fdf9e189e9cc437b2523c4f618a8f927b833a0c639e72d07",
+    "environment.txt": "3f019935629e8202694eca7ece034221a97afcdf75835ef41f9e19838d6c79d2",
+    "summary.json": "96bf4332a9be6ddb99c3e2164361f5149a313d2ce8bea13b48276537ceec2a69",
+    "visual/README.md": "84b68b7d9d51a4502d27e7ab2f08a1f90b4547352e52c7bbedfab2ef24ce67f7",
+    "visual/clear_gazebo.png": "e05970cc441979ae05ae3b8fc3e73e9a215936bbf9cf52f18326f578ba6f7539",
+    "visual/clear_rviz.png": "bb0d6511b0692d4411a885e94620b5aa6d88e76ee9e5db07714deba9b07c7ca8",
+    "visual/corridor_gazebo.png": "5298463d86828f39588ae287cb1b752633e697bc09a474d8d77127827f9a02f0",
+    "visual/corridor_rviz.png": "4bfe39786699c018e7f94c5f0b87193790eb6ee09acae063331b2079b0b71c56",
+    "visual/fully_blocked_gazebo.png": "b12a94bed9c9cacc550c652a8d6e370d2fc82ee7fabf6f7795bd1e1528ce772d",
+    "visual/fully_blocked_rviz.png": "69cd13ea108a6566be0d8ab7bab071ebdf70e37c88e17272d384100833a8cbf3",
+    "visual/side_obstacle_gazebo.png": "cfad4271be536b9ac835791b2b7a4244fc4c43ba4664bea9d4b8a8985a8765d8",
+    "visual/side_obstacle_rviz.png": "f674a6646d80a9f083d00afae1a2933a285da2689fb8ffe8166245e8c857f87e"
+  },
+  "expected_scenarios": [
+    "clear",
+    "side_obstacle",
+    "corridor",
+    "fully_blocked"
+  ],
+  "provenance": {
+    "dirty_paths": [],
+    "environment": {
+      "execution": "native_ubuntu20_noetic_gazebo11",
+      "gazebo_version": "unavailable",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "python": "3.13.2",
+      "ros_distro": "noetic",
+      "ros_version": "1"
+    },
+    "git_head": "94cba6bb857290cb9372f8d812f3f47048c34578",
+    "package_source_sha256": "ba5b494ce4cd4c3e7d124c2461eae6de5cca0c779d5eb23df1d2530e7f3a5af1",
+    "px4_package_path": "/home/lu/P450/px4/prometheus_px4",
+    "scenario_file_sha256": "1c931922e7fef0a10df8abcd572bd97485db73b073308befef57200f06482615",
+    "started_wall_time": 1787048995.1901512
+  }
+}

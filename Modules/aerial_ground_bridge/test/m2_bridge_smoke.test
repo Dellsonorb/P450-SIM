@@ -1,0 +1,28 @@
+<launch>
+  <include file="$(find aerial_ground_bridge)/launch/m2_smoke.launch">
+    <arg name="calibration_file"
+         value="$(find aerial_ground_bridge)/config/smoke_non_identity_world_map_odom.yaml" />
+    <arg name="calibration_id" value="m2_non_identity_smoke_2026-08-16" />
+  </include>
+
+  <node pkg="aerial_ground_bridge"
+        type="aerial_ground_bridge_node.py"
+        name="aerial_ground_bridge_missing_tf"
+        output="screen">
+    <rosparam command="load" file="$(find aerial_ground_bridge)/config/bridge.yaml" />
+    <param name="trusted_source_frame" value="world_missing" />
+    <param name="target_frame" value="odom_missing" />
+    <param name="calibration_id" value="intentionally_missing_tf" />
+    <remap from="/m1_aerial_brick_pose/brick_pose" to="/m2_smoke/missing/brick_pose" />
+    <remap from="/m1_aerial_brick_pose/quality_status" to="/m2_smoke/missing/quality" />
+    <remap from="/m1/viewpoint_state" to="/m2_smoke/missing/viewpoint_state" />
+    <remap from="/ground_pick/known_brick_pose" to="/m2_smoke/missing/output" />
+    <remap from="/ground_pick/aerial_perception_quality" to="/m2_smoke/missing/forwarded_quality" />
+    <remap from="/ground_pick/aerial_bridge/status" to="/m2_smoke/missing/status" />
+  </node>
+
+  <test test-name="m2_bridge_smoke"
+        pkg="aerial_ground_bridge"
+        type="m2_smoke_probe.py"
+        time-limit="30.0" />
+</launch>

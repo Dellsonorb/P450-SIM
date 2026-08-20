@@ -1,0 +1,134 @@
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /home/lu/miniconda/lib/python3.13/site-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/aerial_brick_pose_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/aerial_viewpoint_mission.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/m1_validation_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/world_tf_bridge.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception -DCATKIN_ENABLE_TESTING=ON -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception"
+####
+####
+#### Running command: "make -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception"
+####
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/aerial_ground_bridge_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/calibration_tf_publisher.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/controller_handoff_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_smoke_probe.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step2_smoke_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step3a_smoke_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step3_orchestrator.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/noetic_ground_urdf_adapter.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/one_shot_relay_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/prepare_ground_noetic_overlay.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_ground_node_after_phase.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3a_smoke.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3_single.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step2_smoke.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/shared_world_preflight_gate.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/wait_for_m2_phase_then_exec.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/wait_for_controller_then_exec.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step2_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step3a_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step3_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge -DCATKIN_ENABLE_TESTING=ON -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge"
+####
+####
+#### Running command: "make -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge"
+####
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/controller_stable_pose_relay.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/ground_discovery_runtime_gate.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/noetic_stationary_search_urdf.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/render_m3_trial_inputs.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/run_m3_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/run_m31_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/write_m3_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "make cmake_check_build_system" in "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark"
+####
+####
+#### Running command: "make -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark"
+####

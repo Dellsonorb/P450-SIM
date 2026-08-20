@@ -1,0 +1,27 @@
+<launch>
+  <arg name="scenario_id"/>
+  <arg name="brick_x"/>
+  <arg name="brick_y"/>
+  <arg name="brick_yaw"/>
+  <arg name="expect_success" default="true"/>
+  <arg name="result_file"/>
+  <include file="$(find brick_initial_discovery)/launch/initial_discovery_demo.launch">
+    <arg name="gui" value="false"/>
+    <arg name="rviz" value="false"/>
+    <arg name="brick_x" value="$(arg brick_x)"/>
+    <arg name="brick_y" value="$(arg brick_y)"/>
+    <arg name="brick_yaw" value="$(arg brick_yaw)"/>
+    <arg name="scenario_id" value="$(arg scenario_id)"/>
+  </include>
+  <node name="initial_discovery_trial_monitor" pkg="brick_initial_discovery"
+        type="initial_discovery_trial_monitor.py" output="screen"
+        required="true">
+    <param name="scenario_id" value="$(arg scenario_id)"/>
+    <param name="expect_success" value="$(arg expect_success)"/>
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="timeout" value="85.0"/>
+    <param name="max_xy_error" value="0.12"/>
+    <param name="max_position_error" value="0.14"/>
+    <param name="max_yaw_error" value="0.26"/>
+  </node>
+</launch>

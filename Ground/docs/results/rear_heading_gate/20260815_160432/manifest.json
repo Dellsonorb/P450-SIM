@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "run_id": "20260815_160432",
+  "branch": "feature/rear-goal-heading-gate",
+  "tested_commit": "89a7ad772fa0cecb03786405fb301d9edc094eec",
+  "tested_tree": "3abe6d2d1dea1b3b4de8f0e5d26014f71897a7a2",
+  "source_tracked_clean_before_run": true,
+  "worktree_note": "The only untracked path during the final V0.2 run was this evidence directory; tracked source remained unchanged.",
+  "environment": {
+    "docker_image": "bunker-aubo:melodic",
+    "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+    "ubuntu": "18.04.6 LTS",
+    "ros": "Melodic",
+    "gazebo": "9.0.0"
+  },
+  "commands": [
+    "./scripts/build_workspace.sh",
+    "make -C /ws/build run_tests_bunker_navigation && catkin_test_results /ws/build/test_results/bunker_navigation",
+    "roslaunch bunker_navigation rear_heading_gate_obstacle_probe.launch scenario:=near output_file:=/evidence/near_obstacle.json",
+    "roslaunch bunker_navigation rear_heading_gate_obstacle_probe.launch scenario:=safe output_file:=/evidence/safe_obstacle.json",
+    "./scripts/run_navigation_matrix.py --output-dir /evidence/navigation_matrix",
+    "./scripts/run_acceptance.sh",
+    "./scripts/run_full_pick_5x.sh",
+    "./scripts/run_visual_pick_matrix.py --output-dir /evidence/visual_pick_matrix"
+  ],
+  "results": {
+    "melodic_full_build": "PASS",
+    "navigation_runtime_tests": "43/43 PASS",
+    "near_obstacle": "BLOCKED, zero command, no collision",
+    "safe_obstacle": "ALIGNING -> PASS_THROUGH -> SUCCEEDED",
+    "navigation_matrix": "14/14 PASS",
+    "v01_full_pick": "5/5 PASS",
+    "v02_visual_pick": "20/20 PASS",
+    "v02_rejection_control": "PASS"
+  },
+  "artifacts": {
+    "count_excluding_manifest_and_root_summary": 86,
+    "artifact_set_sha256": "8e0ecf43e2ad2edf590fcde2341329d8d87217e32e6cbf11b1a1d026a109898c",
+    "hash_method": "SHA256 of the sorted sha256sum records for all 86 artifacts, excluding manifest.json and root SUMMARY.md",
+    "essential_sha256": {
+      "build_and_navigation_tests.log": "d2a990fd9341f0837540cb159de0e40dd0e0c01606e6b2cb5426e2ae8f039cc1",
+      "near_obstacle.json": "ce4dbc1f90ba5c8472dd1bc1a9c4dfd678748bf9afc2f18711ec2adc2f6e27b7",
+      "near_obstacle.log": "674f81da4cd2e887c842a47feb08eb9547eefddea548f8fda42a7b5d623a615e",
+      "safe_obstacle.json": "6871135d2d9d702cbef8c8ad6fda4159d7281691c5c08bd939aeb98d2709cad1",
+      "safe_obstacle.log": "13777121729cde1887426ab509af7783dc8a544b1f6a8916165de008632d04fb",
+      "navigation_matrix/summary.json": "384057b44d3308e9f8955534fbaa3096ed758077e67032f32d9134431625f8cd",
+      "navigation_matrix.log": "95e19b184f3e2ea18235c6d6f374eb3ea59ff0266a5e96ada162b70f2a32f40f",
+      "v01_acceptance.log": "0f5fc159c7740c16a89617729902219b335015d130a04ff760c86f4184cd0789",
+      "v01_full_pick_1.log": "17440d231665720c119ab1586386f0fa2c1a5f88ebcb87a9b804d720c3e60820",
+      "v01_full_pick_2.log": "184fa2ff68b4ddcc084de542c0c7bd50242d251e83d2f808cee3b68e5fb67a1d",
+      "v01_full_pick_3.log": "c96352af70f56ddf8735ac01db6136da9861f3999bb8011c2875262b5705a403",
+      "v01_full_pick_4.log": "8c1d337af0b95a9f27220434d2a6a208ef84f831d03ae007095c479050f6f25e",
+      "v01_full_pick_5.log": "cb56c13b90e8275d59c9631d682292683dea0dc84009432ebca7cc5d4cccb8e7",
+      "visual_pick_matrix/summary.json": "33e9df7973035c484e3a59b6cffd0cefb858894ff59c630735c774197d3cc016",
+      "visual_pick_matrix.log": "b43cb23f24d96a995464a6f1f17d51f8d61b45ddb6667a12690724930e1f0fe6"
+    }
+  }
+}

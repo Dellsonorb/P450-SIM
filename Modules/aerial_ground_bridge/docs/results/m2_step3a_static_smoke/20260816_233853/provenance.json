@@ -1,0 +1,16 @@
+{
+  "gazebo_debian_version": "11.15.1-1~focal",
+  "ground_clean_after": true,
+  "ground_clean_before": true,
+  "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "fdf0296099e6e25d368d4c6bee6bf42b091638b906d9c3a9e6253f013b62694b",
+  "launch_command": "roslaunch aerial_ground_bridge m2_step3a_static_smoke.launch gui:=false result_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step3a_static_smoke/20260816_233853/result.json timeout:=120.0 minimum_lift:=0.10",
+  "m2_git_head": "f6a28d7d9cc277885c804bf896da586bcef2fb5a",
+  "m2_package_tree": "bfbeee21eadfedfae5a31c1d2d213ca1639699cc",
+  "m2_source_unchanged_after": true,
+  "m2_tracked_worktree_clean": true,
+  "moveit_debian_version": "1.1.16-1focal.20250521.021831",
+  "overlay_manifest_sha256": "cfb79d1551b32991347db42e80dae1aadf7d59f1aa4f329cfc278d29dd02710d",
+  "ros_distro": "noetic",
+  "ubuntu_release": "20.04"
+}

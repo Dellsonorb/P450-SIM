@@ -1,0 +1,19 @@
+{
+  "gazebo_debian_version": "11.15.1-1~focal",
+  "ground_clean_at_launch": true,
+  "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+  "launch_command": "roslaunch aerial_ground_bridge m2_step3_shared_world.launch gui:=false scenario_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step3_complete/first_complete_dd6fbca4/scenario.yaml viewpoint_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step3_complete/first_complete_dd6fbca4/viewpoint.yaml brick_x:=3.0 brick_y:=0.0 brick_z:=0.0265 brick_yaw:=0.0 p450_initial_x:=1.3 p450_initial_y:=2.0 p450_initial_z:=0.15 p450_initial_yaw:=-0.8663022626 result_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step3_complete/first_complete_dd6fbca4/result.json provenance_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step3_complete/first_complete_dd6fbca4/provenance.json",
+  "m1_package_tree": "c588899461f41a86e6be771f4414305e964e9ecf",
+  "m2_git_head": "dd6fbca4489dde316e924040b1392bd6ac82f235",
+  "m2_package_tree": "085db1f6462ccfceccecf49bd779ec7729130323",
+  "m2_tracked_clean_at_launch": true,
+  "moveit_debian_version": "1.1.16-1focal.20250521.021831",
+  "overlay_manifest_sha256": "a34813fc716df7734ebffca633bdf23e61c25ea5a2b20cc2818485edfdf685bb",
+  "px4_git_head": "713814f4eea5990e49dd776a38a36ad53e171f60",
+  "ros_distro": "noetic",
+  "scenario_sha256": "4d5f86482b23652f52357b5f291f2c834de732641cf33d0f5123b5adc41331f4",
+  "timeout_config_sha256": "f919dfb5104d901059ed4f35a90ca9b317b366ddc441ad70f3bc348bdaefacfe",
+  "ubuntu_release": "20.04",
+  "viewpoint_sha256": "48e54b4545b970414019b322349e930928423c4649d488fd0c7a967f4c51e842"
+}

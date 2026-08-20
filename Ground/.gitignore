@@ -1,0 +1,13 @@
+build/
+devel/
+logs/
+.catkin_workspace
+.catkin_tools/
+vendor_ws/
+src/bunker_aubo_project/CMakeLists.txt
+src/third_party/
+docker/cache/
+*.bag
+*.log
+*.pyc
+__pycache__/

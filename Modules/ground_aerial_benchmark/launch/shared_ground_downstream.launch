@@ -1,0 +1,71 @@
+<launch>
+  <arg name="start_pose_only_approach" default="true"/>
+
+  <!-- Exact validated M2 Noetic/Gazebo 11 Ground runtime. -->
+  <include file="$(eval find('aerial_ground_bridge') + '/launch/frozen_ground_complete_noetic.launch')">
+    <arg name="start_pose_only_approach"
+         value="$(arg start_pose_only_approach)"/>
+  </include>
+
+  <!-- Alias the same fixed manipulation URDF for the frozen Ground
+       orchestrator.  No model, controller, sensor, or grasp value changes. -->
+  <param name="ground_pick_manipulation_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=false mobile_base:=false
+                  navigation_laser:=false"/>
+  <rosparam command="load"
+            file="$(find brick_visual_pick)/config/pose_gate.yaml"
+            ns="ground_pick_refine_gate"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"
+            ns="ground_pick_refine_gate"/>
+  <param name="ground_pick_refine_gate/output_topic"
+         value="/ground_pick/refined_brick_pose"/>
+  <param name="ground_pick_refine_gate/status_topic"
+         value="/ground_pick/refine_status"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"
+            ns="ground_pick_observation"/>
+
+  <!-- This same frozen node consumes both strategies after the M3 one-shot
+       source gate. -->
+  <node name="ground_pick_orchestrator" pkg="ground_pick_orchestrator"
+        type="ground_pick_node.py" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find ground_pick_orchestrator)/config/mission.yaml"/>
+    <!-- Compatibility-only wall-time envelope for Gazebo 11 to unload the
+         sensor/controller-heavy mobile model.  The frozen fail-closed delete
+         path and all navigation/manipulation thresholds remain unchanged. -->
+    <param name="model_service_timeout" value="20.0"/>
+    <param name="input_topic" value="/m3/coarse_pose"/>
+    <param name="approach_input_topic"
+           value="/m2/approach_known_brick_pose"/>
+    <!-- Noetic/Gazebo 11 compatibility only: retain the original refine
+         stamp, then execute the validated Step 3A trajectory/gripper handoff
+         before releasing the pose to frozen Pick. -->
+    <param name="formal_pose_topic" value="/m3/pre_stable_brick_pose"/>
+  </node>
+
+  <node name="m3_controller_stable_pose_relay"
+        pkg="ground_aerial_benchmark"
+        type="controller_stable_pose_relay.py" output="screen"
+        required="true">
+    <param name="input_topic" value="/m3/pre_stable_brick_pose"/>
+    <param name="output_topic" value="/brick_pose"/>
+    <param name="stable_duration" value="0.5"/>
+    <param name="position_tolerance" value="0.08"/>
+    <param name="velocity_tolerance" value="0.05"/>
+    <param name="duration" value="5.0"/>
+    <param name="gripper_motion_time" value="2.0"/>
+    <param name="gripper_position_tolerance" value="0.05"/>
+    <param name="gripper_velocity_tolerance" value="0.10"/>
+    <param name="gripper_settle_duration" value="0.8"/>
+    <!-- Wall-time envelope for 5 s simulated motion at measured RTF >=0.15;
+         still bounded by frozen Ground's 90 s Pick timeout. -->
+    <param name="timeout" value="45.0"/>
+    <rosparam command="load"
+              file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+  </node>
+</launch>

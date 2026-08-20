@@ -1,0 +1,29 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="rviz_enable" default="true"/>
+  <arg name="autostart" default="true"/>
+  <arg name="world"
+       default="$(find aerial_traversability)/worlds/m5_base.world"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <include file="$(find aerial_traversability)/launch/p450_m5_existing_gazebo.launch">
+    <arg name="autostart" value="$(arg autostart)"/>
+  </include>
+
+  <node pkg="aerial_traversability" type="aerial_traversability_node.py"
+        name="m5_aerial_traversability" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_traversability)/config/traversability.yaml"/>
+  </node>
+
+  <group if="$(arg rviz_enable)">
+    <node pkg="rviz" type="rviz" name="m5_rviz"
+          args="-d $(find aerial_traversability)/rviz/m5_aerial_traversability.rviz"/>
+  </group>
+</launch>

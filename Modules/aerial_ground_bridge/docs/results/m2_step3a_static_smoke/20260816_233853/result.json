@@ -1,0 +1,228 @@
+{
+  "camera_info": {
+    "color_K": [
+      462.1379497504639,
+      0.0,
+      320.5,
+      0.0,
+      462.1379497504639,
+      240.5,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "color_frame": "camera_color_optical_frame",
+    "depth_K": [
+      462.1379497504639,
+      0.0,
+      320.5,
+      0.0,
+      462.1379497504639,
+      240.5,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "depth_frame": "camera_depth_optical_frame",
+    "height": 480,
+    "width": 640
+  },
+  "camera_info_valid": true,
+  "controllers": [
+    {
+      "name": "arm_controller",
+      "state": "running"
+    },
+    {
+      "name": "gripper_controller",
+      "state": "running"
+    },
+    {
+      "name": "joint_state_controller",
+      "state": "running"
+    }
+  ],
+  "controllers_ready": true,
+  "depth": {
+    "encoding": "32FC1",
+    "frame_id": "camera_depth_optical_frame",
+    "height": 480,
+    "last_stamp_ns": 24267000000,
+    "width": 640
+  },
+  "depth_frames": 364,
+  "failure_detail": "",
+  "failure_stage": "",
+  "final_brick": {
+    "angular_speed": 0.0,
+    "linear_speed": 0.0,
+    "pose": {
+      "orientation": [
+        0.02132922158779755,
+        0.003308118641380836,
+        -0.014855171881643932,
+        0.999656663322903
+      ],
+      "position": [
+        0.8181377234041037,
+        0.02995684843483523,
+        0.16214755221834326
+      ],
+      "yaw": -0.02956410679578933
+    }
+  },
+  "final_brick_z": 0.16214755221834326,
+  "final_bunker": {
+    "angular_speed": 9.102127094769436e-09,
+    "linear_speed": 3.043837769843985e-08,
+    "pose": {
+      "orientation": [
+        -4.0925931574683505e-08,
+        9.309915779459702e-10,
+        2.4292528040191797e-09,
+        0.9999999999999992
+      ],
+      "position": [
+        1.5500271437352903e-09,
+        -1.7554683342830106e-08,
+        1.1962924539865583e-09
+      ],
+      "yaw": 4.85850553183496e-09
+    }
+  },
+  "forbidden_nodes": [],
+  "grasp_success": true,
+  "gripper_joint": {
+    "position": [
+      0.5879101545651464
+    ],
+    "rate": [
+      0.036147276252657005
+    ]
+  },
+  "initial_brick": {
+    "angular_speed": 1.5263745707516004e-11,
+    "linear_speed": 4.507791412386589e-08,
+    "pose": {
+      "orientation": [
+        1.7587799562090798e-05,
+        -8.408160708170108e-06,
+        1.3442065143640851e-11,
+        0.9999999998099861
+      ],
+      "position": [
+        0.8199995543647607,
+        -9.321569200161028e-07,
+        0.02607921299290556
+      ],
+      "yaw": -2.688779601981311e-10
+    }
+  },
+  "initial_brick_z": 0.02607921299290556,
+  "initial_bunker": {
+    "angular_speed": 1.2406729504648925e-08,
+    "linear_speed": 1.9163451849886908e-08,
+    "pose": {
+      "orientation": [
+        -1.5658115542680087e-07,
+        -1.1126036408265893e-08,
+        7.304292521281918e-09,
+        0.9999999999999878
+      ],
+      "position": [
+        5.788966295402546e-09,
+        -7.000706018978991e-08,
+        1.5676737574743527e-08
+      ],
+      "yaw": 1.460858852681893e-08
+    }
+  },
+  "joint_state_count": 2396,
+  "latest_debug_pose": {
+    "frame_id": "aubo_i5_base_link",
+    "pose": {
+      "orientation": [
+        0.0,
+        0.0,
+        0.003389301323942266,
+        0.9999942563017727
+      ],
+      "position": [
+        0.6706076190615373,
+        0.0001845049694818255,
+        -0.45621035514713015
+      ],
+      "yaw": 0.006778615625997022
+    },
+    "stamp_ns": 18201000000
+  },
+  "latest_joints": {
+    "elbow_joint": 1.553974995316299,
+    "left_outer_knuckle_joint": 0.5878832242586558,
+    "shoulder_lift_joint": -1.065995664744137,
+    "shoulder_pan_joint": 0.18291938477077618,
+    "wrist_1_joint": 0.9689643699968169,
+    "wrist_2_joint": 1.5661238450996393,
+    "wrist_3_joint": 0.1850456664736262
+  },
+  "lift_distance": 0.1360683392254377,
+  "manipulation_success": true,
+  "observation_joint_error": 0.0207,
+  "observation_reached": true,
+  "official_pose": {
+    "frame_id": "aubo_i5_base_link",
+    "pose": {
+      "orientation": [
+        0.0,
+        0.0,
+        -0.0006025543349758894,
+        0.9999998184641202
+      ],
+      "position": [
+        0.6709013152169667,
+        0.0005077482036089363,
+        -0.4563484375613118
+      ],
+      "yaw": -0.0012051087428752718
+    },
+    "stamp_ns": 7067000000
+  },
+  "official_pose_count": 1,
+  "official_pose_frame": "aubo_i5_base_link",
+  "official_pose_valid": true,
+  "physical_lift_success": true,
+  "planning_success": true,
+  "point_count": 154240,
+  "pose_error": {
+    "position": 0.0010464393381042086,
+    "xy": 0.0010344937588479576,
+    "yaw": 0.0012051086674969014,
+    "z": 0.00015766404547834512
+  },
+  "refine_success": true,
+  "rgb": {
+    "encoding": "rgb8",
+    "frame_id": "camera_color_optical_frame",
+    "height": 480,
+    "last_stamp_ns": 24267000000,
+    "width": 640
+  },
+  "rgb_frames": 364,
+  "static_base_error": {
+    "xy": 5.2623383034797596e-08,
+    "yaw": 9.75008296322244e-09
+  },
+  "static_base_safe": true,
+  "success": true,
+  "timings": {
+    "brick_attached": 26.855604570999276,
+    "models_ready": 4.544530411003507,
+    "observation_reached": 11.455673156000557,
+    "official_pose": 11.628037938993657,
+    "pick_success": 27.78608017100487,
+    "plan_executing": 19.818787034993875,
+    "pose_published": 11.627870394993806
+  },
+  "total_wall_duration": 28.88650726499327,
+  "visual_status": "POSE_PUBLISHED"
+}

@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "aerial-scenario.yaml": "7730b380bb521ef7fc4bfe9b3111fdc875aff8c09e16847a3f5ab8a39b001447",
+    "overlay-manifest.json": "ef253801f22ebfcea711055732a3f7855c7a5235dfd6070d591bb9df11486431",
+    "provenance.json": "6a3e1905d3c48ddcea83478e5eeab4b72630208c40df41a0b7f2cb6947d4ce2a",
+    "result.json": "50a15ce3a47b96ebb22d95de54eb08072dcbdb3e77cd19f318171021e0d6a59f",
+    "runtime.log": "b52067c5813ae106380f4bb6908c316bf769767b8507a550b4865b1a920811bb",
+    "scenario.yaml": "6e50555fa4ad973ff9ec7622424024aebae8a05ff713ef7905679c7ee3e1335d",
+    "viewpoint.yaml": "e99d3518c9ce59a053043e9af5ec353194342ed265c93608ef6216bb012e93df",
+    "world.sdf": "90ea2a01949b9eb773845ae3634f647a682cadac740566fec598ca144acc52fc"
+  },
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "evidence_complete": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+  "launch_exit_code": 0,
+  "m3_git_head": "22505abf5a25154be2adbbd144a0cbcb4882c458",
+  "m3_package_tree": "8a23ce5b5e9db6eef022ce0349bce0d5ba4dc862",
+  "scenario_hash": "43c22c379c16409150416673541cb1e08c7ca87440021f4080bf3dbf76a94d8a",
+  "scenario_id": "easy_04_far_yaw40",
+  "strategy": "ground"
+}

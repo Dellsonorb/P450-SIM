@@ -1,0 +1,43 @@
+id: o1t0_01_center_yaw0
+condition: O1T0
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.3
+- 0.0
+- 0.0265
+- 0.0
+p450_initial:
+- 1.3
+- 1.8
+- 0.15
+- -1.350796
+viewpoint_world_pose:
+- 1.3
+- 1.8
+- 1.26
+- -1.350796
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.350796
+ground_view_origin:
+- 0.55
+- 0.0
+- 1.05
+obstacles:
+- model: o1t0_01_screen
+  role: occlusion
+  pose:
+  - 1.0
+  - 0.0
+  - 0.41
+  - 0.0
+  size:
+  - 0.08
+  - 1.4
+  - 0.82

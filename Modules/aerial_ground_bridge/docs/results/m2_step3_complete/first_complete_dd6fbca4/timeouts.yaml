@@ -1,0 +1,20 @@
+stage_timeouts:
+  WAIT_RUNTIME: 35.0
+  AERIAL_ACQUIRE: 80.0
+  NAVIGATING: 100.0
+  STABLE_STOP: 8.0
+  REFINING: 55.0
+  MANIPULATION_HANDOFF: 30.0
+  PICKING: 75.0
+  LANDING: 45.0
+m1_sampling_duration: 480.0
+stop_duration: 1.0
+input_freshness: 0.25
+stop_linear_threshold: 0.01
+stop_angular_threshold: 0.02
+stop_maximum_sample_gap: 0.15
+landing_settle_duration: 1.0
+landing_maximum_z: 0.32
+landing_maximum_linear_speed: 0.10
+failure_shutdown_duration: 15.0
+land_command_period: 0.5

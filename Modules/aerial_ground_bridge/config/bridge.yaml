@@ -1,0 +1,10 @@
+trusted_source_frame: world
+target_frame: odom
+max_pose_age: 1.0
+future_tolerance: 0.05
+pairing_window: 0.20
+cache_timeout: 1.0
+tf_timeout: 0.15
+planar_tolerance: 0.02
+quality_position_tolerance: 0.01
+quality_yaw_tolerance: 0.01

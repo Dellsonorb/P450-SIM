@@ -1,0 +1,31 @@
+{
+  "action_state": 1, 
+  "aligning_seen": false, 
+  "alignment_sample_count": 0, 
+  "arrived": false, 
+  "blocked_seen": true, 
+  "expected_blocked": true, 
+  "final_xy_error": 1.0, 
+  "final_yaw_error": 3.141592653589793, 
+  "first_overlap": null, 
+  "gate_state_at_end": "IDLE", 
+  "initial_overlap": false, 
+  "maximum_command_after_block": 0.0, 
+  "maximum_command_after_goal": 0.0, 
+  "obstacle": {
+    "center_x": 0.0, 
+    "center_y": 0.58, 
+    "size_x": 0.2, 
+    "size_y": 0.2, 
+    "size_z": 1.0
+  }, 
+  "obstacle_cost": 100, 
+  "obstacle_in_costmap": true, 
+  "overlap_sample_count": 0, 
+  "pass_through_seen": false, 
+  "robot_footprint_with_padding": {
+    "size_x": 1.04, 
+    "size_y": 0.78
+  }, 
+  "safe": true
+}

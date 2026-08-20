@@ -1,0 +1,13 @@
+{
+  "evidence_complete": true,
+  "manifests": {
+    "01_o1t0_04_repeat1": "f3b9e07b4f179ec87159505696b3020660a7e47fbf2f946f77e7a6dd670a7695",
+    "02_o1t0_04_repeat2": "e0460fe56be2e92101a7c26df7b548d6f1ffba268eb44e2c2d1baa4556e9ee60",
+    "03_o1t0_06_edge": "be9a0b66d931cebac2f1f35635b88e6166d88e8c49fb9b8fbe4dbbad67cf2d96",
+    "04_o1t0_01_center": "892f8cf518fdacf1b8211824f4a4df175a763d9d2db39337b8e61882492f7c54",
+    "05_o0t0_02_easy": "6873cf1065e07c42a6c5e8c88a03730167e7c9e879fe5c240b6149fdf610cb3c",
+    "06_safe_reject": "44f58ffcc68fa80c36f98d82381db20d37d6bfe500f66385c5244560ab4f4a0b"
+  },
+  "positive_trial_count": 5,
+  "safe_rejection_trial_count": 1
+}

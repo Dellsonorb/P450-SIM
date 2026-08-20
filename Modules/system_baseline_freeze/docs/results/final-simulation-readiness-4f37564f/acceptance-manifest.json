@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "freeze_date": "2026-08-20",
+  "verdict": "SIMULATION_BASELINE_READY_FOR_REAL_HARDWARE_PREPARATION",
+  "runtime": {
+    "git_head": "4f37564f6833e707bcbb1fb0c5999ce8d8c413fe",
+    "p450_source_sha256": "86f6405832a7fcb10a50a2e3c19bbb91604ffa72ce9737bd28647658602b3222",
+    "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_tested_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+    "ground_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+    "ros_distro": "noetic",
+    "gazebo_version": "11.15.1-1~focal"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "clear_nominal_side_up",
+      "acceptance_passed": true,
+      "selected_candidate": "direct",
+      "candidate_count": 9,
+      "feasible_candidate_count": 2,
+      "coarse_position_error_m": 0.004698576037084138,
+      "navigation_xy_error_m": 0.02652517010249367,
+      "navigation_yaw_error_rad": 0.033619627465869856,
+      "refine_position_error_m": 0.0013637985563383314,
+      "brick_lift_m": 0.14464513982290678,
+      "task_time_s": 242.70973563200096,
+      "result_sha256": "ba5844a41fd1eb337ca9fdfad357d42596073ac26f20c1ebb26b7cf8c633d45e",
+      "acceptance_sha256": "0322149dba1fff32773fe1a7da2701bc74b7dab0edcc9ac28ac6abc2e77979d7",
+      "provenance_sha256": "df3d49e3d7b2bfe0bf5758af27da842d9620a898dcb8b268cc77719b9ea44c2a",
+      "runtime_log_sha256": "04bd68dad983f9ab323dbbdd264cb72ab6ed22c50561f2ea7256012dc5ed6c18",
+      "ground_diagnostics_sha256": "d676ef9573ca62c28bc639f5d81f8a40ae812fa4da0884af7bc6bb01b8315a6f",
+      "m4_audit_sha256": "4acb81749b9c63f0b711803558df3f35a6843853d201f9c907f01b1d1f10c9da"
+    },
+    {
+      "scenario_id": "occluded_reachable_side_up",
+      "acceptance_passed": true,
+      "persistent_occluder": "baseline_upper_occluding_blocker",
+      "persistent_occluder_removed": false,
+      "selected_candidate": "radial_045",
+      "candidate_count": 9,
+      "feasible_candidate_count": 2,
+      "coarse_position_error_m": 0.005387355488881114,
+      "navigation_xy_error_m": 0.02000436242717532,
+      "navigation_yaw_error_rad": 0.027199709753055412,
+      "refine_position_error_m": 0.0014063463517227015,
+      "brick_lift_m": 0.14581953064084066,
+      "task_time_s": 250.57211413599725,
+      "result_sha256": "88966112abdd1e1dff6244e9d916afe275b9036ca7f408e07aae19cc96f95b8a",
+      "acceptance_sha256": "b87d5eb4dbd7b6be4830f6dc63432701c1756eaa310a731a7026f39178bc1ae0",
+      "provenance_sha256": "d3ab00650a49064c45572aab9a4879a5a63969bc5e79b832face7a3070b274c0",
+      "runtime_log_sha256": "dbc6ad1f3f20f60b594edd7db96325b3934cbc0f5982115497075b238749e944",
+      "ground_diagnostics_sha256": "66d69b92711a7c5344a2210b50bca24cd581fd22a1c47d1b03bb78a7a3efbb40",
+      "m4_audit_sha256": "09d47d6477b2638d9b9a767578ee50d180e0412909d3493fdf04ed004a773706"
+    },
+    {
+      "scenario_id": "no_safe_approach_side_up",
+      "acceptance_passed": true,
+      "selected_candidate": null,
+      "candidate_count": 9,
+      "feasible_candidate_count": 0,
+      "terminal_reason": "NO_TASK_FEASIBLE_CANDIDATE",
+      "navigation_started": false,
+      "refine_started": false,
+      "grasp_started": false,
+      "task_time_s": 132.29902259100345,
+      "result_sha256": "737d904f75ee54a3bcaa6b3fa61b6451822c274e96f2d364e7a5fb9707c0ba85",
+      "acceptance_sha256": "0225a437fbac951c9b4b2377f81c2e6eea4c59a7460fe8bfec0c0b31eb2e55c0",
+      "provenance_sha256": "3582f1236e6c5a96b5417b0f803e683a41086a74b6bcfb12b63f11ac618f19ca",
+      "runtime_log_sha256": "aa176ad093c71a3a785a931c6af08936fd90cc8d99499c7fea98c69aad10c54e",
+      "ground_diagnostics_sha256": "c9e535718a4a6c60bfe37974a97b75be5874a5d87896b13dc49a83f62d32d964",
+      "m4_audit_sha256": "f98d5eca5611c7fcc5d57ca1251a5196676a37767c6422831238189e4b2502c9"
+    }
+  ],
+  "flat_side_up_unit_test": {
+    "ground_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+    "test_count": 2,
+    "passed": true,
+    "flat_required_opening_m": 0.117,
+    "side_up_required_opening_m": 0.055,
+    "maximum_opening_m": 0.0952,
+    "log_sha256": "20af4ad4ed148e59a162a3c2cbe85c6f8229c3d11a6c802161e3dc4fcd14f464"
+  },
+  "raw_run_directories": {
+    "ephemeral": true,
+    "clear": "/tmp/final-simulation-readiness-clear-4f37564f",
+    "occluded": "/tmp/final-simulation-readiness-occluded-4f37564f",
+    "reject": "/tmp/final-simulation-readiness-reject-4f37564f"
+  }
+}

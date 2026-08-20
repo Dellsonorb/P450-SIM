@@ -1,0 +1,14 @@
+# Deliberately excluded from the public source snapshot
+build/
+devel/
+install/
+log/
+logs/
+Docker image layers and container caches
+ROS bag/database recordings (*.bag, *.db3)
+Python/editor caches
+Nested .git directories and local worktree metadata
+Simulator/airsim_simulator/  # unused 719 MiB prebuilt AirSim tree
+PX4 build tree               # reproducible from locked external commit
+Ground third-party checkouts # reproducible from Ground/upstream.repos
+Local credentials, tokens, and shell history

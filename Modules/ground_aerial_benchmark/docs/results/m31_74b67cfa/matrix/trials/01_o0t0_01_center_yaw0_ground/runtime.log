@@ -1,0 +1,1211 @@
+[INFO] [1786981456.242038, 0.000000]: Loading model XML from ros parameter brick_description
+[INFO] [1786981456.243996, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786981457.754168, 0.192000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786981457.957938, 0.368000]: Spawn status: SpawnModel: Successfully spawned entity
+[ERROR] [1786981457.961394511, 0.372000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981457.962970505, 0.376000000]: GetModelState: model [p450_D435i_0] does not exist
+... logging to /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-1807349.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/ground_discovery_phase.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:35111/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /brick_rgbd_perception/color_info_topic: /camera/color/cam...
+ * /brick_rgbd_perception/color_topic: /camera/color/ima...
+ * /brick_rgbd_perception/depth_info_topic: /camera/depth/cam...
+ * /brick_rgbd_perception/depth_topic: /camera/depth/ima...
+ * /brick_rgbd_perception/hue_ranges: [[0, 10], [170, 1...
+ * /brick_rgbd_perception/max_depth: 4.0
+ * /brick_rgbd_perception/min_component_pixels: 60
+ * /brick_rgbd_perception/min_depth: 0.15
+ * /brick_rgbd_perception/morphology_kernel: 3
+ * /brick_rgbd_perception/pixel_stride: 1
+ * /brick_rgbd_perception/saturation_min: 100
+ * /brick_rgbd_perception/sync_queue_size: 20
+ * /brick_rgbd_perception/sync_slop: 0.04
+ * /brick_rgbd_perception/value_min: 40
+ * /coarse_brick_pose_estimator/brick_height: 0.053
+ * /coarse_brick_pose_estimator/brick_length: 0.24
+ * /coarse_brick_pose_estimator/brick_width: 0.115
+ * /coarse_brick_pose_estimator/cloud_topic: /brick_rgbd_perce...
+ * /coarse_brick_pose_estimator/max_dimension_ratio: 1.8
+ * /coarse_brick_pose_estimator/min_cloud_points: 250
+ * /coarse_brick_pose_estimator/min_length_coverage: 0.45
+ * /coarse_brick_pose_estimator/min_pca_ratio: 1.1
+ * /coarse_brick_pose_estimator/min_top_points: 50
+ * /coarse_brick_pose_estimator/min_width_coverage: 0.35
+ * /coarse_brick_pose_estimator/target_frame: aubo_i5_base_link
+ * /coarse_brick_pose_estimator/tf_timeout: 0.15
+ * /coarse_brick_pose_estimator/top_surface_tolerance: 0.015
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 750.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 8.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 1250.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 250.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/d: 5.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 125.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 75.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /initial_discovery/acceleration_scaling: 0.3
+ * /initial_discovery/arrival_position_tolerance: 0.02
+ * /initial_discovery/arrival_stable_duration: 0.25
+ * /initial_discovery/arrival_timeout: 3.0
+ * /initial_discovery/arrival_velocity_tolerance: 0.03
+ * /initial_discovery/border_complete_coverage: 0.92
+ * /initial_discovery/cloud_pose_slop: 0.04
+ * /initial_discovery/cloud_topic: /brick_rgbd_perce...
+ * /initial_discovery/controller_wait_timeout: 20.0
+ * /initial_discovery/image_border_margin: 4
+ * /initial_discovery/joint_names: ['shoulder_pan_jo...
+ * /initial_discovery/joint_state_timeout: 12.0
+ * /initial_discovery/marker_topic: /ground_pick/init...
+ * /initial_discovery/mask_topic: /brick_rgbd_perce...
+ * /initial_discovery/max_xy_spread: 0.08
+ * /initial_discovery/max_yaw_spread: 0.2
+ * /initial_discovery/max_z_spread: 0.04
+ * /initial_discovery/min_points: 250
+ * /initial_discovery/min_sample_span: 0.25
+ * /initial_discovery/min_samples: 5
+ * /initial_discovery/move_group: manipulator
+ * /initial_discovery/output_frame: odom
+ * /initial_discovery/output_topic: /m3/raw_ground_co...
+ * /initial_discovery/plan_endpoint_tolerance: 0.01
+ * /initial_discovery/planning_attempts: 3
+ * /initial_discovery/planning_time: 5.0
+ * /initial_discovery/pose_topic: /ground_pick/coar...
+ * /initial_discovery/quality_topic: /ground_pick/coar...
+ * /initial_discovery/ready_duration: 5.0
+ * /initial_discovery/ready_positions: [0.204, -0.9584, ...
+ * /initial_discovery/required_input_frame: aubo_i5_base_link
+ * /initial_discovery/scenario_id: o0t0_01_center_yaw0
+ * /initial_discovery/settle_time: 0.7
+ * /initial_discovery/status_topic: /ground_pick/init...
+ * /initial_discovery/tf_timeout: 0.15
+ * /initial_discovery/trajectory_action: /arm_controller/f...
+ * /initial_discovery/trajectory_start_delay: 0.1
+ * /initial_discovery/trajectory_timeout_margin: 4.0
+ * /initial_discovery/velocity_scaling: 0.3
+ * /initial_discovery/view_timeout: 3.0
+ * /initial_discovery/views: [{'name': 'center...
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /move_group/allow_trajectory_execution: False
+ * /move_group/controller_list: [{'name': 'arm_co...
+ * /move_group/manipulator/default_planner_config: RRTConnectkConfig...
+ * /move_group/manipulator/longest_valid_segment_fraction: 0.005
+ * /move_group/manipulator/planner_configs: ['RRTConnectkConf...
+ * /move_group/manipulator/projection_evaluator: joints(shoulder_p...
+ * /move_group/moveit_controller_manager: moveit_simple_con...
+ * /move_group/planner_configs/RRTConnectkConfigDefault/range: 0.0
+ * /move_group/planner_configs/RRTConnectkConfigDefault/type: geometric::RRTCon...
+ * /move_group/planning_plugin: ompl_interface/OM...
+ * /move_group/planning_scene_monitor/publish_geometry_updates: True
+ * /move_group/planning_scene_monitor/publish_planning_scene: True
+ * /move_group/planning_scene_monitor/publish_state_updates: True
+ * /move_group/planning_scene_monitor/publish_transforms_updates: True
+ * /move_group/request_adapters: default_planner_r...
+ * /move_group/start_state_max_bounds_error: 0.1
+ * /move_group/trajectory_execution/allowed_execution_duration_scaling: 1.5
+ * /move_group/trajectory_execution/allowed_goal_duration_margin: 1.0
+ * /move_group/trajectory_execution/allowed_start_tolerance: 0.05
+ * /robot_description: <robot name="bunk...
+ * /robot_description_kinematics/manipulator/kinematics_solver: kdl_kinematics_pl...
+ * /robot_description_kinematics/manipulator/kinematics_solver_search_resolution: 0.005
+ * /robot_description_kinematics/manipulator/kinematics_solver_timeout: 0.08
+ * /robot_description_planning/joint_limits/elbow_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/elbow_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_velocity: 1.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_velocity: 1.8
+ * /robot_description_semantic: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    brick_rgbd_perception (brick_rgbd_perception/brick_rgbd_node.py)
+    coarse_brick_pose_estimator (brick_initial_discovery/coarse_pose_estimator_node.py)
+    controller_spawner (controller_manager/spawner)
+    initial_discovery (brick_initial_discovery/initial_discovery_node.py)
+    move_group (moveit_ros_move_group/move_group)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+[WARN] [1786981459.136426830]: Falling back to using the move_group node's namespace (deprecated Melodic behavior).
+[INFO] [1786981459.470680, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786981459.481678, 1.884000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786981459.483957, 1.892000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786981459.965565, 1.976000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786981461.862036581, 2.464000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[INFO] [1786981459.147758121]: Loading robot model 'bunker_aubo'...
+[INFO] [1786981459.147796673]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786981461.853475606, 2.456000000]: Publishing maintained planning scene on 'monitored_planning_scene'
+[INFO] [1786981461.855244008, 2.456000000]: Listening to 'joint_states' for joint states
+[INFO] [1786981461.857980243, 2.460000000]: Listening to '/attached_collision_object' for attached collision objects
+[INFO] [1786981461.858009855, 2.460000000]: Starting planning scene monitor
+[INFO] [1786981461.859301323, 2.460000000]: Listening to '/planning_scene'
+[INFO] [1786981461.859318085, 2.460000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[INFO] [1786981461.860353593, 2.460000000]: Listening to '/collision_object'
+[INFO] [1786981461.861790327, 2.464000000]: Listening to '/planning_scene_world' for planning scene world geometry
+[INFO] [1786981461.862246029, 2.464000000]: No 3D sensor plugin(s) defined for octomap updates
+[INFO] [1786981473.436534252, 14.028000000]: Loading planning pipeline ''
+[INFO] [1786981473.467738538, 14.056000000]: Using planning interface 'OMPL'
+[INFO] [1786981473.470964068, 14.060000000]: Param 'default_workspace_bounds' was not set. Using default value: 10
+[INFO] [1786981473.471253203, 14.060000000]: Param 'start_state_max_bounds_error' was set to 0.1
+[INFO] [1786981473.471499526, 14.060000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786981473.471747176, 14.060000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786981473.471990985, 14.060000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02
+[INFO] [1786981473.472229487, 14.060000000]: Param 'max_sampling_attempts' was not set. Using default value: 100
+[INFO] [1786981473.472255746, 14.060000000]: Using planning request adapter 'Add Time Parameterization'
+[INFO] [1786981473.472266711, 14.060000000]: Using planning request adapter 'Fix Workspace Bounds'
+[INFO] [1786981473.472275720, 14.060000000]: Using planning request adapter 'Fix Start State Bounds'
+[INFO] [1786981473.472284450, 14.060000000]: Using planning request adapter 'Fix Start State In Collision'
+[INFO] [1786981473.472292412, 14.060000000]: Using planning request adapter 'Fix Start State Path Constraints'
+[INFO] [1786981473.641613696, 14.232000000]: Added FollowJointTrajectory controller for arm_controller
+[INFO] [1786981473.941353170, 14.528000000]: Added FollowJointTrajectory controller for gripper_controller
+[INFO] [1786981473.941440888, 14.528000000]: Returned 2 controllers in list
+[INFO] [1786981473.949063153, 14.536000000]: Trajectory execution is not managing controllers
+[INFO] [1786981473.949090740, 14.536000000]: MoveGroup debug mode is OFF
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[INFO] [1786981473.980533737, 14.568000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+
+[INFO] [1786981473.980753312, 14.568000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner
+[INFO] [1786981473.980791793, 14.568000000]: MoveGroup context initialization complete
+[92m
+You can start planning now!
+
+[0m[INFO] [1786981470.446440, 11.040000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "", "elapsed": null, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": null, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 11.04, "state": "IDLE", "view": null, "view_index": -1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981476.097496, 16.684000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "", "elapsed": 5.649402379989624, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 16.684, "state": "IDLE", "view": null, "view_index": -1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981478.165629, 18.744000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 7.717745780944824, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 18.744, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981479.220602, 19.804000]: [INITIAL_DISCOVERY] trajectory view=center_close duration=1.046 error=0.00262
+[INFO] [1786981479.923328, 20.504000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 9.475396394729614, "last_motion": {"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 20.504, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981482.931805, 23.508000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 12.483617544174194, "last_motion": {"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 23.508, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981483.985325, 24.564000]: [INITIAL_DISCOVERY] trajectory view=center_near duration=1.051 error=0.00244
+[INFO] [1786981484.687504, 25.264000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 14.239592790603638, "last_motion": {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 25.264, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981487.696085, 28.268000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 17.247950315475464, "last_motion": {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 28.268, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981490.254253, 30.824000]: [INITIAL_DISCOVERY] trajectory view=center_far duration=2.556 error=0.00246
+[INFO] [1786981490.956846, 31.524000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 20.50882339477539, "last_motion": {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}, {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 0, "scenario_id": "o0t0_01_center_yaw0", "stamp": 31.524, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786981491.720125, 32.288000]: [INITIAL_DISCOVERY] accepted odom pose x=1.201 y=0.001 yaw=0.002 points=19472
+[INFO] [1786981478.178783925, 18.764000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786981478.181142819, 18.764000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786981478.181976700, 18.764000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981478.182011550, 18.764000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981478.182044305, 18.764000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981478.200254494, 18.784000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786981478.200482170, 18.784000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981478.201788236, 18.784000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981478.201884195, 18.784000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.020290 seconds
+[INFO] [1786981478.211448483, 18.796000000]: SimpleSetup: Path simplification took 0.009460 seconds and changed from 3 to 2 states
+[INFO] [1786981479.220616905, 19.804000000]: Received event 'stop'
+[INFO] [1786981482.934984271, 23.512000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786981482.937471110, 23.516000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786981482.937838256, 23.516000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981482.937865703, 23.516000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981482.937896222, 23.516000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981482.956383814, 23.536000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786981482.956431375, 23.536000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981482.956571193, 23.536000000]: manipulator/manipulator: Created 5 states (3 start + 2 goal)
+[INFO] [1786981482.956625109, 23.536000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.018967 seconds
+[INFO] [1786981482.965823858, 23.544000000]: SimpleSetup: Path simplification took 0.009149 seconds and changed from 3 to 2 states
+[INFO] [1786981483.985287129, 24.564000000]: Received event 'stop'
+[INFO] [1786981487.698917772, 28.272000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786981487.701268844, 28.272000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786981487.702055165, 28.272000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981487.702150636, 28.276000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981487.702244151, 28.276000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786981487.715465577, 28.288000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981487.715936015, 28.288000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981487.716235556, 28.288000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786981487.716308189, 28.288000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.014769 seconds
+[INFO] [1786981487.726297241, 28.300000000]: SimpleSetup: Path simplification took 0.009924 seconds and changed from 3 to 2 states
+[INFO] [1786981490.254194917, 30.824000000]: Received event 'stop'
+[INFO] [1786981491.804715541, 32.372000000]: Received event 'stop'
+[WARN] [1786981461.422063, 2.024000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981463.445867, 4.044000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981465.477543, 6.076000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981468.132889, 8.728000]: [COARSE_ESTIMATOR] rejected: degenerate PCA
+[WARN] [1786981470.200357, 10.792000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981472.258278, 12.848000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981474.313012, 14.900000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981476.404975, 16.992000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981478.489044, 19.072000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981480.512558, 21.092000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981482.584124, 23.164000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981484.649321, 25.224000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981486.657104, 27.232000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786981488.792506, 29.364000]: [COARSE_ESTIMATOR] rejected: degenerate PCA
+[INFO] [1786981466.629233, 7.224000]: [COARSE_ESTIMATOR] points=2541 coverage=(0.51,0.50) xyz=(1.153,-0.001,-0.454) yaw=1.405
+[INFO] [1786981488.661507, 29.232000]: [COARSE_ESTIMATOR] points=11310 coverage=(0.48,0.39) xyz=(0.951,0.001,-0.457) yaw=1.552
+[INFO] [1786981490.670725, 31.240000]: [COARSE_ESTIMATOR] points=19474 coverage=(1.00,1.00) xyz=(1.051,0.001,-0.456) yaw=0.002
+[WARN] [1786981461.421841, 2.024000]: brick mask has no valid depth points
+[WARN] [1786981463.445668, 4.044000]: brick mask has no valid depth points
+[WARN] [1786981465.477376, 6.076000]: brick mask has no valid depth points
+[WARN] [1786981468.566605, 9.160000]: brick mask has no valid depth points
+[WARN] [1786981470.617001, 11.208000]: brick mask has no valid depth points
+[WARN] [1786981472.668460, 13.260000]: brick mask has no valid depth points
+[WARN] [1786981474.735928, 15.324000]: brick mask has no valid depth points
+[WARN] [1786981476.821303, 17.408000]: brick mask has no valid depth points
+[WARN] [1786981478.854625, 19.436000]: brick mask has no valid depth points
+[WARN] [1786981480.914006, 21.492000]: brick mask has no valid depth points
+[WARN] [1786981482.978067, 23.556000]: brick mask has no valid depth points
+[WARN] [1786981484.984719, 25.560000]: brick mask has no valid depth points
+[WARN] [1786981487.071392, 27.644000]: brick mask has no valid depth points
+[INFO] [1786981459.578385, 0.000000]: brick RGB-D synchronizer ready: queue=20 slop=0.040 s
+[INFO] [1786981466.563353, 7.160000]: brick points=318 depth=[0.721, 0.783] m sync_dt=0.000 s
+[INFO] [1786981488.459457, 29.032000]: brick points=653 depth=[0.385, 0.392] m sync_dt=0.000 s
+[INFO] [1786981490.527300, 31.096000]: brick points=19477 depth=[0.458, 0.703] m sync_dt=0.000 s
+[INFO] [1786981459.475657, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786981461.586735, 2.188000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786981461.589265, 2.192000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786981461.590956, 2.192000]: Loading controller: joint_state_controller
+[INFO] [1786981461.601218, 2.204000]: Loading controller: arm_controller
+[INFO] [1786981461.629257, 2.232000]: Loading controller: gripper_controller
+[INFO] [1786981461.644950, 2.244000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981461.649323, 2.252000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981491.812053, 32.380000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786981491.816770, 32.384000]: Stopping all controllers...
+[INFO] [1786981491.822982, 32.392000]: Unloading all loaded controllers...
+[INFO] [1786981491.824099, 32.392000]: Trying to unload gripper_controller
+[INFO] [1786981491.830198, 32.396000]: Succeeded in unloading gripper_controller
+[INFO] [1786981491.831114, 32.400000]: Trying to unload arm_controller
+[INFO] [1786981491.838218, 32.404000]: Succeeded in unloading arm_controller
+[INFO] [1786981491.839139, 32.408000]: Trying to unload joint_state_controller
+[INFO] [1786981491.844145, 32.412000]: Succeeded in unloading joint_state_controller
+[INFO] [1786981491.721281, 32.288000]: [INITIAL_DISCOVERY] {"border_rejections": 6, "detail": "stable_pose", "elapsed": 21.273425817489624, "last_motion": {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}, "min_points": 19472, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}, {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 5, "scenario_id": "o0t0_01_center_yaw0", "stamp": 32.288, "state": "FOUND", "view": "center_far", "view_index": 2, "xy_spread": 3.042920002689707e-06, "yaw_spread": 3.2508542616958847e-06, "z_spread": 4.4125826192953355e-07}
+[INFO] [1786981476.107301746, 16.692000000]: Loading robot model 'bunker_aubo'...
+[INFO] [1786981476.107935957, 16.692000000]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786981478.153401585, 18.736000000]: Ready to take commands for planning group manipulator.
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/ground_discovery_phase.launch http://localhost:11311
+[1mprocess[spawn_bunker_aubo-1]: started with pid [1807367][0m
+[1mprocess[controller_spawner-2]: started with pid [1807368][0m
+[1mprocess[robot_state_publisher-3]: started with pid [1807369][0m
+[1mprocess[move_group-4]: started with pid [1807370][0m
+[1mprocess[brick_rgbd_perception-5]: started with pid [1807371][0m
+[1mprocess[coarse_brick_pose_estimator-6]: started with pid [1807376][0m
+[1mprocess[initial_discovery-7]: started with pid [1807378][0m
+[1m[spawn_bunker_aubo-1] process has finished cleanly
+log file: /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/spawn_bunker_aubo-1*.log[0m
+[initial_discovery-7] killing on exit
+[coarse_brick_pose_estimator-6] killing on exit
+[brick_rgbd_perception-5] killing on exit
+[move_group-4] killing on exit
+[robot_state_publisher-3] killing on exit
+[controller_spawner-2] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+[ERROR] [1786981493.130406975, 33.680000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.132267635, 33.680000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.144443218, 33.692000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.196421433, 33.744000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.248452098, 33.796000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.300374791, 33.848000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.352224223, 33.900000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.404158160, 33.952000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.456184076, 34.004000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.508348204, 34.056000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.561527376, 34.112000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.613622922, 34.164000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.665740746, 34.216000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.717620209, 34.268000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.769737125, 34.320000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.821686777, 34.372000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.873657449, 34.424000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.925690349, 34.476000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981493.977847982, 34.528000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.029900157, 34.580000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.081998776, 34.632000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.133929431, 34.684000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.185901990, 34.736000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.237825452, 34.788000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.289867292, 34.840000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.341817223, 34.892000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.394763761, 34.944000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.446954289, 34.996000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.499196707, 35.048000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.551189240, 35.100000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.603260971, 35.152000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.655166554, 35.204000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.707084079, 35.256000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.758988405, 35.308000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.811060206, 35.360000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.863133193, 35.412000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.915205064, 35.464000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981494.967198644, 35.516000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.020898750, 35.568000000]: GetModelState: model [bunker_aubo] does not exist
+... logging to /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-1807645.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/shared_ground_downstream.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:39841/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /approach_pose_generator/arm_offset_x: 0.15
+ * /approach_pose_generator/arm_offset_y: 0.0
+ * /approach_pose_generator/costmap_max_age: 1.0
+ * /approach_pose_generator/costmap_topic: /move_base/global...
+ * /approach_pose_generator/direct_drive_bearing_limit_deg: 30.0
+ * /approach_pose_generator/footprint: [[-0.5, -0.37], [...
+ * /approach_pose_generator/footprint_padding: 0.02
+ * /approach_pose_generator/input_topic: /m2/approach_know...
+ * /approach_pose_generator/input_wait_timeout: 8.0
+ * /approach_pose_generator/lateral_limit: 0.12
+ * /approach_pose_generator/lethal_cost_threshold: 100
+ * /approach_pose_generator/make_plan_service: /move_base/make_plan
+ * /approach_pose_generator/marker_topic: /bunker/approach_...
+ * /approach_pose_generator/navigation_timeout: 90.0
+ * /approach_pose_generator/output_topic: /bunker/approach_...
+ * /approach_pose_generator/plan_tolerance: 0.05
+ * /approach_pose_generator/reach_max: 0.88
+ * /approach_pose_generator/reach_min: 0.64
+ * /approach_pose_generator/robot_frame: base_link
+ * /approach_pose_generator/status_topic: /bunker/approach_...
+ * /approach_pose_generator/target_frame: odom
+ * /approach_pose_generator/work_distance: 0.67
+ * /approach_pose_generator/yaw_score_weight: 0.15
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /brick_pick_demo/success: False
+ * /brick_pick_node/brick/height: 0.053
+ * /brick_pick_node/brick/length: 0.24
+ * /brick_pick_node/brick/mass: 2.5
+ * /brick_pick_node/brick/width: 0.115
+ * /brick_pick_node/grasp/approach_speed: 0.03
+ * /brick_pick_node/grasp/cartesian_eef_step: 0.005
+ * /brick_pick_node/grasp/cartesian_min_fraction: 0.95
+ * /brick_pick_node/grasp/grasp_along_short_axis: True
+ * /brick_pick_node/grasp/lift_height: 0.15
+ * /brick_pick_node/grasp/planning_frame: aubo_i5_base_link
+ * /brick_pick_node/grasp/pre_grasp_height: 0.15
+ * /brick_pick_node/gripper/closed_position: 0.7
+ * /brick_pick_node/gripper/closed_threshold: 0.2
+ * /brick_pick_node/gripper/motion_time: 2.0
+ * /brick_pick_node/gripper/open_position: 0.0
+ * /brick_pick_node/gripper/open_tolerance: 0.1
+ * /brick_pick_node/gripper/settle_time: 0.5
+ * /brick_pick_node/simulation/attachment_service: /simulation/brick...
+ * /brick_pick_node/simulation/use_link_attacher: True
+ * /brick_pose_estimator/brick_height: 0.053
+ * /brick_pose_estimator/brick_length: 0.24
+ * /brick_pose_estimator/brick_width: 0.115
+ * /brick_pose_estimator/camera_info_topic: /camera/depth/cam...
+ * /brick_pose_estimator/cloud_topic: /brick_rgbd_perce...
+ * /brick_pose_estimator/image_border_margin: 2.0
+ * /brick_pose_estimator/info_sync_queue_size: 10
+ * /brick_pose_estimator/info_sync_slop: 0.04
+ * /brick_pose_estimator/max_dimension_ratio: 1.25
+ * /brick_pose_estimator/min_cloud_points: 60000
+ * /brick_pose_estimator/min_dimension_coverage: 0.5
+ * /brick_pose_estimator/min_pca_ratio: 1.5
+ * /brick_pose_estimator/min_top_points: 100
+ * /brick_pose_estimator/target_frame: aubo_i5_base_link
+ * /brick_pose_estimator/tf_timeout: 0.1
+ * /brick_pose_estimator/top_surface_tolerance: 0.008
+ * /brick_pose_gate/duration: 5.0
+ * /brick_pose_gate/estimate_max_age: 1.0
+ * /brick_pose_gate/estimate_topic: /brick_pose_estim...
+ * /brick_pose_gate/goal_tolerance: 0.08
+ * /brick_pose_gate/joint_names: ['shoulder_pan_jo...
+ * /brick_pose_gate/minimum_sample_span: 0.3
+ * /brick_pose_gate/observation_joint_tolerance: 0.08
+ * /brick_pose_gate/observation_timeout: 35.0
+ * /brick_pose_gate/output_topic: /m2/refined_brick...
+ * /brick_pose_gate/perception_timeout: 15.0
+ * /brick_pose_gate/position_stability_tolerance: 0.003
+ * /brick_pose_gate/positions: [0.204, -0.9584, ...
+ * /brick_pose_gate/required_frame: aubo_i5_base_link
+ * /brick_pose_gate/required_samples: 6
+ * /brick_pose_gate/status_topic: /visual_pick/status
+ * /brick_pose_gate/yaw_stability_tolerance: 0.02
+ * /brick_rgbd_perception/color_info_topic: /camera/color/cam...
+ * /brick_rgbd_perception/color_topic: /camera/color/ima...
+ * /brick_rgbd_perception/depth_info_topic: /camera/depth/cam...
+ * /brick_rgbd_perception/depth_topic: /camera/depth/ima...
+ * /brick_rgbd_perception/hue_ranges: [[0, 10], [170, 1...
+ * /brick_rgbd_perception/max_depth: 2.0
+ * /brick_rgbd_perception/min_component_pixels: 100
+ * /brick_rgbd_perception/min_depth: 0.15
+ * /brick_rgbd_perception/morphology_kernel: 3
+ * /brick_rgbd_perception/pixel_stride: 1
+ * /brick_rgbd_perception/saturation_min: 100
+ * /brick_rgbd_perception/sync_queue_size: 10
+ * /brick_rgbd_perception/sync_slop: 0.04
+ * /brick_rgbd_perception/value_min: 40
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 750.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 8.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 1250.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 250.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/d: 5.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 125.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 75.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /ground_pick_manipulation_description: <robot name="bunk...
+ * /ground_pick_observation/duration: 5.0
+ * /ground_pick_observation/goal_tolerance: 0.08
+ * /ground_pick_observation/joint_names: ['shoulder_pan_jo...
+ * /ground_pick_observation/positions: [0.204, -0.9584, ...
+ * /ground_pick_orchestrator/angular_stop_threshold: 0.02
+ * /ground_pick_orchestrator/approach_input_topic: /m2/approach_know...
+ * /ground_pick_orchestrator/approach_status_topic: /bunker/approach_...
+ * /ground_pick_orchestrator/approved_pose_topic: /ground_pick/appr...
+ * /ground_pick_orchestrator/brick_model: brick
+ * /ground_pick_orchestrator/controller_preload_delay: 1.0
+ * /ground_pick_orchestrator/formal_pose_topic: /m3/pre_stable_br...
+ * /ground_pick_orchestrator/input_topic: /m3/coarse_pose
+ * /ground_pick_orchestrator/lift_verify_delay: 1.0
+ * /ground_pick_orchestrator/linear_stop_threshold: 0.01
+ * /ground_pick_orchestrator/manipulation_description_param: /ground_pick_mani...
+ * /ground_pick_orchestrator/manipulation_time_step: 0.001
+ * /ground_pick_orchestrator/manipulation_update_rate: 1000.0
+ * /ground_pick_orchestrator/minimum_lift: 0.1
+ * /ground_pick_orchestrator/mission_timeout: 190.0
+ * /ground_pick_orchestrator/model_service_timeout: 20.0
+ * /ground_pick_orchestrator/navigation_timeout: 100.0
+ * /ground_pick_orchestrator/observation_timeout: 30.0
+ * /ground_pick_orchestrator/perception_timeout: 20.0
+ * /ground_pick_orchestrator/pick_timeout: 90.0
+ * /ground_pick_orchestrator/refine_output_topic: /ground_pick/refi...
+ * /ground_pick_orchestrator/refine_status_topic: /ground_pick/refi...
+ * /ground_pick_orchestrator/required_pose_frame: aubo_i5_base_link
+ * /ground_pick_orchestrator/status_topic: /ground_pick/status
+ * /ground_pick_orchestrator/stop_settle_time: 1.0
+ * /ground_pick_orchestrator/stop_timeout: 8.0
+ * /ground_pick_refine_gate/duration: 5.0
+ * /ground_pick_refine_gate/estimate_max_age: 1.0
+ * /ground_pick_refine_gate/estimate_topic: /brick_pose_estim...
+ * /ground_pick_refine_gate/goal_tolerance: 0.08
+ * /ground_pick_refine_gate/joint_names: ['shoulder_pan_jo...
+ * /ground_pick_refine_gate/minimum_sample_span: 0.3
+ * /ground_pick_refine_gate/observation_joint_tolerance: 0.08
+ * /ground_pick_refine_gate/observation_timeout: 35.0
+ * /ground_pick_refine_gate/output_topic: /ground_pick/refi...
+ * /ground_pick_refine_gate/perception_timeout: 15.0
+ * /ground_pick_refine_gate/position_stability_tolerance: 0.003
+ * /ground_pick_refine_gate/positions: [0.204, -0.9584, ...
+ * /ground_pick_refine_gate/required_frame: aubo_i5_base_link
+ * /ground_pick_refine_gate/required_samples: 6
+ * /ground_pick_refine_gate/status_topic: /ground_pick/refi...
+ * /ground_pick_refine_gate/yaw_stability_tolerance: 0.02
+ * /heading_gate/costmap_frame: odom
+ * /heading_gate/costmap_max_age: 0.75
+ * /heading_gate/costmap_topic: /move_base/local_...
+ * /heading_gate/footprint: [[-0.5, -0.37], [...
+ * /heading_gate/footprint_padding: 0.02
+ * /heading_gate/global_frame: odom
+ * /heading_gate/lethal_cost_threshold: 100
+ * /heading_gate/obstacle_layer/observation_sources: scan
+ * /heading_gate/obstacle_layer/scan/clearing: True
+ * /heading_gate/obstacle_layer/scan/data_type: LaserScan
+ * /heading_gate/obstacle_layer/scan/inf_is_valid: True
+ * /heading_gate/obstacle_layer/scan/marking: True
+ * /heading_gate/obstacle_layer/scan/obstacle_range: 5.5
+ * /heading_gate/obstacle_layer/scan/raytrace_range: 6.0
+ * /heading_gate/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /heading_gate/obstacle_layer/scan/topic: /scan
+ * /heading_gate/robot_base_frame: base_link
+ * /heading_gate/sweep_angular_step: 0.025
+ * /heading_gate/transform_tolerance: 0.3
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /m2_controller_handoff/controllers: ['joint_state_con...
+ * /m2_controller_handoff/duration: 5.0
+ * /m2_controller_handoff/goal_tolerance: 0.08
+ * /m2_controller_handoff/gripper_motion_time: 2.0
+ * /m2_controller_handoff/gripper_position_tolerance: 0.05
+ * /m2_controller_handoff/gripper_settle_duration: 0.8
+ * /m2_controller_handoff/gripper_velocity_tolerance: 0.1
+ * /m2_controller_handoff/joint_names: ['shoulder_pan_jo...
+ * /m2_controller_handoff/positions: [0.204, -0.9584, ...
+ * /m2_controller_handoff/timeout: 25.0
+ * /m2_ground_manipulation_description: <robot name="bunk...
+ * /m3_controller_stable_pose_relay/duration: 5.0
+ * /m3_controller_stable_pose_relay/goal_tolerance: 0.08
+ * /m3_controller_stable_pose_relay/gripper_motion_time: 2.0
+ * /m3_controller_stable_pose_relay/gripper_position_tolerance: 0.05
+ * /m3_controller_stable_pose_relay/gripper_settle_duration: 0.8
+ * /m3_controller_stable_pose_relay/gripper_velocity_tolerance: 0.1
+ * /m3_controller_stable_pose_relay/input_topic: /m3/pre_stable_br...
+ * /m3_controller_stable_pose_relay/joint_names: ['shoulder_pan_jo...
+ * /m3_controller_stable_pose_relay/output_topic: /brick_pose
+ * /m3_controller_stable_pose_relay/position_tolerance: 0.08
+ * /m3_controller_stable_pose_relay/positions: [0.204, -0.9584, ...
+ * /m3_controller_stable_pose_relay/stable_duration: 0.5
+ * /m3_controller_stable_pose_relay/timeout: 45.0
+ * /m3_controller_stable_pose_relay/velocity_tolerance: 0.05
+ * /move_base/DWAPlannerROS/acc_lim_theta: 1.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.6
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/angular_sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/holonomic_robot: False
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 1.0
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.4
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.03
+ * /move_base/DWAPlannerROS/min_vel_x: -0.2
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.01
+ * /move_base/DWAPlannerROS/path_distance_bias: 32.0
+ * /move_base/DWAPlannerROS/sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/sim_time: 1.5
+ * /move_base/DWAPlannerROS/vth_samples: 30
+ * /move_base/DWAPlannerROS/vx_samples: 10
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.025
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.025
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: True
+ * /move_base/controller_frequency: 15.0
+ * /move_base/controller_patience: 8.0
+ * /move_base/global_costmap/always_send_full_costmap: True
+ * /move_base/global_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/global_costmap/footprint_padding: 0.02
+ * /move_base/global_costmap/global_frame: odom
+ * /move_base/global_costmap/height: 12.0
+ * /move_base/global_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_base/global_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/global_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/global_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/global_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/global_costmap/obstacle_layer/scan/marking: True
+ * /move_base/global_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/global_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/global_costmap/plugins: [{'name': 'obstac...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: True
+ * /move_base/global_costmap/track_unknown_space: False
+ * /move_base/global_costmap/transform_tolerance: 0.3
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/global_costmap/width: 12.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/local_costmap/footprint_padding: 0.02
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 4.0
+ * /move_base/local_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_base/local_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/local_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/local_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/local_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/local_costmap/obstacle_layer/scan/marking: True
+ * /move_base/local_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/local_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/track_unknown_space: False
+ * /move_base/local_costmap/transform_tolerance: 0.3
+ * /move_base/local_costmap/update_frequency: 10.0
+ * /move_base/local_costmap/width: 4.0
+ * /move_base/oscillation_distance: 0.05
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 5.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/shutdown_costmaps: False
+ * /move_group/allow_trajectory_execution: True
+ * /move_group/controller_list: [{'name': 'arm_co...
+ * /move_group/manipulator/default_planner_config: RRTConnectkConfig...
+ * /move_group/manipulator/longest_valid_segment_fraction: 0.005
+ * /move_group/manipulator/planner_configs: ['RRTConnectkConf...
+ * /move_group/manipulator/projection_evaluator: joints(shoulder_p...
+ * /move_group/moveit_controller_manager: moveit_simple_con...
+ * /move_group/planner_configs/RRTConnectkConfigDefault/range: 0.0
+ * /move_group/planner_configs/RRTConnectkConfigDefault/type: geometric::RRTCon...
+ * /move_group/planning_plugin: ompl_interface/OM...
+ * /move_group/planning_scene_monitor/publish_geometry_updates: True
+ * /move_group/planning_scene_monitor/publish_planning_scene: True
+ * /move_group/planning_scene_monitor/publish_state_updates: True
+ * /move_group/planning_scene_monitor/publish_transforms_updates: True
+ * /move_group/request_adapters: default_planner_r...
+ * /move_group/start_state_max_bounds_error: 0.1
+ * /move_group/trajectory_execution/allowed_execution_duration_scaling: 1.5
+ * /move_group/trajectory_execution/allowed_goal_duration_margin: 2.0
+ * /move_group/trajectory_execution/allowed_start_tolerance: 0.05
+ * /robot_description: <robot name="bunk...
+ * /robot_description_kinematics/manipulator/kinematics_solver: kdl_kinematics_pl...
+ * /robot_description_kinematics/manipulator/kinematics_solver_search_resolution: 0.005
+ * /robot_description_kinematics/manipulator/kinematics_solver_timeout: 0.08
+ * /robot_description_planning/joint_limits/elbow_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/elbow_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_velocity: 1.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_velocity: 1.8
+ * /robot_description_semantic: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    approach_pose_generator (bunker_navigation/approach_pose_node.py)
+    brick_pick_node (brick_pick_demo/brick_pick_node)
+    brick_pose_estimator (brick_rgbd_perception/brick_pose_estimator.py)
+    brick_pose_gate (aerial_ground_bridge/run_ground_node_after_phase.py)
+    brick_rgbd_perception (brick_rgbd_perception/brick_rgbd_node.py)
+    controller_spawner (controller_manager/spawner)
+    ground_pick_orchestrator (ground_pick_orchestrator/ground_pick_node.py)
+    heading_gate (bunker_navigation/heading_gate_node.py)
+    m2_controller_handoff (aerial_ground_bridge/controller_handoff_node.py)
+    m3_controller_stable_pose_relay (ground_aerial_benchmark/controller_stable_pose_relay.py)
+    move_base (move_base/move_base)
+    move_group (moveit_ros_move_group/move_group)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+[ERROR] [1786981495.073155206, 35.620000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.124966017, 35.672000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.177029438, 35.724000000]: GetModelState: model [bunker_aubo] does not exist
+[WARN] [1786981495.204927325]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[ERROR] [1786981495.230517720, 35.776000000]: GetModelState: model [bunker_aubo] does not exist
+[WARN] [1786981495.267539141]: MoveGroup launched with ~default_planning_pipeline '' not configured in ~planning_pipelines
+[WARN] [1786981495.268719496]: Falling back to using the move_group node's namespace (deprecated Melodic behavior).
+[ERROR] [1786981495.286021497, 35.832000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.341154287, 35.888000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.396523972, 35.940000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.452064135, 35.996000000]: GetModelState: model [bunker_aubo] does not exist
+[WARN] [1786981495.502439678, 36.044000000]: Timed out waiting for transform from base_link to odom to become available before running costmap, tf error: canTransform: target_frame odom does not exist.. canTransform returned after 36.044 timeout was 0.1.
+[ERROR] [1786981495.505767034, 36.044000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.560133686, 36.100000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.613685942, 36.152000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.666310312, 36.204000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786981495.718918968, 36.260000000]: GetModelState: model [bunker_aubo] does not exist
+[WARN] [1786981496.058549618, 36.480000000]: Link navigation_laser_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[WARN] [1786981496.074541782, 36.480000000]: Link navigation_laser_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[WARN] [1786981496.302157447, 36.480000000]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[INFO] [1786981495.724593, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786981495.738414, 36.276000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786981495.740610, 36.280000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786981496.323868, 36.480000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786981496.327473514, 36.480000000]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[WARN] [1786981498.240257153, 37.680000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[ERROR] [1786981503.171798174, 42.608000000]: A controller named 'joint_state_controller' was already loaded inside the controller manager
+[ERROR] [1786981504.329896, 43.164000]: Failed to load joint_state_controller
+[INFO] [1786981503.162943, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786981503.165441, 42.600000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786981503.167131, 42.600000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786981503.169562, 42.604000]: Loading controller: joint_state_controller
+[INFO] [1786981503.723298, 43.156000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786981503.724680, 43.156000]: Stopping all controllers...
+[INFO] [1786981503.728323, 43.160000]: Unloading all loaded controllers...
+[INFO] [1786981504.331123, 43.164000]: Controller Spawner: Loaded controllers: 
+[WARN] [1786981505.417146810, 44.828000000]: Costmap2DROS transform timeout. Current time: 44.8280, global_pose stamp: 44.4960, tolerance: 0.3000
+[ERROR] [1786981505.765522143, 45.176000000]: GetModelState: model [bunker_aubo] does not exist
+[INFO] [1786981495.285241182]: Loading robot model 'bunker_aubo'...
+[INFO] [1786981495.285286089]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786981498.223163831, 37.664000000]: Publishing maintained planning scene on 'monitored_planning_scene'
+[INFO] [1786981498.224858763, 37.664000000]: Listening to 'joint_states' for joint states
+[INFO] [1786981498.230763401, 37.672000000]: Listening to '/attached_collision_object' for attached collision objects
+[INFO] [1786981498.230813545, 37.672000000]: Starting planning scene monitor
+[INFO] [1786981498.234360616, 37.676000000]: Listening to '/planning_scene'
+[INFO] [1786981498.234404615, 37.676000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[INFO] [1786981498.237679941, 37.676000000]: Listening to '/collision_object'
+[INFO] [1786981498.240013134, 37.680000000]: Listening to '/planning_scene_world' for planning scene world geometry
+[INFO] [1786981498.240487553, 37.680000000]: No 3D sensor plugin(s) defined for octomap updates
+[INFO] [1786981510.323787945, 47.785000000]: Loading planning pipeline ''
+[INFO] [1786981510.357881914, 47.819000000]: Using planning interface 'OMPL'
+[INFO] [1786981510.363373103, 47.824000000]: Param 'default_workspace_bounds' was not set. Using default value: 10
+[INFO] [1786981510.364156212, 47.825000000]: Param 'start_state_max_bounds_error' was set to 0.1
+[INFO] [1786981510.364787210, 47.826000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786981510.365749317, 47.827000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786981510.366582012, 47.828000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02
+[INFO] [1786981510.366817790, 47.828000000]: Param 'max_sampling_attempts' was not set. Using default value: 100
+[INFO] [1786981510.366864443, 47.828000000]: Using planning request adapter 'Add Time Parameterization'
+[INFO] [1786981510.366880785, 47.828000000]: Using planning request adapter 'Fix Workspace Bounds'
+[INFO] [1786981510.366889305, 47.828000000]: Using planning request adapter 'Fix Start State Bounds'
+[INFO] [1786981510.366896848, 47.828000000]: Using planning request adapter 'Fix Start State In Collision'
+[INFO] [1786981510.366906416, 47.828000000]: Using planning request adapter 'Fix Start State Path Constraints'
+[INFO] [1786981510.672168320, 48.132000000]: Added FollowJointTrajectory controller for arm_controller
+[INFO] [1786981510.976119340, 48.434000000]: Added FollowJointTrajectory controller for gripper_controller
+[INFO] [1786981510.976285627, 48.434000000]: Returned 2 controllers in list
+[INFO] [1786981510.986533296, 48.445000000]: Trajectory execution is not managing controllers
+[INFO] [1786981510.986561232, 48.445000000]: MoveGroup debug mode is OFF
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[INFO] [1786981511.028965038, 48.487000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+
+[INFO] [1786981511.029241951, 48.487000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner
+[INFO] [1786981511.029286787, 48.488000000]: MoveGroup context initialization complete
+[92m
+You can start planning now!
+
+[0m[INFO] [1786981509.167507, 46.632000]: Waiting for the Gazebo AUBO trajectory controller
+[INFO] [1786981514.616269, 52.059000]: D435 observation pose reached; maximum joint error 0.0197 rad
+[WARN] [1786981526.587094940, 63.982000000]: [GRIPPER] controller returned ABORTED
+[WARN] [1786981526.711941960, 64.107000000]: [CLOSE_GRIPPER] contact stall at 0.558 rad (threshold 0.200)
+[INFO] [1786981495.331170682]: Loading robot model 'bunker_aubo'...
+[INFO] [1786981495.332679771]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786981512.081122376, 49.535000000]: Ready to take commands for planning group manipulator.
+[INFO] [1786981512.094855657, 49.549000000]: [WAIT_FOR_BRICK_POSE] brick_pick_node is ready
+[INFO] [1786981518.588393503, 56.017000000]: [OPEN_GRIPPER] commanding AG95 open
+[INFO] [1786981520.647302601, 58.067000000]: [GENERATE_GRASP] generating geometry-based top-down poses
+[INFO] [1786981520.647400935, 58.067000000]: [PLAN_PREGRASP] planning with RRTConnect
+[INFO] [1786981520.694648173, 58.114000000]: [MOVE_PREGRASP] executing planned trajectory
+[INFO] [1786981523.767967961, 61.175000000]: [CARTESIAN_APPROACH] computing vertical Cartesian path
+[INFO] [1786981524.642428214, 62.046000000]: [CLOSE_GRIPPER] commanding AG95 close
+[INFO] [1786981527.214577502, 64.607000000]: [VERIFY_GRASP] applying guarded simulation attachment
+[INFO] [1786981527.217898644, 64.610000000]: [VERIFY_GRASP] brick attached (simulation-only)
+[INFO] [1786981527.217919177, 64.610000000]: [LIFT] computing vertical Cartesian path
+[INFO] [1786981528.147430336, 65.535000000]: [SUCCESS] brick pick and lift completed
+[INFO] [1786981497.325151491, 36.764000000]: global_costmap: Using plugin "obstacle_layer"
+[INFO] [1786981497.329884853, 36.768000000]:     Subscribed to Topics: scan
+[INFO] [1786981497.340150190, 36.780000000]: global_costmap: Using plugin "inflation_layer"
+[INFO] [1786981497.364086022, 36.804000000]: local_costmap: Using plugin "obstacle_layer"
+[INFO] [1786981497.366485213, 36.808000000]:     Subscribed to Topics: scan
+[INFO] [1786981497.375410333, 36.816000000]: local_costmap: Using plugin "inflation_layer"
+[INFO] [1786981497.394122740, 36.832000000]: Created local_planner dwa_local_planner/DWAPlannerROS
+[INFO] [1786981497.395922011, 36.836000000]: Sim period is set to 0.07
+[INFO] [1786981497.593710758, 37.032000000]: Recovery behavior will clear layer 'obstacles'
+[INFO] [1786981497.597137915, 37.036000000]: Recovery behavior will clear layer 'obstacles'
+[INFO] [1786981497.616313706, 37.056000000]: odom received!
+[INFO] [1786981498.058763671, 37.500000000]: Got new plan
+[INFO] [1786981498.526814512, 37.968000000]: Got new plan
+[INFO] [1786981498.995429515, 38.436000000]: Got new plan
+[INFO] [1786981499.527797305, 38.968000000]: Got new plan
+[INFO] [1786981499.996107254, 39.436000000]: Got new plan
+[INFO] [1786981500.528227957, 39.968000000]: Got new plan
+[INFO] [1786981500.996691626, 40.436000000]: Got new plan
+[INFO] [1786981501.461911051, 40.900000000]: Goal reached
+[INFO] [1786981520.655215401, 58.075000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786981520.657585610, 58.077000000]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786981520.658128052, 58.078000000]: manipulator/manipulator[RRTConnectkConfigDefault]: Starting planning with 1 states already in datastructure
+[INFO] [1786981520.681889569, 58.102000000]: manipulator/manipulator[RRTConnectkConfigDefault]: Created 4 states (2 start + 2 goal)
+[INFO] [1786981520.681918692, 58.102000000]: Solution found in 0.023955 seconds
+[INFO] [1786981520.693831961, 58.114000000]: SimpleSetup: Path simplification took 0.011822 seconds and changed from 3 to 2 states
+[INFO] [1786981520.695041159, 58.115000000]: Execution request received
+[INFO] [1786981523.759303060, 61.166000000]: Controller 'arm_controller' successfully finished
+[INFO] [1786981523.767655499, 61.175000000]: Completed trajectory execution with status SUCCEEDED ...
+[INFO] [1786981523.767738608, 61.175000000]: Execution completed: SUCCEEDED
+[INFO] [1786981523.768052047, 61.175000000]: Received event 'stop'
+[INFO] [1786981523.769312508, 61.177000000]: Received request to compute Cartesian path
+[INFO] [1786981523.769485989, 61.177000000]: Attempting to follow 1 waypoints for link 'gripper_tcp_link' using a step of 0.005000 m (in global reference frame)
+[INFO] [1786981523.775367372, 61.182000000]: Computed Cartesian path with 27 points (followed 100.000000% of requested trajectory)
+[INFO] [1786981523.776539905, 61.184000000]: Execution request received
+[INFO] [1786981524.632508440, 62.036000000]: Controller 'arm_controller' successfully finished
+[INFO] [1786981524.641532524, 62.045000000]: Completed trajectory execution with status SUCCEEDED ...
+[INFO] [1786981524.641705866, 62.045000000]: Execution completed: SUCCEEDED
+[INFO] [1786981527.218874509, 64.611000000]: Received request to compute Cartesian path
+[INFO] [1786981527.219034791, 64.611000000]: Attempting to follow 1 waypoints for link 'gripper_tcp_link' using a step of 0.005000 m (in global reference frame)
+[INFO] [1786981527.227694942, 64.620000000]: Computed Cartesian path with 36 points (followed 100.000000% of requested trajectory)
+[INFO] [1786981527.228211684, 64.621000000]: Execution request received
+[INFO] [1786981528.138575752, 65.526000000]: Controller 'arm_controller' successfully finished
+[INFO] [1786981528.147169626, 65.535000000]: Completed trajectory execution with status SUCCEEDED ...
+[INFO] [1786981528.147240583, 65.535000000]: Execution completed: SUCCEEDED
+[ERROR] [1786981529.707606728, 67.082000000]: Could not stop controller with name 'joint_state_controller' because no controller with this name exists
+[ERROR] [1786981529.711061123, 67.085000000]: Could not unload controller with name 'gripper_controller' because no controller with this name exists
+[ERROR] [1786981529.714268147, 67.089000000]: Could not unload controller with name 'arm_controller' because no controller with this name exists
+[ERROR] [1786981529.717664855, 67.092000000]: Could not unload controller with name 'joint_state_controller' because no controller with this name exists
+[INFO] [1786981495.857000, 36.400000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 36.4, "state": "WAITING_POSE"}
+[INFO] [1786981508.176801, 45.645000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 45.645, "state": "ARMED"}
+[INFO] [1786981508.178264, 45.646000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 45.646, "state": "PREPOSITION_MANIPULATION"}
+[INFO] [1786981508.185939, 45.654000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 45.654, "state": "POSTSTART_OBSERVATION_RESET"}
+[INFO] [1786981508.188144, 45.657000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 45.657, "state": "WAIT_ARM_ACTION_SERVER"}
+[INFO] [1786981508.469680, 45.937000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 45.937, "state": "EXECUTE_OBSERVATION_TRAJECTORY"}
+[INFO] [1786981515.300109, 52.741000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 52.741, "state": "COMMAND_GRIPPER_OPEN"}
+[INFO] [1786981515.592890, 53.032000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 53.032, "state": "STABILIZE_GRIPPER"}
+[INFO] [1786981518.588120, 56.016000]: [M3_CONTROLLER_HANDOFF] {"gripper_action_state": 4, "gripper_position": 0.002863050369100506, "gripper_velocity": 2.475366686821535e-05, "max_error": 0.01962530746055402, "max_velocity": 0.0012190931873279876, "reason": "", "source_stamp_ns": 43092000000, "stamp": 56.016, "state": "MANIPULATION_READY"}
+[INFO] [1786981503.280486, 42.712000]: [VISUAL_PICK_GATE] WAITING_OBSERVATION
+[INFO] [1786981503.292605, 42.728000]: [VISUAL_PICK_GATE] WAITING_ESTIMATE
+[INFO] [1786981503.294312, 42.728000]: [VISUAL_PICK_GATE] observation pose verified; maximum joint error 0.00000 rad
+[INFO] [1786981503.718953, 43.152000]: [VISUAL_PICK_GATE] POSE_PUBLISHED
+[INFO] [1786981503.720346, 43.152000]: [VISUAL_PICK_GATE] accepted 6 estimates over 0.336 s; position spread 0.000000 m, yaw spread 0.000000 rad
+[INFO] [1786981495.822073, 36.364000]: [M2_CONTROLLER_HANDOFF] {"controller_states": {}, "controllers": ["joint_state_controller", "arm_controller", "gripper_controller"], "final_navigation_pose": null, "gripper_stability": {"action_state": null, "joint": "left_outer_knuckle_joint", "motion_time": 2.0, "position": null, "position_tolerance": 0.05, "settle_duration": 0.8, "target": 0.0, "velocity": null, "velocity_tolerance": 0.1}, "handoff_started_ros_ns": null, "manipulation_started_ros_ns": null, "observation_joint_error": null, "reason": "", "ros_stamp_ns": 36364000000, "state": "WAITING", "wall_monotonic": 217125.895214469}
+[INFO] [1786981495.880877, 36.424000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": null, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 36.424, "state": "IDLE"}
+[INFO] [1786981497.973473, 37.412000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": null, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 37.412, "state": "WAITING_APPROACH"}
+[INFO] [1786981497.989957, 37.428000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 37.428, "state": "NAVIGATING"}
+[INFO] [1786981501.462822, 40.900000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 40.9, "state": "VERIFYING_STOP"}
+[INFO] [1786981502.487338, 41.924000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 41.924, "state": "MOVING_OBSERVATION"}
+[INFO] [1786981502.522002, 41.956000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 41.956, "state": "REFINING"}
+[INFO] [1786981503.719515, 43.152000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": false, "planning_success": false, "stamp": 43.152, "state": "PICKING"}
+[INFO] [1786981506.995408, 45.474000]: [GROUND_PICK] fixed-base manipulation model respawned at x=0.3563 y=0.0004
+[INFO] [1786981508.176337, 45.645000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": false, "stamp": 45.645, "state": "PICKING"}
+[INFO] [1786981520.695151, 58.115000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 58.115, "state": "PICKING"}
+[INFO] [1786981523.768484, 61.175000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 61.175, "state": "PICKING"}
+[INFO] [1786981524.643433, 62.046000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 62.046, "state": "PICKING"}
+[INFO] [1786981526.587679, 63.983000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 63.983, "state": "PICKING"}
+[INFO] [1786981526.712924, 64.107000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 64.107, "state": "PICKING"}
+[INFO] [1786981527.215056, 64.607000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": false, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 64.607, "state": "PICKING"}
+[INFO] [1786981527.218238, 64.610000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": true, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 64.61, "state": "PICKING"}
+[INFO] [1786981527.219665, 64.611000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": true, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 64.611, "state": "PICKING"}
+[INFO] [1786981528.147834, 65.535000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": true, "grasp_success": true, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 65.535, "state": "VERIFYING_LIFT"}
+[INFO] [1786981529.195295, 66.578000]: [GROUND_PICK] {"end_to_end_success": true, "failure_detail": "", "failure_type": "", "final_brick_z": 0.16029057262440397, "fresh_pose_after_stop": true, "grasp_success": true, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 66.578, "state": "SUCCEEDED"}
+[WARN] [1786981496.456765, 36.480000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786981499.064867, 38.504000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786981501.121336, 40.560000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[INFO] [1786981502.572347, 42.008000]: brick 4DoF in aubo_i5_base_link: xyz=(0.6937, -0.0018, -0.4565) yaw=-0.0037 rad
+[INFO] [1786981504.628630, 44.060000]: brick 4DoF in aubo_i5_base_link: xyz=(0.6937, -0.0018, -0.4565) yaw=-0.0037 rad
+[ERROR] [1786981529.900183, 66.690000]: M2 phase/clock wait timed out for REFINE_START
+[WARN] [1786981496.456470, 36.480000]: brick mask has no valid depth points
+[WARN] [1786981499.064702, 38.504000]: brick mask has no valid depth points
+[WARN] [1786981501.120995, 40.556000]: brick mask has no valid depth points
+[INFO] [1786981495.885142, 36.428000]: brick RGB-D synchronizer ready: queue=10 slop=0.040 s
+[INFO] [1786981502.551412, 41.988000]: brick points=70804 depth=[0.286, 0.342] m sync_dt=0.000 s
+[INFO] [1786981504.614894, 44.048000]: brick points=70804 depth=[0.286, 0.342] m sync_dt=0.000 s
+[INFO] [1786981495.728218, 36.268000]: [APPROACH] {"reason": "", "stamp": 36.268, "state": "READY"}
+[INFO] [1786981497.988638, 37.428000]: [APPROACH] {"candidate_count": 5, "candidate_id": "direct", "plan_length": 0.38081592576320084, "reason": "", "rejected_candidates": [{"id": "brick_short_positive", "reason": "DWA_LATERAL_BEARING"}, {"id": "brick_short_negative", "reason": "DWA_LATERAL_BEARING"}], "safe_candidate_count": 3, "score": 0.38095532806476645, "stamp": 37.428, "state": "APPROACH_GENERATED"}
+[INFO] [1786981497.989542, 37.428000]: [APPROACH] {"candidate_id": "direct", "reason": "", "stamp": 37.428, "state": "NAVIGATING"}
+[INFO] [1786981501.462537, 40.900000]: [APPROACH] {"candidate_id": "direct", "reason": "", "stamp": 40.9, "state": "ARRIVED"}
+[INFO] [1786981507.537573, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786981507.539824, 0.000000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786981507.541214, 0.000000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786981507.542835, 0.000000]: Loading controller: joint_state_controller
+[INFO] [1786981508.005211, 0.000000]: Loading controller: arm_controller
+[INFO] [1786981508.024364, 45.494000]: Loading controller: gripper_controller
+[INFO] [1786981508.041342, 45.510000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981508.045266, 45.514000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981529.296842, 66.679000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786981529.300571, 66.682000]: Stopping all controllers...
+[INFO] [1786981529.307684, 66.689000]: Unloading all loaded controllers...
+[INFO] [1786981529.315141, 66.697000]: Trying to unload gripper_controller
+[INFO] [1786981529.335581, 66.712000]: Succeeded in unloading gripper_controller
+[INFO] [1786981529.337353, 66.713000]: Trying to unload arm_controller
+[INFO] [1786981529.347384, 66.723000]: Succeeded in unloading arm_controller
+[INFO] [1786981529.348317, 66.724000]: Trying to unload joint_state_controller
+[INFO] [1786981529.351654, 66.727000]: Succeeded in unloading joint_state_controller
+[INFO] [1786981495.551647, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786981497.063553, 36.500000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786981497.066651, 36.504000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786981497.069013, 36.508000]: Loading controller: joint_state_controller
+[INFO] [1786981497.076067, 36.516000]: Loading controller: arm_controller
+[INFO] [1786981497.096383, 36.536000]: Loading controller: gripper_controller
+[INFO] [1786981497.112240, 36.552000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981497.116549, 36.556000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786981529.703736, 67.078000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786981529.705112, 67.079000]: Stopping all controllers...
+[INFO] [1786981529.707807, 67.082000]: Unloading all loaded controllers...
+[INFO] [1786981529.708638, 67.083000]: Trying to unload gripper_controller
+[INFO] [1786981529.711343, 67.086000]: Succeeded in unloading gripper_controller
+[INFO] [1786981529.712185, 67.086000]: Trying to unload arm_controller
+[INFO] [1786981529.714458, 67.089000]: Succeeded in unloading arm_controller
+[INFO] [1786981529.715398, 67.090000]: Trying to unload joint_state_controller
+[INFO] [1786981529.717859, 67.092000]: Succeeded in unloading joint_state_controller
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/shared_ground_downstream.launch http://localhost:11311
+[1mprocess[spawn_bunker_aubo-1]: started with pid [1807720][0m
+[1mprocess[controller_spawner-2]: started with pid [1807722][0m
+[1mprocess[robot_state_publisher-3]: started with pid [1807723][0m
+[1mprocess[heading_gate-4]: started with pid [1807724][0m
+[1mprocess[move_base-5]: started with pid [1807725][0m
+[1mprocess[approach_pose_generator-6]: started with pid [1807730][0m
+[1mprocess[move_group-7]: started with pid [1807733][0m
+[1mprocess[brick_rgbd_perception-8]: started with pid [1807739][0m
+[1mprocess[brick_pose_estimator-9]: started with pid [1807741][0m
+[1mprocess[brick_pick_node-10]: started with pid [1807743][0m
+[1mprocess[m2_controller_handoff-11]: started with pid [1807744][0m
+[1mprocess[brick_pose_gate-12]: started with pid [1807746][0m
+[1mprocess[ground_pick_orchestrator-13]: started with pid [1807751][0m
+[1mprocess[m3_controller_stable_pose_relay-14]: started with pid [1807756][0m
+[1m[spawn_bunker_aubo-1] process has finished cleanly
+log file: /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/spawn_bunker_aubo-1*.log[0m
+[m3_controller_stable_pose_relay-14] killing on exit
+[ground_pick_orchestrator-13] killing on exit
+[brick_pose_gate-12] killing on exit
+[m2_controller_handoff-11] killing on exit
+[brick_pick_node-10] killing on exit
+[brick_pose_estimator-9] killing on exit
+[brick_rgbd_perception-8] killing on exit
+[move_group-7] killing on exit
+[approach_pose_generator-6] killing on exit
+[move_base-5] killing on exit
+[heading_gate-4] killing on exit
+[robot_state_publisher-3] killing on exit
+[controller_spawner-2] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+[ERROR] [1786981530.603379205, 67.974000000]: GetModelState: model [p450_D435i_0] does not exist
+[INFO] [1786981457.963292, 0.376000]: [M3_PHASE] {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "GROUND_DISCOVERY", "strategy": "ground", "wall_elapsed": 1.675915002997499}
+[INFO] [1786981497.972140, 37.400000]: [M3_PHASE] {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "COARSE_RELEASED", "strategy": "ground", "wall_elapsed": 41.68474329900346}
+[INFO] [1786981497.973318, 37.412000]: [M3_PHASE] {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "COMMON_DOWNSTREAM", "strategy": "ground", "wall_elapsed": 41.686026596988086}
+[INFO] [1786981529.231598, 66.614000]: [M3_PHASE] {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "TASK_SUCCEEDED", "strategy": "ground", "wall_elapsed": 72.94420062800054}
+[INFO] [1786981530.607354, 67.977000]: [M3_RESULT] {"DUPLICATE_IGNORED": 0, "approach_pose": {"frame_id": "odom", "orientation": [0.0, 0.0, 0.00046467432182987513, 0.9999998920388815], "position": [0.38081389344224315, 0.00035390898998279995, 0.0], "seq": 1, "stamp_ns": 37428000000, "yaw": 0.0009293486771042583}, "approach_status": {"candidate_id": "direct", "reason": "", "stamp": 40.9, "state": "ARRIVED"}, "approach_success": true, "brick_lift": 0.13379819549157954, "bridge_status": null, "bridge_status_history": [], "bridge_terminal_status": null, "coarse_perception_time": 33.7824260769994, "coarse_pose_error": {"position": 0.0013852087220062924, "xy": 0.0013810307691486839, "yaw": 0.0023506527888502975, "z": 0.00010750450310057294}, "coarse_publish_count": 1, "difficulty": "O0T0", "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2", "end_to_end_success": true, "failure_stage": "", "final_cmd_vel": [0.0, 0.0], "final_models": {"brick": {"angular_speed": 0.005210258817492368, "linear_speed": 0.0005744760424915483, "position": [1.2012657264328819, 0.02767159064894723, 0.16028705838133342], "yaw": -0.038509951246451415}, "bunker_aubo": {"angular_speed": 5.428956799794718e-07, "linear_speed": 8.669044178084681e-08, "position": [0.3562820012148478, 0.00037998332686480863, 6.004500785472544e-10], "yaw": 0.0021740048345007734}, "p450_D435i_0": null}, "final_odom_twist": [0.0, 0.0], "forwarded_count": 1, "grasp_success": true, "ground_discovery_status": {"border_rejections": 6, "detail": "stable_pose", "elapsed": 21.273425817489624, "last_motion": {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}, "min_points": 19472, "motion_history": [{"arrival_max_error": 0.002623407265660127, "detail": "motion_succeeded", "duration": 1.0457653999328613, "planned_duration": 0.616431867, "success": true, "view": "center_close"}, {"arrival_max_error": 0.00243784468235253, "detail": "motion_succeeded", "duration": 1.0509095191955566, "planned_duration": 0.635955484, "success": true, "view": "center_near"}, {"arrival_max_error": 0.0024564285337205227, "detail": "motion_succeeded", "duration": 2.555588722229004, "planned_duration": 2.119948791, "success": true, "view": "center_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.0026110416042031126, "detail": "ready_succeeded", "duration": 5.360761642456055, "success": true}, "sample_count": 5, "scenario_id": "o0t0_01_center_yaw0", "stamp": 32.288, "state": "FOUND", "view": "center_far", "view_index": 2, "xy_spread": 3.042920002689707e-06, "yaw_spread": 3.2508542616958847e-06, "z_spread": 4.4125826192953355e-07}, "ground_refine_pose_error": {"pose": {"frame_id": "odom", "orientation": [0.0, 0.0, -0.0007547956489802184, 0.9999997151417238], "position": [1.1999972062739972, 0.0003877317475665152, 0.02548185058502711], "seq": 0, "stamp_ns": 43092000000, "yaw": -0.0015095914413003112}, "position": 0.0010894824203196663, "xy": 0.0003877418122616677, "yaw": 0.0015095914413003112, "z": 0.0010181494149728888}, "ground_task_status": {"end_to_end_success": true, "failure_detail": "", "failure_type": "", "final_brick_z": 0.16029057262440397, "fresh_pose_after_stop": true, "grasp_success": true, "initial_brick_z": 0.025493877290015583, "navigation_success": true, "perception_success": true, "pick_started": true, "planning_success": true, "stamp": 66.578, "state": "SUCCEEDED"}, "infrastructure_complete": true, "infrastructure_failure": "", "initial_detection_success": true, "initial_models": {"brick": {"angular_speed": 0.025534925932637804, "linear_speed": 0.002840627452020628, "position": [1.1999988120764291, -2.458593206901822e-06, 0.02648886288975388], "yaw": -2.0754178176466005e-09}, "bunker_aubo": null, "p450_D435i_0": null}, "navigation_error": {"xy": 0.02453194480778971, "yaw": 0.0012444458752905389}, "navigation_success": true, "occlusion_obstacle_audit": {"costmap_cleared": false, "models": [], "removed": false, "required": false}, "official_pose": {"frame_id": "aubo_i5_base_link", "orientation": [0.0, 0.0, -0.0018416919557285218, 0.9999983040839321], "position": [0.6937132675809274, -0.0018261923252199247, -0.4565181494149729], "seq": 1, "stamp_ns": 43092000000, "yaw": -0.003683385993695109}, "p450_flight_distance": 0.0, "p450_flight_time": 0.0, "p450_landing": {}, "phase_history": [{"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "GROUND_DISCOVERY", "strategy": "ground", "wall_elapsed": 1.675915002997499}, {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "COARSE_RELEASED", "strategy": "ground", "wall_elapsed": 41.68474329900346}, {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "COMMON_DOWNSTREAM", "strategy": "ground", "wall_elapsed": 41.686026596988086}, {"reason": "", "scenario_id": "o0t0_01_center_yaw0", "state": "TASK_SUCCEEDED", "strategy": "ground", "wall_elapsed": 72.94420062800054}], "planning_success": true, "preflight_status": null, "refine_success": true, "refined_pose": {"frame_id": "aubo_i5_base_link", "orientation": [0.0, 0.0, -0.0018416919557285218, 0.9999983040839321], "position": [0.6937132675809274, -0.0018261923252199247, -0.4565181494149729], "seq": 1, "stamp_ns": 43092000000, "yaw": -0.003683385993695109}, "relay_status": null, "runtime_teardown_remaining": [], "scenario_hash": "30ec7569f656410d1a66eaa4a95732e2211a86f8df1f7e06232dd06ee68b09d0", "scenario_id": "o0t0_01_center_yaw0", "source_gate_reason": "", "source_gate_state": "FORWARDED", "source_key": {"nsecs": 207999999, "secs": 32, "seq": 1}, "source_pose": {"frame_id": "odom", "orientation": [0.0, 0.0, 0.0011753261238273945, 0.9999993093040128], "position": [1.2008135393297936, 0.0011159747955103096, 0.026392495496899426], "seq": 1, "stamp_ns": 32207999999, "yaw": 0.0023506527888502975}, "strategy": "ground", "terminal_recorded": true, "timings": {"coarse_released": 41.6847400169936}, "total_task_time": 74.31640506500844, "traversal_obstacle_audit": {"required": false}, "viewpoint_state": ""}
+[INFO] [1786981456.388439159]: Finished loading Gazebo ROS API Plugin.
+[INFO] [1786981456.389166116]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...
+[INFO] [1786981457.541511322]: waitForService: Service [/gazebo/set_physics_properties] is now available.
+[INFO] [1786981457.560746609, 0.004000000]: Physics dynamic reconfigure ready.
+[INFO] [1786981459.952082522, 1.976000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786981459.955694263, 1.976000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786981459.962954061, 1.976000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786981459.965266511, 1.976000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786981461.186009531, 1.976000000]: Loading gazebo_ros_control plugin
+[INFO] [1786981461.186102138, 1.976000000]: Starting gazebo_ros_control plugin in namespace: /
+[INFO] [1786981461.187217262, 1.976000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.
+[INFO] [1786981461.369368991, 1.976000000]: Loaded gazebo_ros_control.
+[INFO] [1786981461.376134397, 1.976000000]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment
+[INFO] [1786981496.311056797, 36.480000000]: Laser Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786981496.311134528, 36.480000000]: Starting Laser Plugin (ns = /)
+[INFO] [1786981496.312074635, 36.480000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786981496.313533649, 36.480000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786981496.316145012, 36.480000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786981496.365178942, 36.480000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786981496.367473164, 36.480000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786981496.820260467, 36.480000000]: Loading gazebo_ros_control plugin
+[INFO] [1786981496.820314942, 36.480000000]: Starting gazebo_ros_control plugin in namespace: /
+[INFO] [1786981497.027002757, 36.480000000]: Loaded gazebo_ros_control.
+[INFO] [1786981497.027825744, 36.480000000]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment
+[INFO] [1786981497.043298862, 36.480000000]: BUNKER mobile-manipulation compatibility: 12 AUBO/AG95/D435 links held for anchored release
+[INFO] [1786981506.515345836, 45.184000000]: Loading gazebo_ros_control plugin
+[INFO] [1786981506.515375867, 45.184000000]: Starting gazebo_ros_control plugin in namespace: /
+[INFO] [1786981506.699243619, 45.184000000]: Loaded gazebo_ros_control.
+[INFO] [1786981506.699724254, 45.184000000]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment
+[31m================================================================================REQUIRED process [m3_trial_orchestrator-4] has died!
+process has finished cleanly
+log file: /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/m3_trial_orchestrator-4*.log
+Initiating shutdown!
+================================================================================[0m
+... logging to /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-1807169.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m3_trial.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:43383/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /brick_description: <?xml version="1....
+ * /gazebo/enable_ros_network: True
+ * /m3_trial_orchestrator/aerial_scenario_file: /tmp/m31_paper_74...
+ * /m3_trial_orchestrator/provenance_file: /tmp/m31_paper_74...
+ * /m3_trial_orchestrator/result_file: /tmp/m31_paper_74...
+ * /m3_trial_orchestrator/scenario_file: /tmp/m31_paper_74...
+ * /m3_trial_orchestrator/strategy: ground
+ * /m3_trial_orchestrator/timeout_file: /home/lu/navCarPr...
+ * /m3_trial_orchestrator/viewpoint_file: /tmp/m31_paper_74...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    m3_trial_orchestrator (ground_aerial_benchmark/m3_trial_orchestrator.py)
+    spawn_m3_brick (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [1807186][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m3_trial.launch http://localhost:11311
+[1msetting /run_id to 7feaa042-9a52-11f1-a3f9-19ed044d4de0[0m
+[1mprocess[rosout-1]: started with pid [1807196][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [1807203][0m
+[1mprocess[spawn_m3_brick-3]: started with pid [1807207][0m
+[1mprocess[m3_trial_orchestrator-4]: started with pid [1807209][0m
+[1m[spawn_m3_brick-3] process has finished cleanly
+log file: /home/lu/.ros/log/7feaa042-9a52-11f1-a3f9-19ed044d4de0/spawn_m3_brick-3*.log[0m
+[m3_trial_orchestrator-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

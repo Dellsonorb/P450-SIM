@@ -1,0 +1,204 @@
+<launch>
+  <!-- Integration-only Noetic wrapper around Ground e3db0f9.  The physical
+       Ground implementation remains a read-only Melodic source tree. -->
+  <arg name="mobile_manipulation_startup" default="true"/>
+  <param name="/brick_pick_demo/success" value="false"/>
+
+  <param name="robot_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  --mobile-plugin-filename libm2_bunker_mobile_manipulation_plugin.so
+                  --ag95-joint-damping 0.05
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=true mobile_base:=true
+                  navigation_laser:=true ag95_effort_coupled:=true
+                  brick_width:=0.115 brick_height:=0.053
+                  brick_orientation_mode:=side_up
+                  brick_opening_clearance:=0.002"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/combined_controllers.yaml"/>
+
+  <!-- Spawn paused at the URDF defaults.  The initialization barrier below
+       applies and verifies the safe Ground pose using one paused Gazebo step
+       before mission runtime begins.  Every later joint change is executed
+       by FollowJointTrajectory; no runtime Gazebo joint/model writer exists. -->
+  <node if="$(arg mobile_manipulation_startup)" name="spawn_bunker_aubo"
+        pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-urdf -param robot_description -model bunker_aubo -z 0.36"/>
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        output="screen"
+        args="joint_state_controller arm_controller gripper_controller"/>
+  <node name="baseline_paused_spawn_barrier" pkg="system_baseline_freeze"
+        type="paused_spawn_barrier_node.py" required="true" output="screen">
+    <rosparam param="joint_names">[shoulder_pan_joint, shoulder_lift_joint,
+      elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint,
+      left_outer_knuckle_joint]</rosparam>
+    <rosparam param="target_positions">[0.7040, -0.9584, 1.7778,
+      1.0000, 1.5710, 0.2038, 0.0]</rosparam>
+    <rosparam param="controllers">[joint_state_controller, arm_controller,
+      gripper_controller]</rosparam>
+    <param name="position_tolerance" value="0.02"/>
+    <param name="timeout" value="20.0"/>
+  </node>
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+
+  <!-- Gazebo 11 compatibility-only handoff.  AUBO/AG95 remain physical and
+       their controllers remain running from spawn through manipulation.  The
+       adapter only verifies finite/stable joints around the stopped-base
+       anchor; it never writes joint/model state or switches controllers. -->
+  <node name="baseline_controller_handoff" pkg="system_baseline_freeze"
+        type="controller_reset_handoff_node.py" required="true"
+        output="screen">
+    <rosparam param="controllers">[arm_controller, gripper_controller]</rosparam>
+    <rosparam param="joints">[shoulder_pan_joint, shoulder_lift_joint,
+      elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint,
+      left_outer_knuckle_joint]</rosparam>
+    <!-- Frozen Ground waits 8 s for this API.  The overlay must publish a
+         terminal status before that caller-side deadline. -->
+    <param name="timeout" value="7.0"/>
+    <param name="velocity_tolerance" value="0.15"/>
+    <param name="settle_duration" value="0.50"/>
+    <rosparam param="recovery_joints">[shoulder_pan_joint,
+      shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint,
+      wrist_3_joint]</rosparam>
+    <rosparam param="recovery_positions">[0.0, -0.3, -0.6, 0.0, 1.5, 0.0]</rosparam>
+    <!-- The anchored arm is already within 0.002 rad of this target.  One ROS
+         second keeps the corrective FJT deliberately slow for that distance
+         while leaving a real wall-time stability window under slow Gazebo. -->
+    <param name="recovery_duration" value="1.0"/>
+    <param name="gripper_joint" value="left_outer_knuckle_joint"/>
+    <!-- Keep the physically open AG95 just inside its 0.0 rad hard stop; this
+         preserves >55 mm required jaw clearance without limit-face chatter. -->
+    <param name="gripper_recovery_position" value="0.01"/>
+    <param name="gripper_joint_lower" value="0.0"/>
+    <param name="gripper_joint_upper" value="0.93"/>
+    <param name="gripper_limit_tolerance" value="0.005"/>
+    <param name="gripper_recovery_tolerance" value="0.005"/>
+  </node>
+
+  <node name="heading_gate" pkg="bunker_navigation"
+        type="heading_gate_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"/>
+    <param name="costmap_topic" value="/move_base/local_costmap/costmap"/>
+    <param name="costmap_frame" value="odom"/>
+    <param name="costmap_max_age" value="0.75"/>
+    <param name="sweep_angular_step" value="0.025"/>
+    <param name="lethal_cost_threshold" value="100"/>
+  </node>
+  <!-- The raw Gazebo ray sensor sees the articulated AUBO/AG95 collision
+       meshes.  A standard URDF-aware robot_body_filter removes only those
+       self returns before they reach the frozen Ground costmaps.  Keep /scan
+       raw for audit and remap only move_base to the filtered topic. -->
+  <node name="navigation_robot_body_filter" pkg="laser_filters"
+        type="scan_to_scan_filter_chain" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find system_baseline_freeze)/config/navigation_self_filter.yaml"/>
+    <remap from="scan" to="/scan"/>
+    <remap from="scan_filtered" to="/navigation/scan_self_filtered"/>
+  </node>
+  <node name="move_base" pkg="move_base" type="move_base" output="screen">
+    <remap from="cmd_vel" to="/navigation/raw_cmd_vel"/>
+    <remap from="/scan" to="/navigation/scan_self_filtered"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/move_base.yaml"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/costmap_common.yaml" ns="global_costmap"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/costmap_common.yaml" ns="local_costmap"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/global_costmap.yaml"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/local_costmap.yaml"/>
+    <rosparam command="load" file="$(find bunker_navigation)/config/local_planner.yaml"/>
+  </node>
+
+  <include file="$(find bunker_aubo_moveit_config)/launch/moveit_planning_execution.launch">
+    <arg name="start_gazebo" value="false"/>
+    <arg name="rviz" value="false"/>
+  </include>
+  <param name="/move_group/trajectory_execution/allowed_goal_duration_margin" value="2.0"/>
+
+  <!-- Compatibility initialization only: plan around the actual Brick and
+       ground, execute through the real arm FollowJointTrajectory controller,
+       then require a continuous settled joint window.  This node owns no
+       Gazebo/model/joint write service and remains alive as a latched audit. -->
+  <node name="baseline_startup_stow" pkg="system_baseline_freeze"
+        type="startup_stow_node.py" required="true" output="screen">
+    <rosparam param="joint_names">[shoulder_pan_joint, shoulder_lift_joint,
+      elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]</rosparam>
+    <!-- Compact non-singular travel stow.  FK places the articulated link
+         origins within x=[0.03,0.17] m and y=[-0.12,0.0] m of the AUBO base,
+         inside the padded BUNKER footprint.  The wrist bend avoids the
+         sustained wrist_1/wrist_2 controller jitter observed at all-zero. -->
+    <rosparam param="target_positions">[0.0, -0.3, -0.6, 0.0, 1.5, 0.0]</rosparam>
+    <param name="travel_stow_projection" value="CHASSIS_CONTAINED"/>
+    <rosparam param="brick_dimensions">[0.240, 0.053, 0.115]</rosparam>
+    <param name="reference_entity" value="bunker_aubo"/>
+    <param name="reference_frame" value="base_link"/>
+    <param name="planning_time" value="8.0"/>
+    <param name="planning_attempts" value="8"/>
+    <param name="velocity_scaling" value="0.15"/>
+    <param name="acceleration_scaling" value="0.15"/>
+    <param name="endpoint_tolerance" value="0.01"/>
+    <param name="position_tolerance" value="0.02"/>
+    <param name="velocity_tolerance" value="0.05"/>
+    <param name="stable_duration" value="0.75"/>
+    <param name="post_action_settle_timeout" value="10.0"/>
+    <param name="max_sample_age" value="0.25"/>
+    <param name="startup_timeout" value="75.0"/>
+    <param name="gripper_speed" value="0.8"/>
+    <param name="gripper_min_duration" value="2.0"/>
+    <param name="gripper_max_duration" value="40.0"/>
+    <param name="gripper_position_tolerance" value="0.08"/>
+    <param name="gripper_velocity_tolerance" value="0.05"/>
+    <param name="gripper_joint_lower" value="0.0"/>
+    <param name="gripper_joint_upper" value="0.93"/>
+    <param name="gripper_limit_tolerance" value="0.005"/>
+  </node>
+  <include file="$(find brick_rgbd_perception)/launch/perception.launch"/>
+  <include file="$(find brick_rgbd_perception)/launch/pose_estimator.launch">
+    <arg name="brick_length" value="0.240"/>
+    <arg name="brick_width" value="0.115"/>
+    <arg name="brick_height" value="0.053"/>
+    <arg name="brick_orientation_mode" value="side_up"/>
+  </include>
+  <include file="$(find brick_pick_demo)/launch/brick_pick.launch">
+    <arg name="planning_frame" value="aubo_i5_base_link"/>
+    <arg name="brick_orientation_mode" value="side_up"/>
+  </include>
+
+  <node name="brick_pose_gate" pkg="aerial_ground_bridge"
+        type="run_ground_node_after_phase.py" output="screen"
+        args="$(find brick_visual_pick)/scripts/brick_pose_gate.py
+              --topic /ground_pick/status --state REFINING --timeout 300.0">
+    <rosparam command="load" file="$(find brick_visual_pick)/config/pose_gate.yaml"/>
+    <rosparam command="load" file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+    <param name="output_topic" value="/ground_pick/refined_brick_pose"/>
+    <param name="status_topic" value="/ground_pick/refine_status"/>
+  </node>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"
+            ns="ground_pick_observation"/>
+
+  <!-- Noetic compatibility only: the physical pick producer says
+       "contact-qualified ... attachment" while the immutable Ground parser
+       expects "attached".  The adapter promotes only the complete guarded
+       pre-open + bilateral-contact + bracketing evidence record. -->
+  <node name="pick_log_contract_adapter" pkg="system_baseline_freeze"
+        type="pick_log_contract_adapter.py" output="screen" required="true"/>
+
+  <node name="ground_pick_orchestrator" pkg="ground_pick_orchestrator"
+        type="ground_pick_node.py" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find ground_pick_orchestrator)/config/mission.yaml"/>
+    <!-- Compatibility wall-clock envelope only: the unchanged 8.7 s ROS-time
+         MoveIt trajectory takes about 27 s wall time in the full Gazebo 11
+         world.  All planning, arrival, settle and safety tolerances remain
+         those of the pinned Ground baseline. -->
+    <param name="observation_timeout" value="75.0"/>
+    <param name="input_topic" value="/m3/coarse_pose"/>
+    <param name="approach_input_topic" value="/m2/approach_known_brick_pose"/>
+    <param name="formal_pose_topic" value="/brick_pose"/>
+    <remap from="/ground_pick/mobile_manipulation/command"
+           to="/baseline/handoff/request"/>
+    <remap from="/ground_pick/mobile_manipulation/status"
+           to="/baseline/handoff/status"/>
+  </node>
+</launch>

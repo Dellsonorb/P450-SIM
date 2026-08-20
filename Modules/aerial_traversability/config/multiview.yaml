@@ -1,0 +1,9 @@
+# M5 Step 3 opt-in overlay.  The frozen traversability.yaml remains unchanged.
+multi_view_mode: true
+viewpoint_state_topic: /m1/viewpoint_state
+evidence_window: 120.0
+# Plane fitting remains local to the current settled viewpoint; only the
+# classified column evidence is accumulated across the full mission.
+plane_evidence_window: 0.60
+preserve_unexpired_evidence_on_stale: true
+lock_task_center_after_first_evidence: true

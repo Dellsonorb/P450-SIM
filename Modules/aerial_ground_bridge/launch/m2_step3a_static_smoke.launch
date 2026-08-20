@@ -1,0 +1,27 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="result_file" default="/tmp/m2_step3a_static_smoke.json"/>
+  <arg name="timeout" default="120.0"/>
+  <arg name="minimum_lift" default="0.10"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="worlds/empty.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="true"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <include file="$(find aerial_ground_bridge)/launch/frozen_ground_manipulation_noetic.launch">
+    <arg name="brick_x" value="0.82"/>
+    <arg name="brick_y" value="0.0"/>
+    <arg name="brick_z" value="0.0265"/>
+    <arg name="brick_yaw" value="0.0"/>
+  </include>
+
+  <node name="m2_step3a_smoke_monitor" pkg="aerial_ground_bridge"
+        type="m2_step3a_smoke_monitor.py" output="screen" required="true">
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="timeout" value="$(arg timeout)"/>
+    <param name="minimum_lift" value="$(arg minimum_lift)"/>
+  </node>
+</launch>

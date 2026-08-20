@@ -1,0 +1,50 @@
+scenario_id: o1t1_01_center_yaw0
+models:
+  bunker: bunker_aubo
+  brick: brick
+  p450: p450_D435i_0
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.34
+- 0.0
+- 0.0265
+- 0.0
+p450_initial:
+- 1.34
+- 1.8
+- 0.15
+- -1.350796
+viewpoint:
+  id: o1t1_01_center_yaw0
+  world_pose:
+  - 1.34
+  - 1.8
+  - 1.26
+  - -1.350796
+  command_pose:
+  - 0.0
+  - 0.0
+  - 1.05
+  - -1.350796
+geometry:
+  bunker_radius: 0.63
+  brick_radius: 0.12
+  p450_radius: 0.5
+  model_clearance: 0.15
+  p450_path_bunker_clearance: 1.15
+  p450_path_brick_clearance: 0.8
+  p450_manipulation_clearance: 1.8
+  approach_distance_min: 0.9
+  approach_distance_max: 2.0
+  initial_xy_tolerance: 0.15
+  initial_z_tolerance: 0.12
+camera:
+  info_topic: /uav1/camera/color/camera_info
+  optical_frame: uav1/camera_color_optical_frame
+  pixel_margin: 40
+  min_depth: 0.25
+  max_depth: 8.0

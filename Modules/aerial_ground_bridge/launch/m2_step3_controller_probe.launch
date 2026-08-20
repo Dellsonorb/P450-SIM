@@ -1,0 +1,36 @@
+<launch>
+  <arg name="result_file" default="/tmp/m2_step3_controller_probe.json"/>
+  <arg name="brick_yaw" default="0.0"/>
+  <arg name="left_gripper_p" default="20.0"/>
+  <arg name="right_gripper_p" default="8.0"/>
+  <arg name="gripper_i" default="0.0"/>
+  <arg name="gripper_d" default="0.01"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"
+         value="$(find aerial_ground_bridge)/worlds/m2_step3_shared.world"/>
+    <arg name="gui" value="false"/>
+    <arg name="paused" value="true"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+  <include file="$(find aerial_ground_bridge)/launch/frozen_ground_manipulation_noetic.launch">
+    <arg name="brick_yaw" value="$(arg brick_yaw)"/>
+  </include>
+
+  <!-- Exact M2 complete 4 ms small-inertia compatibility override. -->
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/p" value="75.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/d" value="0.1"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p" value="$(arg left_gripper_p)"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i" value="$(arg gripper_i)"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d" value="$(arg gripper_d)"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p" value="$(arg right_gripper_p)"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i" value="$(arg gripper_i)"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d" value="$(arg gripper_d)"/>
+
+  <node name="m2_step3_controller_probe" pkg="aerial_ground_bridge"
+        type="m2_step3a_smoke_monitor.py" output="screen" required="true">
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="timeout" value="120.0"/>
+    <param name="minimum_lift" value="0.10"/>
+  </node>
+</launch>

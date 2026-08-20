@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "runtime_commit": "87ea5ad6868eb9a3805ac900c62820b282e5e6c9",
+  "runtime_source_sha256": "e696b7740e0637424ce5a8827831755f2b3944e2dbfb417227cda8329ac667d5",
+  "branch": "feature/final-simulation-readiness",
+  "date": "2026-08-20",
+  "software": {
+    "ros_distro": "noetic",
+    "gazebo_version": "11.15.1-1~focal",
+    "moveit_version": "1.1.16-1focal.20250521.021831"
+  },
+  "ground": {
+    "authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "tested_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+    "source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+    "clean_at_all_launches": true
+  },
+  "scenarios": {
+    "clear": {
+      "scenario_id": "clear_nominal_side_up",
+      "verdict": "PASS",
+      "acceptance": "clear/acceptance.json",
+      "acceptance_sha256": "c7c02055cb5699a27eb7cad9248890076c918a023049c2fea7cee4087fb301c0",
+      "raw_result_sha256": "bcea1b1cf62c0663c107be64c957b228b017253d4b6eed3d46671ef52f6e2937",
+      "selected_candidate": "radial_000",
+      "coarse_position_error_m": 0.0046666963188705555,
+      "navigation_xy_error_m": 0.02753257008357275,
+      "navigation_yaw_error_rad": 0.029976771402755547,
+      "refine_position_error_m": 0.001372044014374247,
+      "brick_lift_m": 0.14450336626335458,
+      "task_time_s": 249.8012387359995,
+      "visual_manifest": "clear/visual/manifest.json",
+      "visual_manifest_sha256": "fd97838b527c6d65a6cac66d5c2ab566ff21b43747d79ac36d4447732dbf3852"
+    },
+    "occluded": {
+      "scenario_id": "occluded_reachable_side_up",
+      "verdict": "PASS",
+      "acceptance": "occluded/acceptance.json",
+      "acceptance_sha256": "089ddd9c711851fac201b7c1b4c33576379fb9264056df969e60b1dc5f3ec3de",
+      "raw_result_sha256": "0f82ed476a693477c04652f6f00fef21fd7937891e9d36aacbdcd1b211c5756f",
+      "selected_candidate": "radial_045",
+      "coarse_position_error_m": 0.004968942899651585,
+      "navigation_xy_error_m": 0.019141619020320955,
+      "navigation_yaw_error_rad": 0.016821761933494498,
+      "refine_position_error_m": 0.001445926499954662,
+      "brick_lift_m": 0.14452790568110296,
+      "task_time_s": 273.67311432000133,
+      "visual_manifest": "occluded/visual/manifest.json",
+      "visual_manifest_sha256": "399821b5784155dfaf7dd868a9c85ae5f214f4e65a80a72977562d903b8c576c"
+    },
+    "reject": {
+      "scenario_id": "no_safe_approach_side_up",
+      "verdict": "PASS_SAFE_REJECTION",
+      "acceptance": "reject/acceptance.json",
+      "acceptance_sha256": "1bdea2a1101a3c16b208b503c6387a284acd311b905e4fb753e597e1c09b6ac6",
+      "raw_result_sha256": "956004ff5d9b17ad8a0e0c24501b67f4e6e095a0545084d576919bcfac51fec6",
+      "m4_reason": "NO_TASK_FEASIBLE_CANDIDATE",
+      "move_base_goal_count": 0,
+      "downstream_pose_count": 0,
+      "ground_manipulation_started": false,
+      "post_decision_arm_goal_count": 0,
+      "navigation_command_trace_all_zero": true,
+      "terminal_zero_speed": true,
+      "task_time_s": 130.97036190899962,
+      "visual_manifest": "reject/visual/manifest.json",
+      "visual_manifest_sha256": "c5ec3d0c7f35db5107177f81458d63509d5939a428fe49dbd2eaf33e8fa8110f"
+    }
+  },
+  "flat_side_up_negative_test": {
+    "path": "flat-side-up.log",
+    "sha256": "20af4ad4ed148e59a162a3c2cbe85c6f8229c3d11a6c802161e3dc4fcd14f464",
+    "tests_passed": 2,
+    "flat_reason": "PHYSICALLY_INFEASIBLE_WITH_CURRENT_GRASP",
+    "flat_required_opening_m": 0.117,
+    "side_up_required_opening_m": 0.055,
+    "ag95_max_collision_opening_m": 0.0952
+  },
+  "artifact_index": "SHA256SUMS",
+  "archive_note": "Large JSON and runtime logs are gzip-compressed without semantic modification; SHA256SUMS covers every archived file except itself."
+}

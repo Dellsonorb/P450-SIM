@@ -1,0 +1,12 @@
+calibration_id: shared_gazebo_world_map_odom_2026-08-16
+calibration_source: gazebo_world_equals_frozen_bunker_planar_plugin_odom
+valid_for: p450_and_ground_shared_gazebo_simulation_only
+transforms:
+  - parent: world
+    child: map
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}
+  - parent: map
+    child: odom
+    translation: {x: 0.0, y: 0.0, z: 0.0}
+    rotation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}

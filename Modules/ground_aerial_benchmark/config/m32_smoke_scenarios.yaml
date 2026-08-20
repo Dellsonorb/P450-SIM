@@ -1,0 +1,40 @@
+expected_count: 5
+strategies: [aerial]
+scenarios:
+  - {id: o0t0_02_left_yaw20, condition: O0T0, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.30, 0.15, 0.0265, 0.35], p450_initial: [1.30, 1.95, 0.15, -1.350796], viewpoint_world_pose: [1.30, 1.95, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], ground_view_origin: [0.55, 0.0, 1.05], obstacles: []}
+  - id: o1t0_01_center_yaw0
+    condition: O1T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.30, 0.00, 0.0265, 0.00]
+    p450_initial: [1.30, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.30, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: [{model: o1t0_01_screen, role: occlusion, pose: [1.00, 0.00, 0.41, 0.0], size: [0.08, 1.40, 0.82]}]
+  - id: o1t0_04_far_yaw40
+    condition: O1T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.48, 0.08, 0.0265, 0.70]
+    p450_initial: [1.48, 1.88, 0.15, -1.350796]
+    viewpoint_world_pose: [1.48, 1.88, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: [{model: o1t0_04_screen, role: occlusion, pose: [1.18, 0.05, 0.41, 0.0], size: [0.08, 1.40, 0.82]}]
+  - id: o1t0_06_edge_yaw60
+    condition: O1T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.58, 0.18, 0.0265, 1.05]
+    p450_initial: [1.58, 1.98, 0.15, -1.350796]
+    viewpoint_world_pose: [1.58, 1.98, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: [{model: o1t0_06_screen, role: occlusion, pose: [1.28, 0.13, 0.41, 0.0], size: [0.08, 1.40, 0.82]}]
+  - id: m32_safe_reject_target_sweep
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.40, 0.00, 0.0265, 0.0]
+    p450_initial: [1.40, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.40, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: [{model: m32_reject_barrier, role: traversal, pose: [0.72, 0.00, 0.40, 0.0], size: [0.20, 2.58, 0.80]}]

@@ -1,0 +1,19 @@
+scenarios:
+  - {id: near_center_00, brick_x: 0.72, brick_y: 0.00, brick_yaw: 0.00, expect_success: true}
+  - {id: near_center_35, brick_x: 0.84, brick_y: 0.12, brick_yaw: 0.61, expect_success: true}
+  - {id: near_right_m45, brick_x: 0.82, brick_y: -0.25, brick_yaw: -0.79, expect_success: true}
+  - {id: mid_center_70, brick_x: 1.05, brick_y: 0.00, brick_yaw: 1.22, expect_success: true}
+  - {id: mid_center_20, brick_x: 1.20, brick_y: 0.00, brick_yaw: 0.35, expect_success: true}
+  - {id: mid_center_m50, brick_x: 1.40, brick_y: 0.00, brick_yaw: -0.87, expect_success: true}
+  - {id: far_center_80, brick_x: 1.65, brick_y: 0.00, brick_yaw: 1.40, expect_success: true}
+  - {id: mid_left_15, brick_x: 1.20, brick_y: 0.42, brick_yaw: 0.26, expect_success: true}
+  - {id: mid_left_m30, brick_x: 1.35, brick_y: 0.58, brick_yaw: -0.52, expect_success: true}
+  - {id: far_left_55, brick_x: 1.55, brick_y: 0.52, brick_yaw: 0.96, expect_success: true}
+  - {id: mid_right_m15, brick_x: 1.20, brick_y: -0.40, brick_yaw: -0.26, expect_success: true}
+  - {id: mid_right_40, brick_x: 1.40, brick_y: -0.52, brick_yaw: 0.70, expect_success: true}
+  - {id: far_right_m65, brick_x: 1.55, brick_y: -0.45, brick_yaw: -1.13, expect_success: true}
+  - {id: far_left_edge, brick_x: 1.65, brick_y: 0.35, brick_yaw: 1.57, expect_success: true}
+  - {id: far_right_edge, brick_x: 1.65, brick_y: -0.32, brick_yaw: 0.45, expect_success: true}
+  - {id: reject_too_far, brick_x: 2.45, brick_y: 0.00, brick_yaw: 0.0, expect_success: false}
+  - {id: reject_far_left, brick_x: 1.20, brick_y: 2.00, brick_yaw: 0.5, expect_success: false}
+  - {id: reject_behind, brick_x: -0.70, brick_y: 0.00, brick_yaw: -0.5, expect_success: false}

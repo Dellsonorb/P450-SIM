@@ -1,0 +1,25 @@
+ground_root: /home/lu/navCarProject_ws/bunker_aubo_ws
+expected_commit: 72bea5be3a5d7944ee7413ca2bdcdab51baf6400
+packages:
+  - name: aubo_description
+    path: src/third_party/aubo_robot_melodic/aubo_description
+  - name: bunker_description
+    path: src/third_party/ugv_gazebo_sim/bunker/bunker_description
+  - name: dh_ag95_description
+    path: src/third_party/scout_cobot_sim/dh_ag95_description
+  - name: roboticsgroup_gazebo_plugins
+    path: src/third_party/roboticsgroup_gazebo_plugins
+  - name: bunker_aubo_description
+    path: src/bunker_aubo_project/bunker_aubo_description
+  - name: bunker_aubo_gazebo
+    path: src/bunker_aubo_project/bunker_aubo_gazebo
+  - name: bunker_aubo_moveit_config
+    path: src/bunker_aubo_project/bunker_aubo_moveit_config
+  - name: bunker_navigation
+    path: src/bunker_aubo_project/bunker_navigation
+  - name: brick_rgbd_perception
+    path: src/bunker_aubo_project/brick_rgbd_perception
+  - name: brick_visual_pick
+    path: src/bunker_aubo_project/brick_visual_pick
+  - name: brick_pick_demo
+    path: src/bunker_aubo_project/brick_pick_demo

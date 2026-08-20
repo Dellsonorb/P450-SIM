@@ -1,0 +1,220 @@
+{
+  "DUPLICATE_IGNORED": 0,
+  "approach_pose": null,
+  "approach_status": null,
+  "approach_success": false,
+  "brick_lift": -0.0009032025721060696,
+  "bridge_status": null,
+  "bridge_status_history": [],
+  "bridge_terminal_status": null,
+  "coarse_perception_time": 79.31444891501451,
+  "coarse_pose_error": null,
+  "coarse_publish_count": 0,
+  "difficulty": "O1T0",
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "end_to_end_success": false,
+  "failure_stage": "initial_detection",
+  "final_cmd_vel": [
+    0.0,
+    0.0
+  ],
+  "final_models": {
+    "brick": {
+      "angular_speed": 0.0,
+      "linear_speed": 0.0,
+      "position": [
+        1.3800000000213335,
+        0.15000000002965777,
+        0.025493877290081273
+      ],
+      "yaw": 0.34999999823580913
+    },
+    "bunker_aubo": {
+      "angular_speed": 1.3391913585844294e-13,
+      "linear_speed": 1.0810361656001443e-13,
+      "position": [
+        -2.847184640830669e-10,
+        -3.1862046061433003e-09,
+        8.230177095391866e-10
+      ],
+      "yaw": -7.347717181583856e-11
+    },
+    "p450_D435i_0": null
+  },
+  "final_odom_twist": null,
+  "forwarded_count": 0,
+  "grasp_success": false,
+  "ground_discovery_status": {
+    "border_rejections": 0,
+    "detail": "search_exhausted",
+    "elapsed": 65.60594439506531,
+    "last_motion": {
+      "arrival_max_error": 0.0005876126127610792,
+      "detail": "motion_succeeded",
+      "duration": 3.4144580364227295,
+      "planned_duration": 2.962365197,
+      "success": true,
+      "view": "right_far"
+    },
+    "min_points": null,
+    "motion_history": [
+      {
+        "arrival_max_error": 0.0010293142315360715,
+        "detail": "motion_succeeded",
+        "duration": 1.0587143898010254,
+        "planned_duration": 0.620020907,
+        "success": true,
+        "view": "center_close"
+      },
+      {
+        "arrival_max_error": 0.000898121269789387,
+        "detail": "motion_succeeded",
+        "duration": 1.052870273590088,
+        "planned_duration": 0.622207316,
+        "success": true,
+        "view": "center_near"
+      },
+      {
+        "arrival_max_error": 0.001010059583080869,
+        "detail": "motion_succeeded",
+        "duration": 2.5742223262786865,
+        "planned_duration": 2.116579748,
+        "success": true,
+        "view": "center_far"
+      },
+      {
+        "arrival_max_error": 0.0009654863271599812,
+        "detail": "motion_succeeded",
+        "duration": 2.792706251144409,
+        "planned_duration": 2.384256637,
+        "success": true,
+        "view": "left_close"
+      },
+      {
+        "arrival_max_error": 0.0007275537306503654,
+        "detail": "motion_succeeded",
+        "duration": 3.3940963745117188,
+        "planned_duration": 2.962348853,
+        "success": true,
+        "view": "right_close"
+      },
+      {
+        "arrival_max_error": 0.0007194737830975573,
+        "detail": "motion_succeeded",
+        "duration": 3.3952133655548096,
+        "planned_duration": 2.962059284,
+        "success": true,
+        "view": "left_near"
+      },
+      {
+        "arrival_max_error": 0.0006513818632607471,
+        "detail": "motion_succeeded",
+        "duration": 3.395137071609497,
+        "planned_duration": 2.962064582,
+        "success": true,
+        "view": "right_near"
+      },
+      {
+        "arrival_max_error": 0.0007080000287820187,
+        "detail": "motion_succeeded",
+        "duration": 3.416438341140747,
+        "planned_duration": 2.974303113,
+        "success": true,
+        "view": "left_far"
+      },
+      {
+        "arrival_max_error": 0.0005876126127610792,
+        "detail": "motion_succeeded",
+        "duration": 3.4144580364227295,
+        "planned_duration": 2.962365197,
+        "success": true,
+        "view": "right_far"
+      }
+    ],
+    "output_frame": "odom",
+    "ready_motion": {
+      "arrival_max_error": 0.0010350106653433944,
+      "detail": "ready_succeeded",
+      "duration": 5.366358995437622,
+      "success": true
+    },
+    "sample_count": 0,
+    "scenario_id": "o1t0_02_left_yaw20",
+    "stamp": 76.364,
+    "state": "REJECTED",
+    "view": "right_far",
+    "view_index": 8,
+    "xy_spread": null,
+    "yaw_spread": null,
+    "z_spread": null
+  },
+  "ground_refine_pose_error": null,
+  "ground_task_status": null,
+  "infrastructure_complete": true,
+  "infrastructure_failure": "",
+  "initial_detection_success": false,
+  "initial_models": {
+    "brick": {
+      "angular_speed": 1.2120891094470744e-06,
+      "linear_speed": 0.001511781618494677,
+      "position": [
+        1.3799997303194604,
+        0.14999722020218803,
+        0.026397079862187343
+      ],
+      "yaw": 0.3499999978965901
+    },
+    "bunker_aubo": null,
+    "p450_D435i_0": null
+  },
+  "navigation_error": null,
+  "navigation_success": false,
+  "occlusion_obstacle_audit": {
+    "costmap_cleared": false,
+    "models": [
+      "o1t0_02_screen"
+    ],
+    "removed": false,
+    "required": true
+  },
+  "official_pose": null,
+  "p450_flight_distance": 0.0,
+  "p450_flight_time": 0.0,
+  "p450_landing": {},
+  "phase_history": [
+    {
+      "reason": "",
+      "scenario_id": "o1t0_02_left_yaw20",
+      "state": "GROUND_DISCOVERY",
+      "strategy": "ground",
+      "wall_elapsed": 1.5333782240049914
+    },
+    {
+      "reason": "search_exhausted",
+      "scenario_id": "o1t0_02_left_yaw20",
+      "state": "SCIENTIFIC_REJECTION",
+      "strategy": "ground",
+      "wall_elapsed": 79.62948699499248
+    }
+  ],
+  "planning_success": false,
+  "preflight_status": null,
+  "refine_success": false,
+  "refined_pose": null,
+  "relay_status": null,
+  "runtime_teardown_remaining": [],
+  "scenario_hash": "3382f751ec1e429568156357cc1cdb86957a4086bee89a2f433715e3ebc525f7",
+  "scenario_id": "o1t0_02_left_yaw20",
+  "source_gate_reason": "search_exhausted",
+  "source_gate_state": "REJECTED",
+  "source_key": null,
+  "source_pose": null,
+  "strategy": "ground",
+  "terminal_recorded": true,
+  "timings": {},
+  "total_task_time": 80.85385234100977,
+  "traversal_obstacle_audit": {
+    "required": false
+  },
+  "viewpoint_state": ""
+}

@@ -1,0 +1,115 @@
+{
+  "border_rejections": 3,
+  "container_exit_code": 0,
+  "detail": "stable_pose",
+  "detected": true,
+  "estimated_pose": [
+    1.4016941580451416,
+    -0.519177096152735,
+    0.02673707873259712,
+    0.7048404091079719
+  ],
+  "expect_success": true,
+  "ground_truth_pose": [
+    1.399999999998748,
+    -0.5199999999883254,
+    0.025493898393209768,
+    0.6999999997197804
+  ],
+  "motion_history": [
+    {
+      "arrival_max_error": 0.004878244388492381,
+      "detail": "motion_succeeded",
+      "duration": 1.0659911632537842,
+      "planned_duration": 0.615246145,
+      "success": true,
+      "view": "center_close"
+    },
+    {
+      "arrival_max_error": 0.004878488662422353,
+      "detail": "motion_succeeded",
+      "duration": 1.0621650218963623,
+      "planned_duration": 0.636590923,
+      "success": true,
+      "view": "center_near"
+    },
+    {
+      "arrival_max_error": 0.00494120078689797,
+      "detail": "motion_succeeded",
+      "duration": 2.579674005508423,
+      "planned_duration": 2.121456607,
+      "success": true,
+      "view": "center_far"
+    },
+    {
+      "arrival_max_error": 0.00487176126709532,
+      "detail": "motion_succeeded",
+      "duration": 2.8232340812683105,
+      "planned_duration": 2.382324095,
+      "success": true,
+      "view": "left_close"
+    },
+    {
+      "arrival_max_error": 0.004867152445785838,
+      "detail": "motion_succeeded",
+      "duration": 3.421057939529419,
+      "planned_duration": 2.962052839,
+      "success": true,
+      "view": "right_close"
+    },
+    {
+      "arrival_max_error": 0.0048973263900801145,
+      "detail": "motion_succeeded",
+      "duration": 3.4360930919647217,
+      "planned_duration": 2.962311788,
+      "success": true,
+      "view": "left_near"
+    },
+    {
+      "arrival_max_error": 0.004850310530181479,
+      "detail": "motion_succeeded",
+      "duration": 3.4062139987945557,
+      "planned_duration": 2.962484529,
+      "success": true,
+      "view": "right_near"
+    },
+    {
+      "arrival_max_error": 0.004918117729043492,
+      "detail": "motion_succeeded",
+      "duration": 3.4267659187316895,
+      "planned_duration": 2.974556399,
+      "success": true,
+      "view": "left_far"
+    },
+    {
+      "arrival_max_error": 0.004953322353817957,
+      "detail": "motion_succeeded",
+      "duration": 3.430225133895874,
+      "planned_duration": 2.962146085,
+      "success": true,
+      "view": "right_far"
+    }
+  ],
+  "output_frame": "odom",
+  "passed": true,
+  "point_count": 10158,
+  "pose_count": 1,
+  "position_error": 0.002256732054327407,
+  "ready_motion": {
+    "arrival_max_error": 0.004915456856641076,
+    "detail": "ready_succeeded",
+    "duration": 5.688118934631348,
+    "success": true
+  },
+  "scenario_id": "mid_right_40",
+  "search_time": 66.21807789802551,
+  "state": "FOUND",
+  "view": "right_far",
+  "view_index": 8,
+  "xy_error": 0.001883438931526464,
+  "xy_spread": 2.2860483590943116e-06,
+  "yaw_error": 0.004840409388191413,
+  "yaw_spread": 4.1928347592756765e-06,
+  "z_error": 0.0012431803393873515,
+  "z_spread": 7.408537707198626e-07
+}

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.6"><model name="o0t1_03_barrier"><static>true</static><link name="occluder_link"><collision name="collision"><geometry><box><size>0.2 2.58 0.8</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.2 2.58 0.8</size></box></geometry><material><ambient>0.25 0.28 0.32 1</ambient><diffuse>0.38 0.42 0.48 1</diffuse></material></visual></link></model></sdf>

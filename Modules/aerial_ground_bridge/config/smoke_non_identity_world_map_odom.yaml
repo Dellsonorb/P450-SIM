@@ -1,0 +1,12 @@
+calibration_id: m2_non_identity_smoke_2026-08-16
+calibration_source: deterministic_runtime_test_fixture
+valid_for: aerial_ground_bridge_rostest_only
+transforms:
+  - parent: world
+    child: map
+    translation: {x: 0.5, y: -0.25, z: 0.1}
+    rotation: {x: 0.0, y: 0.0, z: 0.1494381325, w: 0.9887710779}
+  - parent: map
+    child: odom
+    translation: {x: -0.2, y: 0.4, z: -0.05}
+    rotation: {x: 0.0, y: 0.0, z: -0.0499791693, w: 0.9987502604}

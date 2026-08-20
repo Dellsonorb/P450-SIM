@@ -1,0 +1,15 @@
+<launch>
+  <arg name="calibration_file" />
+  <arg name="calibration_id" />
+
+  <node pkg="aerial_ground_bridge"
+        type="calibration_tf_publisher.py"
+        name="aerial_ground_calibration"
+        output="screen">
+    <param name="calibration_file" value="$(arg calibration_file)" />
+  </node>
+
+  <include file="$(find aerial_ground_bridge)/launch/aerial_ground_bridge.launch">
+    <arg name="calibration_id" value="$(arg calibration_id)" />
+  </include>
+</launch>

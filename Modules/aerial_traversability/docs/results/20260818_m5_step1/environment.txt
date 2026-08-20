@@ -1,0 +1,17 @@
+M5 Step 1 runtime environment
+tested_source_commit=94cba6bb857290cb9372f8d812f3f47048c34578
+package_source_sha256=ba5b494ce4cd4c3e7d124c2461eae6de5cca0c779d5eb23df1d2530e7f3a5af1
+os=Ubuntu 20.04 / Linux 5.15.0-139-generic x86_64
+ros_distro=noetic
+ros_version=1
+gazebo_package=gazebo11 11.15.1-1~focal
+gazebo_library=libgazebo11 11.15.1-1~focal
+gazebo_pkg_config=11.15.1
+px4_package_path=/home/lu/P450/px4/prometheus_px4
+execution=native_ubuntu20_noetic_gazebo11
+
+Notes:
+- `gazebo --version` printed 11.15.1 but returned status 255 on this host, so
+  the automated summary records `gazebo_version=unavailable`.
+- The package manager and pkg-config values above independently identify the
+  actual Gazebo 11 runtime used by the recorded launch logs.

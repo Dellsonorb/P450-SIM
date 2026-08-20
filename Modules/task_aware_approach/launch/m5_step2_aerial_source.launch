@@ -1,0 +1,50 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="scenario_file"/>
+  <arg name="viewpoint_file"/>
+  <arg name="calibration_file"
+       default="$(find aerial_ground_bridge)/config/shared_gazebo_world_map_odom.yaml"/>
+  <arg name="calibration_id"
+       default="shared_gazebo_world_map_odom_2026-08-16"/>
+  <arg name="p450_initial_x"/>
+  <arg name="p450_initial_y"/>
+  <arg name="p450_initial_z"/>
+  <arg name="p450_initial_yaw"/>
+  <arg name="sample_duration" default="480.0"/>
+
+  <include file="$(find task_aware_approach)/launch/p450_m5_step2_existing_gazebo.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="initial_x" value="$(arg p450_initial_x)"/>
+    <arg name="initial_y" value="$(arg p450_initial_y)"/>
+    <arg name="initial_z" value="$(arg p450_initial_z)"/>
+    <arg name="initial_yaw" value="$(arg p450_initial_yaw)"/>
+    <arg name="viewpoint_file" value="$(arg viewpoint_file)"/>
+    <arg name="sample_duration" value="$(arg sample_duration)"/>
+  </include>
+
+  <node pkg="aerial_traversability" type="aerial_traversability_node.py"
+        name="m5_aerial_traversability" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_traversability)/config/traversability.yaml"/>
+  </node>
+
+  <node pkg="aerial_ground_bridge" type="calibration_tf_publisher.py"
+        name="aerial_ground_calibration" output="screen">
+    <param name="calibration_file" value="$(arg calibration_file)"/>
+  </node>
+  <include file="$(find aerial_ground_bridge)/launch/aerial_ground_bridge.launch">
+    <arg name="calibration_id" value="$(arg calibration_id)"/>
+  </include>
+  <node pkg="aerial_ground_bridge" type="one_shot_relay_node.py"
+        name="m2_one_shot_relay" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_ground_bridge)/config/one_shot_relay.yaml"/>
+    <remap from="/m2/approach_known_brick_pose"
+           to="/m3/raw_aerial_coarse"/>
+  </node>
+  <node pkg="aerial_ground_bridge" type="shared_world_preflight_gate.py"
+        name="m2_shared_world_preflight_gate" output="screen" required="true">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+  </node>
+</launch>

@@ -1,0 +1,21 @@
+{
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "gazebo_version": "11.15.1-1~focal",
+  "ground_clean_at_launch": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+  "launch_command": "roslaunch ground_aerial_benchmark m3_trial.launch strategy:=ground world:=/tmp/m31_paper_74b67cfa_20260817/trials/05_o0t0_03_right_yawm23_ground/world.sdf scenario_file:=/tmp/m31_paper_74b67cfa_20260817/trials/05_o0t0_03_right_yawm23_ground/scenario.yaml aerial_scenario_file:=/tmp/m31_paper_74b67cfa_20260817/trials/05_o0t0_03_right_yawm23_ground/aerial-scenario.yaml viewpoint_file:=/tmp/m31_paper_74b67cfa_20260817/trials/05_o0t0_03_right_yawm23_ground/viewpoint.yaml",
+  "m2_package_tree": "a8e122eaaa75b3395c12e9fc3a5d48dd5b171138",
+  "m3_clean_at_launch": true,
+  "m3_git_head": "74b67cfa4b7f44af62660c0b82f2ae857c36b83f",
+  "m3_package_tree": "9dd5e4489b96d6dcec741aabc4ed027f857ae06e",
+  "matrix_path": "/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/config/paper_benchmark_matrix.yaml",
+  "matrix_sha256": "49769161b33866c39f993ca25ce209faf329e71c5052057dc2558bcbdf9d2543",
+  "moveit_version": "1.1.16-1focal.20250521.021831",
+  "px4_git_head": "713814f4eea5990e49dd776a38a36ad53e171f60",
+  "ros_distro": "noetic",
+  "scenario_hash": "d3adfd2a3b36d20f461680494a39ed8d22667a0a02fb2359be985c38cda8ae85",
+  "scenario_id": "o0t0_03_right_yawm23",
+  "strategy": "ground",
+  "ubuntu_release": "20.04"
+}

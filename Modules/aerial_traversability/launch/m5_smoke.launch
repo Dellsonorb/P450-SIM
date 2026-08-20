@@ -1,0 +1,46 @@
+<launch>
+  <arg name="scenario" default="clear"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz_enable" default="false"/>
+  <arg name="output_file" default="/tmp/m5_smoke.json"/>
+
+  <include file="$(find aerial_traversability)/launch/m5_aerial_traversability.launch">
+    <arg name="world" value="$(find aerial_traversability)/worlds/m5_base.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz_enable" value="$(arg rviz_enable)"/>
+    <arg name="autostart" value="false"/>
+  </include>
+
+  <group if="$(eval arg('scenario') == 'side_obstacle')">
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_m5_side_obstacle"
+          output="screen"
+          args="-sdf -file $(find aerial_traversability)/models/side_obstacle/model.sdf
+                -model m5_side_obstacle -x 4.8 -y 1.0 -z 0.30"/>
+  </group>
+
+  <group if="$(eval arg('scenario') == 'corridor')">
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_m5_corridor_left"
+          output="screen"
+          args="-sdf -file $(find aerial_traversability)/models/corridor_wall/model.sdf
+                -model m5_corridor_left -x 4.2 -y 0.8 -z 0.30"/>
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_m5_corridor_right"
+          output="screen"
+          args="-sdf -file $(find aerial_traversability)/models/corridor_wall/model.sdf
+                -model m5_corridor_right -x 4.2 -y -0.8 -z 0.30"/>
+  </group>
+
+  <group if="$(eval arg('scenario') == 'fully_blocked')">
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_m5_full_barrier"
+          output="screen"
+          args="-sdf -file $(find aerial_traversability)/models/full_barrier/model.sdf
+                -model m5_full_barrier -x 4.8 -y 0.0 -z 0.30"/>
+  </group>
+
+  <node pkg="aerial_traversability" type="m5_smoke_monitor.py"
+        name="m5_smoke_monitor" output="screen" required="true">
+    <param name="scenario" value="$(arg scenario)"/>
+    <param name="scenario_file"
+           value="$(find aerial_traversability)/config/smoke_scenarios.yaml"/>
+    <param name="output_file" value="$(arg output_file)"/>
+  </node>
+</launch>

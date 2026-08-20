@@ -1,0 +1,143 @@
+trial 1/36 o0t0_01_center_yaw0 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/01_o0t0_01_center_yaw0_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 2/36 o0t0_01_center_yaw0 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/02_o0t0_01_center_yaw0_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 3/36 o0t0_02_left_yaw20 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/03_o0t0_02_left_yaw20_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 4/36 o0t0_02_left_yaw20 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/04_o0t0_02_left_yaw20_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 5/36 o0t0_03_right_yawm23 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/05_o0t0_03_right_yawm23_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 6/36 o0t0_03_right_yawm23 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/06_o0t0_03_right_yawm23_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 7/36 o0t0_04_far_yaw40 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/07_o0t0_04_far_yaw40_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 8/36 o0t0_04_far_yaw40 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/08_o0t0_04_far_yaw40_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 9/36 o1t0_01_center_yaw0 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/09_o1t0_01_center_yaw0_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 10/36 o1t0_01_center_yaw0 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/10_o1t0_01_center_yaw0_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 11/36 o1t0_02_left_yaw20 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/11_o1t0_02_left_yaw20_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 12/36 o1t0_02_left_yaw20 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/12_o1t0_02_left_yaw20_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 13/36 o1t0_03_right_yawm20 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/13_o1t0_03_right_yawm20_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 14/36 o1t0_03_right_yawm20 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/14_o1t0_03_right_yawm20_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 15/36 o1t0_04_far_yaw40 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/15_o1t0_04_far_yaw40_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 16/36 o1t0_04_far_yaw40 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/16_o1t0_04_far_yaw40_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 17/36 o1t0_05_far_yawm40 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/17_o1t0_05_far_yawm40_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 18/36 o1t0_05_far_yawm40 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/18_o1t0_05_far_yawm40_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 19/36 o1t0_06_edge_yaw60 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/19_o1t0_06_edge_yaw60_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 20/36 o1t0_06_edge_yaw60 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/20_o1t0_06_edge_yaw60_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 21/36 o0t1_01_center_yaw0 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/21_o0t1_01_center_yaw0_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 22/36 o0t1_01_center_yaw0 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/22_o0t1_01_center_yaw0_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 23/36 o0t1_02_left_yaw25 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/23_o0t1_02_left_yaw25_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 24/36 o0t1_02_left_yaw25 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/24_o0t1_02_left_yaw25_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 25/36 o0t1_03_right_yawm30 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/25_o0t1_03_right_yawm30_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 26/36 o0t1_03_right_yawm30 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/26_o0t1_03_right_yawm30_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 27/36 o0t1_04_far_yaw55 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/27_o0t1_04_far_yaw55_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 28/36 o0t1_04_far_yaw55 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/28_o0t1_04_far_yaw55_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 29/36 o1t1_01_center_yaw0 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/29_o1t1_01_center_yaw0_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 30/36 o1t1_01_center_yaw0 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/30_o1t1_01_center_yaw0_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 31/36 o1t1_02_left_yaw25 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/31_o1t1_02_left_yaw25_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 32/36 o1t1_02_left_yaw25 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/32_o1t1_02_left_yaw25_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 33/36 o1t1_03_right_yawm30 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/33_o1t1_03_right_yawm30_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 34/36 o1t1_03_right_yawm30 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/34_o1t1_03_right_yawm30_aerial
+exit=0
+inter_trial_settle_seconds=5.0
+trial 35/36 o1t1_04_far_yaw55 ground
+/tmp/m31_paper_74b67cfa_20260817/trials/35_o1t1_04_far_yaw55_ground
+exit=0
+inter_trial_settle_seconds=5.0
+trial 36/36 o1t1_04_far_yaw55 aerial
+/tmp/m31_paper_74b67cfa_20260817/trials/36_o1t1_04_far_yaw55_aerial
+exit=0

@@ -1,0 +1,79 @@
+<launch>
+  <arg name="brick_x" default="0.82"/>
+  <arg name="brick_y" default="0.0"/>
+  <arg name="brick_z" default="0.0265"/>
+  <arg name="brick_yaw" default="0.0"/>
+  <arg name="mobile_base" value="false"/>
+  <arg name="navigation_laser" value="false"/>
+
+  <param name="/brick_pick_demo/success" value="false"/>
+  <param name="robot_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=true mobile_base:=false
+                  navigation_laser:=false"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/combined_controllers.yaml"/>
+  <!-- Preserve frozen I gains and every controller tolerance. Gazebo 11's
+       discrete position interface needs lower six-axis P/D gains to avoid a
+       high-frequency terminal velocity limit cycle. -->
+  <param name="/gazebo_ros_control/pid_gains/shoulder_pan_joint/p" value="1250.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_pan_joint/d" value="100.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_lift_joint/p" value="3000.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_lift_joint/d" value="100.0"/>
+  <param name="/gazebo_ros_control/pid_gains/elbow_joint/p" value="750.0"/>
+  <param name="/gazebo_ros_control/pid_gains/elbow_joint/d" value="10.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_1_joint/p" value="250.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_1_joint/d" value="10.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_2_joint/p" value="125.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_2_joint/d" value="5.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/p" value="75.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/d" value="2.0"/>
+
+  <node name="spawn_bunker_aubo" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param robot_description -model bunker_aubo -unpause"/>
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        output="screen"
+        args="joint_state_controller arm_controller gripper_controller"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+
+  <param name="brick_description"
+         command="$(find xacro)/xacro '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'"/>
+  <node name="spawn_brick" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z)
+              -Y $(arg brick_yaw)"/>
+
+  <include file="$(find bunker_aubo_moveit_config)/launch/moveit_planning_execution.launch">
+    <arg name="start_gazebo" value="false"/>
+    <arg name="rviz" value="false"/>
+  </include>
+  <!-- Noetic/Gazebo 11 can report controller completion a few milliseconds
+       after MoveIt's Melodic-era execution bound. Preserve the frozen
+       trajectory and scaling and add only bounded monitor slack. -->
+  <param name="/move_group/trajectory_execution/allowed_goal_duration_margin"
+         value="2.0"/>
+  <include file="$(find brick_rgbd_perception)/launch/perception.launch"/>
+  <include file="$(find brick_rgbd_perception)/launch/pose_estimator.launch"/>
+  <include file="$(find brick_pick_demo)/launch/brick_pick.launch">
+    <arg name="planning_frame" value="aubo_i5_base_link"/>
+  </include>
+
+  <node name="move_to_camera_observation" pkg="bunker_aubo_gazebo"
+        type="move_to_camera_observation.py" output="screen"
+        launch-prefix="$(find aerial_ground_bridge)/scripts/wait_for_controller_then_exec.py --controller arm_controller --timeout 30.0 --">
+    <rosparam command="load"
+              file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+  </node>
+  <node name="brick_pose_gate" pkg="brick_visual_pick"
+        type="brick_pose_gate.py" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find brick_visual_pick)/config/pose_gate.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+  </node>
+</launch>

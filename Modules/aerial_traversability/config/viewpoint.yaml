@@ -1,0 +1,17 @@
+arrival_tolerance: 0.20
+yaw_tolerance: 0.14
+settle_time: 1.5
+waypoint_timeout: 35.0
+sample_duration: 15.0
+max_settle_linear_speed: 0.10
+max_settle_angular_speed: 0.10
+takeoff_height: 1.5
+takeoff_tolerance: 0.25
+setup_timeout: 30.0
+takeoff_timeout: 30.0
+health_timeout: 1.5
+viewpoints:
+  - id: m5_fixed_view
+    # Local ENU command from world spawn (1.3, -1.5): world (1.3, 0.0).
+    position: [0.0, 1.5, 1.05]
+    yaw: 0.0

@@ -1,0 +1,73 @@
+{
+  "build_command": "export PATH='/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'; unset CONDA_PREFIX CONDA_DEFAULT_ENV PYTHONHOME PYTHONPATH CMAKE_PREFIX_PATH CMAKE_MODULE_PATH PKG_CONFIG_PATH LD_LIBRARY_PATH; source /opt/ros/noetic/setup.bash && PYTHONDONTWRITEBYTECODE=1 catkin_make -C '/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/system-baseline-freeze/build/system_baseline_ground_noetic_overlay' -DCATKIN_ENABLE_TESTING=OFF -DPYTHON_EXECUTABLE=/usr/bin/python3",
+  "compatibility_replacement": {
+    "kind": "BUNKER_MOBILE_MANIPULATION_GAZEBO11",
+    "replacement_sha256": "f782448918ef079d4c9295da35474bd9453799e6f1567da7b7c6744d15cb6d60",
+    "runtime_binary": "libm2_bunker_mobile_manipulation_plugin.so",
+    "runtime_binary_sha256": "36e191808deb1037b491c0278ded7512e1e61e66c43a0fd8c664c0f545f5f43d",
+    "source": "Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp",
+    "target": "bunker_navigation/src/bunker_planar_drive_plugin.cpp"
+  },
+  "gazebo_version": "11.15.1-1~focal",
+  "ground_clean": true,
+  "ground_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+  "ground_root": "/home/lu/.config/superpowers/worktrees/bunker_aubo_m32_fix/system-baseline-ground",
+  "ground_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+  "overlay": "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/system-baseline-freeze/build/system_baseline_ground_noetic_overlay",
+  "packages": [
+    {
+      "name": "aubo_description",
+      "path": "src/third_party/aubo_robot_melodic/aubo_description"
+    },
+    {
+      "name": "bunker_description",
+      "path": "src/third_party/ugv_gazebo_sim/bunker/bunker_description"
+    },
+    {
+      "name": "dh_ag95_description",
+      "path": "src/third_party/scout_cobot_sim/dh_ag95_description"
+    },
+    {
+      "name": "roboticsgroup_gazebo_plugins",
+      "path": "src/third_party/roboticsgroup_gazebo_plugins"
+    },
+    {
+      "name": "bunker_aubo_description",
+      "path": "src/bunker_aubo_project/bunker_aubo_description"
+    },
+    {
+      "name": "bunker_aubo_gazebo",
+      "path": "src/bunker_aubo_project/bunker_aubo_gazebo"
+    },
+    {
+      "name": "bunker_aubo_moveit_config",
+      "path": "src/bunker_aubo_project/bunker_aubo_moveit_config"
+    },
+    {
+      "name": "bunker_navigation",
+      "path": "src/bunker_aubo_project/bunker_navigation"
+    },
+    {
+      "name": "brick_rgbd_perception",
+      "path": "src/bunker_aubo_project/brick_rgbd_perception"
+    },
+    {
+      "name": "brick_visual_pick",
+      "path": "src/bunker_aubo_project/brick_visual_pick"
+    },
+    {
+      "name": "brick_pick_demo",
+      "path": "src/bunker_aubo_project/brick_pick_demo"
+    },
+    {
+      "name": "brick_initial_discovery",
+      "path": "src/bunker_aubo_project/brick_initial_discovery"
+    },
+    {
+      "name": "ground_pick_orchestrator",
+      "path": "src/bunker_aubo_project/ground_pick_orchestrator"
+    }
+  ],
+  "ros_distro": "noetic",
+  "state": "BUILT"
+}

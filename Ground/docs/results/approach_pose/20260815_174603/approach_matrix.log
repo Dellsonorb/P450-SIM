@@ -1,0 +1,52 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+[100%] Built target roboticsgroup_gazebo_mimic_joint_plugin
+[100%] Built target roboticsgroup_gazebo_disable_link_plugin
+Base path: /ws/vendor_ws
+Source space: /ws/vendor_ws/src
+Build space: /ws/vendor_ws/build
+Devel space: /ws/vendor_ws/devel
+Install space: /ws/vendor_ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/vendor_ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/vendor_ws/build"
+####
+[ 25%] Built target grasp_geometry
+[ 50%] Built target guarded_brick_attachment
+[ 75%] Built target bunker_planar_drive_plugin
+[100%] Built target brick_pick_node
+Base path: /ws
+Source space: /ws/src/bunker_aubo_project
+Build space: /ws/build
+Devel space: /ws/devel
+Install space: /ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/build"
+####
+[1/11] front_center
+  success=True generated=True navigation=True distance=0.02224194793004408m facing=0.9435588078373175deg
+[2/11] front_left_yaw45
+  success=True generated=True navigation=True distance=0.020737319390847664m facing=0.6057824298590144deg
+[3/11] front_right_yaw90
+  success=True generated=True navigation=True distance=0.0213003322862223m facing=0.5954866254921092deg
+[4/11] left_workspace
+  success=True generated=True navigation=True distance=0.019101840332432007m facing=0.5386826276465608deg
+[5/11] right_workspace
+  success=True generated=True navigation=True distance=0.02027125274999142m facing=0.43801787651776153deg
+[6/11] far_oblique
+  success=True generated=True navigation=True distance=0.016731817131202864m facing=0.8603171334116271deg
+[7/11] rear_gate
+  success=True generated=True navigation=True distance=0.022522835096637994m facing=0.6529167381512103deg
+[8/11] rear_left_gate
+  success=True generated=True navigation=True distance=0.021223295639694162m facing=0.5097198678406312deg
+[9/11] side_left
+  success=True generated=True navigation=True distance=0.011265308610779567m facing=1.2603833703251983deg
+[10/11] preferred_blocked_fallback
+  success=True generated=True navigation=True distance=0.007655807315042118m facing=0.33548616372227613deg
+[11/11] outside_costmap_rejection
+  success=True generated=False navigation=False distance=Nonem facing=Nonedeg
+results: /home/lu/navCarProject_ws/bunker_aubo_ws/docs/results/approach_pose/20260815_174603/approach_matrix

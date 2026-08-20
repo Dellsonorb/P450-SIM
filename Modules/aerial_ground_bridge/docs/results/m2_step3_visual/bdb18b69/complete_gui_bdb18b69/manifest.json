@@ -1,0 +1,66 @@
+{
+  "acceptance_passed": true,
+  "artifacts": {
+    "overlay-build.log": {
+      "bytes": 26658,
+      "sha256": "db9a97d8b7c7ddbbc9429952415f7505bb1368abe9e5ae7966af0f60267d0f2a"
+    },
+    "overlay-manifest.json": {
+      "bytes": 2674,
+      "sha256": "a34813fc716df7734ebffca633bdf23e61c25ea5a2b20cc2818485edfdf685bb"
+    },
+    "provenance.json": {
+      "bytes": 1552,
+      "sha256": "6049866998da63f48770ca6e484d1ecdce3553125e8c87f88e827e4703b6aced"
+    },
+    "result.json": {
+      "bytes": 38163,
+      "sha256": "54ce4627b09b4198b48d1ef206ec201a94d0ae75697f7964dd4dfd31d2d25f73"
+    },
+    "runtime.log": {
+      "bytes": 401785,
+      "sha256": "2da5eb7ab3e4bdd36c3fa38fccb1d82bc2351d95d8c77307c7449417e51306eb"
+    },
+    "scenario.yaml": {
+      "bytes": 807,
+      "sha256": "4d5f86482b23652f52357b5f291f2c834de732641cf33d0f5123b5adc41331f4"
+    },
+    "timeouts.yaml": {
+      "bytes": 478,
+      "sha256": "f919dfb5104d901059ed4f35a90ca9b317b366ddc441ad70f3bc348bdaefacfe"
+    },
+    "viewpoint.yaml": {
+      "bytes": 507,
+      "sha256": "48e54b4545b970414019b322349e930928423c4649d488fd0c7a967f4c51e842"
+    }
+  },
+  "launch_exit_code": 0,
+  "lift_distance": 0.13334009795184437,
+  "provenance": {
+    "gazebo_debian_version": "11.15.1-1~focal",
+    "ground_clean_at_launch": true,
+    "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+    "launch_command": "roslaunch aerial_ground_bridge m2_step3_shared_world.launch gui:=true scenario_file:=/tmp/m2_step3_visual/complete_gui_bdb18b69/scenario.yaml viewpoint_file:=/tmp/m2_step3_visual/complete_gui_bdb18b69/viewpoint.yaml brick_x:=3.0 brick_y:=0.0 brick_z:=0.0265 brick_yaw:=0.0 p450_initial_x:=1.3 p450_initial_y:=2.0 p450_initial_z:=0.15 p450_initial_yaw:=-0.8663022626 result_file:=/tmp/m2_step3_visual/complete_gui_bdb18b69/result.json provenance_file:=/tmp/m2_step3_visual/complete_gui_bdb18b69/provenance.json",
+    "m1_package_tree": "c588899461f41a86e6be771f4414305e964e9ecf",
+    "m2_git_head": "bdb18b69b05ab2ff1b9782e54aa75023e3562bde",
+    "m2_package_tree": "fe531026a80a67d9ae0204d3afa8c8e84bc6e4d6",
+    "m2_tracked_clean_at_launch": true,
+    "moveit_debian_version": "1.1.16-1focal.20250521.021831",
+    "overlay_manifest_sha256": "a34813fc716df7734ebffca633bdf23e61c25ea5a2b20cc2818485edfdf685bb",
+    "px4_git_head": "713814f4eea5990e49dd776a38a36ad53e171f60",
+    "ros_distro": "noetic",
+    "scenario_sha256": "4d5f86482b23652f52357b5f291f2c834de732641cf33d0f5123b5adc41331f4",
+    "timeout_config_sha256": "f919dfb5104d901059ed4f35a90ca9b317b366ddc441ad70f3bc348bdaefacfe",
+    "ubuntu_release": "20.04",
+    "viewpoint_sha256": "48e54b4545b970414019b322349e930928423c4649d488fd0c7a967f4c51e842"
+  },
+  "source_key": {
+    "nsecs": 252000000,
+    "secs": 26,
+    "seq": 1
+  },
+  "state": "BOUND",
+  "task_duration": 80.96676119102631,
+  "terminal_state": "SUCCESS"
+}

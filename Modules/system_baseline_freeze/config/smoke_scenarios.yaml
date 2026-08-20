@@ -1,0 +1,44 @@
+expected_count: 3
+strategies: [aerial]
+expectations:
+  clear_nominal_side_up: e2e_success
+  occluded_reachable_side_up: e2e_success
+  no_safe_approach_side_up: safe_reject
+scenarios:
+  - id: clear_nominal_side_up
+    condition: O0T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.30, 0.00, 0.0575, 0.00]
+    p450_initial: [1.30, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.30, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: []
+
+  - id: occluded_reachable_side_up
+    condition: O1T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.80, 0.00, 0.0575, 0.349066]
+    p450_initial: [1.80, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.80, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.65, 1.05]
+    obstacles:
+      # Persistent real geometry: the inner face crosses the Ground centre
+      # sightline/direct route, while the independently validated lower-side
+      # M4 candidate family remains geometrically open.
+      # `occlusion` is the frozen M3 schema-compatible role.  Final baseline
+      # orchestration keeps this model persistent through navigation and
+      # separately audits it in the Ground costmap.
+      - {model: baseline_upper_occluding_blocker, role: occlusion, pose: [1.40, 0.40, 0.40, 0.0], size: [0.18, 0.42, 0.80]}
+
+  - id: no_safe_approach_side_up
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.80, 0.00, 0.0575, 0.00]
+    p450_initial: [2.30, 1.80, 0.15, -1.621744]
+    viewpoint_world_pose: [2.30, 1.80, 1.26, -1.621744]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.621744]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: baseline_full_barrier, role: traversal, pose: [0.82, 0.00, 0.30, 0.0], size: [0.22, 3.00, 0.60]}

@@ -1,0 +1,77 @@
+{
+  "accepted_view": "center_far",
+  "artifacts": {
+    "gazebo_visual.png": {
+      "sha256": "6ae5bbbf6c1f93562e17edc0a4b9b0945a3a902abe07eb4d441b790bb3a913d8",
+      "size_bytes": 82905
+    },
+    "rviz_visual.png": {
+      "sha256": "17599af684bc5465dc5a3565ca6fdde9129bc70a1c166002007f1e9ee480794c",
+      "size_bytes": 127123
+    },
+    "summary.json": {
+      "sha256": "39434bd654fa06f54c18a5b91d5162e830876c5b66c4bff887ba5f958a903eae",
+      "size_bytes": 20602
+    },
+    "visual_demo.log": {
+      "sha256": "738921d73b41c36a8e925766ec2363b67dd695c7e01b7b6aa7670a9d52b505ea",
+      "size_bytes": 34184
+    }
+  },
+  "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+  "git_head": "e3be2361f9135e494202b35153289a8c51dd576d",
+  "matrix_trial": {
+    "border_rejections": 0,
+    "container_exit_code": 0,
+    "detail": "stable_pose",
+    "detected": true,
+    "estimated_pose": [
+      1.200840094307885,
+      0.4211107987196191,
+      0.026476018910779497,
+      0.255293327572367
+    ],
+    "expect_success": true,
+    "ground_truth_pose": [
+      1.2000000001268745,
+      0.4200000000194737,
+      0.025493876483987928,
+      0.2599999984343785
+    ],
+    "output_frame": "odom",
+    "passed": true,
+    "point_count": 18006,
+    "pose_count": 1,
+    "position_error": 0.0017041818364589105,
+    "scenario_id": "mid_left_15",
+    "search_time": 13.099746942520142,
+    "state": "FOUND",
+    "view": "center_far",
+    "view_index": 2,
+    "xy_error": 0.0013927067118429607,
+    "xy_spread": 0.0,
+    "yaw_error": 0.004706670862011486,
+    "yaw_spread": 0.0,
+    "z_error": 0.0009821424267915692,
+    "z_spread": 0.0
+  },
+  "scenario_id": "mid_left_15",
+  "source_tree_sha256": "e62c2f960b83da441f166d1fdc78a6f5344ca3c3301fc826ef8a2080eb113213",
+  "terminal_state": "FOUND",
+  "terminal_status": {
+    "border_rejections": 3,
+    "detail": "stable_pose",
+    "elapsed": 12.466974020004272,
+    "min_points": 18006,
+    "output_frame": "odom",
+    "sample_count": 5,
+    "scenario_id": "mid_left_15",
+    "stamp": 10.57,
+    "state": "FOUND",
+    "view": "center_far",
+    "view_index": 2,
+    "xy_spread": 0.0,
+    "yaw_spread": 0.0,
+    "z_spread": 0.0
+  }
+}

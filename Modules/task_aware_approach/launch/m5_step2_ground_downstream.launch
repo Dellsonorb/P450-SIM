@@ -1,0 +1,31 @@
+<launch>
+  <arg name="approach_node_type" default="task_aware_approach_node.py"/>
+  <!-- Frozen Ground chain; only the approach advisor is replaced. -->
+  <include file="$(eval find('ground_aerial_benchmark') + '/launch/shared_ground_downstream.launch')">
+    <arg name="start_pose_only_approach" value="false"/>
+  </include>
+
+  <node name="m4_restamped_source_key_relay" pkg="task_aware_approach"
+        type="restamped_source_key_relay_node.py" output="screen"
+        required="true">
+    <param name="source_topic" value="/m3/coarse_pose"/>
+    <param name="request_topic" value="/m2/approach_known_brick_pose"/>
+    <param name="output_topic" value="/m4/keyed_approach_known_brick_pose"/>
+    <param name="trusted_frame" value="odom"/>
+    <param name="max_ros_delay" value="60.0"/>
+    <param name="pair_timeout" value="10.0"/>
+  </node>
+
+  <node name="task_aware_approach" pkg="task_aware_approach"
+        type="$(arg approach_node_type)" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/task_aware_approach.yaml"/>
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/m5_task_aware.yaml"/>
+    <param name="status_topic" value="/m5/internal_approach_status"/>
+  </node>
+
+  <node name="m5_approach_status_barrier" pkg="task_aware_approach"
+        type="m5_approach_status_barrier_node.py" output="screen"
+        required="true"/>
+</launch>

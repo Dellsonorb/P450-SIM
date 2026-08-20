@@ -1,0 +1,43 @@
+world_frame: world
+cloud_topic: /m5/aerial_points
+expected_cloud_frame: uav1/lidar_link
+task_center_topic: /m1_aerial_brick_pose/brick_pose
+
+map_width: 6.0
+map_height: 6.0
+map_resolution: 0.10
+min_ground_points_per_cell: 2
+min_obstacle_points_per_cell: 2
+evidence_window: 0.60
+max_map_age: 0.45
+
+cloud_minimum_range: 0.10
+cloud_max_age: 0.50
+future_tolerance: 0.05
+tf_timeout: 0.15
+task_center_max_age: 2.0
+task_center_reset_distance: 0.25
+crop_min_z: -0.30
+crop_max_z: 2.00
+
+plane_max_iterations: 100
+plane_distance_threshold: 0.04
+plane_max_tilt: 0.1745329252
+expected_ground_z: 0.0
+plane_max_ground_height_error: 0.20
+plane_min_inliers: 120
+plane_min_inlier_ratio: 0.08
+plane_max_residual: 0.035
+plane_random_seed: 17
+
+ground_tolerance: 0.06
+min_obstacle_height: 0.08
+max_obstacle_height: 2.0
+
+# The 53 mm Brick is a protected task target, not a traversability obstacle.
+brick_height: 0.053
+brick_collision_owner: target_sweep
+free_semantics: aerially_observed_geometric_free
+ray_carving_enabled: false
+
+stale_check_period: 0.10

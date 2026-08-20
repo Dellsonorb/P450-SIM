@@ -1,0 +1,12 @@
+<launch>
+  <arg name="calibration_id" />
+  <arg name="config_file" default="$(find aerial_ground_bridge)/config/bridge.yaml" />
+
+  <node pkg="aerial_ground_bridge"
+        type="aerial_ground_bridge_node.py"
+        name="aerial_ground_bridge"
+        output="screen">
+    <rosparam command="load" file="$(arg config_file)" />
+    <param name="calibration_id" value="$(arg calibration_id)" />
+  </node>
+</launch>

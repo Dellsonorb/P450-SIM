@@ -1,0 +1,8 @@
+world_ready: 30.0
+ground_discovery: 180.0
+aerial_acquisition: 90.0
+p450_landing: 45.0
+runtime_teardown: 25.0
+downstream_ready: 45.0
+ground_task: 210.0
+trial_wall: 300.0

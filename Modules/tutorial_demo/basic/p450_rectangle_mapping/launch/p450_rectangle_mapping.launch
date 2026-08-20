@@ -1,0 +1,40 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="side_length" default="4.0"/>
+  <arg name="route_origin_x" default="0.0"/>
+  <arg name="route_origin_y" default="-1.0"/>
+  <arg name="flight_height" default="1.5"/>
+  <arg name="cruise_speed" default="0.5"/>
+  <arg name="arrival_tolerance" default="0.30"/>
+  <arg name="corner_hover_time" default="2.0"/>
+  <arg name="waypoint_timeout" default="30.0"/>
+  <arg name="takeoff_timeout" default="30.0"/>
+  <arg name="setup_timeout" default="30.0"/>
+  <arg name="landing_timeout" default="30.0"/>
+  <arg name="sample_sync_tolerance" default="0.2"/>
+  <arg name="disarm_confirm_time" default="1.0"/>
+  <arg name="record_bag" default="true"/>
+  <arg name="record_raw_d435i" default="false"/>
+  <arg name="output_root" default="$(env HOME)/.ros/p450_rectangle_mapping"/>
+
+  <node pkg="prometheus_demo" type="p450_rectangle_mapping.py"
+        name="p450_rectangle_mapping" output="screen" required="false">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="side_length" value="$(arg side_length)"/>
+    <param name="route_origin_x" value="$(arg route_origin_x)"/>
+    <param name="route_origin_y" value="$(arg route_origin_y)"/>
+    <param name="flight_height" value="$(arg flight_height)"/>
+    <param name="cruise_speed" value="$(arg cruise_speed)"/>
+    <param name="arrival_tolerance" value="$(arg arrival_tolerance)"/>
+    <param name="corner_hover_time" value="$(arg corner_hover_time)"/>
+    <param name="waypoint_timeout" value="$(arg waypoint_timeout)"/>
+    <param name="takeoff_timeout" value="$(arg takeoff_timeout)"/>
+    <param name="setup_timeout" value="$(arg setup_timeout)"/>
+    <param name="landing_timeout" value="$(arg landing_timeout)"/>
+    <param name="sample_sync_tolerance" value="$(arg sample_sync_tolerance)"/>
+    <param name="disarm_confirm_time" value="$(arg disarm_confirm_time)"/>
+    <param name="record_bag" value="$(arg record_bag)"/>
+    <param name="record_raw_d435i" value="$(arg record_raw_d435i)"/>
+    <param name="output_root" value="$(arg output_root)"/>
+  </node>
+</launch>

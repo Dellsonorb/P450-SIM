@@ -1,0 +1,72 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+    - Class: rviz/Grid
+      Name: Ground Grid
+      Enabled: true
+      Plane: XY
+      Cell Size: 0.25
+      Color: 120; 120; 120
+    - Class: rviz/RobotModel
+      Name: BUNKER AUBO D435
+      Enabled: true
+      Robot Description: robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz/TF
+      Name: Camera TF
+      Enabled: true
+      Frame Timeout: 15
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+    - Class: rviz/PointCloud2
+      Name: Brick PointCloud
+      Enabled: true
+      Topic: /brick_rgbd_perception/points
+      Queue Size: 10
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 255; 40; 40
+      Decay Time: 0
+    - Class: rviz/Marker
+      Name: Accepted Coarse Pose
+      Enabled: true
+      Marker Topic: /ground_pick/initial_discovery_marker
+      Queue Size: 10
+    - Class: rviz/Image
+      Name: Brick Debug RGB
+      Enabled: true
+      Image Topic: /brick_rgbd_perception/debug_rgb
+      Queue Size: 2
+      Normalize Range: true
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 3.2
+      Focal Point:
+        X: 0.9
+        Y: 0.0
+        Z: 0.25
+      Pitch: 0.55
+      Yaw: 3.14
+Window Geometry:
+  Width: 1280
+  Height: 800
+  Hide Left Dock: false
+  Hide Right Dock: false

@@ -1,0 +1,2656 @@
+[ERROR] [1786992847.204122482, 0.016000000]: GetModelState: model [brick] does not exist
+[ERROR] [1786992847.205774890, 0.016000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.262216989, 0.072000000]: GetModelState: model [brick] does not exist
+[ERROR] [1786992847.264514437, 0.076000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.318870983, 0.128000000]: GetModelState: model [brick] does not exist
+[ERROR] [1786992847.320921896, 0.128000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.372982740, 0.180000000]: GetModelState: model [brick] does not exist
+[ERROR] [1786992847.374380512, 0.184000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.426313898, 0.232000000]: GetModelState: model [brick] does not exist
+[ERROR] [1786992847.427748197, 0.236000000]: GetModelState: model [p450_D435i_0] does not exist
+[INFO] [1786992846.249319, 0.000000]: Loading model XML from ros parameter brick_description
+[INFO] [1786992846.251963, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786992847.459944, 0.268000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786992847.593112, 0.372000]: Spawn status: SpawnModel: Successfully spawned entity
+[ERROR] [1786992847.597318935, 0.380000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.599261946, 0.380000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.605446674, 0.388000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.607120732, 0.388000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.659200782, 0.440000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.660654565, 0.440000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.712576917, 0.492000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.714130152, 0.496000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.766449752, 0.548000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.768559820, 0.548000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.820685894, 0.600000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.822313160, 0.604000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.874304024, 0.656000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.875918858, 0.656000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.927982216, 0.708000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.929665423, 0.708000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992847.981993404, 0.760000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992847.983799739, 0.764000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.036738888, 0.816000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.038358471, 0.816000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.090346054, 0.868000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.091994831, 0.872000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.144073345, 0.924000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.145794755, 0.924000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.198149136, 0.976000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.200200050, 0.980000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.253072852, 1.032000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.254609535, 1.032000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.306952882, 1.084000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.308843374, 1.088000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.360825928, 1.140000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.362257154, 1.140000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.414538553, 1.192000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.416330850, 1.196000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.469158326, 1.248000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.470697105, 1.248000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.522729804, 1.300000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.524447443, 1.304000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.576588953, 1.356000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.578127941, 1.356000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.630421422, 1.408000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.632730603, 1.412000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.685886465, 1.464000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.687796163, 1.464000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.739829002, 1.516000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.741467652, 1.520000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.793357599, 1.572000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.794715982, 1.572000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.846994378, 1.624000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.849077767, 1.628000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.901458268, 1.680000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.903217322, 1.680000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992848.955156715, 1.732000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992848.956738725, 1.736000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.008944627, 1.788000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.010418595, 1.788000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.062774654, 1.840000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.064275859, 1.840000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.116798975, 1.896000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.118125371, 1.896000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.170547848, 1.948000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.172181748, 1.948000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.224543953, 2.000000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.226189587, 2.004000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.278075275, 2.056000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.279765676, 2.056000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.332056994, 2.108000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.334251498, 2.112000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.386772169, 2.164000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.388218480, 2.164000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.440353287, 2.216000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.441927754, 2.220000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.493961153, 2.272000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.495605041, 2.272000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.549765619, 2.328000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.552624439, 2.328000000]: GetModelState: model [p450_D435i_0] does not exist
+... logging to /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-2036385.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/shared_ground_downstream.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:44631/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /approach_pose_generator/arm_offset_x: 0.15
+ * /approach_pose_generator/arm_offset_y: 0.0
+ * /approach_pose_generator/brick_length: 0.24
+ * /approach_pose_generator/brick_width: 0.115
+ * /approach_pose_generator/costmap_max_age: 1.0
+ * /approach_pose_generator/costmap_settle_duration: 0.8
+ * /approach_pose_generator/costmap_topic: /move_base/global...
+ * /approach_pose_generator/direct_drive_bearing_limit_deg: 30.0
+ * /approach_pose_generator/footprint: [[-0.5, -0.37], [...
+ * /approach_pose_generator/footprint_padding: 0.02
+ * /approach_pose_generator/input_topic: /m2/approach_know...
+ * /approach_pose_generator/input_wait_timeout: 8.0
+ * /approach_pose_generator/lateral_limit: 0.12
+ * /approach_pose_generator/lethal_cost_threshold: 100
+ * /approach_pose_generator/make_plan_service: /move_base/make_plan
+ * /approach_pose_generator/marker_topic: /bunker/approach_...
+ * /approach_pose_generator/navigation_timeout: 90.0
+ * /approach_pose_generator/output_topic: /bunker/approach_...
+ * /approach_pose_generator/plan_tolerance: 0.05
+ * /approach_pose_generator/reach_max: 0.88
+ * /approach_pose_generator/reach_min: 0.64
+ * /approach_pose_generator/robot_frame: base_link
+ * /approach_pose_generator/status_topic: /bunker/approach_...
+ * /approach_pose_generator/target_frame: odom
+ * /approach_pose_generator/target_safety_padding: 0.03
+ * /approach_pose_generator/target_sweep_angular_step: 0.025
+ * /approach_pose_generator/target_sweep_linear_step: 0.025
+ * /approach_pose_generator/work_distance: 0.67
+ * /approach_pose_generator/yaw_score_weight: 0.15
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /brick_pick_demo/success: False
+ * /brick_pick_node/brick/height: 0.053
+ * /brick_pick_node/brick/length: 0.24
+ * /brick_pick_node/brick/mass: 2.5
+ * /brick_pick_node/brick/width: 0.115
+ * /brick_pick_node/grasp/approach_speed: 0.03
+ * /brick_pick_node/grasp/cartesian_eef_step: 0.005
+ * /brick_pick_node/grasp/cartesian_min_fraction: 0.95
+ * /brick_pick_node/grasp/grasp_along_short_axis: True
+ * /brick_pick_node/grasp/lift_height: 0.15
+ * /brick_pick_node/grasp/planning_frame: aubo_i5_base_link
+ * /brick_pick_node/grasp/pre_grasp_height: 0.15
+ * /brick_pick_node/grasp/surface_clearance: 0.01
+ * /brick_pick_node/gripper/closed_position: 0.7
+ * /brick_pick_node/gripper/closed_threshold: 0.2
+ * /brick_pick_node/gripper/motion_time: 2.0
+ * /brick_pick_node/gripper/open_position: 0.0
+ * /brick_pick_node/gripper/open_tolerance: 0.1
+ * /brick_pick_node/gripper/settle_time: 0.5
+ * /brick_pick_node/simulation/attachment_service: /simulation/brick...
+ * /brick_pick_node/simulation/use_link_attacher: True
+ * /brick_pose_estimator/brick_height: 0.053
+ * /brick_pose_estimator/brick_length: 0.24
+ * /brick_pose_estimator/brick_width: 0.115
+ * /brick_pose_estimator/camera_info_topic: /camera/depth/cam...
+ * /brick_pose_estimator/cloud_topic: /brick_rgbd_perce...
+ * /brick_pose_estimator/image_border_margin: 2.0
+ * /brick_pose_estimator/info_sync_queue_size: 10
+ * /brick_pose_estimator/info_sync_slop: 0.04
+ * /brick_pose_estimator/max_dimension_ratio: 1.25
+ * /brick_pose_estimator/min_cloud_points: 60000
+ * /brick_pose_estimator/min_dimension_coverage: 0.5
+ * /brick_pose_estimator/min_pca_ratio: 1.5
+ * /brick_pose_estimator/min_top_points: 100
+ * /brick_pose_estimator/target_frame: aubo_i5_base_link
+ * /brick_pose_estimator/tf_timeout: 0.1
+ * /brick_pose_estimator/top_surface_tolerance: 0.008
+ * /brick_pose_gate/duration: 5.0
+ * /brick_pose_gate/estimate_max_age: 1.0
+ * /brick_pose_gate/estimate_topic: /brick_pose_estim...
+ * /brick_pose_gate/goal_tolerance: 0.08
+ * /brick_pose_gate/joint_names: ['shoulder_pan_jo...
+ * /brick_pose_gate/minimum_sample_span: 0.3
+ * /brick_pose_gate/observation_joint_tolerance: 0.08
+ * /brick_pose_gate/observation_timeout: 35.0
+ * /brick_pose_gate/output_topic: /m2/refined_brick...
+ * /brick_pose_gate/perception_timeout: 15.0
+ * /brick_pose_gate/position_stability_tolerance: 0.003
+ * /brick_pose_gate/positions: [0.204, -0.9584, ...
+ * /brick_pose_gate/required_frame: aubo_i5_base_link
+ * /brick_pose_gate/required_samples: 6
+ * /brick_pose_gate/status_topic: /visual_pick/status
+ * /brick_pose_gate/yaw_stability_tolerance: 0.02
+ * /brick_rgbd_perception/color_info_topic: /camera/color/cam...
+ * /brick_rgbd_perception/color_topic: /camera/color/ima...
+ * /brick_rgbd_perception/depth_info_topic: /camera/depth/cam...
+ * /brick_rgbd_perception/depth_topic: /camera/depth/ima...
+ * /brick_rgbd_perception/hue_ranges: [[0, 10], [170, 1...
+ * /brick_rgbd_perception/max_depth: 2.0
+ * /brick_rgbd_perception/min_component_pixels: 100
+ * /brick_rgbd_perception/min_depth: 0.15
+ * /brick_rgbd_perception/morphology_kernel: 3
+ * /brick_rgbd_perception/pixel_stride: 1
+ * /brick_rgbd_perception/saturation_min: 100
+ * /brick_rgbd_perception/sync_queue_size: 10
+ * /brick_rgbd_perception/sync_slop: 0.04
+ * /brick_rgbd_perception/value_min: 40
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 750.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 8.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 1250.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 250.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/d: 5.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 125.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 75.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /ground_pick_manipulation_description: <robot name="bunk...
+ * /ground_pick_observation/duration: 5.0
+ * /ground_pick_observation/goal_tolerance: 0.08
+ * /ground_pick_observation/joint_names: ['shoulder_pan_jo...
+ * /ground_pick_observation/positions: [0.204, -0.9584, ...
+ * /ground_pick_orchestrator/angular_stop_threshold: 0.02
+ * /ground_pick_orchestrator/approach_input_topic: /m2/approach_know...
+ * /ground_pick_orchestrator/approach_status_topic: /bunker/approach_...
+ * /ground_pick_orchestrator/approved_pose_topic: /ground_pick/appr...
+ * /ground_pick_orchestrator/brick_model: brick
+ * /ground_pick_orchestrator/controller_preload_delay: 1.0
+ * /ground_pick_orchestrator/formal_pose_topic: /m3/pre_stable_br...
+ * /ground_pick_orchestrator/input_topic: /m3/coarse_pose
+ * /ground_pick_orchestrator/lift_verify_delay: 1.0
+ * /ground_pick_orchestrator/linear_stop_threshold: 0.01
+ * /ground_pick_orchestrator/manipulation_description_param: /ground_pick_mani...
+ * /ground_pick_orchestrator/manipulation_time_step: 0.001
+ * /ground_pick_orchestrator/manipulation_update_rate: 1000.0
+ * /ground_pick_orchestrator/minimum_lift: 0.1
+ * /ground_pick_orchestrator/mission_timeout: 190.0
+ * /ground_pick_orchestrator/model_service_timeout: 20.0
+ * /ground_pick_orchestrator/navigation_timeout: 100.0
+ * /ground_pick_orchestrator/observation_timeout: 30.0
+ * /ground_pick_orchestrator/perception_timeout: 20.0
+ * /ground_pick_orchestrator/pick_timeout: 90.0
+ * /ground_pick_orchestrator/refine_output_topic: /ground_pick/refi...
+ * /ground_pick_orchestrator/refine_status_topic: /ground_pick/refi...
+ * /ground_pick_orchestrator/required_pose_frame: aubo_i5_base_link
+ * /ground_pick_orchestrator/status_topic: /ground_pick/status
+ * /ground_pick_orchestrator/stop_settle_time: 1.0
+ * /ground_pick_orchestrator/stop_timeout: 8.0
+ * /ground_pick_refine_gate/duration: 5.0
+ * /ground_pick_refine_gate/estimate_max_age: 1.0
+ * /ground_pick_refine_gate/estimate_topic: /brick_pose_estim...
+ * /ground_pick_refine_gate/goal_tolerance: 0.08
+ * /ground_pick_refine_gate/joint_names: ['shoulder_pan_jo...
+ * /ground_pick_refine_gate/minimum_sample_span: 0.3
+ * /ground_pick_refine_gate/observation_joint_tolerance: 0.08
+ * /ground_pick_refine_gate/observation_timeout: 35.0
+ * /ground_pick_refine_gate/output_topic: /ground_pick/refi...
+ * /ground_pick_refine_gate/perception_timeout: 15.0
+ * /ground_pick_refine_gate/position_stability_tolerance: 0.003
+ * /ground_pick_refine_gate/positions: [0.204, -0.9584, ...
+ * /ground_pick_refine_gate/required_frame: aubo_i5_base_link
+ * /ground_pick_refine_gate/required_samples: 6
+ * /ground_pick_refine_gate/status_topic: /ground_pick/refi...
+ * /ground_pick_refine_gate/yaw_stability_tolerance: 0.02
+ * /heading_gate/costmap_frame: odom
+ * /heading_gate/costmap_max_age: 0.75
+ * /heading_gate/costmap_topic: /move_base/local_...
+ * /heading_gate/footprint: [[-0.5, -0.37], [...
+ * /heading_gate/footprint_padding: 0.02
+ * /heading_gate/global_frame: odom
+ * /heading_gate/lethal_cost_threshold: 100
+ * /heading_gate/obstacle_layer/observation_sources: scan
+ * /heading_gate/obstacle_layer/scan/clearing: True
+ * /heading_gate/obstacle_layer/scan/data_type: LaserScan
+ * /heading_gate/obstacle_layer/scan/inf_is_valid: True
+ * /heading_gate/obstacle_layer/scan/marking: True
+ * /heading_gate/obstacle_layer/scan/obstacle_range: 5.5
+ * /heading_gate/obstacle_layer/scan/raytrace_range: 6.0
+ * /heading_gate/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /heading_gate/obstacle_layer/scan/topic: /scan
+ * /heading_gate/robot_base_frame: base_link
+ * /heading_gate/sweep_angular_step: 0.025
+ * /heading_gate/transform_tolerance: 0.3
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /m2_controller_handoff/controllers: ['joint_state_con...
+ * /m2_controller_handoff/duration: 5.0
+ * /m2_controller_handoff/goal_tolerance: 0.08
+ * /m2_controller_handoff/gripper_motion_time: 2.0
+ * /m2_controller_handoff/gripper_position_tolerance: 0.05
+ * /m2_controller_handoff/gripper_settle_duration: 0.8
+ * /m2_controller_handoff/gripper_velocity_tolerance: 0.1
+ * /m2_controller_handoff/joint_names: ['shoulder_pan_jo...
+ * /m2_controller_handoff/positions: [0.204, -0.9584, ...
+ * /m2_controller_handoff/timeout: 25.0
+ * /m2_ground_manipulation_description: <robot name="bunk...
+ * /m3_controller_stable_pose_relay/duration: 5.0
+ * /m3_controller_stable_pose_relay/goal_tolerance: 0.08
+ * /m3_controller_stable_pose_relay/gripper_motion_time: 2.0
+ * /m3_controller_stable_pose_relay/gripper_position_tolerance: 0.05
+ * /m3_controller_stable_pose_relay/gripper_settle_duration: 0.8
+ * /m3_controller_stable_pose_relay/gripper_velocity_tolerance: 0.1
+ * /m3_controller_stable_pose_relay/input_topic: /m3/pre_stable_br...
+ * /m3_controller_stable_pose_relay/joint_names: ['shoulder_pan_jo...
+ * /m3_controller_stable_pose_relay/output_topic: /brick_pose
+ * /m3_controller_stable_pose_relay/position_tolerance: 0.08
+ * /m3_controller_stable_pose_relay/positions: [0.204, -0.9584, ...
+ * /m3_controller_stable_pose_relay/stable_duration: 0.5
+ * /m3_controller_stable_pose_relay/timeout: 45.0
+ * /m3_controller_stable_pose_relay/velocity_tolerance: 0.05
+ * /move_base/DWAPlannerROS/acc_lim_theta: 1.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.6
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/angular_sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/holonomic_robot: False
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 1.0
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.4
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.03
+ * /move_base/DWAPlannerROS/min_vel_x: -0.2
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.01
+ * /move_base/DWAPlannerROS/path_distance_bias: 32.0
+ * /move_base/DWAPlannerROS/sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/sim_time: 1.5
+ * /move_base/DWAPlannerROS/vth_samples: 30
+ * /move_base/DWAPlannerROS/vx_samples: 10
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.025
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.025
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: True
+ * /move_base/controller_frequency: 15.0
+ * /move_base/controller_patience: 8.0
+ * /move_base/global_costmap/always_send_full_costmap: True
+ * /move_base/global_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/global_costmap/footprint_padding: 0.02
+ * /move_base/global_costmap/global_frame: odom
+ * /move_base/global_costmap/height: 12.0
+ * /move_base/global_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_base/global_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/global_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/global_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/global_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/global_costmap/obstacle_layer/scan/marking: True
+ * /move_base/global_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/global_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/global_costmap/plugins: [{'name': 'obstac...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: True
+ * /move_base/global_costmap/track_unknown_space: False
+ * /move_base/global_costmap/transform_tolerance: 0.3
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/global_costmap/width: 12.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/local_costmap/footprint_padding: 0.02
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 4.0
+ * /move_base/local_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_base/local_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/local_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/local_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/local_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/local_costmap/obstacle_layer/scan/marking: True
+ * /move_base/local_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/local_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/track_unknown_space: False
+ * /move_base/local_costmap/transform_tolerance: 0.3
+ * /move_base/local_costmap/update_frequency: 10.0
+ * /move_base/local_costmap/width: 4.0
+ * /move_base/oscillation_distance: 0.05
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 5.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/shutdown_costmaps: False
+ * /move_group/allow_trajectory_execution: True
+ * /move_group/controller_list: [{'name': 'arm_co...
+ * /move_group/manipulator/default_planner_config: RRTConnectkConfig...
+ * /move_group/manipulator/longest_valid_segment_fraction: 0.005
+ * /move_group/manipulator/planner_configs: ['RRTConnectkConf...
+ * /move_group/manipulator/projection_evaluator: joints(shoulder_p...
+ * /move_group/moveit_controller_manager: moveit_simple_con...
+ * /move_group/planner_configs/RRTConnectkConfigDefault/range: 0.0
+ * /move_group/planner_configs/RRTConnectkConfigDefault/type: geometric::RRTCon...
+ * /move_group/planning_plugin: ompl_interface/OM...
+ * /move_group/planning_scene_monitor/publish_geometry_updates: True
+ * /move_group/planning_scene_monitor/publish_planning_scene: True
+ * /move_group/planning_scene_monitor/publish_state_updates: True
+ * /move_group/planning_scene_monitor/publish_transforms_updates: True
+ * /move_group/request_adapters: default_planner_r...
+ * /move_group/start_state_max_bounds_error: 0.1
+ * /move_group/trajectory_execution/allowed_execution_duration_scaling: 1.5
+ * /move_group/trajectory_execution/allowed_goal_duration_margin: 2.0
+ * /move_group/trajectory_execution/allowed_start_tolerance: 0.05
+ * /robot_description: <robot name="bunk...
+ * /robot_description_kinematics/manipulator/kinematics_solver: kdl_kinematics_pl...
+ * /robot_description_kinematics/manipulator/kinematics_solver_search_resolution: 0.005
+ * /robot_description_kinematics/manipulator/kinematics_solver_timeout: 0.08
+ * /robot_description_planning/joint_limits/elbow_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/elbow_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_velocity: 1.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_velocity: 1.8
+ * /robot_description_semantic: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    approach_pose_generator (bunker_navigation/approach_pose_node.py)
+    brick_pick_node (brick_pick_demo/brick_pick_node)
+    brick_pose_estimator (brick_rgbd_perception/brick_pose_estimator.py)
+    brick_pose_gate (aerial_ground_bridge/run_ground_node_after_phase.py)
+    brick_rgbd_perception (brick_rgbd_perception/brick_rgbd_node.py)
+    controller_spawner (controller_manager/spawner)
+    ground_pick_orchestrator (ground_pick_orchestrator/ground_pick_node.py)
+    heading_gate (bunker_navigation/heading_gate_node.py)
+    m2_controller_handoff (aerial_ground_bridge/controller_handoff_node.py)
+    m3_controller_stable_pose_relay (ground_aerial_benchmark/controller_stable_pose_relay.py)
+    move_base (move_base/move_base)
+    move_group (moveit_ros_move_group/move_group)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+[ERROR] [1786992849.604697088, 2.380000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.606189214, 2.384000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.658568460, 2.436000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.660295457, 2.436000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.712293099, 2.488000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.713986084, 2.492000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.766824526, 2.544000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.769298738, 2.544000000]: GetModelState: model [p450_D435i_0] does not exist
+[WARN] [1786992849.782572619]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[ERROR] [1786992849.823022329, 2.600000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.825790986, 2.600000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992849.882602052, 2.656000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.893392082, 2.664000000]: GetModelState: model [p450_D435i_0] does not exist
+[WARN] [1786992849.894935331]: Falling back to using the move_group node's namespace (deprecated Melodic behavior).
+[ERROR] [1786992849.965376251, 2.732000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992849.973208568, 2.740000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.030206037, 2.788000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.034693240, 2.792000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.089831925, 2.844000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.093197153, 2.848000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.149179363, 2.904000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.153681023, 2.908000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.208111394, 2.960000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.211662884, 2.964000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.265166551, 3.020000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.269453873, 3.024000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992850.324776935, 3.080000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786992850.328931841, 3.084000000]: GetModelState: model [p450_D435i_0] does not exist
+[WARN] [1786992850.797169592, 3.164000000]: Link navigation_laser_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[WARN] [1786992850.812119627, 3.164000000]: Link navigation_laser_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[WARN] [1786992851.064007411, 3.164000000]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[WARN] [1786992851.064526180, 3.164000000]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[INFO] [1786992850.334812, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786992850.348599, 3.096000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786992850.351408, 3.108000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786992851.073374, 3.164000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786992852.968803670, 3.600000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[ERROR] [1786992853.478934621, 4.112000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.531817906, 4.164000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.584873905, 4.220000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.637377960, 4.272000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.689816575, 4.324000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.742542860, 4.376000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.794801918, 4.428000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.847348924, 4.480000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.899894464, 4.532000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992853.953408891, 4.588000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.007826904, 4.640000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.067440577, 4.700000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.119802929, 4.752000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.172547374, 4.808000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.225247541, 4.860000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.278523326, 4.912000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.331507391, 4.964000000]: GetModelState: model [p450_D435i_0] does not exist
+... logging to /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-2036911.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/aerial_source.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:44677/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /aerial_ground_bridge/cache_timeout: 1.0
+ * /aerial_ground_bridge/calibration_id: shared_gazebo_wor...
+ * /aerial_ground_bridge/future_tolerance: 0.05
+ * /aerial_ground_bridge/max_pose_age: 1.0
+ * /aerial_ground_bridge/pairing_window: 0.2
+ * /aerial_ground_bridge/planar_tolerance: 0.02
+ * /aerial_ground_bridge/quality_position_tolerance: 0.01
+ * /aerial_ground_bridge/quality_yaw_tolerance: 0.01
+ * /aerial_ground_bridge/target_frame: odom
+ * /aerial_ground_bridge/tf_timeout: 0.15
+ * /aerial_ground_bridge/trusted_source_frame: world
+ * /aerial_ground_calibration/calibration_file: /home/lu/navCarPr...
+ * /m1_aerial_brick_pose/brick_height: 0.053
+ * /m1_aerial_brick_pose/camera_optical_frame: uav1/camera_color...
+ * /m1_aerial_brick_pose/max_depth: 8.0
+ * /m1_aerial_brick_pose/max_position_spread: 0.1
+ * /m1_aerial_brick_pose/max_yaw_spread: 0.2
+ * /m1_aerial_brick_pose/min_depth: 0.25
+ * /m1_aerial_brick_pose/min_mask_pixels: 40
+ * /m1_aerial_brick_pose/min_points: 150
+ * /m1_aerial_brick_pose/min_saturation: 80
+ * /m1_aerial_brick_pose/min_value: 55
+ * /m1_aerial_brick_pose/morph_kernel: 3
+ * /m1_aerial_brick_pose/red_hue_high_1: 12
+ * /m1_aerial_brick_pose/red_hue_high_2: 179
+ * /m1_aerial_brick_pose/red_hue_low_1: 0
+ * /m1_aerial_brick_pose/red_hue_low_2: 165
+ * /m1_aerial_brick_pose/require_sampling_state: True
+ * /m1_aerial_brick_pose/stable_frames: 5
+ * /m1_aerial_brick_pose/sync_queue_size: 10
+ * /m1_aerial_brick_pose/sync_slop: 0.04
+ * /m1_aerial_brick_pose/uav_id: 1
+ * /m1_aerial_brick_pose/world_frame: world
+ * /m1_aerial_viewpoint_mission/arrival_tolerance: 0.2
+ * /m1_aerial_viewpoint_mission/autostart: False
+ * /m1_aerial_viewpoint_mission/health_timeout: 1.5
+ * /m1_aerial_viewpoint_mission/max_settle_angular_speed: 0.1
+ * /m1_aerial_viewpoint_mission/max_settle_linear_speed: 0.1
+ * /m1_aerial_viewpoint_mission/sample_duration: 480.0
+ * /m1_aerial_viewpoint_mission/settle_time: 1.5
+ * /m1_aerial_viewpoint_mission/setup_timeout: 30.0
+ * /m1_aerial_viewpoint_mission/takeoff_height: 1.5
+ * /m1_aerial_viewpoint_mission/takeoff_timeout: 30.0
+ * /m1_aerial_viewpoint_mission/takeoff_tolerance: 0.25
+ * /m1_aerial_viewpoint_mission/uav_id: 1
+ * /m1_aerial_viewpoint_mission/viewpoints: [{'id': 'm32_safe...
+ * /m1_aerial_viewpoint_mission/waypoint_timeout: 35.0
+ * /m1_aerial_viewpoint_mission/yaw_tolerance: 0.14
+ * /m1_world_tf_bridge/uav_id: 1
+ * /m2_one_shot_relay/cache_timeout: 0.5
+ * /m2_one_shot_relay/calibration_id: shared_gazebo_wor...
+ * /m2_one_shot_relay/target_frame: odom
+ * /m2_one_shot_relay/trusted_source_frame: world
+ * /m2_shared_world_preflight_gate/scenario_file: /tmp/m32_safe_rej...
+ * /m2_shared_world_preflight_gate/uav_id: 1
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /uav1/mavros/cmd/use_comp_id_system_control: False
+ * /uav1/mavros/conn/heartbeat_rate: 1.0
+ * /uav1/mavros/conn/system_time_rate: 1.0
+ * /uav1/mavros/conn/timeout: 10.0
+ * /uav1/mavros/conn/timesync_rate: 10.0
+ * /uav1/mavros/fcu_url: udp://:14540@loca...
+ * /uav1/mavros/gcs_url: 
+ * /uav1/mavros/global_position/child_frame_id: base_link
+ * /uav1/mavros/global_position/frame_id: map
+ * /uav1/mavros/global_position/gps_uere: 1.0
+ * /uav1/mavros/global_position/rot_covariance: 99999.0
+ * /uav1/mavros/global_position/tf/child_frame_id: map_base_link
+ * /uav1/mavros/global_position/tf/frame_id: map
+ * /uav1/mavros/global_position/tf/global_frame_id: earth
+ * /uav1/mavros/global_position/tf/send: False
+ * /uav1/mavros/global_position/use_relative_alt: True
+ * /uav1/mavros/imu/angular_velocity_stdev: 0.0003490659 // 0...
+ * /uav1/mavros/imu/frame_id: base_link
+ * /uav1/mavros/imu/linear_acceleration_stdev: 0.0003
+ * /uav1/mavros/imu/magnetic_stdev: 0.0
+ * /uav1/mavros/imu/orientation_stdev: 1.0
+ * /uav1/mavros/local_position/frame_id: map
+ * /uav1/mavros/local_position/tf/child_frame_id: map_base_link
+ * /uav1/mavros/local_position/tf/frame_id: map
+ * /uav1/mavros/local_position/tf/send: True
+ * /uav1/mavros/local_position/tf/send_fcu: False
+ * /uav1/mavros/plugin_blacklist: ['actuator_contro...
+ * /uav1/mavros/plugin_whitelist: ['altitude', 'com...
+ * /uav1/mavros/setpoint_raw/thrust_scaling: 1.0
+ * /uav1/mavros/startup_px4_usb_quirk: True
+ * /uav1/mavros/sys/disable_diag: False
+ * /uav1/mavros/sys/min_voltage: 10.0
+ * /uav1/mavros/target_component_id: 1
+ * /uav1/mavros/target_system_id: 1
+ * /uav1/mavros/time/publish_sim_time: False
+ * /uav1/mavros/time/time_ref_source: fcu
+ * /uav1/mavros/time/timesync_avg_alpha: 0.6
+ * /uav1/mavros/time/timesync_mode: MAVLINK
+ * /uav1/mavros/vision_pose/tf/child_frame_id: vision_estimate
+ * /uav1/mavros/vision_pose/tf/frame_id: map
+ * /uav1/mavros/vision_pose/tf/listen: False
+ * /uav1/mavros/vision_pose/tf/rate_limit: 10.0
+ * /uav1/mavros/vision_speed/listen_twist: True
+ * /uav1/mavros/vision_speed/twist_cov: True
+ * /uav1/sdf_p450_D435i_0: <?xml version='1....
+ * /uav_control_main_1/BSA_SLAM/offset_pitch: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_roll: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_x: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_y: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_yaw: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_z: 0.0
+ * /uav_control_main_1/D435i/offset_pitch: 0.0
+ * /uav_control_main_1/D435i/offset_roll: -1.92
+ * /uav_control_main_1/D435i/offset_x: 0.1
+ * /uav_control_main_1/D435i/offset_y: 0.0
+ * /uav_control_main_1/D435i/offset_yaw: -1.57
+ * /uav_control_main_1/D435i/offset_z: 0.0
+ * /uav_control_main_1/Lidar/offset_pitch: 0.0
+ * /uav_control_main_1/Lidar/offset_roll: 0.0
+ * /uav_control_main_1/Lidar/offset_x: 0.0
+ * /uav_control_main_1/Lidar/offset_y: 0.0
+ * /uav_control_main_1/Lidar/offset_yaw: 0.0
+ * /uav_control_main_1/Lidar/offset_z: 0.0
+ * /uav_control_main_1/T265/offset_pitch: 0.0
+ * /uav_control_main_1/T265/offset_roll: 0.0
+ * /uav_control_main_1/T265/offset_x: 0.0
+ * /uav_control_main_1/T265/offset_y: 0.0
+ * /uav_control_main_1/T265/offset_yaw: 0.0
+ * /uav_control_main_1/T265/offset_z: 0.0
+ * /uav_control_main_1/control/COMMAND_MPC_ACC_HOR: 2.0
+ * /uav_control_main_1/control/COMMAND_MPC_XY_VEL_MAX: 0.6
+ * /uav_control_main_1/control/Disarm_height: 0.1
+ * /uav_control_main_1/control/Land_speed: 0.2
+ * /uav_control_main_1/control/Takeoff_height: 1.5
+ * /uav_control_main_1/control/enable_external_control: False
+ * /uav_control_main_1/control/location_source: 4
+ * /uav_control_main_1/control/maximum_safe_vel_xy: 5.0
+ * /uav_control_main_1/control/maximum_safe_vel_z: 4.0
+ * /uav_control_main_1/control/maximum_vel_error_for_Odom: 0.8
+ * /uav_control_main_1/control/maximum_vel_error_for_vision: 2.0
+ * /uav_control_main_1/control/pos_controller: 0
+ * /uav_control_main_1/enable_px4_params_load: True
+ * /uav_control_main_1/flag_printf: False
+ * /uav_control_main_1/geo_fence/x_max: 1000.0
+ * /uav_control_main_1/geo_fence/x_min: -1000.0
+ * /uav_control_main_1/geo_fence/y_max: 1000.0
+ * /uav_control_main_1/geo_fence/y_min: -1000.0
+ * /uav_control_main_1/geo_fence/z_max: 1000.0
+ * /uav_control_main_1/geo_fence/z_min: -50.0
+ * /uav_control_main_1/px4_params/EKF2_AID_MASK: 1
+ * /uav_control_main_1/px4_params/EKF2_HGT_MODE: 0
+ * /uav_control_main_1/px4_params/MC_YAWRATE_MAX: 30.0
+ * /uav_control_main_1/px4_params/MPC_ACC_HOR: 3.0
+ * /uav_control_main_1/px4_params/MPC_VEL_MANUAL: 3.0
+ * /uav_control_main_1/px4_params/MPC_XY_VEL_MAX: 0.8
+ * /uav_control_main_1/sim_mode: True
+ * /uav_control_main_1/uav_id: 1
+
+NODES
+  /
+    aerial_ground_bridge (aerial_ground_bridge/aerial_ground_bridge_node.py)
+    aerial_ground_calibration (aerial_ground_bridge/calibration_tf_publisher.py)
+    m1_aerial_brick_pose (brick_aerial_perception/aerial_brick_pose_node.py)
+    m1_aerial_viewpoint_mission (brick_aerial_perception/aerial_viewpoint_mission.py)
+    m1_world_tf_bridge (brick_aerial_perception/world_tf_bridge.py)
+    m2_one_shot_relay (aerial_ground_bridge/one_shot_relay_node.py)
+    m2_shared_world_preflight_gate (aerial_ground_bridge/shared_world_preflight_gate.py)
+    uav_control_main_1 (prometheus_uav_control/uav_control_main)
+  /uav1/
+    mavros (mavros/mavros_node)
+    p450_D435i_1_spawn (gazebo_ros/spawn_model)
+    sitl_1 (px4/px4)
+
+[ERROR] [1786992854.384183673, 5.016000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.437277945, 5.072000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.489871047, 5.124000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.542186117, 5.176000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.594341604, 5.228000000]: GetModelState: model [p450_D435i_0] does not exist
+[rcS] Info: found model autostart file as SYS_AUTOSTART=1045
+INFO  [param] selected parameter default file eeprom/parameters_1045
+INFO  [parameters] BSON document size 625 bytes, decoded 625 bytes
+[rcS] Loaded: eeprom/parameters_1045
+[ERROR] [1786992854.675539181, 5.308000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.729247624, 5.348000000]: GetModelState: model [p450_D435i_0] does not exist
+[rcS] COM_DL_LOSS_T set to 10.0
+[rcS] COM_RC_LOSS_T set to .5
+[rcS] COM_OF_LOSS_T set to .5
+[rcS] COM_OBC_LOSS_T set to 5.0
+[ERROR] [1786992854.797846530, 5.408000000]: GetModelState: model [p450_D435i_0] does not exist
+[WARN] [1786992854.826361751]: DS: plugin not configured!
+[ERROR] [1786992854.876937951, 5.480000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992854.937630997, 5.536000000]: GetModelState: model [p450_D435i_0] does not exist
+[INFO] [1786992854.768206611]: FCU URL: udp://:14540@localhost:14580
+[INFO] [1786992854.773053350]: udp0: Bind address: 0.0.0.0:14540
+[INFO] [1786992854.773372517]: udp0: Remote address: 127.0.0.1:14580
+[INFO] [1786992854.773968809]: GCS bridge disabled
+[INFO] [1786992854.779968882]: Plugin 3dr_radio blacklisted
+[INFO] [1786992854.780032296]: Plugin actuator_control blacklisted
+[INFO] [1786992854.780050385]: Plugin adsb blacklisted
+[INFO] [1786992854.796603034]: Plugin altitude loaded
+[INFO] [1786992854.798851524]: Plugin altitude initialized
+[INFO] [1786992854.798937776]: Plugin cam_imu_sync blacklisted
+[INFO] [1786992854.798975001]: Plugin camera blacklisted
+[INFO] [1786992854.799239903]: Plugin command loaded
+[INFO] [1786992854.808823244]: Plugin command initialized
+[INFO] [1786992854.816442341]: Plugin companion_process_status loaded
+[INFO] [1786992854.823099746]: Plugin companion_process_status initialized
+[INFO] [1786992854.823149890]: Plugin debug_value blacklisted
+[INFO] [1786992854.823393701]: Plugin distance_sensor loaded
+[INFO] [1786992854.826440530]: Plugin distance_sensor initialized
+[INFO] [1786992854.826465742]: Plugin esc_status blacklisted
+[INFO] [1786992854.826479570]: Plugin esc_telemetry blacklisted
+[INFO] [1786992854.826492840]: Plugin fake_gps blacklisted
+[INFO] [1786992854.826504922]: Plugin ftp blacklisted
+[INFO] [1786992854.826516725]: Plugin geofence blacklisted
+[INFO] [1786992854.826530623]: Plugin gimbal_control blacklisted
+[INFO] [1786992854.826801462]: Plugin global_position loaded
+[INFO] [1786992854.871455321]: Plugin global_position initialized
+[INFO] [1786992854.871524532]: Plugin gps_input blacklisted
+[INFO] [1786992854.871796418]: Plugin gps_rtk loaded
+[INFO] [1786992854.880093939]: Plugin gps_rtk initialized
+[INFO] [1786992854.880338658]: Plugin gps_status loaded
+[INFO] [1786992854.884714886]: Plugin gps_status initialized
+[INFO] [1786992854.884774040]: Plugin hil blacklisted
+[INFO] [1786992854.885060942]: Plugin home_position loaded
+[INFO] [1786992854.892209599]: Plugin home_position initialized
+[INFO] [1786992854.892733188]: Plugin imu loaded
+[INFO] [1786992854.905323898]: Plugin imu initialized
+[INFO] [1786992854.905395902]: Plugin landing_target blacklisted
+[INFO] [1786992854.905756974]: Plugin local_position loaded
+[INFO] [1786992854.917013046]: Plugin local_position initialized
+[INFO] [1786992854.917079324]: Plugin log_transfer blacklisted
+[INFO] [1786992854.917108308]: Plugin mag_calibration_status blacklisted
+[INFO] [1786992854.917130447]: Plugin manual_control blacklisted
+[INFO] [1786992854.917150212]: Plugin mocap_pose_estimate blacklisted
+[INFO] [1786992854.917169627]: Plugin mount_control blacklisted
+[INFO] [1786992854.917184852]: Plugin nav_controller_output blacklisted
+[INFO] [1786992854.917204826]: Plugin obstacle_distance blacklisted
+[INFO] [1786992854.917223054]: Plugin odom blacklisted
+[INFO] [1786992854.917242959]: Plugin onboard_computer_status blacklisted
+[INFO] [1786992854.917622677]: Plugin param loaded
+[INFO] [1786992854.926053941, 5.528000000]: Plugin param initialized
+[INFO] [1786992854.926121127, 5.528000000]: Plugin play_tune blacklisted
+[INFO] [1786992854.926161006, 5.528000000]: Plugin px4flow blacklisted
+[INFO] [1786992854.926183983, 5.528000000]: Plugin rallypoint blacklisted
+[INFO] [1786992854.926204865, 5.528000000]: Plugin rangefinder blacklisted
+[INFO] [1786992854.926523963, 5.528000000]: Plugin rc_io loaded
+[INFO] [1786992854.933438098, 5.532000000]: Plugin rc_io initialized
+[INFO] [1786992854.933518134, 5.532000000]: Plugin safety_area blacklisted
+[INFO] [1786992854.933544813, 5.532000000]: Plugin setpoint_accel blacklisted
+[INFO] [1786992854.933597193, 5.532000000]: Plugin setpoint_attitude blacklisted
+[INFO] [1786992854.933615840, 5.532000000]: Plugin setpoint_position blacklisted
+[INFO] [1786992854.933883396, 5.532000000]: Plugin setpoint_raw loaded
+[INFO] [1786992854.950004017, 5.544000000]: Plugin setpoint_raw initialized
+[INFO] [1786992854.950062193, 5.544000000]: Plugin setpoint_trajectory blacklisted
+[INFO] [1786992854.950091316, 5.54400000[ERROR] [1786992854.998245683, 5.600000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992855.056025157, 5.660000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992855.121036606, 5.724000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992855.176470931, 5.780000000]: GetModelState: model [p450_D435i_0] does not exist
+[ERROR] [1786992855.229559338, 5.836000000]: GetModelState: model [p450_D435i_0] does not exist
+PX4 SIM HOST: localhost
+[INFO] [1786992846.395456164]: Finished loading Gazebo ROS API Plugin.
+[INFO] [1786992846.396331745]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...
+[INFO] [1786992847.180680146]: waitForService: Service [/gazebo/set_physics_properties] is now available.
+[INFO] [1786992847.196741120, 0.008000000]: Physics dynamic reconfigure ready.
+[INFO] [1786992850.869035594, 3.164000000]: Laser Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786992850.869095726, 3.164000000]: Starting Laser Plugin (ns = /)
+[INFO] [1786992850.871158163, 3.164000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786992851.060502224, 3.164000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786992851.062788218, 3.164000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786992851.070379030, 3.164000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786992851.075439478, 3.164000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786992852.331457401, 3.164000000]: Loading gazebo_ros_control plugin
+[INFO] [1786992852.331563627, 3.164000000]: Starting gazebo_ros_control plugin in namespace: /
+[INFO] [1786992852.332632175, 3.164000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.
+[INFO] [1786992852.524238354, 3.164000000]: Loaded gazebo_ros_control.
+[INFO] [1786992852.532200155, 3.164000000]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment
+[INFO] [1786992852.545028319, 3.164000000]: BUNKER mobile-manipulation compatibility: 12 AUBO/AG95/D435 links held for anchored release
+[1;33mWarning [parser.cc:833][0m XML Attribute[version] in element[sdf] not defined in SDF, ignoring.
+[1;33mWarning [parser.cc:833][0m XML Attribute[version] in element[sdf] not defined in SDF, ignoring.
+[INFO] [1786992855.218764, 5.824000]: Loading model XML from ros parameter sdf_p450_D435i_0
+[INFO] [1786992855.227725, 5.828000]: Waiting for service /gazebo/spawn_sdf_model
+[INFO] [1786992855.245051, 5.852000]: Calling service /gazebo/spawn_sdf_model
+[INFO] [1786992855.619047, 5.988000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786992855.666461942, 5.988000000]: <robotNamespace> set to: /uav1/
+[INFO] [1786992855.666501961, 5.988000000]: <topicName> set to: /uav1/camera/imu
+[INFO] [1786992855.666515440, 5.988000000]: <frameName> set to: /uav1/camera_imu_link
+[INFO] [1786992855.666543026, 5.988000000]: <updateRateHZ> set to: 100
+[INFO] [1786992855.666561534, 5.988000000]: <gaussianNoise> set to: 0
+[INFO] [1786992855.666585070, 5.988000000]: <xyzOffset> set to: 0 0 0
+[INFO] [1786992855.666614682, 5.988000000]: <rpyOffset> set to: 0 -0 0
+[INFO] [1786992855.727641913, 5.988000000]: Realsense Gazebo ROS plugin loading.
+
+RealSensePlugin: The realsense_camera plugin is attached to model p450_D435i_0
+etc/init.d-posix/rcS: 228: tone_alarm: not found
+INFO  [init] Mixer: etc/mixers/quad_x.main.mix on /dev/pwm_output0
+INFO  [ekf2] starting instance 0, IMU:0 (1310988), MAG:0 (197388)
+INFO  [ekf2] starting instance 1, IMU:1 (1310996), MAG:0 (197388)
+INFO  [ekf2] starting instance 2, IMU:2 (1311004), MAG:0 (197388)
+INFO  [ekf2] starting instance 3, IMU:0 (1310988), MAG:1 (197644)
+INFO  [ekf2] starting instance 4, IMU:1 (1310996), MAG:1 (197644)
+INFO  [ekf2] starting instance 5, IMU:2 (1311004), MAG:1 (197644)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+[0;1;32m>>>>>>>>>>>>>>>> UAV estimator Param <<<<<<<<<<<<<<<<[0m
+[0;1;32muav_id                        : 1 [0m
+[0;1;32mmaximum_safe_vel_xy           : 5 [m/s] [0m
+[0;1;32mmaximum_safe_vel_z            : 4 [m/s] [0m
+[0;1;32mmaximum_vel_error_for_vision  : 2 [m/s] [0m
+[0;1;32mmaximum_vel_error_for_Odom    : 0.8 [m/s] [0m
+[0;1;32mlocation_source: [GPS] [0m
+[0;1;32m[uav_estimator_uav1] init! [0m
+[0;1;32m>>>>>>>>>>>>>>>> UAV controller Param <<<<<<<<<<<<<<<<[0m
+[0;1;32muav_id                    : 1 [0m
+[0;1;32msim_mode                  : 1 [0m
+[0;1;32mpos_controller            : 0[0m
+[0;1;32menable_external_control   : 0[0m
+[0;1;32mTakeoff_height            : 1.5 [m] [0m
+[0;1;32mDisarm_height             : 0.1 [m] [0m
+[0;1;32mLand_speed                : 0.2 [m/s] [0m
+[0;1;32mgeo_fence_x : -1000 [m]  to  -1000 [m][0m
+[0;1;32mgeo_fence_y : -1000 [m]  to  1000 [m][0m
+[0;1;32mgeo_fence_z : -50 [m]  to  1000 [m][0m
+[0;1;32m[uav_controller_uav1] init! [0m
+[0;1;32m[uav_controller_uav1] Using the PX4 original controller... [0m
+[ERROR] [1786992856.494730949, 6.624000000]: Waiting for connect PX4!
+[ERROR] [1786992865.507559037, 15.628000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1786992865.509166539, 15.628000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1786992865.510398582, 15.628000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[ERROR] [1786992865.511962085, 15.632000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[ERROR] [1786992865.513519232, 15.632000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1786992865.516167836, 15.636000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+[ERROR] [1786992865.524468292, 15.640000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1786992865.529239117, 15.648000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1786992865.532001839, 15.648000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[WARN] [1786992865.532158350, 15.648000000]: mode change success
+[WARN] [1786992865.532229865, 15.648000000]: 176
+[ERROR] [1786992865.537170540, 15.656000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[ERROR] [1786992865.538869812, 15.656000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1786992865.540559864, 15.660000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+[ERROR] [1786992866.515342386, 16.632000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1786992866.517980234, 16.636000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1786992866.519724063, 16.636000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[ERROR] [1786992866.521959564, 16.640000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[ERROR] [1786992866.523435837, 16.640000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1786992866.525155013, 16.644000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+INFO  [px4] Creating symlink /home/lu/P450/px4/prometheus_px4/ROMFS/px4fmu_common -> /home/lu/.ros/sitl_amov_0/etc
+
+██████  ██████   ██████  ███    ███ ███████ ████████ ██   ██ ███████ ██    ██ ███████
+██   ██ ██   ██ ██    ██ ████  ████ ██         ██    ██   ██ ██      ██    ██ ██      
+██████  ██████  ██    ██ ██ ████ ██ █████      ██    ███████ █████   ██    ██ ███████ 
+██      ██   ██ ██    ██ ██  ██  ██ ██         ██    ██   ██ ██      ██    ██      ██ 
+██      ██   ██  ██████  ██      ██ ███████    ██    ██   ██ ███████  ██████  ███████ 
+
+px4 starting.
+
+INFO  [px4] Calling startup script: /bin/sh etc/init.d-posix/rcS 0
+INFO  [dataman] Unknown restart, data manager file './dataman' size is 11798680 bytes
+INFO  [simulator] Waiting for simulator to accept connection on TCP port 4560
+INFO  [simulator] Simulator connected on TCP port 4560.
+INFO  [commander] LED: open /dev/led0 failed (22)
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18570 remote port 14550
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14580 remote port 14540
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14280 remote port 14030
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13030 remote port 13280
+INFO  [logger] logger started (mode=all)
+INFO  [logger] Start file log (type: full)
+INFO  [logger] [logger] ./log/2026-08-17/18_54_16.ulg
+INFO  [logger] Opened full log file: ./log/2026-08-17/18_54_16.ulg
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] partner IP: 127.0.0.1
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] 4636000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 4640000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] 7016000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 7016000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] 7572000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 7568000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+WARN  [flight_mode_manager] Position-Ctrl activation failed with error: Activation Failed
+WARN  [flight_mode_manager] Altitude-Ctrl activation failed with error: Activation Failed
+INFO  [commander] Armed b[0;1;32m[uav_controller_uav1]vehicle arming, success![0m
+[0;1;32mSet Takeoff_position [X Y Z] : 0.0150441 [ m ] -0.00276326 [ m ] -0.0627765 [ m ] [0m
+[0;1;32mSet Takeoff_yaw : -77.374 [ deg ] [0m
+[0;1;32m[uav_controller_uav1] Switch to COMMAND_CONTROL by uav_setup cmd[0m
+[0;1;32mset px4 param success ! MPC_XY_VEL_MAX : 0.6
+[INFO] [1786992849.917680528]: Loading robot model 'bunker_aubo'...
+[INFO] [1786992849.917740101]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786992852.959204057, 3.588000000]: Publishing maintained planning scene on 'monitored_planning_scene'
+[INFO] [1786992852.961324182, 3.592000000]: Listening to 'joint_states' for joint states
+[INFO] [1786992852.963872635, 3.592000000]: Listening to '/attached_collision_object' for attached collision objects
+[INFO] [1786992852.963892260, 3.592000000]: Starting planning scene monitor
+[INFO] [1786992852.965387808, 3.596000000]: Listening to '/planning_scene'
+[INFO] [1786992852.965411553, 3.596000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[INFO] [1786992852.966706662, 3.596000000]: Listening to '/collision_object'
+[INFO] [1786992852.968494210, 3.600000000]: Listening to '/planning_scene_world' for planning scene world geometry
+[INFO] [1786992852.969072902, 3.600000000]: No 3D sensor plugin(s) defined for octomap updates
+[INFO] [1786992869.245439422, 19.360000000]: Loading planning pipeline ''
+[INFO] [1786992869.290417565, 19.404000000]: Using planning interface 'OMPL'
+[INFO] [1786992869.294441594, 19.408000000]: Param 'default_workspace_bounds' was not set. Using default value: 10
+[INFO] [1786992869.294842614, 19.408000000]: Param 'start_state_max_bounds_error' was set to 0.1
+[INFO] [1786992869.295108214, 19.408000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786992869.295414602, 19.408000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786992869.295718824, 19.412000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02
+[INFO] [1786992869.296060550, 19.412000000]: Param 'max_sampling_attempts' was not set. Using default value: 100
+[INFO] [1786992869.296125920, 19.412000000]: Using planning request adapter 'Add Time Parameterization'
+[INFO] [1786992869.296151481, 19.412000000]: Using planning request adapter 'Fix Workspace Bounds'
+[INFO] [1786992869.296164681, 19.412000000]: Using planning request adapter 'Fix Start State Bounds'
+[INFO] [1786992869.296176763, 19.412000000]: Using planning request adapter 'Fix Start State In Collision'
+[INFO] [1786992869.296190940, 19.412000000]: Using planning request adapter 'Fix Start State Path Constraints'
+[INFO] [1786992869.543208156, 19.656000000]: Added FollowJointTrajectory controller for arm_controller
+[INFO] [1786992869.843480575, 19.956000000]: Added FollowJointTrajectory controller for gripper_controller
+[INFO] [1786992869.843615227, 19.956000000]: Returned 2 controllers in list
+[INFO] [1786992869.854823114, 19.968000000]: Trajectory execution is not managing controllers
+[INFO] [1786992869.854862154, 19.968000000]: MoveGroup debug mode is OFF
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[INFO] [1786992869.905462190, 20.020000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+
+[INFO] [1786992869.905960986, 20.020000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner
+[INFO] [1786992869.906026216, 20.020000000]: MoveGroup context initialization complete
+[92m
+You can start planning now!
+
+[0m[WARN] [1786992883.005282991, 33.096000000]: mode change success
+[WARN] [1786992883.005418061, 33.096000000]: 176
+[WARN] [1786992893.218115389, 43.288000000]: mode change success
+[WARN] [1786992893.218229926, 43.288000000]: 176
+[INFO] [1786992867.821670260, 17.936000000]: Parameter 'MPC_XY_VEL_MAX' set success: 0.600000
+[INFO] [1786992867.821696939, 17.936000000]: Parameter 'MPC_ACC_HOR' set success: 2.000000
+[0;1;32m[uav_controller_uav1] Reboot PX4![0m
+[Time Sync] Sent command: "system_time set 1786992893"
+[WARN] [1786992893.582178919, 43.648000000]: Parameter '/uav_control_main_1/px4_params/MC_YAWRATE_MAX' set faild: 30.000000
+[WARN] [1786992893.582213769, 43.648000000]: Parameter '/uav_control_main_1/px4_params/MPC_VEL_MANUAL' set faild: 3.000000
+[WARN] [1786992893.582225363, 43.648000000]: Parameter '/uav_control_main_1/px4_params/MPC_ACC_HOR' set faild: 3.000000
+[WARN] [1786992893.582237515, 43.648000000]: Parameter '/uav_control_main_1/px4_params/MPC_XY_VEL_MAX' set faild: 0.800000
+[WARN] [1786992893.582247642, 43.648000000]: Parameter '/uav_control_main_1/px4_params/EKF2_HGT_MODE' set faild: 0
+[WARN] [1786992893.582258257, 43.648000000]: Parameter '/uav_control_main_1/px4_params/EKF2_AID_MASK' set faild: 1
+y external command
+WARN  [commander] Failsafe enabled: No manual control stick input
+INFO  [commander] Failsafe mode activated
+INFO  [commander] Failsafe mode deactivated
+INFO  [commander] Takeoff detected
+WARN  [ekf2] primary EKF changed 4 (filter fault) -> 3
+WARN  [ekf2] primary EKF changed 3 (filter fault) -> 4
+WARN  [ecl/EKF] baro hgt timeout - reset to baro
+WARN  [ecl/EKF] baro hgt timeout - reset to baro
+WARN  [ecl/EKF] baro hgt timeout - reset to baro
+WARN  [ecl/EKF] baro hgt timeout - reset to baro
+INFO  [commander] Landing detected
+INFO  [commander] Disarmed by landing
+WARN  [flight_mode_manager] Position-Ctrl activation failed with error: Activation Failed
+WARN  [flight_mode_manager] Altitude-Ctrl activation failed with error: Activation Failed
+ERROR [mavlink] Failed to start shell (-1)
+INFO  [logger] closed logfile, bytes written: 2052240
+
+PX4 Exiting...
+Exiting NOW.
+recvfrom error: Connection reset by peer
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992894.263567991, 44.328000000]: [uav_controller_node] exit...
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+0]: Plugin setpoint_velocity blacklisted
+[INFO] [1786992854.951219438, 5.548000000]: Plugin sys_status loaded
+[INFO] [1786992854.970398271, 5.568000000]: Plugin sys_status initialized
+[INFO] [1786992854.970868362, 5.568000000]: Plugin sys_time loaded
+[INFO] [1786992854.979508447, 5.580000000]: TM: Timesync mode: MAVLINK
+[INFO] [1786992854.983080471, 5.584000000]: TM: Not publishing sim time
+[INFO] [1786992854.987384276, 5.588000000]: Plugin sys_time initialized
+[INFO] [1786992854.987516901, 5.588000000]: Plugin trajectory blacklisted
+[INFO] [1786992854.987550285, 5.588000000]: Plugin tunnel blacklisted
+[INFO] [1786992854.987573122, 5.588000000]: Plugin vfr_hud blacklisted
+[INFO] [1786992854.987600220, 5.588000000]: Plugin vibration blacklisted
+[INFO] [1786992854.987624245, 5.588000000]: Plugin vision_pose_estimate blacklisted
+[INFO] [1786992854.987658746, 5.588000000]: Plugin vision_speed_estimate blacklisted
+[INFO] [1786992854.987967717, 5.588000000]: Plugin waypoint loaded
+[INFO] [1786992854.997452513, 5.596000000]: Plugin waypoint initialized
+[INFO] [1786992854.997627951, 5.596000000]: Plugin wheel_odometry blacklisted
+[INFO] [1786992854.997670693, 5.596000000]: Plugin wind_estimation blacklisted
+[INFO] [1786992854.998229341, 5.596000000]: Autostarting mavlink via USB on PX4
+[INFO] [1786992854.998519316, 5.596000000]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1786992854.998546553, 5.596000000]: Built-in MAVLink package version: 2021.3.3
+[INFO] [1786992854.998583219, 5.596000000]: Known MAVLink dialects: common ardupilotmega ASLUAV all autoquad icarous matrixpilot paparazzi standard uAvionix ualberta
+[INFO] [1786992854.998608082, 5.596000000]: MAVROS started. MY ID 1.240, TARGET ID 1.1
+[INFO] [1786992856.155723343, 6.288000000]: udp0: Remote address: 127.0.0.1:14580
+[INFO] [1786992856.156097753, 6.288000000]: IMU: High resolution IMU detected!
+[INFO] [1786992857.100327231, 7.236000000]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot
+[INFO] [1786992857.111801414, 7.248000000]: IMU: High resolution IMU detected!
+[INFO] [1786992858.111436540, 8.248000000]: WP: Using MISSION_ITEM_INT
+[INFO] [1786992858.111500723, 8.248000000]: VER: 1.1: Capabilities         0x000000000000e4ef
+[INFO] [1786992858.111532151, 8.248000000]: VER: 1.1: Flight software:     010c0300 (713814f4ee160714)
+[INFO] [1786992858.111553173, 8.248000000]: VER: 1.1: Middleware software: 010c0300 (713814f4ee000000)
+[INFO] [1786992858.111573566, 8.248000000]: VER: 1.1: OS software:         050f00ff (bf660cba2af81f05)
+[INFO] [1786992858.111591724, 8.248000000]: VER: 1.1: Board hardware:      00000001
+[INFO] [1786992858.111619032, 8.248000000]: VER: 1.1: VID/PID:             0000:0000
+[INFO] [1786992858.111637958, 8.248000000]: VER: 1.1: UID:                 4954414c44494e4f
+[INFO] [1786992858.111660866, 8.248000000]: VER: 1.1: STATE: uav connect success
+[INFO] [1786992863.560228455, 13.688000000]: IMU: Attitude quaternion IMU detected!
+[INFO] [1786992872.126018688, 22.236000000]: WP: mission received
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992855.468027, 0.000000]: [M2_PREFLIGHT] {"reason": "", "relay_armed": false, "scenario_id": "m32_safe_reject_target_sweep", "state": "WAITING_FOR_SYSTEM", "status_ros_time": 0.0}
+[INFO] [1786992855.634159, 0.000000]: [M2_PREFLIGHT] {"geometry": {"bunker_brick_xy": 1.4000000000536248, "p450_brick_xy": 1.8000000000058962, "p450_bunker_xy": 2.280350850198276, "p450_path_brick_xy": 1.8000000000058962, "p450_path_bunker_xy": 2.280350850198276}, "reason": "", "relay_armed": true, "scenario_id": "m32_safe_reject_target_sweep", "state": "MISSION_STARTED", "status_ros_time": 0.0}
+[INFO] [1786992882.638324, 32.728000]: [M2_PREFLIGHT] {"commanded_local_pose": [0.0, 0.0, 1.05, -1.350796], "expected_world_pose": [1.4, 1.8, 1.26, -1.350796], "p450_world_pose": [1.3755765703696208, 1.8036070100303776, 1.2653539209727054, -1.3506807052280196], "reason": "", "relay_armed": true, "scenario_id": "m32_safe_reject_target_sweep", "state": "SAMPLING_RELEASED", "status_ros_time": 32.728, "visibility": {"depth": 1.9953305942063504, "u": 404.6728455400722, "v": 404.77978873630263}}
+[INFO] [1786992882.979507, 33.068000]: [M2_PREFLIGHT] {"detail": "FAILED:operator_abort", "reason": "M1_MISSION_FAILED", "relay_armed": true, "scenario_id": "m32_safe_reject_target_sweep", "state": "PREFLIGHT_FAILED", "status_ros_time": 33.068}
+Connection closed by client.
+[INFO] [1786992855.429775, 0.000000]: [M2_ONE_SHOT] {"armed_at_ns": null, "forwarded_count": 0, "ignored_count": 0, "reason": "AWAITING_PREFLIGHT", "state": "DISARMED", "status_ros_time": 0.0}
+[INFO] [1786992855.627228, 0.000000]: [M2_ONE_SHOT] {"armed_at_ns": 0, "forwarded_count": 0, "ignored_count": 0, "reason": "POST_ARM_MEASUREMENTS_ONLY", "state": "ARMED", "status_ros_time": 0.0}
+[INFO] [1786992882.960268, 33.048000]: [M2_ONE_SHOT] {"armed_at_ns": 0, "forwarded_count": 0, "ignored_count": 0, "measurement_stamp_nsecs": 668000000, "measurement_stamp_secs": 32, "reason": "EXACT_SOURCE_KEY", "source_seq": 1, "state": "WAITING_FOR_PAIR", "status_ros_time": 33.048}
+[INFO] [1786992882.962515, 33.052000]: [M2_ONE_SHOT] {"armed_at_ns": 0, "forwarded_count": 1, "forwarded_source_key": {"nsecs": 668000000, "secs": 32, "seq": 1}, "ignored_count": 0, "measurement_stamp_nsecs": 668000000, "measurement_stamp_secs": 32, "reason": "VALID_EXACT_PAIR", "source_seq": 1, "state": "FORWARDED", "status_ros_time": 33.052}
+[INFO] [1786992883.023405, 33.112000]: [M2_ONE_SHOT] {"armed_at_ns": 0, "forwarded_count": 1, "forwarded_source_key": {"nsecs": 668000000, "secs": 32, "seq": 1}, "ignored_count": 0, "measurement_stamp_nsecs": 736000000, "measurement_stamp_secs": 32, "reason": "EXACT_SOURCE_KEY", "source_seq": 2, "state": "WAITING_FOR_PAIR", "status_ros_time": 33.112}
+[INFO] [1786992883.025310, 33.112000]: [M2_ONE_SHOT] {"armed_at_ns": 0, "forwarded_count": 1, "forwarded_source_key": {"nsecs": 668000000, "secs": 32, "seq": 1}, "ignored_count": 1, "measurement_stamp_nsecs": 736000000, "measurement_stamp_secs": 32, "reason": "ONE_SHOT_COMPLETE", "source_seq": 2, "state": "DUPLICATE_IGNORED", "status_ros_time": 33.112}
+[INFO] [1786992855.227797, 5.832000]: [m1_tf] world -> uav1/base_link_gt from /uav1/prometheus/ground_truth
+[INFO] [1786992855.415782, 0.000000]: [aerial_ground_bridge] published calibration shared_gazebo_world_map_odom_2026-08-16
+Connection closed by client.
+[INFO] [1786992855.310890, 5.916000]: [m1_viewpoints] IDLE
+[INFO] [1786992855.631957, 5.988000]: [m1_viewpoints] PREFLIGHT
+[INFO] [1786992866.700588, 16.820000]: [m1_viewpoints] ARMING
+[INFO] [1786992867.201733, 17.320000]: [m1_viewpoints] ENTER_COMMAND_CONTROL
+[INFO] [1786992867.902919, 18.020000]: [m1_viewpoints] TAKEOFF
+[INFO] [1786992877.419306, 27.520000]: [m1_viewpoints] MOVING:m32_safe_reject_target_sweep
+[INFO] [1786992882.628877, 32.720000]: [m1_viewpoints] SAMPLING:m32_safe_reject_target_sweep
+[INFO] [1786992882.978458, 33.068000]: [m1_viewpoints] FAILED:operator_abort
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/aerial_source.launch http://localhost:11311
+[1mprocess[uav1/sitl_1-1]: started with pid [2036951][0m
+[1mprocess[uav1/p450_D435i_1_spawn-2]: started with pid [2036964][0m
+[1mprocess[uav1/mavros-3]: started with pid [2036973][0m
+[1mprocess[uav_control_main_1-4]: started with pid [2036980][0m
+[1mprocess[m1_world_tf_bridge-5]: started with pid [2036988][0m
+[1mprocess[m1_aerial_viewpoint_mission-6]: started with pid [2036998][0m
+[1mprocess[m1_aerial_brick_pose-7]: started with pid [2037009][0m
+[1mprocess[aerial_ground_calibration-8]: started with pid [2037015][0m
+[1mprocess[aerial_ground_bridge-9]: started with pid [2037024][0m
+[1mprocess[m2_one_shot_relay-10]: started with pid [2037031][0m
+[1mprocess[m2_shared_world_preflight_gate-11]: started with pid [2037033][0m
+[1m[uav1/p450_D435i_1_spawn-2] process has finished cleanly
+log file: /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/uav1-p450_D435i_1_spawn-2*.log[0m
+[m2_shared_world_preflight_gate-11] killing on exit
+[m2_one_shot_relay-10] killing on exit
+[aerial_ground_bridge-9] killing on exit
+[aerial_ground_calibration-8] killing on exit
+[m1_aerial_brick_pose-7] killing on exit
+[uav_control_main_1-4] killing on exit
+[m1_aerial_viewpoint_mission-6] killing on exit
+[m1_world_tf_bridge-5] killing on exit
+[uav1/mavros-3] killing on exit
+[uav1/sitl_1-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[ERROR] [1786992895.261685841, 45.324000000]: GetModelState: model [m32_reject_barrier] does not exist
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992849.923770483]: Loading robot model 'bunker_aubo'...
+[INFO] [1786992849.925019916]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786992870.951349751, 21.064000000]: Ready to take commands for planning group manipulator.
+[INFO] [1786992870.971657692, 21.084000000]: [WAIT_FOR_BRICK_POSE] brick_pick_node is ready
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992852.820799142, 3.448000000]: global_costmap: Using plugin "obstacle_layer"
+[INFO] [1786992852.826837487, 3.456000000]:     Subscribed to Topics: scan
+[INFO] [1786992852.837220701, 3.464000000]: global_costmap: Using plugin "inflation_layer"
+[INFO] [1786992852.860762073, 3.488000000]: local_costmap: Using plugin "obstacle_layer"
+[INFO] [1786992852.863166935, 3.492000000]:     Subscribed to Topics: scan
+[INFO] [1786992852.871847037, 3.500000000]: local_costmap: Using plugin "inflation_layer"
+[INFO] [1786992852.894987459, 3.524000000]: Created local_planner dwa_local_planner/DWAPlannerROS
+[INFO] [1786992852.896668642, 3.524000000]: Sim period is set to 0.07
+[INFO] [1786992853.090599857, 3.720000000]: Recovery behavior will clear layer 'obstacles'
+[INFO] [1786992853.093829806, 3.724000000]: Recovery behavior will clear layer 'obstacles'
+[INFO] [1786992853.118114343, 3.748000000]: odom received!
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992850.524028, 0.000000]: [M3_CONTROLLER_HANDOFF] {"reason": "", "stamp": 0.0, "state": "WAITING_POSE"}
+[INFO] [1786992850.542224, 0.000000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": null, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 0.0, "state": "IDLE"}
+[INFO] [1786992896.099254, 46.112000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "", "failure_type": "", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": null, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 46.112, "state": "WAITING_APPROACH"}
+[INFO] [1786992897.320339, 47.332000]: [GROUND_PICK] {"end_to_end_success": false, "failure_detail": "NO_SAFE_CANDIDATE", "failure_type": "navigation_failed", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877285149517, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 47.332, "state": "FAILED"}
+Connection closed by client.
+[INFO] [1786992850.489225, 0.000000]: [M2_CONTROLLER_HANDOFF] {"controller_states": {}, "controllers": ["joint_state_controller", "arm_controller", "gripper_controller"], "final_navigation_pose": null, "gripper_stability": {"action_state": null, "joint": "left_outer_knuckle_joint", "motion_time": 2.0, "position": null, "position_tolerance": 0.05, "settle_duration": 0.8, "target": 0.0, "velocity": null, "velocity_tolerance": 0.1}, "handoff_started_ros_ns": null, "manipulation_started_ros_ns": null, "observation_joint_error": null, "reason": "", "ros_stamp_ns": 0, "state": "WAITING", "wall_monotonic": 228480.56199757}
+[WARN] [1786992852.602786, 3.224000]: brick mask has no valid depth points
+[WARN] [1786992854.622281, 5.252000]: brick mask has no valid depth points
+[WARN] [1786992857.185211, 7.320000]: brick mask has no valid depth points
+[WARN] [1786992859.253877, 9.388000]: brick mask has no valid depth points
+[WARN] [1786992861.322834, 11.452000]: brick mask has no valid depth points
+[WARN] [1786992863.328061, 13.456000]: brick mask has no valid depth points
+[WARN] [1786992865.400818, 15.520000]: brick mask has no valid depth points
+[WARN] [1786992867.474839, 17.592000]: brick mask has no valid depth points
+[WARN] [1786992869.536502, 19.648000]: brick mask has no valid depth points
+[WARN] [1786992871.612935, 21.720000]: brick mask has no valid depth points
+[WARN] [1786992873.681928, 23.788000]: brick mask has no valid depth points
+[WARN] [1786992875.690128, 25.792000]: brick mask has no valid depth points
+[WARN] [1786992877.700064, 27.800000]: brick mask has no valid depth points
+[WARN] [1786992879.710472, 29.804000]: brick mask has no valid depth points
+[WARN] [1786992881.724750, 31.816000]: brick mask has no valid depth points
+[WARN] [1786992883.791364, 33.876000]: brick mask has no valid depth points
+[WARN] [1786992885.859687, 35.944000]: brick mask has no valid depth points
+[WARN] [1786992887.932296, 38.012000]: brick mask has no valid depth points
+[WARN] [1786992889.940031, 40.016000]: brick mask has no valid depth points
+[WARN] [1786992891.997136, 42.068000]: brick mask has no valid depth points
+[WARN] [1786992894.020724, 44.084000]: brick mask has no valid depth points
+[WARN] [1786992896.140734, 46.152000]: brick mask has no valid depth points
+[INFO] [1786992850.546833, 0.000000]: brick RGB-D synchronizer ready: queue=10 slop=0.040 s
+[WARN] [1786992852.603127, 3.224000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992854.622384, 5.256000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992857.185906, 7.320000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992859.254270, 9.388000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992861.323622, 11.452000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992863.328339, 13.456000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992865.401571, 15.520000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992867.475075, 17.592000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992869.536979, 19.648000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992871.613049, 21.724000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992873.682382, 23.788000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992875.690178, 25.792000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992877.703588, 27.800000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992879.710822, 29.804000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992881.724878, 31.816000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992883.792398, 33.880000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992885.859927, 35.944000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992887.933075, 38.012000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992889.940816, 40.016000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992891.997511, 42.068000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992894.021557, 44.084000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[WARN] [1786992896.073267, 46.088000]: brick pose estimate waiting for complete cloud: 0/60000 points
+[ERROR] [1786992898.026512, 47.444000]: M2 phase/clock wait timed out for REFINE_START
+[INFO] [1786992850.438578, 0.000000]: [APPROACH] {"reason": "", "stamp": 0.0, "state": "READY"}
+[INFO] [1786992897.319678, 47.324000]: [APPROACH] {"reason": "NO_SAFE_CANDIDATE", "rejected_candidates": [{"id": "direct", "reason": "COLLISION"}, {"id": "brick_long_positive", "reason": "COLLISION"}, {"id": "brick_long_negative", "reason": "TARGET_SWEEP_COLLISION", "target_sweep_checked_poses": 184}, {"id": "brick_short_positive", "reason": "DWA_LATERAL_BEARING"}, {"id": "brick_short_negative", "reason": "DWA_LATERAL_BEARING"}], "stamp": 47.324, "state": "REJECTED"}
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992850.307288, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786992852.721288, 3.348000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786992852.725588, 3.352000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786992852.727775, 3.352000]: Loading controller: joint_state_controller
+[INFO] [1786992852.736496, 3.364000]: Loading controller: arm_controller
+[INFO] [1786992852.771614, 3.400000]: Loading controller: gripper_controller
+[INFO] [1786992852.787328, 3.416000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786992852.791171, 3.420000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786992897.829089, 47.836000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786992897.830806, 47.836000]: Stopping all controllers...
+[INFO] [1786992897.837021, 47.840000]: Unloading all loaded controllers...
+[INFO] [1786992897.838253, 47.844000]: Trying to unload gripper_controller
+[INFO] [1786992897.849496, 47.856000]: Succeeded in unloading gripper_controller
+[INFO] [1786992897.851186, 47.856000]: Trying to unload arm_controller
+[INFO] [1786992897.860042, 47.864000]: Succeeded in unloading arm_controller
+[INFO] [1786992897.861083, 47.868000]: Trying to unload joint_state_controller
+[INFO] [1786992897.865484, 47.872000]: Succeeded in unloading joint_state_controller
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/shared_ground_downstream.launch http://localhost:11311
+[1mprocess[spawn_bunker_aubo-1]: started with pid [2036492][0m
+[1mprocess[controller_spawner-2]: started with pid [2036493][0m
+[1mprocess[robot_state_publisher-3]: started with pid [2036494][0m
+[1mprocess[heading_gate-4]: started with pid [2036495][0m
+[1mprocess[move_base-5]: started with pid [2036498][0m
+[1mprocess[approach_pose_generator-6]: started with pid [2036503][0m
+[1mprocess[move_group-7]: started with pid [2036505][0m
+[1mprocess[brick_rgbd_perception-8]: started with pid [2036512][0m
+[1mprocess[brick_pose_estimator-9]: started with pid [2036514][0m
+[1mprocess[brick_pick_node-10]: started with pid [2036515][0m
+[1mprocess[m2_controller_handoff-11]: started with pid [2036517][0m
+[1mprocess[brick_pose_gate-12]: started with pid [2036520][0m
+[1mprocess[ground_pick_orchestrator-13]: started with pid [2036521][0m
+[1mprocess[m3_controller_stable_pose_relay-14]: started with pid [2036529][0m
+[1m[spawn_bunker_aubo-1] process has finished cleanly
+log file: /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/spawn_bunker_aubo-1*.log[0m
+[m3_controller_stable_pose_relay-14] killing on exit
+[ground_pick_orchestrator-13] killing on exit
+[brick_pose_gate-12] killing on exit
+[m2_controller_handoff-11] killing on exit
+[brick_pick_node-10] killing on exit
+[brick_rgbd_perception-8] killing on exit
+[brick_pose_estimator-9] killing on exit
+[move_group-7] killing on exit
+[approach_pose_generator-6] killing on exit
+[move_base-5] killing on exit
+[heading_gate-4] killing on exit
+[robot_state_publisher-3] killing on exit
+[controller_spawner-2] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+[INFO] [1786992853.469524, 4.104000]: [M3_PHASE] {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "AERIAL_PERCEPTION", "strategy": "aerial", "wall_elapsed": 7.192544652993092}
+[INFO] [1786992896.095382, 46.108000]: [M3_PHASE] {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "TRAVERSAL_READY", "strategy": "aerial", "wall_elapsed": 49.81844391301274}
+[INFO] [1786992896.097014, 46.108000]: [M3_PHASE] {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "COARSE_RELEASED", "strategy": "aerial", "wall_elapsed": 49.82011168799363}
+[INFO] [1786992896.098987, 46.112000]: [M3_PHASE] {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "COMMON_DOWNSTREAM", "strategy": "aerial", "wall_elapsed": 49.82212440200965}
+[INFO] [1786992897.341054, 47.352000]: [M3_PHASE] {"reason": "navigation_failed", "scenario_id": "m32_safe_reject_target_sweep", "state": "SCIENTIFIC_FAILURE", "strategy": "aerial", "wall_elapsed": 51.064120811002795}
+[INFO] [1786992898.715647, 48.716000]: [M3_RESULT] {"DUPLICATE_IGNORED": 0, "approach_pose": null, "approach_status": {"reason": "NO_SAFE_CANDIDATE", "rejected_candidates": [{"id": "direct", "reason": "COLLISION"}, {"id": "brick_long_positive", "reason": "COLLISION"}, {"id": "brick_long_negative", "reason": "TARGET_SWEEP_COLLISION", "target_sweep_checked_poses": 184}, {"id": "brick_short_positive", "reason": "DWA_LATERAL_BEARING"}, {"id": "brick_short_negative", "reason": "DWA_LATERAL_BEARING"}], "stamp": 47.324, "state": "REJECTED"}, "approach_success": false, "brick_lift": -0.0009949855997382975, "bridge_status": {"audit_viewpoint_state": "SAMPLING:m32_safe_reject_target_sweep", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "measurement_stamp_nsecs": 668000000, "measurement_stamp_secs": 32, "output_seq": 1, "publication_wall_time": 1786992882.9596243, "quality_viewpoint": "m32_safe_reject_target_sweep", "reason": "VALID", "source_frame": "world", "source_seq": 1, "state": "PUBLISHED", "status_ros_time": 33.048, "status_wall_time": 1786992882.959636, "target_frame": "odom", "x": 1.4045445320075811, "y": 0.0010146045962690226, "yaw": 0.004463285281764318, "z": 0.028557667851726056}, "bridge_status_history": [{"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.048, "status_wall_time": 1786992890.9736102, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.104, "status_wall_time": 1786992891.0316844, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.16, "status_wall_time": 1786992891.0873783, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.212, "status_wall_time": 1786992891.137189, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.252, "status_wall_time": 1786992891.1778479, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.304, "status_wall_time": 1786992891.2319005, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.356, "status_wall_time": 1786992891.2818644, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.412, "status_wall_time": 1786992891.3388016, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.456, "status_wall_time": 1786992891.3824222, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.516, "status_wall_time": 1786992891.4429405, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.564, "status_wall_time": 1786992891.4934156, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.616, "status_wall_time": 1786992891.5416217, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.668, "status_wall_time": 1786992891.594209, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.712, "status_wall_time": 1786992891.641105, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.764, "status_wall_time": 1786992891.6933002, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.816, "status_wall_time": 1786992891.7426748, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.86, "status_wall_time": 1786992891.7872734, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.912, "status_wall_time": 1786992891.8395643, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 41.968, "status_wall_time": 1786992891.8942847, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.02, "status_wall_time": 1786992891.9464495, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.072, "status_wall_time": 1786992891.9996798, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.12, "status_wall_time": 1786992892.050568, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.18, "status_wall_time": 1786992892.1078048, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.232, "status_wall_time": 1786992892.1588116, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.276, "status_wall_time": 1786992892.2049363, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.32, "status_wall_time": 1786992892.2479444, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.372, "status_wall_time": 1786992892.3025699, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.42, "status_wall_time": 1786992892.354416, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.476, "status_wall_time": 1786992892.4055824, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.524, "status_wall_time": 1786992892.4543197, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.576, "status_wall_time": 1786992892.5066285, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.632, "status_wall_time": 1786992892.561294, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.68, "status_wall_time": 1786992892.6111279, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.728, "status_wall_time": 1786992892.657726, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.78, "status_wall_time": 1786992892.7086217, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.832, "status_wall_time": 1786992892.7621217, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.876, "status_wall_time": 1786992892.8093235, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.924, "status_wall_time": 1786992892.857689, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 42.976, "status_wall_time": 1786992892.9082997, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.028, "status_wall_time": 1786992892.9621565, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.096, "status_wall_time": 1786992893.0272434, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.148, "status_wall_time": 1786992893.0782313, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.196, "status_wall_time": 1786992893.1263976, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.252, "status_wall_time": 1786992893.1828027, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.308, "status_wall_time": 1786992893.238506, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.364, "status_wall_time": 1786992893.2943363, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.416, "status_wall_time": 1786992893.3509722, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.468, "status_wall_time": 1786992893.4035814, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.52, "status_wall_time": 1786992893.4548354, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.572, "status_wall_time": 1786992893.5077095, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.624, "status_wall_time": 1786992893.5582945, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.672, "status_wall_time": 1786992893.6092145, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.724, "status_wall_time": 1786992893.6605937, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.78, "status_wall_time": 1786992893.7149522, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.832, "status_wall_time": 1786992893.767768, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.888, "status_wall_time": 1786992893.8235614, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.936, "status_wall_time": 1786992893.8716567, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 43.988, "status_wall_time": 1786992893.9229426, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.044, "status_wall_time": 1786992893.9777703, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.1, "status_wall_time": 1786992894.0369444, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.156, "status_wall_time": 1786992894.0905375, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.2, "status_wall_time": 1786992894.1371894, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.248, "status_wall_time": 1786992894.1857197, "target_frame": "odom"}, {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.308, "status_wall_time": 1786992894.2456126, "target_frame": "odom"}], "bridge_terminal_status": {"audit_viewpoint_state": "FAILED:operator_abort", "calibration_id": "shared_gazebo_world_map_odom_2026-08-16", "detail": "QUALITY_NOT_VALID", "reason": "QUALITY_NOT_VALID", "source_frame": "world", "state": "REJECTED", "status_ros_time": 44.308, "status_wall_time": 1786992894.2456126, "target_frame": "odom"}, "coarse_perception_time": 29.50423442700412, "coarse_pose_error": {"position": 0.005090794696580013, "xy": 0.004656414248614514, "yaw": 0.004463285281764317, "z": 0.002057667851726057}, "coarse_publish_count": 1, "difficulty": "O0T1", "downstream_source_hash": "2023288576c439b8c58c0aa63261b0f1c9c2fecde0aefdf434d776cab2c2d54f", "end_to_end_success": false, "failure_stage": "navigation_failed", "final_cmd_vel": [0.0, 0.0], "final_models": {"brick": {"angular_speed": 0.0, "linear_speed": 0.0, "position": [1.4000000000544544, -7.287882700703149e-11, 0.025493877290015583], "yaw": -8.438287868772118e-10}, "bunker_aubo": {"angular_speed": 0.0, "linear_speed": 0.0, "position": [0.0, 0.0, 0.36], "yaw": 0.0}, "p450_D435i_0": {"angular_speed": 4.559658327818633e-06, "linear_speed": 5.407074230196066e-07, "position": [1.3540999875607371, 1.829019819094544, 0.0448315019055876], "yaw": -1.3508313337099396}}, "final_odom_twist": [0.0, 0.0], "forwarded_count": 1, "grasp_success": false, "ground_discovery_status": null, "ground_refine_pose_error": null, "ground_task_status": {"end_to_end_success": false, "failure_detail": "NO_SAFE_CANDIDATE", "failure_type": "navigation_failed", "final_brick_z": null, "fresh_pose_after_stop": false, "grasp_success": false, "initial_brick_z": 0.025493877285149517, "navigation_success": false, "perception_success": false, "pick_started": false, "planning_success": false, "stamp": 47.332, "state": "FAILED"}, "infrastructure_complete": true, "infrastructure_failure": "", "initial_detection_success": true, "initial_models": {"brick": {"angular_speed": 0.025534925932637852, "linear_speed": 0.0028406274520206285, "position": [1.399998812076429, -2.45859320690182e-06, 0.02648886288975388], "yaw": -2.075417817646769e-09}, "bunker_aubo": null, "p450_D435i_0": null}, "navigation_error": null, "navigation_success": false, "occlusion_obstacle_audit": {"costmap_cleared": false, "models": [], "removed": false, "required": false}, "official_pose": null, "p450_flight_distance": 5.327569914727416, "p450_flight_time": 26.048835118999705, "p450_landing": {"abort_message": "safe landing requested", "abort_success": true, "ever_armed": true, "landed_model": {"angular_speed": 4.8315295644038775e-06, "linear_speed": 5.702177377019719e-07, "position": [1.3540989627115694, 1.829019664431264, 0.04482995413644866], "yaw": -1.3508313329422243}}, "phase_history": [{"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "AERIAL_PERCEPTION", "strategy": "aerial", "wall_elapsed": 7.192544652993092}, {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "TRAVERSAL_READY", "strategy": "aerial", "wall_elapsed": 49.81844391301274}, {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "COARSE_RELEASED", "strategy": "aerial", "wall_elapsed": 49.82011168799363}, {"reason": "", "scenario_id": "m32_safe_reject_target_sweep", "state": "COMMON_DOWNSTREAM", "strategy": "aerial", "wall_elapsed": 49.82212440200965}, {"reason": "navigation_failed", "scenario_id": "m32_safe_reject_target_sweep", "state": "SCIENTIFIC_FAILURE", "strategy": "aerial", "wall_elapsed": 51.064120811002795}], "planning_success": false, "preflight_status": {"detail": "FAILED:operator_abort", "reason": "M1_MISSION_FAILED", "relay_armed": true, "scenario_id": "m32_safe_reject_target_sweep", "state": "PREFLIGHT_FAILED", "status_ros_time": 33.068}, "refine_success": false, "refined_pose": null, "relay_status": {"armed_at_ns": 0, "forwarded_count": 1, "forwarded_source_key": {"nsecs": 668000000, "secs": 32, "seq": 1}, "ignored_count": 1, "measurement_stamp_nsecs": 736000000, "measurement_stamp_secs": 32, "reason": "ONE_SHOT_COMPLETE", "source_seq": 2, "state": "DUPLICATE_IGNORED", "status_ros_time": 33.112}, "runtime_teardown_remaining": [], "scenario_hash": "03221244c3230aea94aafa5282c00d0d3da741054dafd77048d18c984c4f7a9c", "scenario_id": "m32_safe_reject_target_sweep", "source_gate_reason": "", "source_gate_state": "FORWARDED", "source_key": {"nsecs": 668000000, "secs": 32, "seq": 1}, "source_pose": {"frame_id": "odom", "orientation": [0.0, 0.0, 0.0022316407885340996, 0.9999975098865952], "position": [1.4045445320075811, 0.0010146045962690226, 0.028557667851726056], "seq": 1, "stamp_ns": 32668000000, "yaw": 0.004463285281764317}, "strategy": "aerial", "terminal_recorded": true, "timings": {"coarse_released": 49.82010875499691}, "total_task_time": 52.436719763005385, "traversal_obstacle_audit": {"costmap_frame": "odom", "costmap_observed": true, "expected_pose": [0.72, 0.0, 0.4, 0.0], "expected_size": [0.2, 2.58, 0.8], "model": "m32_reject_barrier", "model_state": {"angular_speed": 0.0, "linear_speed": 0.0, "position": [0.72, 0.0, 0.4], "yaw": 0.0}, "required": true, "spawned_after_source_seconds": 12.418964178999886}, "viewpoint_state": "FAILED:operator_abort"}
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Connection closed by client.
+Segmentation fault (core dumped)
+[31m================================================================================REQUIRED process [m3_trial_orchestrator-5] has died!
+process has finished cleanly
+log file: /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/m3_trial_orchestrator-5*.log
+Initiating shutdown!
+================================================================================[0m
+... logging to /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-2036180.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m32_trial.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:34541/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /brick_description: <?xml version="1....
+ * /gazebo/enable_ros_network: True
+ * /m32_diagnostics/output_file: /tmp/m32_safe_rej...
+ * /m3_trial_orchestrator/aerial_scenario_file: /tmp/m32_safe_rej...
+ * /m3_trial_orchestrator/provenance_file: /tmp/m32_safe_rej...
+ * /m3_trial_orchestrator/result_file: /tmp/m32_safe_rej...
+ * /m3_trial_orchestrator/scenario_file: /tmp/m32_safe_rej...
+ * /m3_trial_orchestrator/strategy: aerial
+ * /m3_trial_orchestrator/timeout_file: /home/lu/navCarPr...
+ * /m3_trial_orchestrator/viewpoint_file: /tmp/m32_safe_rej...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    m32_diagnostics (ground_aerial_benchmark/m32_diagnostics.py)
+    m3_trial_orchestrator (ground_aerial_benchmark/m3_trial_orchestrator.py)
+    spawn_m3_brick (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [2036193][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m32_trial.launch http://localhost:11311
+[1msetting /run_id to 04d8837c-9a6d-11f1-a3f9-19ed044d4de0[0m
+[1mprocess[rosout-1]: started with pid [2036203][0m
+started core service [/rosout]
+[1mprocess[m32_diagnostics-2]: started with pid [2036210][0m
+[1mprocess[gazebo-3]: started with pid [2036211][0m
+[1mprocess[spawn_m3_brick-4]: started with pid [2036215][0m
+[1mprocess[m3_trial_orchestrator-5]: started with pid [2036217][0m
+[1m[spawn_m3_brick-4] process has finished cleanly
+log file: /home/lu/.ros/log/04d8837c-9a6d-11f1-a3f9-19ed044d4de0/spawn_m3_brick-4*.log[0m
+[m3_trial_orchestrator-5] killing on exit
+[gazebo-3] killing on exit
+[m32_diagnostics-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

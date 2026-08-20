@@ -1,0 +1,13 @@
+{
+  "gazebo_debian_version": "11.15.1-1~focal",
+  "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "b32ef4145edb3f4fcda4e1b07956859cc87e78d4338787748492db05b617ad74",
+  "ground_worktree_clean": true,
+  "launch_command": "roslaunch aerial_ground_bridge m2_step2_smoke.launch gui:=true output_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/result.json provenance_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/provenance.json timeout:=150",
+  "m2_git_head": "06d5d4fb5888a9066eacf980552474d7bdaad16b",
+  "m2_package_tree": "3329c6e38dc9d858e7cb9508cf7fd3ccfc9df938",
+  "m2_worktree_clean": true,
+  "overlay_manifest_sha256": "c439eef3ae22eb89e6aebf50cfb8e2863c6b74cd6cc9f3efa4db241dcc4e76bd",
+  "ros_distro": "noetic",
+  "ubuntu_release": "20.04"
+}

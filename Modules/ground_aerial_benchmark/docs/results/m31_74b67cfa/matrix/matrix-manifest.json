@@ -1,0 +1,308 @@
+{
+  "artifacts": {
+    "REPORT.md": "6787596dbf4e24eb28a8dd9f95942fb91458ccfa06a9c4c4f7134b028ad709e4",
+    "comparison.csv": "0f5e84ac0904ba89dfe88a42db9cc31552853b3fc0ab65b607e99cb4b00673e0",
+    "matrix.log": "428625693dc060df9302811080f0e78e58794cb3016a669c053a7e5b8aaccbd2",
+    "paper_benchmark_matrix.yaml": "49769161b33866c39f993ca25ce209faf329e71c5052057dc2558bcbdf9d2543",
+    "summary.json": "5640051ec56a644f83f5da1366f04cd25be8cb69df26e2b5a603c0916bf1b515",
+    "trials.json": "54af7e4ad8890d1fb6ed24efba42fbef9206537fc32455ecc71fbfde0bf4ca39"
+  },
+  "completion_count": 36,
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "evidence_complete": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+  "m3_git_head": "74b67cfa4b7f44af62660c0b82f2ae857c36b83f",
+  "m3_package_tree": "9dd5e4489b96d6dcec741aabc4ed027f857ae06e",
+  "scenario_count": 18,
+  "trials": [
+    {
+      "directory": "trials/01_o0t0_01_center_yaw0_ground",
+      "manifest_sha256": "8a9a106905e2bfdd936534b6a177846d764471d19f6ef257cde4a6b74d0fe717",
+      "ordinal": 1,
+      "result_sha256": "d9341fca1115886083c154fda9ea5b79c042c517d00b74009147dc9ac7f7748e",
+      "scenario_id": "o0t0_01_center_yaw0",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/02_o0t0_01_center_yaw0_aerial",
+      "manifest_sha256": "5e40bf55abbf1846cd467c58bd5b6d2cd63435186f7ff21f608618c1e19b9851",
+      "ordinal": 2,
+      "result_sha256": "fc26da1b561bac56987f522c0f1eba8e34803c827ef1f73139494466e8c171f6",
+      "scenario_id": "o0t0_01_center_yaw0",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/03_o0t0_02_left_yaw20_ground",
+      "manifest_sha256": "61ca81ce7418680239e7949d7b7cc1e4047815df050caa3ea83cd5c632ad436d",
+      "ordinal": 3,
+      "result_sha256": "3db97a4ff446f31d2b2e6b40c11efa8d465cf3ee5ca745e6195d68d8321b280c",
+      "scenario_id": "o0t0_02_left_yaw20",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/04_o0t0_02_left_yaw20_aerial",
+      "manifest_sha256": "b65107319580c8f0a0aee6a5c9f55b5c5e9150588d9857033c4b091a29a79c85",
+      "ordinal": 4,
+      "result_sha256": "f2916583bc96ab908a53b9707ef6066cc203dd1e9c2c2776ae624e0d6fc3a706",
+      "scenario_id": "o0t0_02_left_yaw20",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/05_o0t0_03_right_yawm23_ground",
+      "manifest_sha256": "ce563313e141fe1d05063bfbc9f6af868b24d1cd1abfd1b64d9adc2d25149b3d",
+      "ordinal": 5,
+      "result_sha256": "6af540f05d16841fa8e318c7a484a62d8993cd41b4d0b235b829664e9ddfa82e",
+      "scenario_id": "o0t0_03_right_yawm23",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/06_o0t0_03_right_yawm23_aerial",
+      "manifest_sha256": "e739c61d8112d7b19f4ad88250016159f7b86a10d5b5bc1ecd6a1ea7d498d02e",
+      "ordinal": 6,
+      "result_sha256": "f05a955523b304aec88ab37b91c7baf30e1d88337cf94c7bd09dbf173d12429f",
+      "scenario_id": "o0t0_03_right_yawm23",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/07_o0t0_04_far_yaw40_ground",
+      "manifest_sha256": "c5816b7eee774b3232bbe881beb0f506740d0a948a4fc2536a78dbdb9e82c62e",
+      "ordinal": 7,
+      "result_sha256": "321892fc46dec069e6d4781bed25b6de32e1125dfdc55a27ef4272bfc9e028e7",
+      "scenario_id": "o0t0_04_far_yaw40",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/08_o0t0_04_far_yaw40_aerial",
+      "manifest_sha256": "730f6c7919bb46d645af74121cac185bed08e43206cc02c019eb8ef425f8a283",
+      "ordinal": 8,
+      "result_sha256": "c090074ca00ab875dbe829ff8480ffb990d78b0af488c07883ba0c170488bad8",
+      "scenario_id": "o0t0_04_far_yaw40",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/09_o1t0_01_center_yaw0_ground",
+      "manifest_sha256": "ae453c5c74f8ff6efecc9f57526eb2afc40e2e05b2909c25a6fb49c480ef1396",
+      "ordinal": 9,
+      "result_sha256": "71b34e6e65ec7e4ef299cc284668fd8ab8ddd5e0706a3d396cb016606c4aea9b",
+      "scenario_id": "o1t0_01_center_yaw0",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/10_o1t0_01_center_yaw0_aerial",
+      "manifest_sha256": "0164e447cd1fff2e6548d937414f97e2ac34c3e9aa6c74e9c590000016ab16b2",
+      "ordinal": 10,
+      "result_sha256": "344ec1451ac85fdad249947bbf90090e950fc32aa1f49fc8d240fc3363050a71",
+      "scenario_id": "o1t0_01_center_yaw0",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/11_o1t0_02_left_yaw20_ground",
+      "manifest_sha256": "057575a4ceb99b242bd222fb70bfc1964b79ad98b0f9c09c81ad8f4320935d25",
+      "ordinal": 11,
+      "result_sha256": "70c56484bde7480e4ed38358c6985e4879ee29c083108dd93be7d68112d1b6fb",
+      "scenario_id": "o1t0_02_left_yaw20",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/12_o1t0_02_left_yaw20_aerial",
+      "manifest_sha256": "db5de4f13d38b68cb9662f73b6e3e17071819f5ce07e3c069d72590cc932696c",
+      "ordinal": 12,
+      "result_sha256": "26500290251f3acfc24641940e8afc5885f9b17f9873fa771b48b556215ad606",
+      "scenario_id": "o1t0_02_left_yaw20",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/13_o1t0_03_right_yawm20_ground",
+      "manifest_sha256": "0f2f1d54ac3f47bba9a2fdf82cb1b2db4f71690ea4b281d7fdfc8bb1532a34cd",
+      "ordinal": 13,
+      "result_sha256": "ad9690e39ae2f3c32ad529bf17203ec03ff6ff9e04bda347c2d3d43380b92fc3",
+      "scenario_id": "o1t0_03_right_yawm20",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/14_o1t0_03_right_yawm20_aerial",
+      "manifest_sha256": "cf244144f92ba42f8d89d4fcf97f323e9a7626c0d58dc710dd030b83039dcf9c",
+      "ordinal": 14,
+      "result_sha256": "4ade38eea7bdebe9a31c086d9761e9028a5d71844645e6d56e7ffce764c9d034",
+      "scenario_id": "o1t0_03_right_yawm20",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/15_o1t0_04_far_yaw40_ground",
+      "manifest_sha256": "b281d7fcfed37c38451a908e35e93c9c15009332728095467f6bb179cb391e63",
+      "ordinal": 15,
+      "result_sha256": "a305af5383a5bab4ce9f0a684873693a362449af65e192caf06aafbd42111a90",
+      "scenario_id": "o1t0_04_far_yaw40",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/16_o1t0_04_far_yaw40_aerial",
+      "manifest_sha256": "3082eb24a1922f38ca2470d9c8e16aaed08fc6dd2ea0cf676d3ab2abfe452030",
+      "ordinal": 16,
+      "result_sha256": "543a4cbfaa59c3324430f6b851e30e1529843253f532b95e5558f33eecc607ef",
+      "scenario_id": "o1t0_04_far_yaw40",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/17_o1t0_05_far_yawm40_ground",
+      "manifest_sha256": "84d2de3bf0a203b04e151640af3af7d645e6cc1f873ea3a3a97207dba21cbda5",
+      "ordinal": 17,
+      "result_sha256": "67df2f060afbb0b56d736c35e65e03c7e17382987d973e55a27ee9943d710135",
+      "scenario_id": "o1t0_05_far_yawm40",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/18_o1t0_05_far_yawm40_aerial",
+      "manifest_sha256": "ead04559002eb517118a91b2cb3329cf19c8c07c060b5da69ce627402f5fc700",
+      "ordinal": 18,
+      "result_sha256": "5b99aa0c2301af81759691d8f6fb272ff3935260e904e28437f92e97f03fedc0",
+      "scenario_id": "o1t0_05_far_yawm40",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/19_o1t0_06_edge_yaw60_ground",
+      "manifest_sha256": "ca6967ff6e46083cb03790ea856398e179a066bc248e622fcf06631ebb94bd3d",
+      "ordinal": 19,
+      "result_sha256": "9920fead0fe9ace83a922752265073809c20195fb8696d8793f5c03906536c4f",
+      "scenario_id": "o1t0_06_edge_yaw60",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/20_o1t0_06_edge_yaw60_aerial",
+      "manifest_sha256": "b70340cf91e8482c1aa7671d66667cf85c367a547ba036952463af00f0129910",
+      "ordinal": 20,
+      "result_sha256": "f25f60079986c7eaa0e1269bd1ccb04b6a5458c6d09063679ebe80d2bab08459",
+      "scenario_id": "o1t0_06_edge_yaw60",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/21_o0t1_01_center_yaw0_ground",
+      "manifest_sha256": "209d562d6c0b7e00a922c234b4c9916990ac9c0f60a9e83fb2426388742602fe",
+      "ordinal": 21,
+      "result_sha256": "9e480789517afd68aa4528e0be86c0d6942ba2961dff4f6354744f44065aa19a",
+      "scenario_id": "o0t1_01_center_yaw0",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/22_o0t1_01_center_yaw0_aerial",
+      "manifest_sha256": "aa9631daf87954843427e188f48e6c8fe5bb9512b9399657da0b569eeac3c753",
+      "ordinal": 22,
+      "result_sha256": "a4f15d036ce05d0b97cbd71d6e0bb3196e3d01e1b911ac26523ea96527de096c",
+      "scenario_id": "o0t1_01_center_yaw0",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/23_o0t1_02_left_yaw25_ground",
+      "manifest_sha256": "f90f73b3d2fcbdcb35eb824c6955e9d73819a926f09c25f8009fbbf0caf88270",
+      "ordinal": 23,
+      "result_sha256": "907145c87f287637cf70bb83fde1cd2c6150d3f14a685eea963ffcdf6dca7535",
+      "scenario_id": "o0t1_02_left_yaw25",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/24_o0t1_02_left_yaw25_aerial",
+      "manifest_sha256": "a3e3e8ff6b2a560060bdde32a15a610107317755031ba2bc23205fe6e64b2422",
+      "ordinal": 24,
+      "result_sha256": "8914368eb1e693b4b3a70ab95e3de0a77797b2837c18203eeabacc6b2411fbd0",
+      "scenario_id": "o0t1_02_left_yaw25",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/25_o0t1_03_right_yawm30_ground",
+      "manifest_sha256": "1bf9063036d057c857865442d22fc28001697efe22801fb5f029ce8d684dbab5",
+      "ordinal": 25,
+      "result_sha256": "d5f7e5fd75696a0e75e69a1c394879faedc52466cae68a1b852f817ecdbfc620",
+      "scenario_id": "o0t1_03_right_yawm30",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/26_o0t1_03_right_yawm30_aerial",
+      "manifest_sha256": "34cc4c22e04e7520b85d672d867e540c8f1fde6444474d9870b071405a937207",
+      "ordinal": 26,
+      "result_sha256": "053db7fb1e2dbb7ea479b0db0431e29d79b91815106d4d6bf15e4eed255189c5",
+      "scenario_id": "o0t1_03_right_yawm30",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/27_o0t1_04_far_yaw55_ground",
+      "manifest_sha256": "4b761fbb1061dd2f9aabad01c6b74c20f47c93eb8e576af2107440efa396e581",
+      "ordinal": 27,
+      "result_sha256": "8c0d5d6f8eb7ec94d4087a0dea5eb7367ad94e291d93928314fd9268c6bff4b9",
+      "scenario_id": "o0t1_04_far_yaw55",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/28_o0t1_04_far_yaw55_aerial",
+      "manifest_sha256": "9f04059375424129c2ce017f8b065d041644e98264d8d00dfe35318e31c31afc",
+      "ordinal": 28,
+      "result_sha256": "c73943a75abf52db38728e842d40878cc27fe08bbb8e7767ca2643f1d8464906",
+      "scenario_id": "o0t1_04_far_yaw55",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/29_o1t1_01_center_yaw0_ground",
+      "manifest_sha256": "f4aad1bb3131b60be04bf4b28f592109acb8aab6b89aad98342d8af7b0f1d276",
+      "ordinal": 29,
+      "result_sha256": "a4ed81b444162f90cabffa913692dc00de74b6f5b7f3abbe1fca2a69a8fa40cd",
+      "scenario_id": "o1t1_01_center_yaw0",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/30_o1t1_01_center_yaw0_aerial",
+      "manifest_sha256": "67aff0f460d385c0289b57f7ed4a57e83b170646c5476c2cd997ac92ba189199",
+      "ordinal": 30,
+      "result_sha256": "a311b2abc571ff062a6455cc6861bc4e34a3d0836d330a8b1e23629a8088124a",
+      "scenario_id": "o1t1_01_center_yaw0",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/31_o1t1_02_left_yaw25_ground",
+      "manifest_sha256": "7459b5a1c1c0b06b0dcfd5697857975c7d04d6b0ef665248fed0fc22d3a03947",
+      "ordinal": 31,
+      "result_sha256": "03371a78537eeb39772934615d057230776178cf5ede5d0be73455b32ab0ecbe",
+      "scenario_id": "o1t1_02_left_yaw25",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/32_o1t1_02_left_yaw25_aerial",
+      "manifest_sha256": "4a6ab028dce4dc5075d7992a3b19cfcf2be4666483ab15ed244e20ede1ec4a21",
+      "ordinal": 32,
+      "result_sha256": "1990258bdedb3cc176ec8cb2b4151f36f7b9d081122d2af73c3fd95fd040f892",
+      "scenario_id": "o1t1_02_left_yaw25",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/33_o1t1_03_right_yawm30_ground",
+      "manifest_sha256": "1a2c875af6de9745efd9b1c511b9de4693f4ee75ac71e048210889de4fe0ef54",
+      "ordinal": 33,
+      "result_sha256": "0b2a7ae6e1f58fda11510d5107eb384d76bd2e926bd2655bf5535990b9ae23f9",
+      "scenario_id": "o1t1_03_right_yawm30",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/34_o1t1_03_right_yawm30_aerial",
+      "manifest_sha256": "af0afb5b3444a59e83752698e41681d66cb7724727e3a2b120ebcc44d8ec3779",
+      "ordinal": 34,
+      "result_sha256": "1aa3af5ef4c492b99e8ad444d05a4d881e6ac09673b63f91db361967dd125bd9",
+      "scenario_id": "o1t1_03_right_yawm30",
+      "strategy": "aerial"
+    },
+    {
+      "directory": "trials/35_o1t1_04_far_yaw55_ground",
+      "manifest_sha256": "13d5f0e1af906e4379eab446ccb87915fdd06358fea6e18aa756dfc371c38d13",
+      "ordinal": 35,
+      "result_sha256": "82d680fd0b2d83eaa4b83fe4bdf832f0eaf06ca68c95880060007e215bd768c6",
+      "scenario_id": "o1t1_04_far_yaw55",
+      "strategy": "ground"
+    },
+    {
+      "directory": "trials/36_o1t1_04_far_yaw55_aerial",
+      "manifest_sha256": "da870056ea80e3bf6cebb529f11b29533b930e2f3b4ec4d37e45af270059957c",
+      "ordinal": 36,
+      "result_sha256": "d8dbbc01ac4cfa517da14a462b819452e69e9d1b2b7d89bfcd2c8a11145dc947",
+      "scenario_id": "o1t1_04_far_yaw55",
+      "strategy": "aerial"
+    }
+  ]
+}

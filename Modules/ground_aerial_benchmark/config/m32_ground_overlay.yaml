@@ -1,0 +1,16 @@
+ground_root: /home/lu/navCarProject_ws/bunker_aubo_m32_fix
+expected_commit: f452de316a11abd9259ce1139b37d7edc1625e31
+packages:
+  - {name: aubo_description, path: src/third_party/aubo_robot_melodic/aubo_description}
+  - {name: bunker_description, path: src/third_party/ugv_gazebo_sim/bunker/bunker_description}
+  - {name: dh_ag95_description, path: src/third_party/scout_cobot_sim/dh_ag95_description}
+  - {name: roboticsgroup_gazebo_plugins, path: src/third_party/roboticsgroup_gazebo_plugins}
+  - {name: bunker_aubo_description, path: src/bunker_aubo_project/bunker_aubo_description}
+  - {name: bunker_aubo_gazebo, path: src/bunker_aubo_project/bunker_aubo_gazebo}
+  - {name: bunker_aubo_moveit_config, path: src/bunker_aubo_project/bunker_aubo_moveit_config}
+  - {name: bunker_navigation, path: src/bunker_aubo_project/bunker_navigation}
+  - {name: brick_rgbd_perception, path: src/bunker_aubo_project/brick_rgbd_perception}
+  - {name: brick_visual_pick, path: src/bunker_aubo_project/brick_visual_pick}
+  - {name: brick_pick_demo, path: src/bunker_aubo_project/brick_pick_demo}
+  - {name: brick_initial_discovery, path: src/bunker_aubo_project/brick_initial_discovery}
+  - {name: ground_pick_orchestrator, path: src/bunker_aubo_project/ground_pick_orchestrator}

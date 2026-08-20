@@ -1,0 +1,54 @@
+<launch>
+  <arg name="spawn_z" default="0.36"/>
+
+  <param name="robot_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=false mobile_base:=true navigation_laser:=true"/>
+
+  <node name="spawn_bunker_aubo" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param robot_description -model bunker_aubo
+              -x 0.0 -y 0.0 -z $(arg spawn_z) -Y 0.0"/>
+  <node name="navigation_joint_state_publisher" pkg="joint_state_publisher"
+        type="joint_state_publisher" output="screen"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+
+  <node name="heading_gate" pkg="bunker_navigation"
+        type="heading_gate_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"/>
+    <param name="costmap_topic" value="/move_base/local_costmap/costmap"/>
+    <param name="costmap_frame" value="odom"/>
+    <param name="costmap_max_age" value="0.75"/>
+    <param name="sweep_angular_step" value="0.025"/>
+    <param name="lethal_cost_threshold" value="100"/>
+  </node>
+
+  <node name="move_base" pkg="move_base" type="move_base" output="screen">
+    <remap from="cmd_vel" to="/navigation/raw_cmd_vel"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/move_base.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"
+              ns="global_costmap"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"
+              ns="local_costmap"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/global_costmap.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/local_costmap.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/local_planner.yaml"/>
+  </node>
+
+  <node name="approach_pose_generator" pkg="bunker_navigation"
+        type="approach_pose_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/approach_pose.yaml"/>
+    <param name="input_topic" value="/m2/approach_known_brick_pose"/>
+  </node>
+</launch>

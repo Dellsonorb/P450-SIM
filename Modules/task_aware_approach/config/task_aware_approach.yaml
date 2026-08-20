@@ -1,0 +1,62 @@
+input_topic: /m4/keyed_approach_known_brick_pose
+quality_topic: /ground_pick/aerial_perception_quality
+output_topic: /bunker/approach_pose
+status_topic: /bunker/approach_status
+feasibility_topic: /m4/task_feasibility
+marker_topic: /m4/candidate_markers
+
+target_frame: odom
+robot_frame: base_link
+costmap_topic: /move_base/global_costmap/costmap
+make_plan_service: /move_base/make_plan
+move_base_action: /move_base
+
+radial_count: 8
+work_distance: 0.67
+arm_offset: [0.15, 0.0]
+manipulation_reach: [0.64, 0.88]
+manipulation_lateral_limit: 0.12
+
+# Conservative all-yaw subset of the frozen Ground 25-pose robustness study.
+refine_forward_bounds: [0.75, 0.86]
+refine_lateral_limit: 0.09
+position_uncertainty_floor: 0.005
+max_position_spread: 0.10
+max_yaw_spread: 0.20
+ground_baseline_commit: f452de316a11abd9259ce1139b37d7edc1625e31
+refine_envelope_source: brick_rgbd_perception/config/brick_pose_robustness.yaml@f452de316a11abd9259ce1139b37d7edc1625e31
+
+score_weights:
+  path: 0.45
+  initial_turn: 0.15
+  manipulation: 0.25
+  observability: 0.15
+path_length_scale: 5.0
+
+footprint: [[-0.50, -0.37], [-0.50, 0.37], [0.50, 0.37], [0.50, -0.37]]
+footprint_padding: 0.02
+brick_length: 0.240
+brick_width: 0.115
+target_safety_padding: 0.03
+target_sweep_linear_step: 0.025
+target_sweep_angular_step: 0.025
+lethal_cost_threshold: 100
+
+costmap_max_age: 1.0
+costmap_settle_duration: 0.8
+input_wait_timeout: 10.0
+quality_cache_timeout: 180.0
+official_pair_timeout: 5.0
+max_pose_age: 60.0
+future_tolerance: 0.05
+tf_timeout: 2.0
+transform_max_age: 0.5
+plan_call_timeout: 3.0
+plan_tolerance: 0.05
+plan_start_position_tolerance: 0.15
+plan_endpoint_position_tolerance: 0.05
+plan_endpoint_yaw_tolerance: 0.35
+planarity_tolerance: 0.05
+direct_drive_bearing_limit_deg: 30.0
+heading_gate_entry_bearing_deg: 100.0
+navigation_timeout: 90.0

@@ -1,0 +1,6 @@
+data: "{\"end_to_end_success\": true, \"failure_detail\": \"\", \"failure_type\": \"\",\
+  \ \"final_brick_z\": 0.1718568847004138, \"fresh_pose_after_stop\": true, \"grasp_success\"\
+  : true, \"initial_brick_z\": 0.025493876484033565, \"navigation_success\": true,\
+  \ \"perception_success\": true, \"pick_started\": true, \"planning_success\": true,\
+  \ \"stamp\": 34.84, \"state\": \"SUCCEEDED\"}"
+---

@@ -1,0 +1,145 @@
+{
+  "benchmark": {
+    "completion_count": 36,
+    "expected_trial_count": 36,
+    "infrastructure_complete_count": 36,
+    "matrix_manifest": {
+      "path": "matrix/matrix-manifest.json",
+      "sha256": "9fb6d3e845e3b3aaaf23b9265b26a6a1b9deb92a4c83de82f79237df60a75dd1"
+    },
+    "raw_report": {
+      "path": "matrix/REPORT.md",
+      "sha256": "6787596dbf4e24eb28a8dd9f95942fb91458ccfa06a9c4c4f7134b028ad709e4"
+    },
+    "scenario_counts": {
+      "O0T0": 4,
+      "O0T1": 4,
+      "O1T0": 6,
+      "O1T1": 4
+    },
+    "summary": {
+      "path": "matrix/summary.json",
+      "sha256": "5640051ec56a644f83f5da1366f04cd25be8cb69df26e2b5a603c0916bf1b515"
+    },
+    "trials": {
+      "path": "matrix/trials.json",
+      "sha256": "54af7e4ad8890d1fb6ed24efba42fbef9206537fc32455ecc71fbfde0bf4ca39"
+    }
+  },
+  "ground_authority": {
+    "clean_after_verification": true,
+    "commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+    "verification_workspace": "disposable copy; authority source was not built or modified"
+  },
+  "pilot_control": {
+    "path": "../m3_22505abf/evidence-index.json",
+    "preserved": true,
+    "sha256": "dee7b6ad1abb9772ac7c7f4e4a1e508ca93cc6466e2a23db37609863467afde1"
+  },
+  "regression": {
+    "evidence_audit": {
+      "path": "regression/evidence_audit.log",
+      "sha256": "3138d75c8d7280e81a3b1bbd45009d2fd92558ca1f5f44ec02a2e4ae2bac444e"
+    },
+    "ground_melodic": {
+      "acceptance_log": {
+        "path": "regression/ground_melodic_acceptance.log",
+        "sha256": "0f110e0ab39236169c324b923b747316ff6fd71753c04d539ed96fc29791790a"
+      },
+      "command": "docker run --rm <disposable-ground-copy> bunker-aubo:melodic ./scripts/build_workspace.sh && ./scripts/run_acceptance.sh",
+      "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+      "full_pick_logs": [
+        {
+          "path": "regression/bunker_aubo_full_pick_1.log",
+          "sha256": "43d5ac42836b89cc9b82154c9beee96f182037eeaca83e9fc65cd98da9f33711"
+        },
+        {
+          "path": "regression/bunker_aubo_full_pick_2.log",
+          "sha256": "7e6ea59a6b56bae3df15b0ea786d264fa71bed6e2490ab717ead63a084846478"
+        },
+        {
+          "path": "regression/bunker_aubo_full_pick_3.log",
+          "sha256": "baed4b245e1bda5ff88f6ce7e93e6ff46d468c9952c9c88bc7d69c22b535b4cc"
+        },
+        {
+          "path": "regression/bunker_aubo_full_pick_4.log",
+          "sha256": "08a2afc79c35911dff63935d75d6101ed1f60ffb42e1a78c505d1ee354e16dd3"
+        },
+        {
+          "path": "regression/bunker_aubo_full_pick_5.log",
+          "sha256": "7688d91b42dd1428f66951dd8738cfb11db47a1c71e80320e6b6a35db4956e69"
+        }
+      ],
+      "full_pick_result": "5/5",
+      "rostest_suite_count": 8
+    },
+    "noetic": {
+      "build_log": {
+        "path": "regression/noetic_build.log",
+        "sha256": "294fa04500f54c0f9610ee80a40c508182046ad767c582ef4d72ee349e3e9f3d"
+      },
+      "m1": "28/28",
+      "m2": "147/147",
+      "m3_m31": "82/82",
+      "test_log": {
+        "path": "regression/noetic_tests.log",
+        "sha256": "48dba0d4e5f71ad60b7f4c3fb9ebb12feb0d17f1291babdb9319a5aace982665"
+      }
+    }
+  },
+  "report": {
+    "path": "TEST_REPORT.md",
+    "sha256": "4a6654a4b96050609a697b6afff4fa9601d6069d4c1acb7273e42668393f879d"
+  },
+  "source": {
+    "benchmark_commit": "74b67cfa4b7f44af62660c0b82f2ae857c36b83f",
+    "benchmark_package_tree": "9dd5e4489b96d6dcec741aabc4ed027f857ae06e",
+    "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+    "m2_package_tree": "a8e122eaaa75b3395c12e9fc3a5d48dd5b171138"
+  },
+  "visual": {
+    "O0T0": {
+      "image": "visual/O0T0_aerial/gazebo_o0t0_aerial.png",
+      "image_sha256": "293510eb957d26e784615389a986cdc13377b774c9acefc40ff9640372a5a4a0",
+      "manifest_sha256": "7e670cc6136b03f4280dfa8101209e245c2e1bece30cd660341921f706d818bf",
+      "scenario_id": "o0t0_04_far_yaw40",
+      "strategy": "aerial",
+      "terminal": "success"
+    },
+    "O0T1": {
+      "image": "visual/O0T1_aerial/gazebo_o0t1_aerial.png",
+      "image_sha256": "22a3bc555c3d9b8d42c982ccfd6b86d930a60b4174c80e4b32291fd7b90865f7",
+      "manifest_sha256": "4dfefa9bf8e3556c4e8bde23e3d7c2da78327f1ebd3252d6c060cd7df12cb500",
+      "scenario_id": "o0t1_04_far_yaw55",
+      "strategy": "aerial",
+      "terminal": "navigation_failed"
+    },
+    "O1T0": {
+      "image": "visual/O1T0_ground/gazebo_o1t0_ground.png",
+      "image_sha256": "8b0033fef119214377473f6b6676bce62f296e6ac1affb64094fc165f13e7d46",
+      "manifest_sha256": "0d24f7d0cff25633e6e9f5a1d782570e9a516945e8e9a1538c60a94407583362",
+      "scenario_id": "o1t0_03_right_yawm20",
+      "strategy": "ground",
+      "terminal": "initial_detection"
+    },
+    "O1T1": {
+      "images": [
+        {
+          "path": "visual/O1T1_aerial/gazebo_o1t1_initial_occlusion.png",
+          "phase": "initial_occlusion",
+          "sha256": "6728105d54f7a02a30391bc42272296897d9f3033107fbcb1faae37ef587ebbf"
+        },
+        {
+          "path": "visual/O1T1_aerial/gazebo_o1t1_traversal_restricted.png",
+          "phase": "post_coarse_traversal_restriction",
+          "sha256": "d93141eb7f17d1701e56eb1c66629267d0d9de6cd85af1584289c3526abbe94f"
+        }
+      ],
+      "manifest_sha256": "f5eb2faf2b37b63fb58ab33c9999a630d11e03bc74722b5d576c1a2a1206200c",
+      "scenario_id": "o1t1_04_far_yaw55",
+      "strategy": "aerial",
+      "terminal": "navigation_failed"
+    }
+  }
+}

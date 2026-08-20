@@ -1,0 +1,26 @@
+{
+    "alignment_sample_count": 29,
+    "first_overlap": {
+        "angular": -0.8,
+        "linear": 0.0,
+        "stamp": 1.42,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": -0.45600000000000035
+    },
+    "gate_state_at_end": "IDLE",
+    "initial_overlap": false,
+    "obstacle": {
+        "center_x": 0.0,
+        "center_y": 0.58,
+        "size_x": 0.2,
+        "size_y": 0.2
+    },
+    "overlap_sample_count": 1,
+    "risk_observed": true,
+    "robot_footprint_with_padding": {
+        "size_x": 1.04,
+        "size_y": 0.78
+    },
+    "safe": false
+}

@@ -1,0 +1,32 @@
+arrival_tolerance: 0.2
+yaw_tolerance: 0.14
+settle_time: 1.5
+waypoint_timeout: 35.0
+sample_duration: 5.0
+max_settle_linear_speed: 0.1
+max_settle_angular_speed: 0.1
+takeoff_height: 1.5
+takeoff_tolerance: 0.25
+setup_timeout: 30.0
+takeoff_timeout: 30.0
+health_timeout: 1.5
+hold_after_last_sample: true
+viewpoints:
+- id: north_center
+  position:
+  - 0.0
+  - 0.0
+  - 1.05
+  yaw: -1.3507963267948966
+- id: north_east
+  position:
+  - 0.6500000000000001
+  - -0.10000000000000009
+  - 1.05
+  yaw: -1.7159977765830698
+- id: corridor_east
+  position:
+  - 3.05
+  - -1.8
+  - 1.05
+  yaw: 3.141592653589793

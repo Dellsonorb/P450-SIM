@@ -1,0 +1,36 @@
+{
+  "acceptance_passed": true,
+  "artifacts": {
+    "gazebo.png": {
+      "bytes": 161453,
+      "sha256": "717f3ea1171ee93ada9bb093195f1094e84cac7f233d7839da3efd52627f5f0c"
+    },
+    "result.json": {
+      "bytes": 8492,
+      "sha256": "ceb144ed4d6d300043a76bd8fbe0dada495c8d3f17f396552b544e42bddda5bd"
+    },
+    "runtime.log": {
+      "bytes": 117773,
+      "sha256": "e728c63ffeecf8a83eb3e72d4192c52d744bbd533acf8810e341e0261a1b6b69"
+    }
+  },
+  "provenance": {
+    "gazebo_debian_version": "11.15.1-1~focal",
+    "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_source_sha256": "b32ef4145edb3f4fcda4e1b07956859cc87e78d4338787748492db05b617ad74",
+    "ground_worktree_clean": true,
+    "launch_command": "roslaunch aerial_ground_bridge m2_step2_smoke.launch gui:=true output_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/result.json provenance_file:=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/docs/results/m2_step2_shared_world/20260816_220000/provenance.json timeout:=150",
+    "m2_git_head": "06d5d4fb5888a9066eacf980552474d7bdaad16b",
+    "m2_package_tree": "3329c6e38dc9d858e7cb9508cf7fd3ccfc9df938",
+    "m2_worktree_clean": true,
+    "overlay_manifest_sha256": "c439eef3ae22eb89e6aebf50cfb8e2863c6b74cd6cc9f3efa4db241dcc4e76bd",
+    "ros_distro": "noetic",
+    "ubuntu_release": "20.04"
+  },
+  "source_key": {
+    "nsecs": 34917320,
+    "secs": 1786887009,
+    "seq": 1
+  },
+  "state": "BOUND"
+}

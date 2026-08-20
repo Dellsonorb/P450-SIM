@@ -1,0 +1,45 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="paused" default="false"/>
+  <arg name="uav_id" default="1"/>
+  <arg name="world"
+       default="$(find aerial_ground_bridge)/worlds/m2_step2_shared.world"/>
+  <arg name="calibration_file"
+       default="$(find aerial_ground_bridge)/config/shared_gazebo_world_map_odom.yaml"/>
+  <arg name="calibration_id"
+       default="shared_gazebo_world_map_odom_2026-08-16"/>
+
+  <!-- The only Gazebo server in M2 Step 2. -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="false"/>
+  </include>
+
+  <include file="$(find aerial_ground_bridge)/launch/frozen_ground_navigation_noetic.launch"/>
+  <include file="$(find aerial_ground_bridge)/launch/p450_m1_existing_gazebo.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+  </include>
+
+  <node pkg="aerial_ground_bridge" type="calibration_tf_publisher.py"
+        name="aerial_ground_calibration" output="screen">
+    <param name="calibration_file" value="$(arg calibration_file)"/>
+  </node>
+  <include file="$(find aerial_ground_bridge)/launch/aerial_ground_bridge.launch">
+    <arg name="calibration_id" value="$(arg calibration_id)"/>
+  </include>
+
+  <node pkg="aerial_ground_bridge" type="one_shot_relay_node.py"
+        name="m2_one_shot_relay" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_ground_bridge)/config/one_shot_relay.yaml"/>
+  </node>
+
+  <node pkg="aerial_ground_bridge" type="shared_world_preflight_gate.py"
+        name="m2_shared_world_preflight_gate" output="screen" required="true">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="scenario_file"
+           value="$(find aerial_ground_bridge)/config/m2_step2_scenario.yaml"/>
+  </node>
+</launch>

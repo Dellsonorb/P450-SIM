@@ -1,0 +1,90 @@
+trial 1/30 easy_01_center_yaw0 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/01_easy_01_center_yaw0_ground
+exit=0
+trial 2/30 easy_01_center_yaw0 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/02_easy_01_center_yaw0_aerial
+exit=0
+trial 3/30 easy_02_left_yaw20 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/03_easy_02_left_yaw20_ground
+exit=0
+trial 4/30 easy_02_left_yaw20 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/04_easy_02_left_yaw20_aerial
+exit=0
+trial 5/30 easy_03_right_yawm26 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/05_easy_03_right_yawm26_ground
+exit=0
+trial 6/30 easy_03_right_yawm26 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/06_easy_03_right_yawm26_aerial
+exit=0
+trial 7/30 easy_04_far_yaw40 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/07_easy_04_far_yaw40_ground
+exit=0
+trial 8/30 easy_04_far_yaw40 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/08_easy_04_far_yaw40_aerial
+exit=0
+trial 9/30 easy_05_edge_yaw57 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/09_easy_05_edge_yaw57_ground
+exit=0
+trial 10/30 easy_05_edge_yaw57 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/10_easy_05_edge_yaw57_aerial
+exit=0
+trial 11/30 medium_01_center_yaw10 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/11_medium_01_center_yaw10_ground
+exit=0
+trial 12/30 medium_01_center_yaw10 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/12_medium_01_center_yaw10_aerial
+exit=0
+trial 13/30 medium_02_left_yaw35 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/13_medium_02_left_yaw35_ground
+exit=0
+trial 14/30 medium_02_left_yaw35 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/14_medium_02_left_yaw35_aerial
+exit=0
+trial 15/30 medium_03_right_yawm45 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/15_medium_03_right_yawm45_ground
+exit=0
+trial 16/30 medium_03_right_yawm45 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/16_medium_03_right_yawm45_aerial
+exit=0
+trial 17/30 medium_04_far_yaw70 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/17_medium_04_far_yaw70_ground
+exit=0
+trial 18/30 medium_04_far_yaw70 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/18_medium_04_far_yaw70_aerial
+exit=0
+trial 19/30 medium_05_edge_yawm55 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/19_medium_05_edge_yawm55_ground
+exit=0
+trial 20/30 medium_05_edge_yawm55 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/20_medium_05_edge_yawm55_aerial
+exit=0
+trial 21/30 hard_01_center_yaw0 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/21_hard_01_center_yaw0_ground
+exit=0
+trial 22/30 hard_01_center_yaw0 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/22_hard_01_center_yaw0_aerial
+exit=0
+trial 23/30 hard_02_left_yaw25 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/23_hard_02_left_yaw25_ground
+exit=0
+trial 24/30 hard_02_left_yaw25 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/24_hard_02_left_yaw25_aerial
+exit=0
+trial 25/30 hard_03_right_yawm35 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/25_hard_03_right_yawm35_ground
+exit=0
+trial 26/30 hard_03_right_yawm35 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/26_hard_03_right_yawm35_aerial
+exit=0
+trial 27/30 hard_04_far_yaw65 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/27_hard_04_far_yaw65_ground
+exit=0
+trial 28/30 hard_04_far_yaw65 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/28_hard_04_far_yaw65_aerial
+exit=0
+trial 29/30 hard_05_edge_yaw85 ground
+/tmp/m3_benchmark_final_20260817_22505abf/trials/29_hard_05_edge_yaw85_ground
+exit=0
+trial 30/30 hard_05_edge_yaw85 aerial
+/tmp/m3_benchmark_final_20260817_22505abf/trials/30_hard_05_edge_yaw85_aerial
+exit=0

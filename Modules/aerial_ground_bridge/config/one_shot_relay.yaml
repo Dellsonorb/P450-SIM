@@ -1,0 +1,4 @@
+calibration_id: shared_gazebo_world_map_odom_2026-08-16
+trusted_source_frame: world
+target_frame: odom
+cache_timeout: 0.5

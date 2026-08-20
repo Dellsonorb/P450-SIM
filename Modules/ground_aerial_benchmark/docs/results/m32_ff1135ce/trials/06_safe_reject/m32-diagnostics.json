@@ -1,0 +1,333 @@
+{
+  "approach_status_history": [
+    {
+      "diagnostic_wall_elapsed": 4.259275816002628,
+      "reason": "",
+      "stamp": 0.0,
+      "state": "READY"
+    },
+    {
+      "diagnostic_wall_elapsed": 51.0951527429861,
+      "reason": "NO_SAFE_CANDIDATE",
+      "rejected_candidates": [
+        {
+          "id": "direct",
+          "reason": "COLLISION"
+        },
+        {
+          "id": "brick_long_positive",
+          "reason": "COLLISION"
+        },
+        {
+          "id": "brick_long_negative",
+          "reason": "TARGET_SWEEP_COLLISION",
+          "target_sweep_checked_poses": 184
+        },
+        {
+          "id": "brick_short_positive",
+          "reason": "DWA_LATERAL_BEARING"
+        },
+        {
+          "id": "brick_short_negative",
+          "reason": "DWA_LATERAL_BEARING"
+        }
+      ],
+      "stamp": 47.324,
+      "state": "REJECTED"
+    }
+  ],
+  "arm_goal_history": [],
+  "arm_result_history": [],
+  "arm_tracking_samples": [],
+  "brick_phase_snapshots": [
+    {
+      "brick": {
+        "linear_speed": 1.4699531891147033e-05,
+        "position": [
+          1.4000000000536015,
+          -4.013218622007771e-12,
+          0.025493877290015583
+        ],
+        "yaw": -7.171874271211408e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 4.104,
+      "state": "AERIAL_PERCEPTION",
+      "wall_elapsed": 7.2444936120009515
+    },
+    {
+      "brick": {
+        "linear_speed": 1.4699531891181865e-05,
+        "position": [
+          1.4000000000543344,
+          -6.319459420372457e-11,
+          0.025493877290015583
+        ],
+        "yaw": -8.2601983279071e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 46.108,
+      "state": "TRAVERSAL_READY",
+      "wall_elapsed": 49.870336861000396
+    },
+    {
+      "brick": {
+        "linear_speed": 1.469710181713466e-05,
+        "position": [
+          1.4000000000173423,
+          -4.722886467840994e-10,
+          0.025493877285149517
+        ],
+        "yaw": -8.265128618823494e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 46.116,
+      "state": "COARSE_RELEASED",
+      "wall_elapsed": 49.8770594339876
+    },
+    {
+      "brick": {
+        "linear_speed": 1.469953189118177e-05,
+        "position": [
+          1.4000000000543378,
+          -6.346360067072216e-11,
+          0.025493877290015583
+        ],
+        "yaw": -8.26514525959814e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 46.12,
+      "state": "COMMON_DOWNSTREAM",
+      "wall_elapsed": 49.88044408100541
+    },
+    {
+      "brick": {
+        "linear_speed": 0.0,
+        "position": [
+          1.4000000000544544,
+          -7.287882700703149e-11,
+          0.025493877290015583
+        ],
+        "yaw": -8.438287868772117e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 47.352,
+      "state": "SCIENTIFIC_FAILURE",
+      "wall_elapsed": 51.11599804498837
+    }
+  ],
+  "ground_state_snapshots": [
+    {
+      "brick": {
+        "linear_speed": 0.0,
+        "position": [
+          1.4000000000162163,
+          -3.8136448905577324e-10,
+          0.025493877285149517
+        ],
+        "yaw": -6.59306631916962e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 3.164,
+      "state": "IDLE",
+      "wall_elapsed": 4.365928573999554
+    },
+    {
+      "brick": {
+        "linear_speed": 1.469710181713466e-05,
+        "position": [
+          1.4000000000173423,
+          -4.722886467840994e-10,
+          0.025493877285149517
+        ],
+        "yaw": -8.265128618823494e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 46.112,
+      "state": "WAITING_APPROACH",
+      "wall_elapsed": 49.874221282982035
+    },
+    {
+      "brick": {
+        "linear_speed": 0.0,
+        "position": [
+          1.4000000000544544,
+          -7.287882700703149e-11,
+          0.025493877290015583
+        ],
+        "yaw": -8.438287868772117e-10
+      },
+      "bunker": {
+        "linear_speed": 0.0,
+        "position": [
+          0.0,
+          0.0,
+          0.36
+        ],
+        "yaw": 0.0
+      },
+      "ros_stamp": 47.332,
+      "state": "FAILED",
+      "wall_elapsed": 51.09532971700537
+    }
+  ],
+  "ground_status_history": [
+    {
+      "diagnostic_wall_elapsed": 4.365920541982632,
+      "end_to_end_success": false,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": null,
+      "fresh_pose_after_stop": false,
+      "grasp_success": false,
+      "initial_brick_z": null,
+      "navigation_success": false,
+      "perception_success": false,
+      "pick_started": false,
+      "planning_success": false,
+      "stamp": 0.0,
+      "state": "IDLE"
+    },
+    {
+      "diagnostic_wall_elapsed": 49.87421464800718,
+      "end_to_end_success": false,
+      "failure_detail": "",
+      "failure_type": "",
+      "final_brick_z": null,
+      "fresh_pose_after_stop": false,
+      "grasp_success": false,
+      "initial_brick_z": null,
+      "navigation_success": false,
+      "perception_success": false,
+      "pick_started": false,
+      "planning_success": false,
+      "stamp": 46.112,
+      "state": "WAITING_APPROACH"
+    },
+    {
+      "diagnostic_wall_elapsed": 51.095323151996126,
+      "end_to_end_success": false,
+      "failure_detail": "NO_SAFE_CANDIDATE",
+      "failure_type": "navigation_failed",
+      "final_brick_z": null,
+      "fresh_pose_after_stop": false,
+      "grasp_success": false,
+      "initial_brick_z": 0.025493877285149517,
+      "navigation_success": false,
+      "perception_success": false,
+      "pick_started": false,
+      "planning_success": false,
+      "stamp": 47.332,
+      "state": "FAILED"
+    }
+  ],
+  "phase_history": [
+    {
+      "diagnostic_wall_elapsed": 7.2444887929887045,
+      "reason": "",
+      "scenario_id": "m32_safe_reject_target_sweep",
+      "state": "AERIAL_PERCEPTION",
+      "strategy": "aerial",
+      "wall_elapsed": 7.192544652993092
+    },
+    {
+      "diagnostic_wall_elapsed": 49.87033064599382,
+      "reason": "",
+      "scenario_id": "m32_safe_reject_target_sweep",
+      "state": "TRAVERSAL_READY",
+      "strategy": "aerial",
+      "wall_elapsed": 49.81844391301274
+    },
+    {
+      "diagnostic_wall_elapsed": 49.87705566198565,
+      "reason": "",
+      "scenario_id": "m32_safe_reject_target_sweep",
+      "state": "COARSE_RELEASED",
+      "strategy": "aerial",
+      "wall_elapsed": 49.82011168799363
+    },
+    {
+      "diagnostic_wall_elapsed": 49.88044086800073,
+      "reason": "",
+      "scenario_id": "m32_safe_reject_target_sweep",
+      "state": "COMMON_DOWNSTREAM",
+      "strategy": "aerial",
+      "wall_elapsed": 49.82212440200965
+    },
+    {
+      "diagnostic_wall_elapsed": 51.115992318984354,
+      "reason": "navigation_failed",
+      "scenario_id": "m32_safe_reject_target_sweep",
+      "state": "SCIENTIFIC_FAILURE",
+      "strategy": "aerial",
+      "wall_elapsed": 51.064120811002795
+    }
+  ],
+  "refine_cloud_samples": [],
+  "refine_mask_samples": [],
+  "refine_status_history": [],
+  "state": "RECORDED",
+  "target_sweep_rejections": [
+    {
+      "id": "brick_long_negative",
+      "reason": "TARGET_SWEEP_COLLISION",
+      "target_sweep_checked_poses": 184
+    }
+  ]
+}

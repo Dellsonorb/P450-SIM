@@ -1,0 +1,56 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="world"/>
+  <arg name="output_file"/>
+  <arg name="scenario_id"/>
+  <arg name="brick_x"/><arg name="brick_y"/>
+  <arg name="brick_z"/><arg name="brick_yaw"/>
+  <arg name="obstacle_file"/><arg name="obstacle_model"/>
+  <arg name="obstacle_x"/><arg name="obstacle_y"/>
+  <arg name="obstacle_z"/><arg name="obstacle_yaw"/>
+  <arg name="obstacle_size_x"/><arg name="obstacle_size_y"/>
+  <arg name="obstacle_size_z"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <param name="dense_sweep_brick_description"
+         command="$(find xacro)/xacro '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'"/>
+  <node name="spawn_dense_sweep_brick" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param dense_sweep_brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z)
+              -Y $(arg brick_yaw)"/>
+  <node name="spawn_dense_sweep_obstacle" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-sdf -file $(arg obstacle_file) -model $(arg obstacle_model)
+              -x $(arg obstacle_x) -y $(arg obstacle_y) -z $(arg obstacle_z)
+              -Y $(arg obstacle_yaw)"/>
+
+  <include file="$(find aerial_ground_bridge)/launch/frozen_ground_complete_noetic.launch">
+    <arg name="spawn_z" value="0.36"/>
+    <arg name="start_pose_only_approach" value="false"/>
+  </include>
+
+  <node name="dense_feasibility_sweep" pkg="task_aware_approach"
+        type="dense_feasibility_sweep_node.py" output="screen"
+        required="true">
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/task_aware_approach.yaml"/>
+    <param name="output_file" value="$(arg output_file)"/>
+    <param name="scenario_id" value="$(arg scenario_id)"/>
+    <rosparam subst_value="true" param="brick_pose">[$(arg brick_x), $(arg brick_y), $(arg brick_yaw)]</rosparam>
+    <param name="obstacle_model" value="$(arg obstacle_model)"/>
+    <rosparam subst_value="true" param="obstacle_pose">[$(arg obstacle_x), $(arg obstacle_y), $(arg obstacle_z), $(arg obstacle_yaw)]</rosparam>
+    <rosparam subst_value="true" param="obstacle_size">[$(arg obstacle_size_x), $(arg obstacle_size_y), $(arg obstacle_size_z)]</rosparam>
+    <param name="position_uncertainty_floor" value="0.005"/>
+    <param name="dense_bearing_step_deg" value="5.0"/>
+    <rosparam param="dense_center_distances">[0.79, 0.805, 0.82, 0.835, 0.85]</rosparam>
+    <rosparam param="dense_yaw_offsets_deg">[-5.0, 0.0, 5.0]</rosparam>
+    <param name="wait_timeout" value="60.0"/>
+  </node>
+</launch>

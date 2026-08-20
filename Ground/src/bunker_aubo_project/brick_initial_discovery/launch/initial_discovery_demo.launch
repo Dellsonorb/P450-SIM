@@ -1,0 +1,66 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="brick_x" default="1.20"/>
+  <arg name="brick_y" default="0.0"/>
+  <arg name="brick_yaw" default="0.0"/>
+  <arg name="brick_length" default="0.240"/>
+  <arg name="brick_width" default="0.115"/>
+  <arg name="brick_height" default="0.053"/>
+  <arg name="brick_orientation_mode" default="flat"/>
+  <arg name="brick_z"
+       default="$(eval 0.5 * float(arg('brick_height')) if arg('brick_orientation_mode') == 'flat' else 0.5 * float(arg('brick_width')))"/>
+  <arg name="scenario_id" default="manual_demo"/>
+
+  <include file="$(find brick_initial_discovery)/launch/stationary_search_robot.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="spawn_controllers" value="true"/>
+    <arg name="world_name" value="worlds/empty.world"/>
+  </include>
+
+  <include file="$(find bunker_aubo_moveit_config)/launch/move_group.launch">
+    <arg name="allow_trajectory_execution" value="false"/>
+  </include>
+
+  <param name="initial_discovery_brick_description"
+         command="$(find xacro)/xacro --inorder '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'
+                  length:=$(arg brick_length) width:=$(arg brick_width)
+                  height:=$(arg brick_height)
+                  orientation_mode:=$(arg brick_orientation_mode)"/>
+  <node name="spawn_initial_discovery_brick" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param initial_discovery_brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z) -Y $(arg brick_yaw)"/>
+
+  <node name="brick_rgbd_perception" pkg="brick_rgbd_perception"
+        type="brick_rgbd_node.py" output="screen">
+    <rosparam command="load"
+              file="$(find brick_initial_discovery)/config/coarse_rgbd.yaml"/>
+  </node>
+  <node name="coarse_brick_pose_estimator" pkg="brick_initial_discovery"
+        type="coarse_pose_estimator_node.py" output="screen">
+    <rosparam command="load"
+              file="$(find brick_initial_discovery)/config/coarse_pose_estimator.yaml"/>
+    <param name="brick_length" value="$(arg brick_length)"/>
+    <param name="brick_width" value="$(arg brick_width)"/>
+    <param name="brick_height" value="$(arg brick_height)"/>
+    <param name="brick_orientation_mode" value="$(arg brick_orientation_mode)"/>
+    <remap from="~pose_debug" to="/ground_pick/coarse_pose_base"/>
+    <remap from="~marker" to="/ground_pick/coarse_pose_marker"/>
+    <remap from="~quality" to="/ground_pick/coarse_pose_quality"/>
+  </node>
+  <node name="initial_discovery" pkg="brick_initial_discovery"
+        type="initial_discovery_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find brick_initial_discovery)/config/search_views.yaml"/>
+    <param name="scenario_id" value="$(arg scenario_id)"/>
+    <param name="brick_length" value="$(arg brick_length)"/>
+    <param name="brick_width" value="$(arg brick_width)"/>
+    <param name="brick_height" value="$(arg brick_height)"/>
+    <param name="brick_orientation_mode" value="$(arg brick_orientation_mode)"/>
+  </node>
+
+  <node if="$(arg rviz)" name="initial_discovery_rviz" pkg="rviz" type="rviz"
+        args="-d $(find brick_initial_discovery)/rviz/initial_discovery.rviz"
+        output="screen"/>
+</launch>

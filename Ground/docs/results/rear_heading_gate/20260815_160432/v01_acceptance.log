@@ -1,0 +1,476 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+[ 50%] Built target roboticsgroup_gazebo_disable_link_plugin
+[100%] Built target roboticsgroup_gazebo_mimic_joint_plugin
+Base path: /ws/vendor_ws
+Source space: /ws/vendor_ws/src
+Build space: /ws/vendor_ws/build
+Devel space: /ws/vendor_ws/devel
+Install space: /ws/vendor_ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/vendor_ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/vendor_ws/build"
+####
+[ 25%] Built target grasp_geometry
+[ 75%] Built target guarded_brick_attachment
+[ 75%] Built target bunker_planar_drive_plugin
+[100%] Built target brick_pick_node
+Base path: /ws
+Source space: /ws/src/bunker_aubo_project
+Build space: /ws/build
+Devel space: /ws/devel
+Install space: /ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/ws/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/ws/build"
+####
+robot name is: bunker_aubo
+---------- Successfully Parsed XML ---------------
+root Link: world has 1 child(ren)
+    child(1):  odom
+        child(1):  base_link
+            child(1):  aubo_mount_link
+                child(1):  aubo_i5_base_link
+                    child(1):  shoulder_link
+                        child(1):  upper_arm_link
+                            child(1):  forearm_link
+                                child(1):  wrist_1_link
+                                    child(1):  wrist_2_link
+                                        child(1):  wrist_3_link
+                                            child(1):  ee_link
+                                                child(1):  d435_mount_link
+                                                    child(1):  camera_link
+                                                        child(1):  camera_color_optical_frame
+                                                        child(2):  camera_depth_optical_frame
+                                                child(2):  ag95_base_link
+                                                    child(1):  ag95_body
+                                                        child(1):  left_inner_knuckle
+                                                        child(2):  left_outer_knuckle
+                                                            child(1):  left_finger
+                                                                child(1):  left_finger_pad
+                                                        child(3):  right_inner_knuckle
+                                                        child(4):  right_outer_knuckle
+                                                            child(1):  right_finger
+                                                                child(1):  right_finger_pad
+                                                child(3):  gripper_tcp_link
+            child(2):  wheel1_1_Link
+            child(3):  wheel1_2_Link
+            child(4):  wheel1_3_Link
+            child(5):  wheel1_Link
+            child(6):  wheel2_1_Link
+            child(7):  wheel2_2_Link
+            child(8):  wheel2_3_Link
+            child(9):  wheel2_Link
+            child(10):  wheel3_1_Link
+            child(11):  wheel3_2_Link
+            child(12):  wheel3_3_Link
+            child(13):  wheel3_Link
+            child(14):  wheel4_1_Link
+            child(15):  wheel4_2_Link
+            child(16):  wheel4_3_Link
+            child(17):  wheel4_Link
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-232.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_description/rostest-test_combined_description.xml
+[Testcase: testcombined_description] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_description.rosunit-combined_description/test_arm_and_gripper_have_transmissions][passed]
+[bunker_aubo_description.rosunit-combined_description/test_d435_gazebo_sensors_publish_realsense_style_topics][passed]
+[bunker_aubo_description.rosunit-combined_description/test_mount_chain_and_default_parameters][passed]
+[bunker_aubo_description.rosunit-combined_description/test_optical_frames_use_ros_convention][passed]
+[bunker_aubo_description.rosunit-combined_description/test_sanitizer_forwards_xacro_camera_overrides][passed]
+[bunker_aubo_description.rosunit-combined_description/test_single_root_and_required_links][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 6
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-232.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+[33m[ WARN] [1786781455.225138896]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781455.797489, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781455.810267, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781455.813741, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781455.994450, 0.560000]: Spawn status: SpawnModel: Successfully spawned entity
+[0m[ INFO] [1786781455.085010975]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[ INFO] [1786781455.087664044]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[ INFO] [1786781455.335435964, 0.001000000]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[ INFO] [1786781455.353666190, 0.018000000]: Physics dynamic reconfigure ready.[0m
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-283.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_gazebo/rostest-test_bunker_only.xml
+[Testcase: testbunker_spawn] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_gazebo.rosunit-bunker_spawn/test_description_has_base_link][passed]
+[bunker_aubo_gazebo.rosunit-bunker_spawn/test_model_is_finite_and_stationary][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 2
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-283.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781463.288849, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781463.299700, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781463.302076, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781463.409214, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781463.410739, 0.000000]: Waiting for service /gazebo/set_model_configuration
+[INFO] [1786781463.413067, 0.000000]: temporary hack to **fix** the -J joint position option (issue #93), sleeping for 1 second to avoid race condition.
+[INFO] [1786781464.414947, 0.000000]: Calling service /gazebo/set_model_configuration
+[INFO] [1786781464.418562, 0.000000]: Set model configuration status: SetModelConfiguration: success
+[INFO] [1786781464.419453, 0.000000]: Unpausing physics
+[WARN] [1786781485.462402, 5.986000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786781463.228573, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786781463.834037, 0.000000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786781463.840021, 0.000000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786781463.842912, 0.000000]: Loading controller: joint_state_controller
+[INFO] [1786781463.848290, 0.000000]: Loading controller: arm_controller
+[INFO] [1786781463.877968, 0.000000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller
+[INFO] [1786781464.424739, 0.001000]: Started controllers: joint_state_controller, arm_controller
+[INFO] [1786781470.435880, 5.986000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786781470.438128, 5.986000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-458.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_gazebo/rostest-test_aubo_only.xml
+[Testcase: testaubo_controller] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_gazebo.rosunit-aubo_controller/test_all_six_arm_joints_are_published][passed]
+[bunker_aubo_gazebo.rosunit-aubo_controller/test_real_trajectory_controller_contract][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 2
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-458.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781488.520628, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781488.530184, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781488.532710, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781488.848288, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781488.849711, 0.000000]: Unpausing physics
+[WARN] [1786781508.980703, 4.925000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786781488.420259, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786781489.025541, 0.018000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786781489.029255, 0.022000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786781489.031375, 0.024000]: Loading controller: joint_state_controller
+[INFO] [1786781489.038329, 0.031000]: Loading controller: gripper_controller
+[INFO] [1786781489.064534, 0.057000]: Controller Spawner: Loaded controllers: joint_state_controller, gripper_controller
+[INFO] [1786781489.068457, 0.061000]: Started controllers: joint_state_controller, gripper_controller
+[INFO] [1786781493.955550, 4.925000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786781493.956635, 4.925000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-675.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_gazebo/rostest-test_ag95_only.xml
+[Testcase: testag95_controller] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_gazebo.rosunit-ag95_controller/test_open_close_and_finger_synchronization][passed]
+[bunker_aubo_gazebo.rosunit-ag95_controller/test_urdf_contract][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 2
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-675.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781512.213732, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781512.236727, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781512.239053, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781512.412826, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781512.414065, 0.000000]: Unpausing physics
+[0m[ INFO] [1786781511.658257214]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[ INFO] [1786781511.661790239]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[ INFO] [1786781511.889334026]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[ INFO] [1786781511.908875772]: Physics dynamic reconfigure ready.[0m
+[0m[ INFO] [1786781513.354446807]: MimicJointPlugin loaded! Joint: "left_outer_knuckle_joint", Mimic joint: "right_outer_knuckle_joint", Multiplier: 1, Offset: 0, MaxEffort: 50, Sensitiveness: 0[0m
+[0m[ INFO] [1786781513.370972578]: Loading gazebo_ros_control plugin[0m
+[0m[ INFO] [1786781513.371039348]: Starting gazebo_ros_control plugin in namespace: /[0m
+[0m[ INFO] [1786781513.372190576]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.[0m
+[0m[ INFO] [1786781513.581376811]: Loaded gazebo_ros_control.[0m
+[0m[ INFO] [1786781513.588143443]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment[0m
+[WARN] [1786781523.753832, 9.620000]: Controller Spawner error while taking down controllers: service [/controller_manager/switch_controller] unavailable
+[INFO] [1786781512.112359, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786781513.620242, 0.032000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786781513.622084, 0.034000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786781513.623980, 0.036000]: Loading controller: joint_state_controller
+[INFO] [1786781513.629908, 0.042000]: Loading controller: arm_controller
+[INFO] [1786781513.660228, 0.072000]: Loading controller: gripper_controller
+[INFO] [1786781513.682104, 0.094000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781513.686178, 0.098000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781523.749314, 9.620000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786781523.750605, 9.620000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-888.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_gazebo/rostest-test_combined_robot.xml
+[Testcase: testcombined_robot] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_gazebo.rosunit-combined_robot/test_model_stability_and_real_controllers][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-888.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781527.314381, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781527.337481, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781527.340781, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781527.541251, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781527.542542, 0.000000]: Unpausing physics
+[31m[ERROR] [1786781527.931622307]: GetModelState: model [brick] does not exist[0m
+[INFO] [1786781527.994844, 0.000000]: Loading model XML from ros parameter brick_description
+[INFO] [1786781527.997582, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781527.999652, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781528.967044, 0.200000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786781545.312459, 1.516000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786781527.222031, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786781528.730625, 0.000000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786781528.732566, 0.000000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786781528.734114, 0.000000]: Loading controller: joint_state_controller
+[INFO] [1786781528.745215, 0.007000]: Loading controller: arm_controller
+[INFO] [1786781528.786676, 0.048000]: Loading controller: gripper_controller
+[INFO] [1786781528.811232, 0.072000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781528.819290, 0.080000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781530.287087, 1.514000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786781530.288238, 1.516000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1116.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_gazebo/rostest-test_brick_world.xml
+[Testcase: testbrick_world] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_gazebo.rosunit-brick_world/test_brick_physics_and_spawn_pose][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1116.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1332.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_moveit_config/rostest-test_moveit_config.xml
+[Testcase: testmoveit_config] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_moveit_config.rosunit-moveit_config/test_semantic_groups_and_controller_contract][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1332.log
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781551.686590, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781551.709235, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781551.714593, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781552.124103, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781552.125712, 0.000000]: Unpausing physics
+[33m[ WARN] [1786781554.301144588, 0.982000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead[0m
+[0m[ INFO] [1786781551.752755040]: Loading robot model 'bunker_aubo'...[0m
+[0m[ INFO] [1786781551.753496986]: No root/virtual joint specified in SRDF. Assuming fixed joint[0m
+[0m[ INFO] [1786781554.294355326, 0.975000000]: Publishing maintained planning scene on 'monitored_planning_scene'[0m
+[0m[ INFO] [1786781554.296546591, 0.977000000]: MoveGroup debug mode is OFF[0m
+[96mStarting planning scene monitors...
+[0m[0m[ INFO] [1786781554.296566078, 0.977000000]: Starting planning scene monitor[0m
+[0m[ INFO] [1786781554.298165979, 0.979000000]: Listening to '/planning_scene'[0m
+[0m[ INFO] [1786781554.298181833, 0.979000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.[0m
+[0m[ INFO] [1786781554.299646588, 0.980000000]: Listening to '/collision_object'[0m
+[0m[ INFO] [1786781554.300897063, 0.982000000]: Listening to '/planning_scene_world' for planning scene world geometry[0m
+[0m[ INFO] [1786781554.301371230, 0.982000000]: No 3D sensor plugin(s) defined for octomap updates[0m
+[0m[ INFO] [1786781563.494685728, 10.146000000]: Listening to '/attached_collision_object' for attached collision objects[0m
+[96mPlanning scene monitors started.
+[0m[0m[ INFO] [1786781563.524315229, 10.175000000]: Initializing OMPL interface using ROS parameters[0m
+[0m[ INFO] [1786781563.535333016, 10.186000000]: Using planning interface 'OMPL'[0m
+[0m[ INFO] [1786781563.541454506, 10.192000000]: Param 'default_workspace_bounds' was not set. Using default value: 10[0m
+[0m[ INFO] [1786781563.542376997, 10.193000000]: Param 'start_state_max_bounds_error' was set to 0.1[0m
+[0m[ INFO] [1786781563.542820572, 10.193000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5[0m
+[0m[ INFO] [1786781563.543705976, 10.194000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5[0m
+[0m[ INFO] [1786781563.543988842, 10.195000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02[0m
+[0m[ INFO] [1786781563.544248659, 10.195000000]: Param 'max_sampling_attempts' was not set. Using default value: 100[0m
+[0m[ INFO] [1786781563.544280647, 10.195000000]: Using planning request adapter 'Add Time Parameterization'[0m
+[0m[ INFO] [1786781563.544292031, 10.195000000]: Using planning request adapter 'Fix Workspace Bounds'[0m
+[0m[ INFO] [1786781563.544301530, 10.195000000]: Using planning request adapter 'Fix Start State Bounds'[0m
+[0m[ INFO] [1786781563.544310261, 10.195000000]: Using planning request adapter 'Fix Start State In Collision'[0m
+[0m[ INFO] [1786781563.544320178, 10.195000000]: Using planning request adapter 'Fix Start State Path Constraints'[0m
+[0m[ INFO] [1786781564.012898742, 10.661000000]: Added FollowJointTrajectory controller for arm_controller[0m
+[0m[ INFO] [1786781564.427257292, 11.073000000]: Added FollowJointTrajectory controller for gripper_controller[0m
+[0m[ INFO] [1786781564.427423798, 11.074000000]: Returned 2 controllers in list[0m
+[0m[ INFO] [1786781564.444352218, 11.091000000]: Trajectory execution is not managing controllers[0m
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[0m[ INFO] [1786781564.495081323, 11.142000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+[0m
+[0m[ INFO] [1786781564.495127001, 11.142000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner[0m
+[0m[ INFO] [1786781564.495142017, 11.142000000]: MoveGroup context initialization complete[0m
+[92m
+You can start planning now!
+
+[0m[0m[ INFO] [1786781566.165307332, 12.804000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.[0m
+[0m[ INFO] [1786781566.166807427, 12.806000000]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.[0m
+[0m[ INFO] [1786781566.167315538, 12.806000000]: manipulator[RRTConnectkConfigDefault]: Starting planning with 1 states already in datastructure[0m
+[0m[ INFO] [1786781566.184286353, 12.823000000]: manipulator[RRTConnectkConfigDefault]: Created 5 states (3 start + 2 goal)[0m
+[0m[ INFO] [1786781566.184322671, 12.823000000]: Solution found in 0.017179 seconds[0m
+[0m[ INFO] [1786781566.200507050, 12.839000000]: SimpleSetup: Path simplification took 0.016093 seconds and changed from 4 to 2 states[0m
+[0m[ INFO] [1786781566.201569367, 12.840000000]: Execution request received[0m
+[0m[ INFO] [1786781566.859874371, 13.495000000]: Controller arm_controller successfully finished[0m
+[0m[ INFO] [1786781566.868085922, 13.504000000]: Completed trajectory execution with status SUCCEEDED ...[0m
+[0m[ INFO] [1786781566.868164147, 13.504000000]: Execution completed: SUCCEEDED[0m
+[0m[ INFO] [1786781566.868458956, 13.504000000]: Received event 'stop'[0m
+[WARN] [1786781582.401458, 14.010000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786781551.603404, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786781553.412999, 0.097000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786781553.415665, 0.099000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786781553.417592, 0.101000]: Loading controller: joint_state_controller
+[INFO] [1786781553.423063, 0.107000]: Loading controller: arm_controller
+[INFO] [1786781553.455289, 0.139000]: Loading controller: gripper_controller
+[INFO] [1786781553.475322, 0.159000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781553.479434, 0.163000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786781567.376213, 14.009000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786781567.379107, 14.010000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1375.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/bunker_aubo_moveit_config/rostest-test_moveit_execute.xml
+[Testcase: testmoveit_execute] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[bunker_aubo_moveit_config.rosunit-moveit_execute/test_rrtconnect_plan_and_real_execute][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1375.log
+[ 33%] Built target grasp_geometry
+[ 66%] Built target gtest
+[100%] Built target test_grasp_geometry
+[==========] Running 3 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 3 tests from GraspGeometry
+[ RUN      ] GraspGeometry.GeneratesVerticalTopDownSequence
+[       OK ] GraspGeometry.GeneratesVerticalTopDownSequence (0 ms)
+[ RUN      ] GraspGeometry.SelectsAlternateBrickAxis
+[       OK ] GraspGeometry.SelectsAlternateBrickAxis (0 ms)
+[ RUN      ] GraspGeometry.RejectsInvalidInput
+[       OK ] GraspGeometry.RejectsInvalidInput (0 ms)
+[----------] 3 tests from GraspGeometry (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test case ran. (1 ms total)
+[  PASSED  ] 3 tests.
+[full-pick] trial 1/5
+[full-pick] trial 1: PASS
+[full-pick] trial 2/5
+[full-pick] trial 2: PASS
+[full-pick] trial 3/5
+[full-pick] trial 3: PASS
+[full-pick] trial 4/5
+[full-pick] trial 4: PASS
+[full-pick] trial 5/5
+[full-pick] trial 5: PASS
+[full-pick] result: 5/5

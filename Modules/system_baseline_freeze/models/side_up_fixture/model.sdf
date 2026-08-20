@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="side_up_fixture">
+    <static>true</static>
+    <link name="stop_posx_posy">
+      <pose>0.095 0.0395 0.0075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>50</kd><max_vel>0.005</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+      </visual>
+    </link>
+    <link name="stop_posx_negy">
+      <pose>0.095 -0.0395 0.0075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>50</kd><max_vel>0.005</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+      </visual>
+    </link>
+    <link name="stop_negx_posy">
+      <pose>-0.095 0.0395 0.0075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>50</kd><max_vel>0.005</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+      </visual>
+    </link>
+    <link name="stop_negx_negy">
+      <pose>-0.095 -0.0395 0.0075 0 0 0</pose>
+      <collision name="collision">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><kp>100000</kp><kd>50</kd><max_vel>0.005</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.025 0.014 0.015</size></box></geometry>
+        <material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

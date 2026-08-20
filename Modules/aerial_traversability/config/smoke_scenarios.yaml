@@ -1,0 +1,53 @@
+expected_count: 4
+timeout: 120.0
+scenarios:
+  - id: clear
+    expected_models: [m1_brick, p450_D435i_mid360_0]
+    expected:
+      occupied_regions: []
+      free_regions:
+        - id: clear_ground
+          bounds: [4.5, 5.8, -0.8, 0.8]
+          min_free_probe_ratio: 0.05
+      max_unexplained_occupied_cells: 50
+
+  - id: side_obstacle
+    expected_models: [m1_brick, p450_D435i_mid360_0, m5_side_obstacle]
+    expected:
+      occupied_regions:
+        - id: side_box
+          bounds: [4.3, 5.3, 0.5, 1.5]
+          min_occupied_overlap: 0.10
+          max_free_ratio: 0.40
+      free_regions:
+        - id: opposite_ground
+          bounds: [4.5, 5.8, -2.5, -1.5]
+          min_free_probe_ratio: 0.05
+
+  - id: corridor
+    expected_models:
+      [m1_brick, p450_D435i_mid360_0, m5_corridor_left, m5_corridor_right]
+    expected:
+      occupied_regions:
+        - id: corridor_left
+          bounds: [2.8, 5.6, 0.675, 0.925]
+          min_occupied_overlap: 0.08
+          max_free_ratio: 0.50
+        - id: corridor_right
+          bounds: [2.8, 5.6, -0.925, -0.675]
+          min_occupied_overlap: 0.08
+          max_free_ratio: 0.50
+      free_regions:
+        - id: corridor_center
+          bounds: [4.5, 5.8, -0.30, 0.30]
+          min_free_probe_ratio: 0.05
+
+  - id: fully_blocked
+    expected_models: [m1_brick, p450_D435i_mid360_0, m5_full_barrier]
+    expected:
+      occupied_regions:
+        - id: transverse_barrier
+          bounds: [4.675, 4.925, -1.8, 1.8]
+          min_occupied_overlap: 0.10
+          max_free_ratio: 0.35
+      free_regions: []

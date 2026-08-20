@@ -1,0 +1,47 @@
+{
+  "action_state": 3,
+  "actual": {
+    "x": 1.1812053484858174,
+    "y": 0.2348296452459349,
+    "yaw": 0.5067482747908545
+  },
+  "angular_speed": 0.0,
+  "container_exit_code": 0,
+  "duration": 6.944077968597412,
+  "failure_type": "",
+  "linear_speed": 0.0,
+  "odom_actual": {
+    "x": 1.1817347088081598,
+    "y": 0.2350906041264385,
+    "yaw": 0.5082615814183767
+  },
+  "scenario_id": "far_left_30",
+  "success": true,
+  "target": {
+    "x": 1.2,
+    "y": 0.25,
+    "yaw": 0.523599
+  },
+  "tf_errors": {
+    "ag95_base_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "aubo_i5_base_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "camera_depth_optical_frame": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "camera_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    }
+  },
+  "tf_preserved": true,
+  "wall_duration": 10.995305061340332,
+  "xy_error": 0.02415323143812752,
+  "yaw_error": 0.016850725209145434
+}

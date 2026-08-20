@@ -1,0 +1,58 @@
+{
+  "angular_speed": 0.0,
+  "approach_target": {
+    "x": -0.8299999998580303,
+    "y": -8.428574534164441e-12,
+    "yaw": -3.141592653579638
+  },
+  "arm_forward": 0.8424583920369902,
+  "arm_lateral": -0.011310095650340744,
+  "arm_workspace_error": 0.02514552915543846,
+  "base_actual": {
+    "x": -0.8074779606666247,
+    "y": -0.0012569437728064767,
+    "yaw": -3.131463520039047
+  },
+  "brick_actual": {
+    "x": -1.7999999998580303,
+    "y": -1.8279031647696097e-11,
+    "yaw": -7.314628854785613e-10
+  },
+  "candidate_id": "direct",
+  "center_distance": 0.992522835096638,
+  "container_exit_code": 0,
+  "distance_error": 0.022522835096637994,
+  "duration": 9.876547813415527,
+  "expect_generation": true,
+  "facing_error": 0.011395546822120295,
+  "failure_type": "",
+  "generation_success": true,
+  "goal_xy_error": 0.022557086624074896,
+  "goal_yaw_error": 0.010129133540591084,
+  "heading_gate_states": [
+    "IDLE",
+    "ALIGNING",
+    "PASS_THROUGH",
+    "IDLE"
+  ],
+  "linear_speed": 0.0,
+  "navigation_started": true,
+  "navigation_success": true,
+  "safe_candidate_count": 4,
+  "scenario_id": "rear_gate",
+  "status_history": [
+    "READY",
+    "APPROACH_GENERATED",
+    "NAVIGATING",
+    "ARRIVED"
+  ],
+  "stopped": true,
+  "success": true,
+  "terminal_status": {
+    "candidate_id": "direct",
+    "reason": "",
+    "stamp": 13.095,
+    "state": "ARRIVED"
+  },
+  "wall_duration": 13.960829973220825
+}

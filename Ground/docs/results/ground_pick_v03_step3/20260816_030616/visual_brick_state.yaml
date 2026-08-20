@@ -1,0 +1,27 @@
+header:
+  seq: 3
+  stamp:
+    secs: 193
+    nsecs: 484000000
+  frame_id: ''
+pose:
+  position:
+    x: 1.99707336524
+    y: 0.00484267414511
+    z: 0.171884320846
+  orientation:
+    x: 0.00492243064694
+    y: 0.00348044777009
+    z: 0.00324458432018
+    w: 0.999976564142
+twist:
+  linear:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  angular:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+success: True
+status_message: "GetModelState: got properties"

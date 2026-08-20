@@ -1,0 +1,157 @@
+{
+  "adapter_status": {
+    "declared_point_count": 10000,
+    "input_topic": "/uav1/livox/lidar",
+    "output_count": 1608,
+    "output_topic": "/m5/aerial_points",
+    "output_type": "sensor_msgs/PointCloud2",
+    "reason": "VALID",
+    "received_point_count": 10000,
+    "received_ros_time": 29.62,
+    "source_frame": "uav1/lidar_link",
+    "source_seq": 293,
+    "source_stamp": 29.6,
+    "state": "PUBLISHED"
+  },
+  "cloud_frame": "uav1/lidar_link",
+  "elapsed_wall_time": 35.47217876200011,
+  "evidence_frame_count": 6,
+  "expected_models": [
+    "m1_brick",
+    "p450_D435i_mid360_0",
+    "m5_side_obstacle"
+  ],
+  "failures": [],
+  "free_count": 458,
+  "free_probe_ratio": {
+    "opposite_ground": 0.6846153846153846
+  },
+  "lidar_tf_status": {
+    "child": "uav1/lidar_link",
+    "parent": "uav1/base_link_gt",
+    "quaternion": [
+      0.0,
+      0.17410813465888217,
+      0.0,
+      0.9847265394238162
+    ],
+    "reason": "EXISTING_EXTRINSIC_VALID_SENSOR_POSE_APPLIED",
+    "reuse_wait": 20.0,
+    "rotation_error": 0.0,
+    "sensor_rpy": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor_translation": [
+      0.0,
+      0.0,
+      0.05
+    ],
+    "source_link_quaternion": [
+      0.0,
+      0.17410813465888217,
+      0.0,
+      0.9847265394238162
+    ],
+    "source_link_translation": [
+      0.12999999523162842,
+      0.0,
+      0.23000000417232513
+    ],
+    "source_parent": "uav1/base_link",
+    "source_stamp": 10.384,
+    "stamp": 10.42,
+    "state": "REUSED",
+    "translation": [
+      0.1471448853244461,
+      0.0,
+      0.2769686399168856
+    ],
+    "translation_error": 6.336060647548878e-09,
+    "wall_time": 1787049054.0591028
+  },
+  "map_frame": "world",
+  "map_stamp": 29.6,
+  "mapper_status": {
+    "cloud_age": 0.03599999999999781,
+    "cloud_frame": "uav1/lidar_link",
+    "cloud_topic": "/m5/aerial_points",
+    "evidence_frame_count": 6,
+    "free_count": 458,
+    "free_semantics": "aerially_observed_geometric_free",
+    "ground_point_count": 235,
+    "input_point_count": 301,
+    "last_accepted_stamp": 29.6,
+    "map_height": 60,
+    "map_newest_stamp": 29.6,
+    "map_origin": [
+      -0.002311658620415269,
+      -2.9976484135444004
+    ],
+    "map_resolution": 0.1,
+    "map_width": 60,
+    "obstacle_point_count": 66,
+    "occupied_count": 24,
+    "plane_center_height": 2.684680865897759e-05,
+    "plane_fit_frame_count": 6,
+    "plane_fit_input_count": 2153,
+    "plane_inlier_count": 1719,
+    "plane_inlier_ratio": 0.79842080817464,
+    "plane_normal": [
+      -1.529550725995384e-05,
+      -1.397169579817745e-05,
+      0.9999999997854196
+    ],
+    "plane_offset": 1.9037210786034383e-05,
+    "plane_reason": "VALID",
+    "plane_residual": 0.0005753130746339697,
+    "plane_tilt": 2.0716194317178314e-05,
+    "plane_valid": true,
+    "ray_carving_enabled": false,
+    "reason": "COLUMN_EVIDENCE_UPDATED",
+    "ros_time": 29.636,
+    "source_seq": 293,
+    "source_stamp": 29.6,
+    "state": "VALID",
+    "task_center": [
+      2.9976883413795847,
+      0.0023515864555996736,
+      0.02973477618759787
+    ],
+    "task_center_source": {
+      "frame": "world",
+      "seq": 173,
+      "stamp": 29.496
+    },
+    "tf_source": "uav1/lidar_link",
+    "tf_stamp": 29.6,
+    "tf_target": "world",
+    "unknown_count": 3118,
+    "wall_time": 1787049073.3005223,
+    "world_frame": "world"
+  },
+  "mission_started": true,
+  "models_ready": true,
+  "occupied_count": 24,
+  "occupied_overlap": {
+    "side_box": 0.24
+  },
+  "occupied_region_free_ratio": {
+    "side_box": 0.08
+  },
+  "plane_inlier_count": 1719,
+  "plane_inlier_ratio": 0.79842080817464,
+  "plane_normal": [
+    -1.529550725995384e-05,
+    -1.397169579817745e-05,
+    0.9999999997854196
+  ],
+  "plane_residual": 0.0005753130746339697,
+  "pointcloud_type": "sensor_msgs/PointCloud2",
+  "scenario_id": "side_obstacle",
+  "source_stamp": 29.6,
+  "terminal_state": "PASSED",
+  "unknown_count": 3118,
+  "viewpoint_state": "SAMPLING:m5_fixed_view"
+}

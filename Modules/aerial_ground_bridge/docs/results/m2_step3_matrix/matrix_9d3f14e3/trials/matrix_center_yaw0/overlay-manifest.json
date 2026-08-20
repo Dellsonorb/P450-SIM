@@ -1,0 +1,65 @@
+{
+  "build_command": "export PATH='/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'; unset CONDA_PREFIX CONDA_DEFAULT_ENV PYTHONHOME PYTHONPATH CMAKE_PREFIX_PATH CMAKE_MODULE_PATH PKG_CONFIG_PATH LD_LIBRARY_PATH; source /opt/ros/noetic/setup.bash && PYTHONDONTWRITEBYTECODE=1 catkin_make -C '/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay' -DCATKIN_ENABLE_TESTING=OFF -DPYTHON_EXECUTABLE=/usr/bin/python3",
+  "compatibility_replacement": {
+    "kind": "BUNKER_MOBILE_MANIPULATION_GAZEBO11",
+    "replacement_sha256": "7bf224bd8846058b2e653f031232f4f056441b554d3ca9d3e2f011ce2d372cd2",
+    "runtime_binary": "libm2_bunker_mobile_manipulation_plugin.so",
+    "runtime_binary_sha256": "e4905aabb51891e2d3800466206714ae605170d1aeb8c6678d506a6997544df0",
+    "source": "Modules/aerial_ground_bridge/compat/noetic/bunker_planar_drive_plugin.cpp",
+    "target": "bunker_navigation/src/bunker_planar_drive_plugin.cpp"
+  },
+  "gazebo_version": "11.15.1-1~focal",
+  "ground_clean": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_root": "/home/lu/navCarProject_ws/bunker_aubo_ws",
+  "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+  "overlay": "/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay",
+  "packages": [
+    {
+      "name": "aubo_description",
+      "path": "src/third_party/aubo_robot_melodic/aubo_description"
+    },
+    {
+      "name": "bunker_description",
+      "path": "src/third_party/ugv_gazebo_sim/bunker/bunker_description"
+    },
+    {
+      "name": "dh_ag95_description",
+      "path": "src/third_party/scout_cobot_sim/dh_ag95_description"
+    },
+    {
+      "name": "roboticsgroup_gazebo_plugins",
+      "path": "src/third_party/roboticsgroup_gazebo_plugins"
+    },
+    {
+      "name": "bunker_aubo_description",
+      "path": "src/bunker_aubo_project/bunker_aubo_description"
+    },
+    {
+      "name": "bunker_aubo_gazebo",
+      "path": "src/bunker_aubo_project/bunker_aubo_gazebo"
+    },
+    {
+      "name": "bunker_aubo_moveit_config",
+      "path": "src/bunker_aubo_project/bunker_aubo_moveit_config"
+    },
+    {
+      "name": "bunker_navigation",
+      "path": "src/bunker_aubo_project/bunker_navigation"
+    },
+    {
+      "name": "brick_rgbd_perception",
+      "path": "src/bunker_aubo_project/brick_rgbd_perception"
+    },
+    {
+      "name": "brick_visual_pick",
+      "path": "src/bunker_aubo_project/brick_visual_pick"
+    },
+    {
+      "name": "brick_pick_demo",
+      "path": "src/bunker_aubo_project/brick_pick_demo"
+    }
+  ],
+  "ros_distro": "noetic",
+  "state": "BUILT"
+}

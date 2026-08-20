@@ -1,0 +1,26 @@
+{
+  "scenario_id": "gui_rear_left",
+  "target": {"x": -1.0, "y": 0.25, "yaw": 2.896614},
+  "action_state": 3,
+  "success": true,
+  "gate_state_sequence": ["ALIGNING", "PASS_THROUGH"],
+  "dwa_raw_first_nonzero": {"linear_x": -0.0400000028312, "angular_z": 0.841379284859},
+  "dwa_raw_min_linear_x": -0.0400000028312,
+  "gated_alignment_max_abs_linear_x": 0.0,
+  "gated_alignment_first_angular_z": 0.8,
+  "alignment_release_bearing_rad": 0.5046139904629268,
+  "alignment_release_bearing_deg": 28.91230251309354,
+  "actual": {"x": -0.9774425717551721, "y": 0.2487549427331402, "yaw": 2.885103532522941},
+  "xy_error_m": 0.022591762583258495,
+  "yaw_error_rad": 0.011510467477059194,
+  "duration_s": 8.813514947891235,
+  "terminal_linear_speed": 0.0,
+  "terminal_angular_speed": 0.0,
+  "tf_errors": {
+    "aubo_i5_base_link": {"translation_m": 0.0, "rotation_rad": 0.0},
+    "ag95_base_link": {"translation_m": 0.0, "rotation_rad": 0.0},
+    "camera_link": {"translation_m": 0.0, "rotation_rad": 0.0},
+    "camera_depth_optical_frame": {"translation_m": 0.0, "rotation_rad": 0.0}
+  },
+  "notes": "Interactive Gazebo/RViz run. Physics was paused only while the monitor connected because accelerated simulated time could expire the action-server connection timeout before the ROS transport handshake; it was unpaused before the goal was sent. No gate or DWA parameter was changed."
+}

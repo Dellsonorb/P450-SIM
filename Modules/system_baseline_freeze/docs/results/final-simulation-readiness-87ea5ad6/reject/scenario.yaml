@@ -1,0 +1,43 @@
+id: no_safe_approach_side_up
+condition: O0T1
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.8
+- 0.0
+- 0.0575
+- 0.0
+p450_initial:
+- 2.3
+- 1.8
+- 0.15
+- -1.621744
+viewpoint_world_pose:
+- 2.3
+- 1.8
+- 1.26
+- -1.621744
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.621744
+ground_view_origin:
+- 0.55
+- 0.0
+- 1.05
+obstacles:
+- model: baseline_full_barrier
+  role: traversal
+  pose:
+  - 0.82
+  - 0.0
+  - 0.3
+  - 0.0
+  size:
+  - 0.22
+  - 3.0
+  - 0.6

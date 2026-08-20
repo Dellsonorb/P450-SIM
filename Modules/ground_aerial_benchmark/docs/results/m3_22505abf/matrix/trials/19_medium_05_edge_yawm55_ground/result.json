@@ -1,0 +1,161 @@
+{
+  "DUPLICATE_IGNORED": 0,
+  "approach_pose": null,
+  "approach_status": null,
+  "approach_success": false,
+  "brick_lift": -0.000994985595130199,
+  "bridge_status": null,
+  "bridge_status_history": [],
+  "bridge_terminal_status": null,
+  "coarse_perception_time": 34.15167713101255,
+  "coarse_pose_error": null,
+  "coarse_publish_count": 0,
+  "difficulty": "Medium",
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "end_to_end_success": false,
+  "failure_stage": "initial_detection",
+  "final_cmd_vel": [
+    0.0,
+    0.0
+  ],
+  "final_models": {
+    "brick": {
+      "angular_speed": 0.0,
+      "linear_speed": 0.0,
+      "position": [
+        1.6200000000697692,
+        -0.17999999998174682,
+        0.025493877290093562
+      ],
+      "yaw": -0.9600000028984147
+    },
+    "bunker_aubo": {
+      "angular_speed": 4.975789303901192e-07,
+      "linear_speed": 1.0828730139221539e-07,
+      "position": [
+        2.453711750796672e-08,
+        -2.5818398347856805e-07,
+        1.1041174474701876e-08
+      ],
+      "yaw": 6.353358036307078e-08
+    },
+    "p450_D435i_0": null
+  },
+  "final_odom_twist": null,
+  "forwarded_count": 0,
+  "grasp_success": false,
+  "ground_discovery_status": {
+    "border_rejections": 0,
+    "detail": "motion_failed:center_far:arrival_timeout",
+    "elapsed": 31.35262417793274,
+    "last_motion": {
+      "arrival_max_error": 0.02123940274251046,
+      "detail": "arrival_timeout",
+      "duration": 5.2989325523376465,
+      "planned_duration": 2.14631598,
+      "success": false,
+      "view": "center_far"
+    },
+    "min_points": null,
+    "motion_history": [
+      {
+        "arrival_max_error": 0.01927599314957107,
+        "detail": "motion_succeeded",
+        "duration": 1.069640874862671,
+        "planned_duration": 0.590233496,
+        "success": true,
+        "view": "center_close"
+      },
+      {
+        "arrival_max_error": 0.019514840750303297,
+        "detail": "motion_succeeded",
+        "duration": 1.3556463718414307,
+        "planned_duration": 0.939470665,
+        "success": true,
+        "view": "center_near"
+      },
+      {
+        "arrival_max_error": 0.02123940274251046,
+        "detail": "arrival_timeout",
+        "duration": 5.2989325523376465,
+        "planned_duration": 2.14631598,
+        "success": false,
+        "view": "center_far"
+      }
+    ],
+    "output_frame": "odom",
+    "ready_motion": {
+      "arrival_max_error": 0.019758395479460344,
+      "detail": "ready_succeeded",
+      "duration": 5.8345842361450195,
+      "success": true
+    },
+    "sample_count": 0,
+    "scenario_id": "medium_05_edge_yawm55",
+    "stamp": 31.44,
+    "state": "REJECTED",
+    "view": "center_far",
+    "view_index": 2,
+    "xy_spread": null,
+    "yaw_spread": null,
+    "z_spread": null
+  },
+  "ground_refine_pose_error": null,
+  "ground_task_status": null,
+  "infrastructure_complete": true,
+  "infrastructure_failure": "",
+  "initial_detection_success": false,
+  "initial_models": {
+    "brick": {
+      "angular_speed": 0.025534755750251097,
+      "linear_speed": 0.0028406274329469978,
+      "position": [
+        1.619997304660095,
+        -0.18000043690204068,
+        0.02648886288522376
+      ],
+      "yaw": -0.960000002079219
+    },
+    "bunker_aubo": null,
+    "p450_D435i_0": null
+  },
+  "navigation_error": null,
+  "navigation_success": false,
+  "official_pose": null,
+  "p450_flight_distance": 0.0,
+  "p450_flight_time": 0.0,
+  "p450_landing": {},
+  "phase_history": [
+    {
+      "reason": "",
+      "scenario_id": "medium_05_edge_yawm55",
+      "state": "GROUND_DISCOVERY",
+      "strategy": "ground",
+      "wall_elapsed": 1.561713425006019
+    },
+    {
+      "reason": "motion_failed:center_far:arrival_timeout",
+      "scenario_id": "medium_05_edge_yawm55",
+      "state": "SCIENTIFIC_REJECTION",
+      "strategy": "ground",
+      "wall_elapsed": 34.696414165984606
+    }
+  ],
+  "planning_success": false,
+  "preflight_status": null,
+  "refine_success": false,
+  "refined_pose": null,
+  "relay_status": null,
+  "runtime_teardown_remaining": [],
+  "scenario_hash": "35630147138ac80d196f6aeb039ca57149e5202d116e5c89b9bfd6aba68f2d1f",
+  "scenario_id": "medium_05_edge_yawm55",
+  "source_gate_reason": "motion_failed:center_far:arrival_timeout",
+  "source_gate_state": "REJECTED",
+  "source_key": null,
+  "source_pose": null,
+  "strategy": "ground",
+  "terminal_recorded": true,
+  "timings": {},
+  "total_task_time": 35.71795984098571,
+  "viewpoint_state": ""
+}

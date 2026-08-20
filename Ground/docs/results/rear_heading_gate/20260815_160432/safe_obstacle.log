@@ -1,0 +1,300 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+... logging to /root/.ros/log/1896f072-9880-11f1-8b52-f4b301199457/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-107.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/ws/src/bunker_aubo_project/bunker_navigation/launch/rear_obstacle_safety_probe.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:37277/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /gazebo/enable_ros_network: True
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 20.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 10.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 200.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 12000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 200.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 5000.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 1000.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/d: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 500.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 100.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /heading_gate/alignment_timeout: 15.0
+ * /heading_gate/angular_gain: 1.5
+ * /heading_gate/command_watchdog: 0.5
+ * /heading_gate/costmap_frame: odom
+ * /heading_gate/costmap_max_age: 0.75
+ * /heading_gate/costmap_topic: /move_base/local_...
+ * /heading_gate/entry_bearing_deg: 100.0
+ * /heading_gate/footprint: [[-0.5, -0.37], [...
+ * /heading_gate/footprint_padding: 0.02
+ * /heading_gate/global_frame: odom
+ * /heading_gate/lethal_cost_threshold: 100
+ * /heading_gate/maximum_angular_speed: 0.8
+ * /heading_gate/minimum_angular_speed: 0.25
+ * /heading_gate/minimum_distance: 0.5
+ * /heading_gate/obstacle_layer/observation_sources: scan
+ * /heading_gate/obstacle_layer/scan/clearing: True
+ * /heading_gate/obstacle_layer/scan/data_type: LaserScan
+ * /heading_gate/obstacle_layer/scan/inf_is_valid: True
+ * /heading_gate/obstacle_layer/scan/marking: True
+ * /heading_gate/obstacle_layer/scan/obstacle_range: 5.5
+ * /heading_gate/obstacle_layer/scan/raytrace_range: 6.0
+ * /heading_gate/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /heading_gate/obstacle_layer/scan/topic: /scan
+ * /heading_gate/release_bearing_deg: 30.0
+ * /heading_gate/robot_base_frame: base_link
+ * /heading_gate/sweep_angular_step: 0.025
+ * /heading_gate/transform_tolerance: 0.3
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /move_base/DWAPlannerROS/acc_lim_theta: 1.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.6
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/angular_sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/holonomic_robot: False
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 1.0
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.4
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.03
+ * /move_base/DWAPlannerROS/min_vel_x: -0.2
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.01
+ * /move_base/DWAPlannerROS/path_distance_bias: 32.0
+ * /move_base/DWAPlannerROS/sim_granularity: 0.025
+ * /move_base/DWAPlannerROS/sim_time: 1.5
+ * /move_base/DWAPlannerROS/vth_samples: 30
+ * /move_base/DWAPlannerROS/vx_samples: 10
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.025
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.025
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: True
+ * /move_base/controller_frequency: 15.0
+ * /move_base/controller_patience: 8.0
+ * /move_base/global_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/global_costmap/footprint_padding: 0.02
+ * /move_base/global_costmap/global_frame: odom
+ * /move_base/global_costmap/height: 12.0
+ * /move_base/global_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_base/global_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/global_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/global_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/global_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/global_costmap/obstacle_layer/scan/marking: True
+ * /move_base/global_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/global_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/global_costmap/plugins: [{'type': 'costma...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: True
+ * /move_base/global_costmap/track_unknown_space: False
+ * /move_base/global_costmap/transform_tolerance: 0.3
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/global_costmap/width: 12.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.37], [...
+ * /move_base/local_costmap/footprint_padding: 0.02
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 4.0
+ * /move_base/local_costmap/inflation_layer/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation_layer/inflation_radius: 0.15
+ * /move_bas[33m[ WARN] [1786781139.047160848]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786781139.613765, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786781139.644606, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786781139.647376, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786781140.329468, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786781140.331244, 0.000000]: Unpausing physics
+[INFO] [1786781140.663661, 0.000000]: Loading model XML from ros parameter rear_gate_obstacle_description
+[INFO] [1786781140.665724, 0.000000]: Waiting for service /gazebo/spawn_sdf_model
+[INFO] [1786781140.667531, 0.000000]: Calling service /gazebo/spawn_sdf_model
+[INFO] [1786781141.782330, 0.210000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786781151.683126, 10.095000]: [REAR_OBSTACLE_SAFETY] {"action_state": 3, "aligning_seen": true, "alignment_sample_count": 164, "arrived": true, "blocked_seen": false, "expected_blocked": false, "final_xy_error": 0.02115423139852279, "final_yaw_error": 0.009316600220719451, "first_overlap": null, "gate_state_at_end": "IDLE", "initial_overlap": false, "maximum_command_after_block": 0.0, "maximum_command_after_goal": 0.8303448557853699, "obstacle": {"center_x": 0.0, "center_y": 1.2, "size_x": 0.2, "size_y": 0.2, "size_z": 1.0}, "obstacle_cost": 100, "obstacle_in_costmap": true, "overlap_sample_count": 0, "pass_through_seen": true, "robot_footprint_with_padding": {"size_x": 1.04, "size_y": 0.78}, "safe": true}
+[31m================================================================================REQUIRED process [rear_obstacle_safety_probe-9] has died!
+process has finished cleanly
+log file: /root/.ros/log/1896f072-9880-11f1-8b52-f4b301199457/rear_obstacle_safety_probe-9*.log
+Initiating shutdown!
+================================================================================[0m
+[0m[ INFO] [1786781141.879717671, 0.305000000]: global_costmap: Using plugin "obstacle_layer"[0m
+[0m[ INFO] [1786781141.885671947, 0.310000000]:     Subscribed to Topics: scan[0m
+[0m[ INFO] [1786781141.895484575, 0.320000000]: global_costmap: Using plugin "inflation_layer"[0m
+[0m[ INFO] [1786781141.924384315, 0.350000000]: local_costmap: Using plugin "obstacle_layer"[0m
+[0m[ INFO] [1786781141.927049393, 0.350000000]:     Subscribed to Topics: scan[0m
+[0m[ INFO] [1786781141.936479140, 0.360000000]: local_costmap: Using plugin "inflation_layer"[0m
+[0m[ INFO] [1786781141.964892701, 0.390000000]: Created local_planner dwa_local_planner/DWAPlannerROS[0m
+[0m[ INFO] [1786781141.967593400, 0.390000000]: Sim period is set to 0.07[0m
+[0m[ INFO] [1786781142.162992324, 0.585000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[ INFO] [1786781142.168241953, 0.595000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[ INFO] [1786781142.190570211, 0.615000000]: odom received![0m
+[0m[ INFO] [1786781142.529332534, 0.955000000]: Got new plan[0m
+[0m[ INFO] [1786781142.995677662, 1.420000000]: Got new plan[0m
+[0m[ INFO] [1786781143.466126013, 1.890000000]: Got new plan[0m
+[0m[ INFO] [1786781143.996580402, 2.420000000]: Got new plan[0m
+[0m[ INFO] [1786781144.466837036, 2.890000000]: Got new plan[0m
+[0m[ INFO] [1786781144.997401850, 3.420000000]: Got new plan[0m
+[0m[ INFO] [1786781145.467295650, 3.890000000]: Got new plan[0m
+[0m[ INFO] [1786781145.998398678, 4.420000000]: Got new plan[0m
+[0m[ INFO] [1786781146.468740245, 4.890000000]: Got new plan[0m
+[0m[ INFO] [1786781146.999754016, 5.420000000]: Got new plan[0m
+[0m[ INFO] [1786781147.469610105, 5.890000000]: Got new plan[0m
+[0m[ INFO] [1786781148.001075835, 6.420000000]: Got new plan[0m
+[0m[ INFO] [1786781148.470689779, 6.890000000]: Got new plan[0m
+[0m[ INFO] [1786781149.001300140, 7.420000000]: Got new plan[0m
+[0m[ INFO] [1786781149.472512520, 7.890000000]: Got new plan[0m
+[0m[ INFO] [1786781150.002828983, 8.420000000]: Got new plan[0m
+[0m[ INFO] [1786781150.473771839, 8.890000000]: Got new plan[0m
+[0m[ INFO] [1786781151.004708932, 9.420000000]: Got new plan[0m
+[0m[ INFO] [1786781151.474903490, 9.890000000]: Got new plan[0m
+[0m[ INFO] [1786781151.474970121, 9.890000000]: Goal reached[0m
+[0m[ INFO] [1786781138.904860815]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[ INFO] [1786781138.906082443]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[ INFO] [1786781139.154021857]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[ INFO] [1786781139.176871984]: Physics dynamic reconfigure ready.[0m
+[0m[ INFO] [1786781140.328550498]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[ INFO] [1786781140.328591356]: Starting Laser Plugin (ns = /)[0m
+[0m[ INFO] [1786781140.330462667]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[ INFO] [1786781141.313112909]: MimicJointPlugin loaded! Joint: "left_outer_knuckle_joint", Mimic joint: "right_outer_knuckle_joint", Multiplier: 1, Offset: 0, MaxEffort: 50, Sensitiveness: 0[0m
+[0m[ INFO] [1786781141.328559512]: Loading gazebo_ros_control plugin[0m
+[0m[ INFO] [1786781141.328633755]: Starting gazebo_ros_control plugin in namespace: /[0m
+[0m[ INFO] [1786781141.329428222]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.[0m
+[0m[ INFO] [1786781141.536694911]: Loaded gazebo_ros_control.[0m
+[0m[ INFO] [1786781141.542847054]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment[0m
+e/local_costmap/obstacle_layer/observation_sources: scan
+ * /move_base/local_costmap/obstacle_layer/scan/clearing: True
+ * /move_base/local_costmap/obstacle_layer/scan/data_type: LaserScan
+ * /move_base/local_costmap/obstacle_layer/scan/inf_is_valid: True
+ * /move_base/local_costmap/obstacle_layer/scan/marking: True
+ * /move_base/local_costmap/obstacle_layer/scan/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacle_layer/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacle_layer/scan/sensor_frame: navigation_laser_...
+ * /move_base/local_costmap/obstacle_layer/scan/topic: /scan
+ * /move_base/local_costmap/plugins: [{'type': 'costma...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/track_unknown_space: False
+ * /move_base/local_costmap/transform_tolerance: 0.3
+ * /move_base/local_costmap/update_frequency: 10.0
+ * /move_base/local_costmap/width: 4.0
+ * /move_base/oscillation_distance: 0.05
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 5.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/shutdown_costmaps: False
+ * /rear_gate_obstacle_description: <?xml version="1....
+ * /rear_obstacle_safety_probe/expect_blocked: False
+ * /rear_obstacle_safety_probe/obstacle_y: 1.2
+ * /rear_obstacle_safety_probe/result_file: /ws/docs/results/...
+ * /robot_description: <robot name="bunk...
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    heading_gate (bunker_navigation/heading_gate_node.py)
+    move_base (move_base/move_base)
+    navigation_joint_state_publisher (joint_state_publisher/joint_state_publisher)
+    rear_obstacle_safety_probe (bunker_navigation/probe_rear_obstacle_safety.py)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+    spawn_rear_gate_obstacle (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [125][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/ws/src/bunker_aubo_project/bunker_navigation/launch/rear_obstacle_safety_probe.launch http://localhost:11311
+[1msetting /run_id to 1896f072-9880-11f1-8b52-f4b301199457[0m
+[1mprocess[rosout-1]: started with pid [136][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [143][0m
+[1mprocess[spawn_bunker_aubo-3]: started with pid [148][0m
+[1mprocess[robot_state_publisher-4]: started with pid [186][0m
+[1mprocess[navigation_joint_state_publisher-5]: started with pid [217][0m
+[1mprocess[heading_gate-6]: started with pid [266][0m
+[1mprocess[move_base-7]: started with pid [269][0m
+[1mprocess[spawn_rear_gate_obstacle-8]: started with pid [289][0m
+[1mprocess[rear_obstacle_safety_probe-9]: started with pid [300][0m
+[1m[spawn_bunker_aubo-3] process has finished cleanly
+log file: /root/.ros/log/1896f072-9880-11f1-8b52-f4b301199457/spawn_bunker_aubo-3*.log[0m
+[1m[spawn_rear_gate_obstacle-8] process has finished cleanly
+log file: /root/.ros/log/1896f072-9880-11f1-8b52-f4b301199457/spawn_rear_gate_obstacle-8*.log[0m
+[rear_obstacle_safety_probe-9] killing on exit
+[move_base-7] killing on exit
+[navigation_joint_state_publisher-5] killing on exit
+[heading_gate-6] killing on exit
+[robot_state_publisher-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

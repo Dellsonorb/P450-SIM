@@ -1,0 +1,28 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="world_name" default="worlds/empty.world"/>
+  <arg name="spawn_controllers" default="true"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="true"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <!-- Stationary discovery uses the fixed-base model.  A one-time ros_control
+       ready trajectory leaves the Gazebo zero state before MoveIt search. -->
+  <param name="robot_description"
+         command="$(find brick_initial_discovery)/scripts/build_stationary_search_urdf.py '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=true mobile_base:=false navigation_laser:=false"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/combined_controllers.yaml"/>
+  <node name="spawn_bunker_aubo" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param robot_description -model bunker_aubo -unpause"/>
+  <node if="$(arg spawn_controllers)" name="controller_spawner"
+        pkg="controller_manager" type="spawner" output="screen"
+        args="joint_state_controller arm_controller gripper_controller"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+</launch>

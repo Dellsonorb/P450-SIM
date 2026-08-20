@@ -1,0 +1,170 @@
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 0.102s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception
+  /usr/bin/nosetests3 -P --process-timeout=60 --where=/home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/test --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception/nosetests-test.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception/nosetests-test.xml"
+Built target run_tests_brick_aerial_perception_nosetests_test
+Built target run_tests_brick_aerial_perception_nosetests
+Built target run_tests_brick_aerial_perception
+.................................................................................................................................................
+----------------------------------------------------------------------
+Ran 145 tests in 0.788s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge
+  /usr/bin/nosetests3 -P --process-timeout=60 --where=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/test --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/nosetests-test.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/nosetests-test.xml"
+Built target run_tests_aerial_ground_bridge_nosetests_test
+Built target run_tests_aerial_ground_bridge_nosetests
+[INFO] [1786956227.056758]: [aerial_ground_bridge] published calibration m2_non_identity_smoke_2026-08-16
+... logging to /home/lu/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1523832.log
+[ROSUNIT] Outputting test results to /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rostest-test_m2_bridge_smoke.xml
+[Testcase: testm2_bridge_smoke] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[aerial_ground_bridge.rosunit-m2_bridge_smoke/test_exact_four_cases][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /home/lu/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1523832.log
+-- run_tests.py: execute commands
+  /usr/bin/python3 /opt/ros/noetic/share/rostest/cmake/../../../bin/rostest --pkgdir=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge --package=aerial_ground_bridge --results-filename test_m2_bridge_smoke.xml --results-base-dir "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results" /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/test/m2_bridge_smoke.test 
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rostest-test_m2_bridge_smoke.xml"
+Built target run_tests_aerial_ground_bridge_rostest_test_m2_bridge_smoke.test
+Built target run_tests_aerial_ground_bridge_rostest
+Built target run_tests_aerial_ground_bridge
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_trial_orchestrator_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_trial_orchestrator_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_trial_orchestrator_contract.py.xml"
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_runtime_quiescence.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runtime_quiescence.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runtime_quiescence.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_trial_orchestrator_contract.py
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_runtime_quiescence.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_source_gate.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_source_gate.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_source_gate.py.xml"
+.Built target run_tests_ground_aerial_benchmark_nosetests_test.test_source_gate.py
+........
+----------------------------------------------------------------------
+Ran 9 tests in 0.244s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_scenarios.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_scenarios.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_scenarios.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_scenarios.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.103s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_ground_overlay.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_overlay.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_overlay.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_ground_overlay.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_runner_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runner_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runner_contract.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_runner_contract.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_matrix_report.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_matrix_report.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_matrix_report.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_matrix_report.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.101s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_metrics.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_metrics.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_metrics.py.xml"
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_metrics.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_controller_stability_gate.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_controller_stability_gate.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_controller_stability_gate.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_controller_stability_gate.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_shared_runtime_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_shared_runtime_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_shared_runtime_contract.py.xml"
+.Built target run_tests_ground_aerial_benchmark_nosetests_test.test_shared_runtime_contract.py
+...
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_evidence.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_evidence.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_evidence.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_evidence.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_launch_contracts.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_launch_contracts.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_launch_contracts.py.xml"
+Built target run_tests_ground_aerial_benchmark_nosetests_test.test_launch_contracts.py
+Built target run_tests_ground_aerial_benchmark_nosetests
+Built target run_tests_ground_aerial_benchmark
+Summary: 28 tests, 0 errors, 0 failures, 0 skipped
+Summary: 147 tests, 0 errors, 0 failures, 0 skipped
+Summary: 54 tests, 0 errors, 0 failures, 0 skipped

@@ -1,0 +1,17 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="output_file" default="/tmp/m2_step2_smoke.json"/>
+  <arg name="provenance_file" default="/tmp/m2_step2_provenance.json"/>
+  <arg name="timeout" default="150.0"/>
+
+  <include file="$(find aerial_ground_bridge)/launch/m2_step2_shared_world.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <node pkg="aerial_ground_bridge" type="m2_step2_smoke_monitor.py"
+        name="m2_step2_smoke_monitor" output="screen" required="true">
+    <param name="output_file" value="$(arg output_file)"/>
+    <param name="provenance_file" value="$(arg provenance_file)"/>
+    <param name="timeout" value="$(arg timeout)"/>
+  </node>
+</launch>

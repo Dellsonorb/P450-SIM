@@ -1,0 +1,43 @@
+{
+  "code_under_test": {
+    "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_feature_commit": "f452de316a11abd9259ce1139b37d7edc1625e31",
+    "m3_git_head": "ff1135ce97386c408b27d467193666416236492e",
+    "m31_matrix_sha256": "49769161b33866c39f993ca25ce209faf329e71c5052057dc2558bcbdf9d2543",
+    "m31_results_tree_sha256": "eee057376431016ad3559e0c8564cf73e4041064cf1158065c0dfa553fcc014f"
+  },
+  "positive_smoke": {
+    "trial_count": 5,
+    "end_to_end_success_count": 5,
+    "end_to_end_success_rate": 1.0,
+    "o1t0_trial_count": 4,
+    "o1t0_end_to_end_success_count": 4,
+    "easy_trial_count": 1,
+    "easy_end_to_end_success_count": 1,
+    "mean_coarse_xy_error_m": 0.003991426628547823,
+    "max_coarse_xy_error_m": 0.004277571657048602,
+    "mean_navigation_xy_error_m": 0.023381129302552005,
+    "max_navigation_xy_error_m": 0.024231622578660066,
+    "mean_navigation_yaw_error_rad": 0.012469047130472337,
+    "max_navigation_yaw_error_rad": 0.018922416600982747,
+    "mean_refine_xy_error_m": 0.0008826523375244289,
+    "max_refine_xy_error_m": 0.0008987211559074433,
+    "mean_refine_yaw_error_rad": 0.0016720490142477363,
+    "max_refine_yaw_error_rad": 0.00429480914949798,
+    "mean_brick_lift_m": 0.12805060547030903,
+    "min_brick_lift_m": 0.12422283844386531,
+    "mean_total_task_time_s": 97.86706774919294,
+    "max_total_task_time_s": 101.22857756799203
+  },
+  "safe_rejection": {
+    "scenario_id": "m32_safe_reject_target_sweep",
+    "initial_detection_success": true,
+    "approach_success": false,
+    "end_to_end_success": false,
+    "failure_stage": "navigation_failed",
+    "final_cmd_vel": [0.0, 0.0],
+    "arm_goal_count": 0,
+    "official_brick_pose_published": false,
+    "traversal_obstacle_observed_in_costmap": true
+  }
+}

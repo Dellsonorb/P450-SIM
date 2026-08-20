@@ -1,0 +1,88 @@
+expected_count: 15
+strategies: [ground, aerial]
+scenarios:
+  - {id: easy_01_center_yaw0, difficulty: Easy, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.20, 0.00, 0.0265, 0.00], p450_initial: [1.20, 1.80, 0.15, -1.350796], viewpoint_world_pose: [1.20, 1.80, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], occluder: null}
+  - {id: easy_02_left_yaw20, difficulty: Easy, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.30, 0.18, 0.0265, 0.35], p450_initial: [1.30, 1.98, 0.15, -1.350796], viewpoint_world_pose: [1.30, 1.98, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], occluder: null}
+  - {id: easy_03_right_yawm26, difficulty: Easy, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.35, -0.20, 0.0265, -0.45], p450_initial: [1.35, 1.60, 0.15, -1.350796], viewpoint_world_pose: [1.35, 1.60, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], occluder: null}
+  - {id: easy_04_far_yaw40, difficulty: Easy, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.50, 0.10, 0.0265, 0.70], p450_initial: [1.50, 1.90, 0.15, -1.350796], viewpoint_world_pose: [1.50, 1.90, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], occluder: null}
+  - {id: easy_05_edge_yaw57, difficulty: Easy, bunker_pose: [0.0, 0.0, 0.36, 0.0], brick_pose: [1.60, -0.12, 0.0265, 1.00], p450_initial: [1.60, 1.68, 0.15, -1.350796], viewpoint_world_pose: [1.60, 1.68, 1.26, -1.350796], viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796], occluder: null}
+  - id: medium_01_center_yaw10
+    difficulty: Medium
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.30, 0.00, 0.0265, 0.17]
+    p450_initial: [1.30, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.30, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: medium_occluder, pose: [1.02, 0.00, 0.40, 0.0], size: [0.08, 0.18, 0.80]}
+  - id: medium_02_left_yaw35
+    difficulty: Medium
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.40, 0.20, 0.0265, 0.61]
+    p450_initial: [1.40, 2.00, 0.15, -1.350796]
+    viewpoint_world_pose: [1.40, 2.00, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: medium_occluder, pose: [1.12, 0.20, 0.40, 0.0], size: [0.08, 0.20, 0.80]}
+  - id: medium_03_right_yawm45
+    difficulty: Medium
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.42, -0.22, 0.0265, -0.79]
+    p450_initial: [1.42, 1.58, 0.15, -1.350796]
+    viewpoint_world_pose: [1.42, 1.58, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: medium_occluder, pose: [1.14, -0.22, 0.40, 0.0], size: [0.08, 0.22, 0.80]}
+  - id: medium_04_far_yaw70
+    difficulty: Medium
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.55, 0.12, 0.0265, 1.22]
+    p450_initial: [1.55, 1.92, 0.15, -1.350796]
+    viewpoint_world_pose: [1.55, 1.92, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: medium_occluder, pose: [1.27, 0.12, 0.40, 0.0], size: [0.08, 0.20, 0.80]}
+  - id: medium_05_edge_yawm55
+    difficulty: Medium
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.62, -0.18, 0.0265, -0.96]
+    p450_initial: [1.62, 1.62, 0.15, -1.350796]
+    viewpoint_world_pose: [1.62, 1.62, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: medium_occluder, pose: [1.34, -0.18, 0.40, 0.0], size: [0.08, 0.24, 0.80]}
+  - id: hard_01_center_yaw0
+    difficulty: Hard
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.32, 0.00, 0.0265, 0.00]
+    p450_initial: [1.32, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.32, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: hard_occluder, pose: [1.04, 0.00, 0.50, 0.0], size: [0.08, 0.72, 1.00]}
+  - id: hard_02_left_yaw25
+    difficulty: Hard
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.42, 0.18, 0.0265, 0.44]
+    p450_initial: [1.42, 1.98, 0.15, -1.350796]
+    viewpoint_world_pose: [1.42, 1.98, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: hard_occluder, pose: [1.14, 0.18, 0.50, 0.0], size: [0.08, 0.78, 1.00]}
+  - id: hard_03_right_yawm35
+    difficulty: Hard
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.45, -0.20, 0.0265, -0.61]
+    p450_initial: [1.45, 1.60, 0.15, -1.350796]
+    viewpoint_world_pose: [1.45, 1.60, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: hard_occluder, pose: [1.17, -0.20, 0.50, 0.0], size: [0.08, 0.82, 1.00]}
+  - id: hard_04_far_yaw65
+    difficulty: Hard
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.55, 0.10, 0.0265, 1.13]
+    p450_initial: [1.55, 1.90, 0.15, -1.350796]
+    viewpoint_world_pose: [1.55, 1.90, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: hard_occluder, pose: [1.27, 0.10, 0.50, 0.0], size: [0.08, 0.86, 1.00]}
+  - id: hard_05_edge_yaw85
+    difficulty: Hard
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.64, -0.12, 0.0265, 1.48]
+    p450_initial: [1.64, 1.68, 0.15, -1.350796]
+    viewpoint_world_pose: [1.64, 1.68, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    occluder: {model: hard_occluder, pose: [1.36, -0.12, 0.50, 0.0], size: [0.08, 0.90, 1.00]}

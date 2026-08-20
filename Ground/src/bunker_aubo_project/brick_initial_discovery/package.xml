@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>brick_initial_discovery</name>
+  <version>0.4.0</version>
+  <description>Ground-only wrist-D435 search and coarse brick discovery.</description>
+  <maintainer email="lu@example.com">lu</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>moveit_commander</exec_depend>
+  <exec_depend>rosservice</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>python-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>brick_rgbd_perception</exec_depend>
+  <exec_depend>bunker_aubo_gazebo</exec_depend>
+  <exec_depend>bunker_aubo_description</exec_depend>
+  <exec_depend>bunker_aubo_moveit_config</exec_depend>
+  <exec_depend>bunker_navigation</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <test_depend>python-nose</test_depend>
+  <test_depend>rostest</test_depend>
+  <test_depend>python-yaml</test_depend>
+</package>

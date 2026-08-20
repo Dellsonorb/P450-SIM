@@ -1,0 +1,67 @@
+schema_version: 1
+expected_scenario_count: 4
+expected_trial_count: 8
+modes: [pose_only, task_aware]
+frozen_m4_git_head: 63b6a84206c4708092bff25bb3234a92d51c6c83
+frozen_parameter_sha256: f005184783af0e723eea4041bd5da29f55ff17a461a1b9fcdf365443c363c464
+roles:
+  clear_nominal: nominal
+  blocked_upper_alt_feasible: benefit
+  blocked_lower_alt_feasible: benefit
+  no_task_feasible: no_solution
+expectations:
+  clear_nominal:
+    pose_only: e2e_success
+    task_aware: e2e_success
+  blocked_upper_alt_feasible:
+    pose_only: baseline_approach_failure
+    task_aware: e2e_success
+  blocked_lower_alt_feasible:
+    pose_only: baseline_approach_failure
+    task_aware: e2e_success
+  no_task_feasible:
+    pose_only: safe_reject
+    task_aware: safe_reject
+scenarios:
+  - id: clear_nominal
+    condition: O0T0
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.30, 0.00, 0.0265, 0.00]
+    p450_initial: [1.30, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.30, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles: []
+
+  - id: blocked_upper_alt_feasible
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.80, 0.00, 0.0265, 0.349066]
+    p450_initial: [1.80, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.80, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m41_upper_direct_blocker, role: traversal, pose: [1.40, 0.40, 0.40, 0.0], size: [0.18, 0.42, 0.80]}
+
+  - id: blocked_lower_alt_feasible
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.80, 0.00, 0.0265, -0.349066]
+    p450_initial: [1.80, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.80, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m41_lower_direct_blocker, role: traversal, pose: [1.40, -0.40, 0.40, 0.0], size: [0.18, 0.42, 0.80]}
+
+  - id: no_task_feasible
+    condition: O0T1
+    bunker_pose: [0.0, 0.0, 0.36, 0.0]
+    brick_pose: [1.40, 0.00, 0.0265, 0.00]
+    p450_initial: [1.40, 1.80, 0.15, -1.350796]
+    viewpoint_world_pose: [1.40, 1.80, 1.26, -1.350796]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
+    ground_view_origin: [0.55, 0.0, 1.05]
+    obstacles:
+      - {model: m41_full_traversal_barrier, role: traversal, pose: [0.72, 0.00, 0.40, 0.0], size: [0.20, 2.58, 0.80]}

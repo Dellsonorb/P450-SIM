@@ -1,0 +1,31 @@
+{
+  "container_exit_code": 0,
+  "duration": 3.450960874557495,
+  "end_to_end_success": false,
+  "expect_success": false,
+  "expected_failure": "navigation_failed",
+  "failure_detail": "NO_SAFE_CANDIDATE",
+  "failure_type": "navigation_failed",
+  "final_brick_z": null,
+  "formal_pose_count": 0,
+  "fresh_pose_after_stop": false,
+  "grasp_success": false,
+  "initial_brick_z": 0.025493876484033565,
+  "measured_brick_z": 0.025493876484033565,
+  "model_stationary": true,
+  "monitor_passed": true,
+  "navigation_success": false,
+  "perception_success": false,
+  "pick_started": false,
+  "planning_success": false,
+  "safe_stop": true,
+  "scenario_id": "navigation_rejection",
+  "stamp": 2.0,
+  "state": "FAILED",
+  "state_history": [
+    "IDLE",
+    "WAITING_APPROACH",
+    "FAILED"
+  ],
+  "stop_command_fresh": true
+}

@@ -1,0 +1,57 @@
+{
+  "angular_speed": 0.0,
+  "approach_target": {
+    "x": 1.1485129782247134,
+    "y": 0.5959220868911903,
+    "yaw": 1.1999999988061225
+  },
+  "arm_forward": 0.8390581255329971,
+  "arm_lateral": -0.009299186316993446,
+  "arm_workspace_error": 0.021205825024969795,
+  "base_actual": {
+    "x": 1.131123286974789,
+    "y": 0.5822568874961135,
+    "yaw": 1.198021334397048
+  },
+  "brick_actual": {
+    "x": 1.5000000011464452,
+    "y": 1.4999999998597673,
+    "yaw": 1.1999999988061225
+  },
+  "candidate_id": "brick_long_positive",
+  "center_distance": 0.989101840332432,
+  "container_exit_code": 0,
+  "distance_error": 0.019101840332432007,
+  "duration": 8.720711946487427,
+  "expect_generation": true,
+  "facing_error": 0.00940178547572712,
+  "failure_type": "",
+  "generation_success": true,
+  "goal_xy_error": 0.022116487882910096,
+  "goal_yaw_error": 0.001978664409074682,
+  "heading_gate_states": [
+    "IDLE",
+    "PASS_THROUGH",
+    "IDLE"
+  ],
+  "linear_speed": 0.0,
+  "navigation_started": true,
+  "navigation_success": true,
+  "safe_candidate_count": 2,
+  "scenario_id": "left_workspace",
+  "status_history": [
+    "READY",
+    "APPROACH_GENERATED",
+    "NAVIGATING",
+    "ARRIVED"
+  ],
+  "stopped": true,
+  "success": true,
+  "terminal_status": {
+    "candidate_id": "brick_long_positive",
+    "reason": "",
+    "stamp": 12.065,
+    "state": "ARRIVED"
+  },
+  "wall_duration": 12.721443891525269
+}

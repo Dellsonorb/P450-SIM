@@ -1,0 +1,43 @@
+id: o1t0_02_left_yaw20
+condition: O1T0
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.38
+- 0.15
+- 0.0265
+- 0.35
+p450_initial:
+- 1.38
+- 1.95
+- 0.15
+- -1.350796
+viewpoint_world_pose:
+- 1.38
+- 1.95
+- 1.26
+- -1.350796
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.350796
+ground_view_origin:
+- 0.55
+- 0.0
+- 1.05
+obstacles:
+- model: o1t0_02_screen
+  role: occlusion
+  pose:
+  - 1.08
+  - 0.1
+  - 0.41
+  - 0.0
+  size:
+  - 0.08
+  - 1.4
+  - 0.82

@@ -1,0 +1,81 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="paused" default="false"/>
+  <arg name="uav_id" default="1"/>
+  <arg name="world"
+       default="$(find aerial_ground_bridge)/worlds/m2_step3_shared.world"/>
+  <arg name="calibration_file"
+       default="$(find aerial_ground_bridge)/config/shared_gazebo_world_map_odom.yaml"/>
+  <arg name="calibration_id"
+       default="shared_gazebo_world_map_odom_2026-08-16"/>
+  <arg name="scenario_file"
+       default="$(find aerial_ground_bridge)/config/m2_step3_scenario.yaml"/>
+  <arg name="viewpoint_file"
+       default="$(find aerial_ground_bridge)/config/m2_step3_viewpoint.yaml"/>
+  <arg name="brick_x" default="3.0"/>
+  <arg name="brick_y" default="0.0"/>
+  <arg name="brick_z" default="0.0265"/>
+  <arg name="brick_yaw" default="0.0"/>
+  <arg name="p450_initial_x" default="1.3"/>
+  <arg name="p450_initial_y" default="-1.5"/>
+  <arg name="p450_initial_z" default="0.15"/>
+  <arg name="p450_initial_yaw" default="0.0"/>
+  <arg name="result_file" default="/tmp/m2_step3_complete.json"/>
+  <arg name="provenance_file" default="/tmp/m2_step3_provenance.json"/>
+
+  <!-- The only Gazebo process in the complete M2 task. -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <param name="brick_description"
+         command="$(find xacro)/xacro '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'"/>
+  <node name="spawn_brick" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z)
+              -Y $(arg brick_yaw)"/>
+
+  <include file="$(find aerial_ground_bridge)/launch/frozen_ground_complete_noetic.launch"/>
+  <include file="$(find aerial_ground_bridge)/launch/p450_m1_existing_gazebo.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="initial_x" value="$(arg p450_initial_x)"/>
+    <arg name="initial_y" value="$(arg p450_initial_y)"/>
+    <arg name="initial_z" value="$(arg p450_initial_z)"/>
+    <arg name="initial_yaw" value="$(arg p450_initial_yaw)"/>
+    <arg name="viewpoint_file" value="$(arg viewpoint_file)"/>
+    <arg name="sample_duration" value="480.0"/>
+  </include>
+
+  <node pkg="aerial_ground_bridge" type="calibration_tf_publisher.py"
+        name="aerial_ground_calibration" output="screen">
+    <param name="calibration_file" value="$(arg calibration_file)"/>
+  </node>
+  <include file="$(find aerial_ground_bridge)/launch/aerial_ground_bridge.launch">
+    <arg name="calibration_id" value="$(arg calibration_id)"/>
+  </include>
+  <node pkg="aerial_ground_bridge" type="one_shot_relay_node.py"
+        name="m2_one_shot_relay" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_ground_bridge)/config/one_shot_relay.yaml"/>
+  </node>
+  <node pkg="aerial_ground_bridge" type="shared_world_preflight_gate.py"
+        name="m2_shared_world_preflight_gate" output="screen" required="true">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+  </node>
+
+  <node pkg="aerial_ground_bridge" type="m2_step3_orchestrator.py"
+        name="m2_step3_orchestrator" output="screen" required="true">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="provenance_file" value="$(arg provenance_file)"/>
+    <param name="timeout_file"
+           value="$(find aerial_ground_bridge)/config/m2_step3_timeouts.yaml"/>
+    <param name="minimum_lift" value="0.10"/>
+  </node>
+</launch>

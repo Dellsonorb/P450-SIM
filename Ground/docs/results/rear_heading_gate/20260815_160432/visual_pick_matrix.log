@@ -1,0 +1,43 @@
+[1/20] starting center_yaw_000
+[1/20] center_yaw_000 perception=True planning=True grasp=True e2e=True duration=21.34s
+[2/20] starting center_yaw_030
+[2/20] center_yaw_030 perception=True planning=True grasp=True e2e=True duration=21.44s
+[3/20] starting center_yaw_060
+[3/20] center_yaw_060 perception=True planning=True grasp=True e2e=True duration=21.84s
+[4/20] starting center_yaw_090
+[4/20] center_yaw_090 perception=True planning=True grasp=True e2e=True duration=22.04s
+[5/20] starting center_yaw_120
+[5/20] center_yaw_120 perception=True planning=True grasp=True e2e=True duration=21.72s
+[6/20] starting center_yaw_150
+[6/20] center_yaw_150 perception=True planning=True grasp=True e2e=True duration=21.61s
+[7/20] starting near_yaw_000
+[7/20] near_yaw_000 perception=True planning=True grasp=True e2e=True duration=21.03s
+[8/20] starting near_yaw_045
+[8/20] near_yaw_045 perception=True planning=True grasp=True e2e=True duration=21.90s
+[9/20] starting near_yaw_090
+[9/20] near_yaw_090 perception=True planning=True grasp=True e2e=True duration=22.46s
+[10/20] starting near_yaw_135
+[10/20] near_yaw_135 perception=True planning=True grasp=True e2e=True duration=21.77s
+[11/20] starting left_yaw_000
+[11/20] left_yaw_000 perception=True planning=True grasp=True e2e=True duration=20.89s
+[12/20] starting left_yaw_045
+[12/20] left_yaw_045 perception=True planning=True grasp=True e2e=True duration=21.69s
+[13/20] starting left_yaw_090
+[13/20] left_yaw_090 perception=True planning=True grasp=True e2e=True duration=22.37s
+[14/20] starting right_yaw_000
+[14/20] right_yaw_000 perception=True planning=True grasp=True e2e=True duration=21.43s
+[15/20] starting right_yaw_m045
+[15/20] right_yaw_m045 perception=True planning=True grasp=True e2e=True duration=21.44s
+[16/20] starting right_yaw_090
+[16/20] right_yaw_090 perception=True planning=True grasp=True e2e=True duration=21.94s
+[17/20] starting upper_yaw_030
+[17/20] upper_yaw_030 perception=True planning=True grasp=True e2e=True duration=21.24s
+[18/20] starting upper_yaw_090
+[18/20] upper_yaw_090 perception=True planning=True grasp=True e2e=True duration=22.44s
+[19/20] starting lower_yaw_m030
+[19/20] lower_yaw_m030 perception=True planning=True grasp=True e2e=True duration=21.44s
+[20/20] starting lower_yaw_090
+[20/20] lower_yaw_090 perception=True planning=True grasp=True e2e=True duration=22.15s
+[control] starting outside_fov_control
+[control] outside_fov_control status=PERCEPTION_REJECTED:timeout_no_estimate safe=True
+results: /home/lu/navCarProject_ws/bunker_aubo_ws/docs/results/rear_heading_gate/20260815_160432/visual_pick_matrix

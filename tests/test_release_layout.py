@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Fail-closed checks for the public source snapshot."""
+
+import json
+import pathlib
+import re
+import unittest
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class ReleaseLayoutTest(unittest.TestCase):
+    def test_required_sources_exist(self):
+        required = (
+            "Modules/brick_aerial_perception/package.xml",
+            "Modules/aerial_ground_bridge/package.xml",
+            "Modules/task_aware_approach/package.xml",
+            "Modules/aerial_traversability/package.xml",
+            "Modules/system_baseline_freeze/package.xml",
+            "Ground/src/bunker_aubo_project",
+            "Simulator/gazebo_simulator",
+            "manifests/source-lock.json",
+        )
+        for relative in required:
+            self.assertTrue((ROOT / relative).exists(), relative)
+
+    def test_source_lock_has_authoritative_commits(self):
+        lock = json.loads((ROOT / "manifests/source-lock.json").read_text())
+        self.assertEqual(
+            lock["p450"]["commit"],
+            "c4ad8f94349cd42c4bd3d7b4ea1151857b17b5f2",
+        )
+        self.assertEqual(
+            lock["ground"]["commit"],
+            "e3db0f95b9f827c1862d04555e575f5db3711b41",
+        )
+
+    def test_generated_and_nested_git_directories_are_absent(self):
+        forbidden = {"build", "devel", "install", "logs", "__pycache__"}
+        violations = []
+        for path in ROOT.rglob("*"):
+            relative = path.relative_to(ROOT)
+            if relative.parts and relative.parts[0] == ".git":
+                continue
+            if path.is_dir() and path.name in forbidden:
+                violations.append(str(relative))
+            if path.is_dir() and path.name == ".git":
+                violations.append(str(relative))
+        self.assertEqual(violations, [])
+
+    def test_unused_airsim_prebuilt_tree_is_absent(self):
+        self.assertFalse((ROOT / "Simulator/airsim_simulator").exists())
+
+    def test_no_github_blocking_file_size(self):
+        oversized = []
+        for path in ROOT.rglob("*"):
+            if path.is_file() and ".git" not in path.parts:
+                if path.stat().st_size >= 100 * 1024 * 1024:
+                    oversized.append(str(path.relative_to(ROOT)))
+        self.assertEqual(oversized, [])
+
+    def test_no_obvious_private_key_or_token(self):
+        pattern = re.compile(
+            rb"BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|"
+            rb"github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}"
+        )
+        hits = []
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts:
+                continue
+            try:
+                data = path.read_bytes()
+            except OSError:
+                continue
+            if pattern.search(data):
+                hits.append(str(path.relative_to(ROOT)))
+        self.assertEqual(hits, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

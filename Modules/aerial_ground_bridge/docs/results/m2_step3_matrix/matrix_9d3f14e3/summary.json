@@ -1,0 +1,215 @@
+{
+  "acceptance_passed": true,
+  "end_to_end_success_count": 5,
+  "end_to_end_success_rate": 1.0,
+  "errors": {
+    "aerial_position": {
+      "count": 5,
+      "max": 0.008033824167693009,
+      "mean": 0.005653074578416732,
+      "median": 0.005127539250577527,
+      "min": 0.004782174371315982
+    },
+    "aerial_xy": {
+      "count": 5,
+      "max": 0.006983618949774402,
+      "mean": 0.004067099170702673,
+      "median": 0.003483552267848914,
+      "min": 0.0026716759894047258
+    },
+    "aerial_yaw": {
+      "count": 5,
+      "max": 0.028965046834226627,
+      "mean": 0.018886615417751784,
+      "median": 0.015241542706170286,
+      "min": 0.011530688812519507
+    },
+    "aerial_z": {
+      "count": 5,
+      "max": 0.004065451811189273,
+      "mean": 0.0038104487781850304,
+      "median": 0.003949397506511621,
+      "min": 0.003276286818158034
+    },
+    "ground_refine_position": {
+      "count": 5,
+      "max": 0.0008826810611944534,
+      "mean": 0.0008770603577119595,
+      "median": 0.0008817363734128565,
+      "min": 0.0008588706426195014
+    },
+    "ground_refine_xy": {
+      "count": 5,
+      "max": 0.0008825995736371317,
+      "mean": 0.0008769779257688114,
+      "median": 0.0008816542521169686,
+      "min": 0.0008587889233476272
+    },
+    "ground_refine_yaw": {
+      "count": 5,
+      "max": 0.008901072349602579,
+      "mean": 0.004011595963341996,
+      "median": 0.0028593454383907257,
+      "min": 0.00010902000128565348
+    },
+    "ground_refine_z": {
+      "count": 5,
+      "max": 1.2155137765534896e-05,
+      "mean": 1.202430509742447e-05,
+      "median": 1.2033782585907371e-05,
+      "min": 1.1847611111892586e-05
+    },
+    "lift_distance": {
+      "count": 5,
+      "max": 0.13402288163622272,
+      "mean": 0.12856725223558077,
+      "median": 0.12747087011243005,
+      "min": 0.12214851672330752
+    },
+    "navigation_xy": {
+      "count": 5,
+      "max": 0.023332162579823935,
+      "mean": 0.02241209974161655,
+      "median": 0.022789019326317356,
+      "min": 0.02069616821851043
+    },
+    "navigation_yaw": {
+      "count": 5,
+      "max": 0.0201912416940333,
+      "mean": 0.007886808709637183,
+      "median": 0.0056898665047153685,
+      "min": 0.0026703759655788417
+    },
+    "task_duration": {
+      "count": 5,
+      "max": 83.29336544199032,
+      "mean": 76.91950399899505,
+      "median": 74.66710739998962,
+      "min": 71.064781314024
+    }
+  },
+  "expected_count": 5,
+  "failure_types": {},
+  "stage_success_counts": {
+    "aerial_perception": 5,
+    "bridge": 5,
+    "grasp": 5,
+    "landing": 5,
+    "lift": 5,
+    "navigation": 5,
+    "planning": 5,
+    "refine": 5
+  },
+  "stage_success_rates": {
+    "aerial_perception": 1.0,
+    "bridge": 1.0,
+    "grasp": 1.0,
+    "landing": 1.0,
+    "lift": 1.0,
+    "navigation": 1.0,
+    "planning": 1.0,
+    "refine": 1.0
+  },
+  "trial_count": 5,
+  "trials": [
+    {
+      "end_to_end_success": true,
+      "exit_code": 0,
+      "failure": "",
+      "scenario_id": "matrix_center_yaw0",
+      "stage_success": {
+        "aerial_perception": true,
+        "bridge": true,
+        "grasp": true,
+        "landing": true,
+        "lift": true,
+        "navigation": true,
+        "planning": true,
+        "refine": true
+      },
+      "terminal_state": "SUCCESS"
+    },
+    {
+      "end_to_end_success": true,
+      "exit_code": 0,
+      "failure": "",
+      "scenario_id": "matrix_left_yaw20",
+      "stage_success": {
+        "aerial_perception": true,
+        "bridge": true,
+        "grasp": true,
+        "landing": true,
+        "lift": true,
+        "navigation": true,
+        "planning": true,
+        "refine": true
+      },
+      "terminal_state": "SUCCESS"
+    },
+    {
+      "end_to_end_success": true,
+      "exit_code": 0,
+      "failure": "",
+      "scenario_id": "matrix_right_yawminus26",
+      "stage_success": {
+        "aerial_perception": true,
+        "bridge": true,
+        "grasp": true,
+        "landing": true,
+        "lift": true,
+        "navigation": true,
+        "planning": true,
+        "refine": true
+      },
+      "terminal_state": "SUCCESS"
+    },
+    {
+      "end_to_end_success": true,
+      "exit_code": 0,
+      "failure": "",
+      "scenario_id": "matrix_far_yaw40",
+      "stage_success": {
+        "aerial_perception": true,
+        "bridge": true,
+        "grasp": true,
+        "landing": true,
+        "lift": true,
+        "navigation": true,
+        "planning": true,
+        "refine": true
+      },
+      "terminal_state": "SUCCESS"
+    },
+    {
+      "end_to_end_success": true,
+      "exit_code": 0,
+      "failure": "",
+      "scenario_id": "matrix_near_yaw57",
+      "stage_success": {
+        "aerial_perception": true,
+        "bridge": true,
+        "grasp": true,
+        "landing": true,
+        "lift": true,
+        "navigation": true,
+        "planning": true,
+        "refine": true
+      },
+      "terminal_state": "SUCCESS"
+    }
+  ],
+  "worst_cases": {
+    "aerial_position": "matrix_far_yaw40",
+    "aerial_xy": "matrix_far_yaw40",
+    "aerial_yaw": "matrix_near_yaw57",
+    "aerial_z": "matrix_left_yaw20",
+    "ground_refine_position": "matrix_center_yaw0",
+    "ground_refine_xy": "matrix_center_yaw0",
+    "ground_refine_yaw": "matrix_left_yaw20",
+    "ground_refine_z": "matrix_near_yaw57",
+    "lift_distance": "matrix_right_yawminus26",
+    "navigation_xy": "matrix_near_yaw57",
+    "navigation_yaw": "matrix_right_yawminus26",
+    "task_duration": "matrix_far_yaw40"
+  }
+}

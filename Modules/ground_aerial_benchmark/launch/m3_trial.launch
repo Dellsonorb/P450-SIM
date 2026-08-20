@@ -1,0 +1,43 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="world"/>
+  <arg name="strategy"/>
+  <arg name="scenario_file"/>
+  <arg name="aerial_scenario_file"/>
+  <arg name="viewpoint_file"/>
+  <arg name="result_file"/>
+  <arg name="provenance_file"/>
+  <arg name="brick_x"/>
+  <arg name="brick_y"/>
+  <arg name="brick_z"/>
+  <arg name="brick_yaw"/>
+  <arg name="downstream_mode" default="pose_only"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <param name="brick_description"
+         command="$(find xacro)/xacro '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'"/>
+  <node name="spawn_m3_brick" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z)
+              -Y $(arg brick_yaw)"/>
+
+  <node name="m3_trial_orchestrator" pkg="ground_aerial_benchmark"
+        type="m3_trial_orchestrator.py" output="screen" required="true">
+    <param name="strategy" value="$(arg strategy)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+    <param name="aerial_scenario_file" value="$(arg aerial_scenario_file)"/>
+    <param name="viewpoint_file" value="$(arg viewpoint_file)"/>
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="provenance_file" value="$(arg provenance_file)"/>
+    <param name="downstream_mode" value="$(arg downstream_mode)"/>
+    <param name="timeout_file"
+           value="$(find ground_aerial_benchmark)/config/benchmark_timeouts.yaml"/>
+  </node>
+</launch>

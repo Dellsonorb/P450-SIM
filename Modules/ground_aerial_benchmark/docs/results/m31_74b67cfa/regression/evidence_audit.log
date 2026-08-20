@@ -1,0 +1,5 @@
+M3.1 EVIDENCE AUDIT: PASS
+matrix: 36/36; paired scenarios: 18; nested hash mismatches: 0
+fixture audits: O1 Ground nine-view rejection 10/10; O1 P450 cleanup 10/10; T1 costmap barrier 8/8 valid-coarse trials
+visual bundles: 4 conditions, 5 screenshots, source/provenance identities matched
+Noetic: 28/28 + 147/147 + 82/82; Melodic: 8 rostests + full-pick 5/5

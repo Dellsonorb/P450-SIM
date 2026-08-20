@@ -1,0 +1,19 @@
+{
+  "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2",
+  "gazebo_version": "11.15.1-1~focal",
+  "ground_clean_at_launch": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_source_sha256": "045e7ed5b4ba7ee5f997d71bc026360dc4273c20b5d4f5ad4759752e5f2be6e3",
+  "launch_command": "roslaunch ground_aerial_benchmark m3_trial.launch strategy:=ground world:=/tmp/m3_benchmark_final_20260817_22505abf/trials/15_medium_03_right_yawm45_ground/world.sdf scenario_file:=/tmp/m3_benchmark_final_20260817_22505abf/trials/15_medium_03_right_yawm45_ground/scenario.yaml aerial_scenario_file:=/tmp/m3_benchmark_final_20260817_22505abf/trials/15_medium_03_right_yawm45_ground/aerial-scenario.yaml viewpoint_file:=/tmp/m3_benchmark_final_20260817_22505abf/trials/15_medium_03_right_yawm45_ground/viewpoint.yaml",
+  "m2_package_tree": "a8e122eaaa75b3395c12e9fc3a5d48dd5b171138",
+  "m3_clean_at_launch": true,
+  "m3_git_head": "22505abf5a25154be2adbbd144a0cbcb4882c458",
+  "m3_package_tree": "8a23ce5b5e9db6eef022ce0349bce0d5ba4dc862",
+  "moveit_version": "1.1.16-1focal.20250521.021831",
+  "px4_git_head": "713814f4eea5990e49dd776a38a36ad53e171f60",
+  "ros_distro": "noetic",
+  "scenario_hash": "9504aff8d59650df8d68923ada59b732add14ba1a976181dc4d5869e335227e6",
+  "scenario_id": "medium_03_right_yawm45",
+  "strategy": "ground",
+  "ubuntu_release": "20.04"
+}

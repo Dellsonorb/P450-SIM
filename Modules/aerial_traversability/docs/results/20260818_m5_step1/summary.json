@@ -1,0 +1,719 @@
+{
+  "passed_count": 4,
+  "provenance": {
+    "dirty_paths": [],
+    "environment": {
+      "execution": "native_ubuntu20_noetic_gazebo11",
+      "gazebo_version": "unavailable",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "python": "3.13.2",
+      "ros_distro": "noetic",
+      "ros_version": "1"
+    },
+    "git_head": "94cba6bb857290cb9372f8d812f3f47048c34578",
+    "package_source_sha256": "ba5b494ce4cd4c3e7d124c2461eae6de5cca0c779d5eb23df1d2530e7f3a5af1",
+    "px4_package_path": "/home/lu/P450/px4/prometheus_px4",
+    "scenario_file_sha256": "1c931922e7fef0a10df8abcd572bd97485db73b073308befef57200f06482615",
+    "started_wall_time": 1787048995.1901512
+  },
+  "state": "PASSED",
+  "trial_count": 4,
+  "trials": [
+    {
+      "accepted": true,
+      "elapsed_wall_time": 40.63789618499959,
+      "exit_code": 0,
+      "launch_command": [
+        "roslaunch",
+        "aerial_traversability",
+        "m5_smoke.launch",
+        "scenario:=clear",
+        "output_file:=/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/docs/results/20260818_m5_step1/01_clear.json",
+        "gui:=false",
+        "rviz_enable:=false"
+      ],
+      "log_file": "01_clear.log",
+      "result": {
+        "adapter_status": {
+          "declared_point_count": 9984,
+          "input_topic": "/uav1/livox/lidar",
+          "output_count": 1638,
+          "output_topic": "/m5/aerial_points",
+          "output_type": "sensor_msgs/PointCloud2",
+          "reason": "VALID",
+          "received_point_count": 9984,
+          "received_ros_time": 29.804,
+          "source_frame": "uav1/lidar_link",
+          "source_seq": 295,
+          "source_stamp": 29.784,
+          "state": "PUBLISHED"
+        },
+        "cloud_frame": "uav1/lidar_link",
+        "elapsed_wall_time": 35.80421655800001,
+        "evidence_frame_count": 6,
+        "expected_models": [
+          "m1_brick",
+          "p450_D435i_mid360_0"
+        ],
+        "failures": [],
+        "free_count": 578,
+        "free_probe_ratio": {
+          "clear_ground": 0.6105769230769231
+        },
+        "lidar_tf_status": {
+          "child": "uav1/lidar_link",
+          "parent": "uav1/base_link_gt",
+          "quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "reason": "EXISTING_EXTRINSIC_VALID_SENSOR_POSE_APPLIED",
+          "reuse_wait": 20.0,
+          "rotation_error": 0.0,
+          "sensor_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_translation": [
+            0.0,
+            0.0,
+            0.05
+          ],
+          "source_link_quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "source_link_translation": [
+            0.12999999523162842,
+            0.0,
+            0.23000000417232513
+          ],
+          "source_parent": "uav1/base_link",
+          "source_stamp": 10.392,
+          "stamp": 10.404,
+          "state": "REUSED",
+          "translation": [
+            0.1471448853244461,
+            0.0,
+            0.2769686399168856
+          ],
+          "translation_error": 6.336060647548878e-09,
+          "wall_time": 1787049013.4071763
+        },
+        "map_frame": "world",
+        "map_stamp": 29.684,
+        "mapper_status": {
+          "cloud_age": 0.04400000000000048,
+          "cloud_frame": "uav1/lidar_link",
+          "cloud_topic": "/m5/aerial_points",
+          "evidence_frame_count": 6,
+          "free_count": 578,
+          "free_semantics": "aerially_observed_geometric_free",
+          "ground_point_count": 418,
+          "input_point_count": 418,
+          "last_accepted_stamp": 29.684,
+          "map_height": 60,
+          "map_newest_stamp": 29.684,
+          "map_origin": [
+            -0.0014239085884470981,
+            -2.99830841804157
+          ],
+          "map_resolution": 0.1,
+          "map_width": 60,
+          "obstacle_point_count": 0,
+          "occupied_count": 0,
+          "plane_center_height": -1.0091677629451407e-05,
+          "plane_fit_frame_count": 7,
+          "plane_fit_input_count": 2518,
+          "plane_inlier_count": 2518,
+          "plane_inlier_ratio": 1.0,
+          "plane_normal": [
+            -7.487375486364175e-06,
+            -4.853425077748151e-06,
+            0.9999999999601918
+          ],
+          "plane_offset": 3.255135271618035e-05,
+          "plane_reason": "VALID",
+          "plane_residual": 5.455223857450954e-05,
+          "plane_tilt": 8.922797405659698e-06,
+          "plane_valid": true,
+          "ray_carving_enabled": false,
+          "reason": "COLUMN_EVIDENCE_UPDATED",
+          "ros_time": 29.728,
+          "source_seq": 294,
+          "source_stamp": 29.684,
+          "state": "VALID",
+          "task_center": [
+            2.998576091411553,
+            0.001691581958429786,
+            0.029587266373593515
+          ],
+          "task_center_source": {
+            "frame": "world",
+            "seq": 172,
+            "stamp": 29.564
+          },
+          "tf_source": "uav1/lidar_link",
+          "tf_stamp": 29.684,
+          "tf_target": "world",
+          "unknown_count": 3022,
+          "wall_time": 1787049032.756305,
+          "world_frame": "world"
+        },
+        "mission_started": true,
+        "models_ready": true,
+        "occupied_count": 0,
+        "occupied_overlap": {},
+        "occupied_region_free_ratio": {},
+        "plane_inlier_count": 2518,
+        "plane_inlier_ratio": 1.0,
+        "plane_normal": [
+          -7.487375486364175e-06,
+          -4.853425077748151e-06,
+          0.9999999999601918
+        ],
+        "plane_residual": 5.455223857450954e-05,
+        "pointcloud_type": "sensor_msgs/PointCloud2",
+        "scenario_id": "clear",
+        "source_stamp": 29.684,
+        "terminal_state": "PASSED",
+        "unknown_count": 3022,
+        "viewpoint_state": "SAMPLING:m5_fixed_view"
+      },
+      "result_file": "01_clear.json",
+      "scenario_id": "clear",
+      "timed_out": false
+    },
+    {
+      "accepted": true,
+      "elapsed_wall_time": 54.26892544800012,
+      "exit_code": 0,
+      "launch_command": [
+        "roslaunch",
+        "aerial_traversability",
+        "m5_smoke.launch",
+        "scenario:=side_obstacle",
+        "output_file:=/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/docs/results/20260818_m5_step1/02_side_obstacle.json",
+        "gui:=false",
+        "rviz_enable:=false"
+      ],
+      "log_file": "02_side_obstacle.log",
+      "result": {
+        "adapter_status": {
+          "declared_point_count": 10000,
+          "input_topic": "/uav1/livox/lidar",
+          "output_count": 1608,
+          "output_topic": "/m5/aerial_points",
+          "output_type": "sensor_msgs/PointCloud2",
+          "reason": "VALID",
+          "received_point_count": 10000,
+          "received_ros_time": 29.62,
+          "source_frame": "uav1/lidar_link",
+          "source_seq": 293,
+          "source_stamp": 29.6,
+          "state": "PUBLISHED"
+        },
+        "cloud_frame": "uav1/lidar_link",
+        "elapsed_wall_time": 35.47217876200011,
+        "evidence_frame_count": 6,
+        "expected_models": [
+          "m1_brick",
+          "p450_D435i_mid360_0",
+          "m5_side_obstacle"
+        ],
+        "failures": [],
+        "free_count": 458,
+        "free_probe_ratio": {
+          "opposite_ground": 0.6846153846153846
+        },
+        "lidar_tf_status": {
+          "child": "uav1/lidar_link",
+          "parent": "uav1/base_link_gt",
+          "quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "reason": "EXISTING_EXTRINSIC_VALID_SENSOR_POSE_APPLIED",
+          "reuse_wait": 20.0,
+          "rotation_error": 0.0,
+          "sensor_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_translation": [
+            0.0,
+            0.0,
+            0.05
+          ],
+          "source_link_quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "source_link_translation": [
+            0.12999999523162842,
+            0.0,
+            0.23000000417232513
+          ],
+          "source_parent": "uav1/base_link",
+          "source_stamp": 10.384,
+          "stamp": 10.42,
+          "state": "REUSED",
+          "translation": [
+            0.1471448853244461,
+            0.0,
+            0.2769686399168856
+          ],
+          "translation_error": 6.336060647548878e-09,
+          "wall_time": 1787049054.0591028
+        },
+        "map_frame": "world",
+        "map_stamp": 29.6,
+        "mapper_status": {
+          "cloud_age": 0.03599999999999781,
+          "cloud_frame": "uav1/lidar_link",
+          "cloud_topic": "/m5/aerial_points",
+          "evidence_frame_count": 6,
+          "free_count": 458,
+          "free_semantics": "aerially_observed_geometric_free",
+          "ground_point_count": 235,
+          "input_point_count": 301,
+          "last_accepted_stamp": 29.6,
+          "map_height": 60,
+          "map_newest_stamp": 29.6,
+          "map_origin": [
+            -0.002311658620415269,
+            -2.9976484135444004
+          ],
+          "map_resolution": 0.1,
+          "map_width": 60,
+          "obstacle_point_count": 66,
+          "occupied_count": 24,
+          "plane_center_height": 2.684680865897759e-05,
+          "plane_fit_frame_count": 6,
+          "plane_fit_input_count": 2153,
+          "plane_inlier_count": 1719,
+          "plane_inlier_ratio": 0.79842080817464,
+          "plane_normal": [
+            -1.529550725995384e-05,
+            -1.397169579817745e-05,
+            0.9999999997854196
+          ],
+          "plane_offset": 1.9037210786034383e-05,
+          "plane_reason": "VALID",
+          "plane_residual": 0.0005753130746339697,
+          "plane_tilt": 2.0716194317178314e-05,
+          "plane_valid": true,
+          "ray_carving_enabled": false,
+          "reason": "COLUMN_EVIDENCE_UPDATED",
+          "ros_time": 29.636,
+          "source_seq": 293,
+          "source_stamp": 29.6,
+          "state": "VALID",
+          "task_center": [
+            2.9976883413795847,
+            0.0023515864555996736,
+            0.02973477618759787
+          ],
+          "task_center_source": {
+            "frame": "world",
+            "seq": 173,
+            "stamp": 29.496
+          },
+          "tf_source": "uav1/lidar_link",
+          "tf_stamp": 29.6,
+          "tf_target": "world",
+          "unknown_count": 3118,
+          "wall_time": 1787049073.3005223,
+          "world_frame": "world"
+        },
+        "mission_started": true,
+        "models_ready": true,
+        "occupied_count": 24,
+        "occupied_overlap": {
+          "side_box": 0.24
+        },
+        "occupied_region_free_ratio": {
+          "side_box": 0.08
+        },
+        "plane_inlier_count": 1719,
+        "plane_inlier_ratio": 0.79842080817464,
+        "plane_normal": [
+          -1.529550725995384e-05,
+          -1.397169579817745e-05,
+          0.9999999997854196
+        ],
+        "plane_residual": 0.0005753130746339697,
+        "pointcloud_type": "sensor_msgs/PointCloud2",
+        "scenario_id": "side_obstacle",
+        "source_stamp": 29.6,
+        "terminal_state": "PASSED",
+        "unknown_count": 3118,
+        "viewpoint_state": "SAMPLING:m5_fixed_view"
+      },
+      "result_file": "02_side_obstacle.json",
+      "scenario_id": "side_obstacle",
+      "timed_out": false
+    },
+    {
+      "accepted": true,
+      "elapsed_wall_time": 40.64188498600015,
+      "exit_code": 0,
+      "launch_command": [
+        "roslaunch",
+        "aerial_traversability",
+        "m5_smoke.launch",
+        "scenario:=corridor",
+        "output_file:=/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/docs/results/20260818_m5_step1/03_corridor.json",
+        "gui:=false",
+        "rviz_enable:=false"
+      ],
+      "log_file": "03_corridor.log",
+      "result": {
+        "adapter_status": {
+          "declared_point_count": 9976,
+          "input_topic": "/uav1/livox/lidar",
+          "output_count": 1787,
+          "output_topic": "/m5/aerial_points",
+          "output_type": "sensor_msgs/PointCloud2",
+          "reason": "VALID",
+          "received_point_count": 9976,
+          "received_ros_time": 29.716,
+          "source_frame": "uav1/lidar_link",
+          "source_seq": 294,
+          "source_stamp": 29.688,
+          "state": "PUBLISHED"
+        },
+        "cloud_frame": "uav1/lidar_link",
+        "elapsed_wall_time": 35.58704424300049,
+        "evidence_frame_count": 6,
+        "expected_models": [
+          "m1_brick",
+          "p450_D435i_mid360_0",
+          "m5_corridor_left",
+          "m5_corridor_right"
+        ],
+        "failures": [],
+        "free_count": 393,
+        "free_probe_ratio": {
+          "corridor_center": 0.5769230769230769
+        },
+        "lidar_tf_status": {
+          "child": "uav1/lidar_link",
+          "parent": "uav1/base_link_gt",
+          "quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "reason": "EXISTING_EXTRINSIC_VALID_SENSOR_POSE_APPLIED",
+          "reuse_wait": 20.0,
+          "rotation_error": 0.0,
+          "sensor_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_translation": [
+            0.0,
+            0.0,
+            0.05
+          ],
+          "source_link_quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "source_link_translation": [
+            0.12999999523162842,
+            0.0,
+            0.23000000417232513
+          ],
+          "source_parent": "uav1/base_link",
+          "source_stamp": 10.344,
+          "stamp": 10.364,
+          "state": "REUSED",
+          "translation": [
+            0.1471448853244461,
+            0.0,
+            0.2769686399168856
+          ],
+          "translation_error": 6.336060647548878e-09,
+          "wall_time": 1787049108.3142939
+        },
+        "map_frame": "world",
+        "map_stamp": 29.592,
+        "mapper_status": {
+          "cloud_age": 0.036000000000001364,
+          "cloud_frame": "uav1/lidar_link",
+          "cloud_topic": "/m5/aerial_points",
+          "evidence_frame_count": 6,
+          "free_count": 393,
+          "free_semantics": "aerially_observed_geometric_free",
+          "ground_point_count": 202,
+          "input_point_count": 318,
+          "last_accepted_stamp": 29.592,
+          "map_height": 60,
+          "map_newest_stamp": 29.592,
+          "map_origin": [
+            -0.003514788357986909,
+            -2.9970919411402055
+          ],
+          "map_resolution": 0.1,
+          "map_width": 60,
+          "obstacle_point_count": 115,
+          "occupied_count": 115,
+          "plane_center_height": 0.0006053676229071911,
+          "plane_fit_frame_count": 7,
+          "plane_fit_input_count": 2638,
+          "plane_inlier_count": 1708,
+          "plane_inlier_ratio": 0.6474601971190296,
+          "plane_normal": [
+            0.00015127946148774403,
+            -1.5422188837766024e-06,
+            0.999999988556073
+          ],
+          "plane_offset": -0.001058669800289312,
+          "plane_reason": "VALID",
+          "plane_residual": 0.002287736500857979,
+          "plane_tilt": 0.00015128732299871705,
+          "plane_valid": true,
+          "ray_carving_enabled": false,
+          "reason": "COLUMN_EVIDENCE_UPDATED",
+          "ros_time": 29.628,
+          "source_seq": 293,
+          "source_stamp": 29.592,
+          "state": "VALID",
+          "task_center": [
+            2.997712928142165,
+            0.0028470800021301954,
+            0.029657940271441165
+          ],
+          "task_center_source": {
+            "frame": "world",
+            "seq": 142,
+            "stamp": 29.268
+          },
+          "tf_source": "uav1/lidar_link",
+          "tf_stamp": 29.592,
+          "tf_target": "world",
+          "unknown_count": 3092,
+          "wall_time": 1787049127.6094902,
+          "world_frame": "world"
+        },
+        "mission_started": true,
+        "models_ready": true,
+        "occupied_count": 115,
+        "occupied_overlap": {
+          "corridor_left": 0.5357142857142857,
+          "corridor_right": 0.5357142857142857
+        },
+        "occupied_region_free_ratio": {
+          "corridor_left": 0.0,
+          "corridor_right": 0.0
+        },
+        "plane_inlier_count": 1708,
+        "plane_inlier_ratio": 0.6474601971190296,
+        "plane_normal": [
+          0.00015127946148774403,
+          -1.5422188837766024e-06,
+          0.999999988556073
+        ],
+        "plane_residual": 0.002287736500857979,
+        "pointcloud_type": "sensor_msgs/PointCloud2",
+        "scenario_id": "corridor",
+        "source_stamp": 29.592,
+        "terminal_state": "PASSED",
+        "unknown_count": 3092,
+        "viewpoint_state": "SAMPLING:m5_fixed_view"
+      },
+      "result_file": "03_corridor.json",
+      "scenario_id": "corridor",
+      "timed_out": false
+    },
+    {
+      "accepted": true,
+      "elapsed_wall_time": 40.94258402600008,
+      "exit_code": 0,
+      "launch_command": [
+        "roslaunch",
+        "aerial_traversability",
+        "m5_smoke.launch",
+        "scenario:=fully_blocked",
+        "output_file:=/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/docs/results/20260818_m5_step1/04_fully_blocked.json",
+        "gui:=false",
+        "rviz_enable:=false"
+      ],
+      "log_file": "04_fully_blocked.log",
+      "result": {
+        "adapter_status": {
+          "declared_point_count": 10000,
+          "input_topic": "/uav1/livox/lidar",
+          "output_count": 1613,
+          "output_topic": "/m5/aerial_points",
+          "output_type": "sensor_msgs/PointCloud2",
+          "reason": "VALID",
+          "received_point_count": 10000,
+          "received_ros_time": 29.604,
+          "source_frame": "uav1/lidar_link",
+          "source_seq": 293,
+          "source_stamp": 29.584,
+          "state": "PUBLISHED"
+        },
+        "cloud_frame": "uav1/lidar_link",
+        "elapsed_wall_time": 35.91973877700002,
+        "evidence_frame_count": 6,
+        "expected_models": [
+          "m1_brick",
+          "p450_D435i_mid360_0",
+          "m5_full_barrier"
+        ],
+        "failures": [],
+        "free_count": 170,
+        "free_probe_ratio": {},
+        "lidar_tf_status": {
+          "child": "uav1/lidar_link",
+          "parent": "uav1/base_link_gt",
+          "quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "reason": "EXISTING_EXTRINSIC_VALID_SENSOR_POSE_APPLIED",
+          "reuse_wait": 20.0,
+          "rotation_error": 0.0,
+          "sensor_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sensor_translation": [
+            0.0,
+            0.0,
+            0.05
+          ],
+          "source_link_quaternion": [
+            0.0,
+            0.17410813465888217,
+            0.0,
+            0.9847265394238162
+          ],
+          "source_link_translation": [
+            0.12999999523162842,
+            0.0,
+            0.23000000417232513
+          ],
+          "source_parent": "uav1/base_link",
+          "source_stamp": 10.384,
+          "stamp": 10.42,
+          "state": "REUSED",
+          "translation": [
+            0.1471448853244461,
+            0.0,
+            0.2769686399168856
+          ],
+          "translation_error": 6.336060647548878e-09,
+          "wall_time": 1787049149.6451771
+        },
+        "map_frame": "world",
+        "map_stamp": 29.484,
+        "mapper_status": {
+          "cloud_age": 0.04399999999999693,
+          "cloud_frame": "uav1/lidar_link",
+          "cloud_topic": "/m5/aerial_points",
+          "evidence_frame_count": 6,
+          "free_count": 170,
+          "free_semantics": "aerially_observed_geometric_free",
+          "ground_point_count": 87,
+          "input_point_count": 409,
+          "last_accepted_stamp": 29.484,
+          "map_height": 60,
+          "map_newest_stamp": 29.484,
+          "map_origin": [
+            -0.0015473156803427202,
+            -2.9976889680705097
+          ],
+          "map_resolution": 0.1,
+          "map_width": 60,
+          "obstacle_point_count": 320,
+          "occupied_count": 101,
+          "plane_center_height": 0.006033011444416432,
+          "plane_fit_frame_count": 7,
+          "plane_fit_input_count": 3206,
+          "plane_inlier_count": 719,
+          "plane_inlier_ratio": 0.22426699937616967,
+          "plane_normal": [
+            0.0024677535852627285,
+            -5.04515967875716e-05,
+            0.9999969538187998
+          ],
+          "plane_offset": -0.013432318833489807,
+          "plane_reason": "VALID",
+          "plane_residual": 0.005588987831452872,
+          "plane_tilt": 0.0024682717624728576,
+          "plane_valid": true,
+          "ray_carving_enabled": false,
+          "reason": "COLUMN_EVIDENCE_UPDATED",
+          "ros_time": 29.528,
+          "source_seq": 292,
+          "source_stamp": 29.484,
+          "state": "VALID",
+          "task_center": [
+            2.9984526843196573,
+            0.002311031929490511,
+            0.029718746986075986
+          ],
+          "task_center_source": {
+            "frame": "world",
+            "seq": 142,
+            "stamp": 29.152
+          },
+          "tf_source": "uav1/lidar_link",
+          "tf_stamp": 29.484,
+          "tf_target": "world",
+          "unknown_count": 3329,
+          "wall_time": 1787049168.7849524,
+          "world_frame": "world"
+        },
+        "mission_started": true,
+        "models_ready": true,
+        "occupied_count": 101,
+        "occupied_overlap": {
+          "transverse_barrier": 0.8611111111111112
+        },
+        "occupied_region_free_ratio": {
+          "transverse_barrier": 0.0
+        },
+        "plane_inlier_count": 719,
+        "plane_inlier_ratio": 0.22426699937616967,
+        "plane_normal": [
+          0.0024677535852627285,
+          -5.04515967875716e-05,
+          0.9999969538187998
+        ],
+        "plane_residual": 0.005588987831452872,
+        "pointcloud_type": "sensor_msgs/PointCloud2",
+        "scenario_id": "fully_blocked",
+        "source_stamp": 29.484,
+        "terminal_state": "PASSED",
+        "unknown_count": 3329,
+        "viewpoint_state": "SAMPLING:m5_fixed_view"
+      },
+      "result_file": "04_fully_blocked.json",
+      "scenario_id": "fully_blocked",
+      "timed_out": false
+    }
+  ]
+}

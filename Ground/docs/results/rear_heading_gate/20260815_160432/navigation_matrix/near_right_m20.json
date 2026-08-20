@@ -1,0 +1,59 @@
+{
+  "action_state": 3,
+  "actual": {
+    "x": 0.47713910054943287,
+    "y": -0.19569014159684636,
+    "yaw": -0.3474705423570516
+  },
+  "alignment_correct_turn_direction": true,
+  "alignment_first_angular": -0.07172422856092454,
+  "alignment_max_linear": 0.03555553779006004,
+  "alignment_release_bearing": null,
+  "alignment_sample_count": 17,
+  "angular_speed": 0.0,
+  "container_exit_code": 0,
+  "duration": 6.214257001876831,
+  "failure_type": "",
+  "gate_state_sequence": [
+    "IDLE",
+    "PASS_THROUGH",
+    "IDLE"
+  ],
+  "heading_gate_expected": false,
+  "heading_gate_seen": false,
+  "linear_speed": 0.0,
+  "odom_actual": {
+    "x": 0.4771391005494329,
+    "y": -0.19569014159684636,
+    "yaw": -0.3474705423570516
+  },
+  "scenario_id": "near_right_m20",
+  "success": true,
+  "target": {
+    "x": 0.5,
+    "y": -0.2,
+    "yaw": -0.349066
+  },
+  "tf_errors": {
+    "ag95_base_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "aubo_i5_base_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "camera_depth_optical_frame": {
+      "rotation": 0.0,
+      "translation": 0.0
+    },
+    "camera_link": {
+      "rotation": 0.0,
+      "translation": 0.0
+    }
+  },
+  "tf_preserved": true,
+  "wall_duration": 10.184963941574097,
+  "xy_error": 0.023263611137228343,
+  "yaw_error": 0.001595457642948439
+}

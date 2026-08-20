@@ -1,0 +1,7 @@
+<launch>
+  <!-- Frozen M5 Step 2 Ground and task-aware decision graph. -->
+  <include file="$(find task_aware_approach)/launch/m5_step2_ground_downstream.launch">
+    <arg name="approach_node_type"
+         value="task_aware_approach_multiview_node.py"/>
+  </include>
+</launch>

@@ -1,0 +1,43 @@
+id: m32_safe_reject_target_sweep
+condition: O0T1
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.4
+- 0.0
+- 0.0265
+- 0.0
+p450_initial:
+- 1.4
+- 1.8
+- 0.15
+- -1.350796
+viewpoint_world_pose:
+- 1.4
+- 1.8
+- 1.26
+- -1.350796
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.350796
+ground_view_origin:
+- 0.55
+- 0.0
+- 1.05
+obstacles:
+- model: m32_reject_barrier
+  role: traversal
+  pose:
+  - 0.72
+  - 0.0
+  - 0.4
+  - 0.0
+  size:
+  - 0.2
+  - 2.58
+  - 0.8

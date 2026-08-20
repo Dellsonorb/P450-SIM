@@ -1,0 +1,440 @@
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /home/lu/miniconda/lib/python3.13/site-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/aerial_brick_pose_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/aerial_viewpoint_mission.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/m1_validation_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/scripts/world_tf_bridge.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/brick_aerial_perception
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception
+Scanning dependencies of target tests
+Scanning dependencies of target clean_test_results_brick_aerial_perception
+Built target tests
+Removing test result files from '/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception/nosetests-test.xml'
+Built target clean_test_results_brick_aerial_perception
+Scanning dependencies of target _run_tests_brick_aerial_perception_nosetests_test
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 0.130s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception
+  /usr/bin/nosetests3 -P --process-timeout=60 --where=/home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception/test --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception/nosetests-test.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception/test_results/brick_aerial_perception/nosetests-test.xml"
+Built target _run_tests_brick_aerial_perception_nosetests_test
+Scanning dependencies of target _run_tests_brick_aerial_perception_nosetests
+Built target _run_tests_brick_aerial_perception_nosetests
+Scanning dependencies of target _run_tests_brick_aerial_perception
+Built target _run_tests_brick_aerial_perception
+Scanning dependencies of target run_tests
+Built target run_tests
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/Modules/brick_aerial_perception -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception"
+####
+####
+#### Running command: "make run_tests -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/brick_aerial_perception"
+####
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/aerial_ground_bridge_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/calibration_tf_publisher.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/controller_handoff_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_smoke_probe.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step2_smoke_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step3a_smoke_monitor.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/m2_step3_orchestrator.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/noetic_ground_urdf_adapter.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/one_shot_relay_node.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/prepare_ground_noetic_overlay.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_ground_node_after_phase.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3a_smoke.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3_single.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step3_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/run_m2_step2_smoke.bash to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/shared_world_preflight_gate.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/wait_for_m2_phase_then_exec.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/wait_for_controller_then_exec.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step2_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step3a_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/scripts/write_m2_step3_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/aerial_ground_bridge
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge
+Scanning dependencies of target tests
+Scanning dependencies of target clean_test_results_aerial_ground_bridge
+Built target tests
+Removing test result files from '/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/nosetests-test.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rosunit-m2_bridge_smoke.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rostest-test_m2_bridge_smoke.xml'
+Built target clean_test_results_aerial_ground_bridge
+Scanning dependencies of target _run_tests_aerial_ground_bridge_rostest_test_m2_bridge_smoke.test
+Scanning dependencies of target _run_tests_aerial_ground_bridge_nosetests_test
+.................................................................................................................................................
+----------------------------------------------------------------------
+Ran 145 tests in 0.796s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge
+  /usr/bin/nosetests3 -P --process-timeout=60 --where=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/test --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/nosetests-test.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/nosetests-test.xml"
+Built target _run_tests_aerial_ground_bridge_nosetests_test
+Scanning dependencies of target _run_tests_aerial_ground_bridge_nosetests
+Built target _run_tests_aerial_ground_bridge_nosetests
+[INFO] [1786986348.429432]: [aerial_ground_bridge] published calibration m2_non_identity_smoke_2026-08-16
+... logging to /home/lu/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1937431.log
+[ROSUNIT] Outputting test results to /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rostest-test_m2_bridge_smoke.xml
+[Testcase: testm2_bridge_smoke] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[aerial_ground_bridge.rosunit-m2_bridge_smoke/test_exact_four_cases][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /home/lu/.ros/log/rostest-lu-Lenovo-ThinkBook-16p-Gen-2-1937431.log
+-- run_tests.py: execute commands
+  /usr/bin/python3 /opt/ros/noetic/share/rostest/cmake/../../../bin/rostest --pkgdir=/home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge --package=aerial_ground_bridge --results-filename test_m2_bridge_smoke.xml --results-base-dir "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results" /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge/test/m2_bridge_smoke.test 
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge/test_results/aerial_ground_bridge/rostest-test_m2_bridge_smoke.xml"
+Built target _run_tests_aerial_ground_bridge_rostest_test_m2_bridge_smoke.test
+Scanning dependencies of target _run_tests_aerial_ground_bridge_rostest
+Built target _run_tests_aerial_ground_bridge_rostest
+Scanning dependencies of target _run_tests_aerial_ground_bridge
+Built target _run_tests_aerial_ground_bridge
+Scanning dependencies of target run_tests
+Built target run_tests
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/Modules/aerial_ground_bridge -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge"
+####
+####
+#### Running command: "make run_tests -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/aerial_ground_bridge"
+####
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/controller_stable_pose_relay.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/ground_discovery_runtime_gate.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/noetic_stationary_search_urdf.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/render_m3_trial_inputs.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/run_m3_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/run_m31_matrix.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/scripts/write_m3_manifest.py to /home/lu/navCarProject_ws/p450-sensors/devel/lib/ground_aerial_benchmark
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark
+Scanning dependencies of target tests
+Scanning dependencies of target clean_test_results_ground_aerial_benchmark
+Built target tests
+Removing test result files from '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_evidence.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_matrix_report.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_overlay.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_scenarios.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runtime_quiescence.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runner_contract.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_shared_runtime_contract.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_metrics.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_launch_contracts.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_controller_stability_gate.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_trial_orchestrator_contract.py.xml'
+- removing '/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_source_gate.py.xml'
+Built target clean_test_results_ground_aerial_benchmark
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_trial_orchestrator_contract.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_evidence.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_shared_runtime_contract.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_runtime_quiescence.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_evidence.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_ground_discovery_startup_gate.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_ground_overlay.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_matrix_report.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_scenarios.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_controller_stability_gate.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_runner_contract.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_scenarios.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_launch_contracts.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_source_gate.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_runner_contract.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_matrix_report.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_matrix_report.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_matrix_report.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_matrix_report.py.xml"
+.....
+----------------------------------------------------------------------
+Ran 4 tests in 0.019s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_runner_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runner_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runner_contract.py.xml"
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_matrix_report.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_ground_discovery_startup_gate.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_discovery_startup_gate.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_discovery_startup_gate.py.xml"
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_controller_stability_gate.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_controller_stability_gate.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_controller_stability_gate.py.xml"
+..
+----------------------------------------------------------------------
+Ran 4 tests in 0.108s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.123s
+
+OK
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_matrix_runner_contract.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_source_gate.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_source_gate.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_source_gate.py.xml"
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_runner_contract.py
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_controller_stability_gate.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_runtime_quiescence.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runtime_quiescence.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_runtime_quiescence.py.xml"
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_ground_discovery_startup_gate.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_trial_orchestrator_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_trial_orchestrator_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_trial_orchestrator_contract.py.xml"
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_shared_runtime_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_shared_runtime_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_shared_runtime_contract.py.xml"
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_metrics.py
+...-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_launch_contracts.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_launch_contracts.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_launch_contracts.py.xml"
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_source_gate.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests_test.test_metrics.py
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_runtime_quiescence.py
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_shared_runtime_contract.py
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_trial_orchestrator_contract.py
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_launch_contracts.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_evidence.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_evidence.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_evidence.py.xml"
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_evidence.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_evidence.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_evidence.py.xml"
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_evidence.py
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_evidence.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_matrix_report.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_matrix_report.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_matrix_report.py.xml"
+...
+----------------------------------------------------------------------
+Ran 2 tests in 0.174s
+
+OK
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_matrix_report.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_ground_overlay.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_overlay.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_ground_overlay.py.xml"
+..Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_ground_overlay.py
+....
+----------------------------------------------------------------------
+Ran 6 tests in 0.369s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_scenarios.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_scenarios.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_scenarios.py.xml"
+...
+----------------------------------------------------------------------
+Ran 6 tests in 0.276s
+
+OK
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_scenarios.py
+...-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_runner_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_runner_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_runner_contract.py.xml"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 9 tests in 0.330s
+
+OK
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_runner_contract.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_matrix_runner_contract.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_matrix_runner_contract.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_matrix_runner_contract.py.xml"
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_scenarios.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_scenarios.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_scenarios.py.xml"
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_matrix_runner_contract.py
+.Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_scenarios.py
+.....
+----------------------------------------------------------------------
+Ran 4 tests in 0.133s
+
+OK
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_metrics.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_metrics.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_metrics.py.xml"
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.122s
+
+OK
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_metrics.py
+-- run_tests.py: execute commands
+  "/usr/bin/cmake" -E make_directory /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark
+  /usr/bin/nosetests3 -P --process-timeout=60 /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/test/test_paper_metrics.py --with-xunit --xunit-file=/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_metrics.py.xml
+-- run_tests.py: verify result "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark/test_results/ground_aerial_benchmark/nosetests-test.test_paper_metrics.py.xml"
+Built target _run_tests_ground_aerial_benchmark_nosetests_test.test_paper_metrics.py
+Scanning dependencies of target _run_tests_ground_aerial_benchmark_nosetests
+Built target _run_tests_ground_aerial_benchmark_nosetests
+Scanning dependencies of target _run_tests_ground_aerial_benchmark
+Built target _run_tests_ground_aerial_benchmark
+Scanning dependencies of target run_tests
+Built target run_tests
+Base path: /home/lu/navCarProject_ws/p450-sensors
+Source space: /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark
+Devel space: /home/lu/navCarProject_ws/p450-sensors/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark"
+####
+####
+#### Running command: "make run_tests -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/ground_aerial_benchmark"
+####
+Summary: 28 tests, 0 errors, 0 failures, 0 skipped
+Summary: 147 tests, 0 errors, 0 failures, 0 skipped
+Summary: 82 tests, 0 errors, 0 failures, 0 skipped

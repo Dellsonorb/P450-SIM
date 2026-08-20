@@ -1,0 +1,35 @@
+{
+  "border_rejections": 136,
+  "container_exit_code": 0,
+  "detail": "stable_pose",
+  "detected": true,
+  "estimated_pose": [
+    0.8203348640562084,
+    -0.25025065386223067,
+    0.025479386489884404,
+    -0.8375020845100155
+  ],
+  "expect_success": true,
+  "ground_truth_pose": [
+    0.8200000001542262,
+    -0.2500000000537009,
+    0.025493876484050035,
+    -0.7900000030777037
+  ],
+  "output_frame": "odom",
+  "passed": true,
+  "point_count": 72839,
+  "pose_count": 1,
+  "position_error": 0.00041853449620323744,
+  "scenario_id": "near_right_m45",
+  "search_time": 30.690206050872803,
+  "state": "FOUND",
+  "view": "right_near",
+  "view_index": 6,
+  "xy_error": 0.0004182835934879322,
+  "xy_spread": 5.551115123125783e-17,
+  "yaw_error": 0.04750208143231183,
+  "yaw_spread": 0.0,
+  "z_error": 1.4489994165631237e-05,
+  "z_spread": 5.551115123125783e-17
+}

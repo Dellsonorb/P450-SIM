@@ -1,0 +1,10 @@
+# Match the existing P450 Gazebo model link pose exactly.  Loading this into
+# the existing uav_control_main private namespace keeps that broadcaster as
+# the authoritative LiDAR TF source.
+Lidar:
+  offset_x: 0.13
+  offset_y: 0.0
+  offset_z: 0.23
+  offset_roll: 0.0
+  offset_pitch: 0.35
+  offset_yaw: 0.0

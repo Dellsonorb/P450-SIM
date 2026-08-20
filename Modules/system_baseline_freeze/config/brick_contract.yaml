@@ -1,0 +1,10 @@
+orientation_mode: side_up
+nominal_dimensions: [0.240, 0.115, 0.053]
+effective_top_dimensions: [0.240, 0.053]
+vertical_height: 0.115
+grasp_span: 0.053
+resting_center_z: 0.0575
+opening_clearance: 0.002
+required_opening: 0.055
+ag95_max_collision_opening: 0.0952
+yaw_semantics: undirected_long_axis_mod_pi

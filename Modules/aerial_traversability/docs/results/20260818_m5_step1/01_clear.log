@@ -1,0 +1,580 @@
+... logging to /home/lu/.ros/log/c129827e-9aef-11f1-9727-67a8f7c53f3d/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-61980.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/launch/m5_smoke.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:40007/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /m1_aerial_brick_pose/brick_height: 0.053
+ * /m1_aerial_brick_pose/camera_optical_frame: uav1/camera_color...
+ * /m1_aerial_brick_pose/max_depth: 8.0
+ * /m1_aerial_brick_pose/max_position_spread: 0.1
+ * /m1_aerial_brick_pose/max_yaw_spread: 0.2
+ * /m1_aerial_brick_pose/min_depth: 0.25
+ * /m1_aerial_brick_pose/min_mask_pixels: 40
+ * /m1_aerial_brick_pose/min_points: 150
+ * /m1_aerial_brick_pose/min_saturation: 80
+ * /m1_aerial_brick_pose/min_value: 55
+ * /m1_aerial_brick_pose/morph_kernel: 3
+ * /m1_aerial_brick_pose/red_hue_high_1: 12
+ * /m1_aerial_brick_pose/red_hue_high_2: 179
+ * /m1_aerial_brick_pose/red_hue_low_1: 0
+ * /m1_aerial_brick_pose/red_hue_low_2: 165
+ * /m1_aerial_brick_pose/require_sampling_state: False
+ * /m1_aerial_brick_pose/stable_frames: 5
+ * /m1_aerial_brick_pose/sync_queue_size: 10
+ * /m1_aerial_brick_pose/sync_slop: 0.04
+ * /m1_aerial_brick_pose/uav_id: 1
+ * /m1_aerial_brick_pose/world_frame: world
+ * /m1_aerial_viewpoint_mission/arrival_tolerance: 0.2
+ * /m1_aerial_viewpoint_mission/autostart: False
+ * /m1_aerial_viewpoint_mission/health_timeout: 1.5
+ * /m1_aerial_viewpoint_mission/max_settle_angular_speed: 0.1
+ * /m1_aerial_viewpoint_mission/max_settle_linear_speed: 0.1
+ * /m1_aerial_viewpoint_mission/sample_duration: 15.0
+ * /m1_aerial_viewpoint_mission/settle_time: 1.5
+ * /m1_aerial_viewpoint_mission/setup_timeout: 30.0
+ * /m1_aerial_viewpoint_mission/takeoff_height: 1.5
+ * /m1_aerial_viewpoint_mission/takeoff_timeout: 30.0
+ * /m1_aerial_viewpoint_mission/takeoff_tolerance: 0.25
+ * /m1_aerial_viewpoint_mission/uav_id: 1
+ * /m1_aerial_viewpoint_mission/viewpoints: [{'id': 'm5_fixed...
+ * /m1_aerial_viewpoint_mission/waypoint_timeout: 35.0
+ * /m1_aerial_viewpoint_mission/yaw_tolerance: 0.14
+ * /m1_world_tf_bridge/uav_id: 1
+ * /m5_aerial_traversability/brick_collision_owner: target_sweep
+ * /m5_aerial_traversability/brick_height: 0.053
+ * /m5_aerial_traversability/cloud_max_age: 0.5
+ * /m5_aerial_traversability/cloud_minimum_range: 0.1
+ * /m5_aerial_traversability/cloud_topic: /m5/aerial_points
+ * /m5_aerial_traversability/crop_max_z: 2.0
+ * /m5_aerial_traversability/crop_min_z: -0.3
+ * /m5_aerial_traversability/evidence_window: 0.6
+ * /m5_aerial_traversability/expected_cloud_frame: uav1/lidar_link
+ * /m5_aerial_traversability/expected_ground_z: 0.0
+ * /m5_aerial_traversability/free_semantics: aerially_observed...
+ * /m5_aerial_traversability/future_tolerance: 0.05
+ * /m5_aerial_traversability/ground_tolerance: 0.06
+ * /m5_aerial_traversability/map_height: 6.0
+ * /m5_aerial_traversability/map_resolution: 0.1
+ * /m5_aerial_traversability/map_width: 6.0
+ * /m5_aerial_traversability/max_map_age: 0.45
+ * /m5_aerial_traversability/max_obstacle_height: 2.0
+ * /m5_aerial_traversability/min_ground_points_per_cell: 2
+ * /m5_aerial_traversability/min_obstacle_height: 0.08
+ * /m5_aerial_traversability/min_obstacle_points_per_cell: 2
+ * /m5_aerial_traversability/plane_distance_threshold: 0.04
+ * /m5_aerial_traversability/plane_max_ground_height_error: 0.2
+ * /m5_aerial_traversability/plane_max_iterations: 100
+ * /m5_aerial_traversability/plane_max_residual: 0.035
+ * /m5_aerial_traversability/plane_max_tilt: 0.1745329252
+ * /m5_aerial_traversability/plane_min_inlier_ratio: 0.08
+ * /m5_aerial_traversability/plane_min_inliers: 120
+ * /m5_aerial_traversability/plane_random_seed: 17
+ * /m5_aerial_traversability/ray_carving_enabled: False
+ * /m5_aerial_traversability/stale_check_period: 0.1
+ * /m5_aerial_traversability/task_center_max_age: 2.0
+ * /m5_aerial_traversability/task_center_reset_distance: 0.25
+ * /m5_aerial_traversability/task_center_topic: /m1_aerial_brick_...
+ * /m5_aerial_traversability/tf_timeout: 0.15
+ * /m5_aerial_traversability/world_frame: world
+ * /m5_conditional_lidar_tf/child_frame: uav1/lidar_link
+ * /m5_conditional_lidar_tf/parent_frame: uav1/base_link_gt
+ * /m5_conditional_lidar_tf/reuse_wait: 20.0
+ * /m5_conditional_lidar_tf/rpy: [0.0, 0.35, 0.0]
+ * /m5_conditional_lidar_tf/sensor_rpy: [0.0, 0.0, 0.0]
+ * /m5_conditional_lidar_tf/sensor_translation: [0.0, 0.0, 0.05]
+ * /m5_conditional_lidar_tf/source_parent_frame: uav1/base_link
+ * /m5_conditional_lidar_tf/translation: [0.13, 0.0, 0.23]
+ * /m5_livox_adapter/expected_frame: uav1/lidar_link
+ * /m5_livox_adapter/input_topic: /uav1/livox/lidar
+ * /m5_livox_adapter/output_topic: /m5/aerial_points
+ * /m5_smoke_monitor/output_file: /home/lu/.config/...
+ * /m5_smoke_monitor/scenario: clear
+ * /m5_smoke_monitor/scenario_file: /home/lu/.config/...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /uav1/mavros/cmd/use_comp_id_system_control: False
+ * /uav1/mavros/conn/heartbeat_rate: 1.0
+ * /uav1/mavros/conn/system_time_rate: 1.0
+ * /uav1/mavros/conn/timeout: 10.0
+ * /uav1/mavros/conn/timesync_rate: 10.0
+ * /uav1/mavros/fcu_url: udp://:14540@loca...
+ * /uav1/mavros/gcs_url:
+ * /uav1/mavros/global_position/child_frame_id: base_link
+ * /uav1/mavros/global_position/frame_id: map
+ * /uav1/mavros/global_position/gps_uere: 1.0
+ * /uav1/mavros/global_position/rot_covariance: 99999.0
+ * /uav1/mavros/global_position/tf/child_frame_id: map_base_link
+ * /uav1/mavros/global_position/tf/frame_id: map
+ * /uav1/mavros/global_position/tf/global_frame_id: earth
+ * /uav1/mavros/global_position/tf/send: False
+ * /uav1/mavros/global_position/use_relative_alt: True
+ * /uav1/mavros/imu/angular_velocity_stdev: 0.0003490659 // 0...
+ * /uav1/mavros/imu/frame_id: base_link
+ * /uav1/mavros/imu/linear_acceleration_stdev: 0.0003
+ * /uav1/mavros/imu/magnetic_stdev: 0.0
+ * /uav1/mavros/imu/orientation_stdev: 1.0
+ * /uav1/mavros/local_position/frame_id: map
+ * /uav1/mavros/local_position/tf/child_frame_id: map_base_link
+ * /uav1/mavros/local_position/tf/frame_id: map
+ * /uav1/mavros/local_position/tf/send: True
+ * /uav1/mavros/local_position/tf/send_fcu: False
+ * /uav1/mavros/plugin_blacklist: ['actuator_contro...
+ * /uav1/mavros/plugin_whitelist: ['altitude', 'com...
+ * /uav1/mavros/setpoint_raw/thrust_scaling: 1.0
+ * /uav1/mavros/startup_px4_usb_quirk: True
+ * /uav1/mavros/sys/disable_diag: False
+ * /uav1/mavros/sys/min_voltage: 10.0
+ * /uav1/mavros/target_component_id: 1
+ * /uav1/mavros/target_system_id: 1
+ * /uav1/mavros/time/publish_sim_time: False
+ * /uav1/mavros/time/time_ref_source: fcu
+ * /uav1/mavros/time/timesync_avg_alpha: 0.6
+ * /uav1/mavros/time/timesync_mode: MAVLINK
+ * /uav1/mavros/vision_pose/tf/child_frame_id: vision_estimate
+ * /uav1/mavros/vision_pose/tf/frame_id: map
+ * /uav1/mavros/vision_pose/tf/listen: False
+ * /uav1/mavros/vision_pose/tf/rate_limit: 10.0
+ * /uav1/mavros/vision_speed/listen_twist: True
+ * /uav1/mavros/vision_speed/twist_cov: True
+ * /uav1/sdf_p450_D435i_mid360_0: <?xml version='1....
+ * /uav_control_main_1/BSA_SLAM/offset_pitch: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_roll: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_x: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_y: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_yaw: 0.0
+ * /uav_control_main_1/BSA_SLAM/offset_z: 0.0
+ * /uav_control_main_1/D435i/offset_pitch: 0.0
+ * /uav_control_main_1/D435i/offset_roll: -1.92
+ * /uav_control_main_1/D435i/offset_x: 0.1
+ * /uav_control_main_1/D435i/offset_y: 0.0
+ * /uav_control_main_1/D435i/offset_yaw: -1.57
+ * /uav_control_main_1/D435i/offset_z: 0.0
+ * /uav_control_main_1/Lidar/offset_pitch: 0.35
+ * /uav_control_main_1/Lidar/offset_roll: 0.0
+ * /uav_control_main_1/Lidar/offset_x: 0.13
+ * /uav_control_main_1/Lidar/offset_y: 0.0
+ * /uav_control_main_1/Lidar/offset_yaw: 0.0
+ * /uav_control_main_1/Lidar/offset_z: 0.23
+ * /uav_control_main_1/T265/offset_pitch: 0.0
+ * /uav_control_main_1/T265/offset_roll: 0.0
+ * /uav_control_main_1/T265/offset_x: 0.0
+ * /uav_control_main_1/T265/offset_y: 0.0
+ * /uav_control_main_1/T265/offset_yaw: 0.0
+ * /uav_control_main_1/T265/offset_z: 0.0
+ * /uav_control_main_1/control/COMMAND_MPC_ACC_HOR: 2.0
+ * /uav_control_main_1/control/COMMAND_MPC_XY_VEL_MAX: 0.6
+ * /uav_control_main_1/control/Disarm_height: 0.1
+ * /uav_control_main_1/control/Land_speed: 0.2
+ * /uav_control_main_1/control/Takeoff_height: 1.5
+ * /uav_control_main_1/control/enable_external_control: False
+ * /uav_control_main_1/control/location_source: 4
+ * /uav_control_main_1/control/maximum_safe_vel_xy: 5.0
+ * /uav_control_main_1/control/maximum_safe_vel_z: 4.0
+ * /uav_control_main_1/control/maximum_vel_error_for_Odom: 0.8
+ * /uav_control_main_1/control/maximum_vel_error_for_vision: 2.0
+ * /uav_control_main_1/control/pos_controller: 0
+ * /uav_control_main_1/enable_px4_params_load: True
+ * /uav_control_main_1/flag_printf: False
+ * /uav_control_main_1/geo_fence/x_max: 1000.0
+ * /uav_control_main_1/geo_fence/x_min: -1000.0
+ * /uav_control_main_1/geo_fence/y_max: 1000.0
+ * /uav_control_main_1/geo_fence/y_min: -1000.0
+ * /uav_control_main_1/geo_fence/z_max: 1000.0
+ * /uav_control_main_1/geo_fence/z_min: -50.0
+ * /uav_control_main_1/px4_params/EKF2_AID_MASK: 1
+ * /uav_control_main_1/px4_params/EKF2_HGT_MODE: 0
+ * /uav_control_main_1/px4_params/MC_YAWRATE_MAX: 30.0
+ * /uav_control_main_1/px4_params/MPC_ACC_HOR: 3.0
+ * /uav_control_main_1/px4_params/MPC_VEL_MANUAL: 3.0
+ * /uav_control_main_1/px4_params/MPC_XY_VEL_MAX: 0.8
+ * /uav_control_main_1/sim_mode: True
+ * /uav_control_main_1/uav_id: 1
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    m1_aerial_brick_pose (brick_aerial_perception/aerial_brick_pose_node.py)
+    m1_aerial_viewpoint_mission (brick_aerial_perception/aerial_viewpoint_mission.py)
+    m1_world_tf_bridge (brick_aerial_perception/world_tf_bridge.py)
+    m5_aerial_traversability (aerial_traversability/aerial_traversability_node.py)
+    m5_conditional_lidar_tf (aerial_traversability/conditional_lidar_tf_node.py)
+    m5_livox_adapter (aerial_traversability/livox_custom_to_pointcloud2_node.py)
+    m5_smoke_monitor (aerial_traversability/m5_smoke_monitor.py)
+    uav_control_main_1 (prometheus_uav_control/uav_control_main)
+  /uav1/
+    mavros (mavros/mavros_node)
+    p450_D435i_mid360_1_spawn (gazebo_ros/spawn_model)
+    sitl_1 (px4/px4)
+[rcS] Info: found model autostart file as SYS_AUTOSTART=1045
+INFO  [param] selected parameter default file eeprom/parameters_1045
+INFO  [parameters] BSON document size 625 bytes, decoded 625 bytes
+[rcS] Loaded: eeprom/parameters_1045
+[rcS] COM_DL_LOSS_T set to 10.0
+[rcS] COM_RC_LOSS_T set to .5
+[rcS] COM_OF_LOSS_T set to .5
+[rcS] COM_OBC_LOSS_T set to 5.0
+[WARN] [1787048996.380185218]: DS: plugin not configured!
+[INFO] [1787048996.341609326]: FCU URL: udp://:14540@localhost:14580
+[INFO] [1787048996.344238800]: udp0: Bind address: 0.0.0.0:14540
+[INFO] [1787048996.344361788]: udp0: Remote address: 127.0.0.1:14580
+[INFO] [1787048996.344550286]: GCS bridge disabled
+[INFO] [1787048996.347014520]: Plugin 3dr_radio blacklisted
+[INFO] [1787048996.347038754]: Plugin actuator_control blacklisted
+[INFO] [1787048996.347053770]: Plugin adsb blacklisted
+[INFO] [1787048996.354870258]: Plugin altitude loaded
+[INFO] [1787048996.356062216]: Plugin altitude initialized
+[INFO] [1787048996.356107962]: Plugin cam_imu_sync blacklisted
+[INFO] [1787048996.356136107]: Plugin camera blacklisted
+[INFO] [1787048996.356248759]: Plugin command loaded
+[INFO] [1787048996.361421665]: Plugin command initialized
+[INFO] [1787048996.377466907]: Plugin companion_process_status loaded
+[INFO] [1787048996.379381500]: Plugin companion_process_status initialized
+[INFO] [1787048996.379424451]: Plugin debug_value blacklisted
+[INFO] [1787048996.379562106]: Plugin distance_sensor loaded
+[INFO] [1787048996.380233617]: Plugin distance_sensor initialized
+[INFO] [1787048996.380263718]: Plugin esc_status blacklisted
+[INFO] [1787048996.380290746]: Plugin esc_telemetry blacklisted
+[INFO] [1787048996.380317425]: Plugin fake_gps blacklisted
+[INFO] [1787048996.380343056]: Plugin ftp blacklisted
+[INFO] [1787048996.380368757]: Plugin geofence blacklisted
+[INFO] [1787048996.380395506]: Plugin gimbal_control blacklisted
+[INFO] [1787048996.380530437]: Plugin global_position loaded
+[INFO] [1787048996.403584678]: Plugin global_position initialized
+[INFO] [1787048996.403638035]: Plugin gps_input blacklisted
+[INFO] [1787048996.403789029]: Plugin gps_rtk loaded
+[INFO] [1787048996.405940100]: Plugin gps_rtk initialized
+[INFO] [1787048996.406095075]: Plugin gps_status loaded
+[INFO] [1787048996.407712638]: Plugin gps_status initialized
+[INFO] [1787048996.407751330]: Plugin hil blacklisted
+[INFO] [1787048996.407894921]: Plugin home_position loaded
+[INFO] [1787048996.410331567]: Plugin home_position initialized
+[INFO] [1787048996.417007010]: Plugin imu loaded
+[INFO] [1787048996.425202031]: Plugin imu initialized
+[INFO] [1787048996.425256855]: Plugin landing_target blacklisted
+[INFO] [1787048996.425421258]: Plugin local_position loaded
+[INFO] [1787048996.429609980]: Plugin local_position initialized
+[INFO] [1787048996.429656214]: Plugin log_transfer blacklisted
+[INFO] [1787048996.429689877]: Plugin mag_calibration_status blacklisted
+[INFO] [1787048996.429722771]: Plugin manual_control blacklisted
+[INFO] [1787048996.429756644]: Plugin mocap_pose_estimate blacklisted
+[INFO] [1787048996.429789538]: Plugin mount_control blacklisted
+[INFO] [1787048996.429821944]: Plugin nav_controller_output blacklisted
+[INFO] [1787048996.429855328]: Plugin obstacle_distance blacklisted
+[INFO] [1787048996.429888222]: Plugin odom blacklisted
+[INFO] [1787048996.429921815]: Plugin onboard_computer_status blacklisted
+[INFO] [1787048996.430118066]: Plugin param loaded
+[INFO] [1787048996.438954567]: Plugin param initialized
+[INFO] [1787048996.439013302]: Plugin play_tune blacklisted
+[INFO] [1787048996.439047593]: Plugin px4flow blacklisted
+[INFO] [1787048996.439076647]: Plugin rallypoint blacklisted
+[INFO] [1787048996.439105770]: Plugin rangefinder blacklisted
+[INFO] [1787048996.439306141]: Plugin rc_io loaded
+[INFO] [1787048996.441655278]: Plugin rc_io initialized
+[INFO] [1787048996.441701442]: Plugin safety_area blacklisted
+[INFO] [1787048996.441733359]: Plugin setpoint_accel blacklisted
+[INFO] [1787048996.441762971]: Plugin setpoint_attitude blacklisted
+[INFO] [1787048996.448807588]: Plugin setpoint_position blacklisted
+[INFO] [1787048996.448964658]: Plugin setpoint_raw loaded
+[INFO] [1787048996.463146570]: Plugin setpoint_raw initialized
+[INFO] [1787048996.463204956]: Plugin setpoint_trajectory blacklisted
+[INFO] [1787048996.463236454]: Plugin setpoint_velocity blacklisted
+[INFO] [1787048996.463609539]: Plugin sys_status loaded
+[INFO] [1787048996.474201328]: Plugin sys_status initialized
+[INFO] [1787048996.474426492]: Plugin/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:44: SyntaxWarning: invalid escape sequence '\p'
+  """
+/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:55: SyntaxWarning: invalid escape sequence '\p'
+  """
+PX4 SIM HOST: localhost
+/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:44: SyntaxWarning: invalid escape sequence '\p'
+  """
+/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:55: SyntaxWarning: invalid escape sequence '\p'
+  """
+/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:44: SyntaxWarning: invalid escape sequence '\p'
+  """
+/opt/ros/noetic/lib/python3/dist-packages/actionlib/goal_id_generator.py:55: SyntaxWarning: invalid escape sequence '\p'
+  """
+/opt/ros/noetic/lib/python3/dist-packages/tf/transformations.py:32: SyntaxWarning: invalid escape sequence '\*'
+  """Homogeneous Transformation Matrices and Quaternions.
+/opt/ros/noetic/lib/python3/dist-packages/tf/transformations.py:867: SyntaxWarning: invalid escape sequence '\*'
+  """Return matrix to transform given vector set into second vector set.
+[ERROR] [1787048997.861226213, 0.116000000]: GetModelState: model [p450_D435i_mid360_0] does not exist
+[ERROR] [1787048997.967842220, 0.220000000]: GetModelState: model [p450_D435i_mid360_0] does not exist
+[INFO] [1787048996.868804784]: Finished loading Gazebo ROS API Plugin.
+[INFO] [1787048996.870324571]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...
+[INFO] [1787048997.731694808]: waitForService: Service [/gazebo/set_physics_properties] is now available.
+[INFO] [1787048997.749829172, 0.008000000]: Physics dynamic reconfigure ready.
+[1;33mWarning [parser.cc:833][0m XML Attribute[version] in element[sdf] not defined in SDF, ignoring.
+[1;33mWarning [parser.cc:833][0m XML Attribute[version] in element[sdf] not defined in SDF, ignoring.
+[INFO] [1787048997.065824, 0.000000]: Loading model XML from ros parameter sdf_p450_D435i_mid360_0
+[INFO] [1787048997.070548, 0.000000]: Waiting for service /gazebo/spawn_sdf_model
+[INFO] [1787048997.975648, 0.228000]: Calling service /gazebo/spawn_sdf_model
+[INFO] [1787048999.819618, 0.372000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1787048999.934273864, 0.372000000]: <robotNamespace> set to: /uav1/
+[INFO] [1787048999.934300613, 0.372000000]: <topicName> set to: /uav1/camera/imu
+[INFO] [1787048999.934313394, 0.372000000]: <frameName> set to: /uav1/camera_imu_link
+[INFO] [1787048999.934335812, 0.372000000]: <updateRateHZ> set to: 100
+[INFO] [1787048999.934351526, 0.372000000]: <gaussianNoise> set to: 0
+[INFO] [1787048999.934376808, 0.372000000]: <xyzOffset> set to: 0 0 0
+[INFO] [1787048999.934403976, 0.372000000]: <rpyOffset> set to: 0 -0 0
+[INFO] [1787048999.945076988, 0.372000000]: load csv file name:/home/lu/P450/px4/prometheus_px4/Tools/sitl_gazebo/models/MID360/scan_mode/mid360.csv
+cannot convert str:
+data size:800000
+[INFO] [1787049000.747076132, 0.372000000]: ros topic name:/uav1/livox/lidar
+[INFO] [1787049000.747098970, 0.372000000]: ros frame id: /uav1/lidar_link
+[INFO] [1787049000.809136898, 0.372000000]: scan info size:800000
+[INFO] [1787049000.810040557, 0.372000000]: sample:10000
+[INFO] [1787049000.810052640, 0.372000000]: downsample:1
+[INFO] [1787049000.810063954, 0.372000000]: publish_pointcloud_type: 3
+[INFO] [1787049003.237879873, 0.372000000]: Realsense Gazebo ROS plugin loading.
+
+RealSensePlugin: The realsense_camera plugin is attached to model p450_D435i_mid360_0
+etc/init.d-posix/rcS: 228: tone_alarm: not found
+INFO  [init] Mixer: etc/mixers/quad_x.main.mix on /dev/pwm_output0
+INFO  [ekf2] starting instance 0, IMU:0 (1310988), MAG:0 (197388)
+INFO  [ekf2] starting instance 1, IMU:1 (1310996), MAG:0 (197388)
+INFO  [ekf2] starting instance 2, IMU:2 (1311004), MAG:0 (197388)
+INFO  [ekf2] starting instance 3, IMU:0 (1310988), MAG:1 (197644)
+INFO  [ekf2] starting instance 4, IMU:1 (1310996), MAG:1 (197644)
+INFO  [ekf2] starting instance 5, IMU:2 (1311004), MAG:1 (197644)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+[0;1;32m>>>>>>>>>>>>>>>> UAV estimator Param <<<<<<<<<<<<<<<<[0m
+[0;1;32muav_id                        : 1 [0m
+[0;1;32mmaximum_safe_vel_xy           : 5 [m/s] [0m
+[0;1;32mmaximum_safe_vel_z            : 4 [m/s] [0m
+[0;1;32mmaximum_vel_error_for_vision  : 2 [m/s] [0m
+[0;1;32mmaximum_vel_error_for_Odom    : 0.8 [m/s] [0m
+[0;1;32mlocation_source: [GPS] [0m
+[0;1;32m[uav_estimator_uav1] init! [0m
+[0;1;32m>>>>>>>>>>>>>>>> UAV controller Param <<<<<<<<<<<<<<<<[0m
+[0;1;32muav_id                    : 1 [0m
+[0;1;32msim_mode                  : 1 [0m
+[0;1;32mpos_controller            : 0[0m
+[0;1;32menable_external_control   : 0[0m
+[0;1;32mTakeoff_height            : 1.5 [m] [0m
+[0;1;32mDisarm_height             : 0.1 [m] [0m
+[0;1;32mLand_speed                : 0.2 [m/s] [0m
+[0;1;32mgeo_fence_x : -1000 [m]  to  -1000 [m][0m
+[0;1;32mgeo_fence_y : -1000 [m]  to  1000 [m][0m
+[0;1;32mgeo_fence_z : -50 [m]  to  1000 [m][0m
+[0;1;32m[uav_controller_uav1] init! [0m
+[0;1;32m[uav_controller_uav1] Using the PX4 original controller... [0m
+[ERROR] [1787049004.323943969, 1.332000000]: Waiting for connect PX4!
+[ERROR] [1787049013.336665569, 10.332000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1787049013.338016134, 10.336000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1787049013.339055842, 10.336000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[ERROR] [1787049013.340007970, 10.336000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[ERROR] [1787049013.341202373, 10.340000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1787049013.342279445, 10.340000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+[ERROR] [1787049013.345010257, 10.344000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1787049013.346103531, 10.344000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1787049013.347028701, 10.344000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[ERROR] [1787049013.347979991, 10.344000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[WARN] [1787049013.348893009, 10.348000000]: mode change success
+[WARN] [1787049013.348939662, 10.348000000]: 176
+[ERROR] [1787049013.349406542, 10.348000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1787049013.350632653, 10.348000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+[ERROR] [1787049014.336106522, 11.332000000]: PR: Unknown parameter to get: MC_YAWRATE_MAX
+[ERROR] [1787049014.337212857, 11.332000000]: PR: Unknown parameter to get: MPC_VEL_MANUAL
+[ERROR] [1787049014.338328201, 11.336000000]: PR: Unknown parameter to get: MPC_ACC_HOR
+[ERROR] [1787049014.339274951, 11.336000000]: PR: Unknown parameter to get: MPC_XY_VEL_MAX
+[ERROR] [1787049014.340205499, 11.336000000]: PR: Unknown parameter to get: EKF2_HGT_MODE
+[ERROR] [1787049014.341136884, 11.336000000]: PR: Unknown parameter to get: EKF2_AID_MASK
+INFO  [px4] Creating symlink /home/lu/P450/px4/prometheus_px4/ROMFS/px4fmu_common -> /home/lu/.ros/sitl_amov_0/etc
+
+██████  ██████   ██████  ███    ███ ███████ ████████ ██   ██ ███████ ██    ██ ███████
+██   ██ ██   ██ ██    ██ ████  ████ ██         ██    ██   ██ ██      ██    ██ ██
+██████  ██████  ██    ██ ██ ████ ██ █████      ██    ███████ █████   ██    ██ ███████
+██      ██   ██ ██    ██ ██  ██  ██ ██         ██    ██   ██ ██      ██    ██      ██
+██      ██   ██  ██████  ██      ██ ███████    ██    ██   ██ ███████  ██████  ███████
+
+px4 starting.
+
+INFO  [px4] Calling startup script: /bin/sh etc/init.d-posix/rcS 0
+INFO  [dataman] Unknown restart, data manager file './dataman' size is 11798680 bytes
+INFO  [simulator] Waiting for simulator to accept connection on TCP port 4560
+INFO  [simulator] Simulator connected on TCP port 4560.
+INFO  [commander] LED: open /dev/led0 failed (22)
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18570 remote port 14550
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14580 remote port 14540
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14280 remote port 14030
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13030 remote port 13280
+INFO  [logger] logger started (mode=all)
+INFO  [logger] Start file log (type: full)
+INFO  [logger] [logger] ./log/2026-08-18/10_30_03.ulg
+INFO  [logger] Opened full log file: ./log/2026-08-18/10_30_03.ulg
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] partner IP: 127.0.0.1
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] reset position to last known position
+INFO  [ecl/EKF] reset velocity to zero
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] GPS checks passed
+INFO  [ecl/EKF] 4132000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 4180000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] 6488000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 6484000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 6488000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] 6492000: EKF aligned, (baro hgt, IMU buf: 12, OBS buf: 9)
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+INFO  [ecl/EKF] reset position to GPS
+INFO  [ecl/EKF] reset velocity to GPS
+INFO  [ecl/EKF] starting GPS fusion
+WARN  [flight_mode_manager] Position-Ctrl activation failed with error: Activation Failed
+WARN  [flight_mode_manager] Altitude-Ctrl activation failed with error: Activation Failed
+INFO  [commander] Armed b[0;1;32m[uav_controller_uav1]vehicle arming, success![0m
+[0;1;32mSet Takeoff_position [X Y Z] : 0.00408613 [ m ] 0.000429869 [ m ] -0.0581615 [ m ] [0m
+[0;1;32mSet Takeoff_yaw : -0.292816 [ deg ] [0m
+[0;1;32m[uav_controller_uav1] Switch to COMMAND_CONTROL by uav_setup cmd[0m
+[0;1;32mset px4 param success ! MPC_XY_VEL_MAX : 0.6
+y external command
+WARN  [commander] Failsafe enabled: No manual control stick input
+INFO  [commander] Failsafe mode activated
+INFO  [commander] Failsafe mode deactivated
+INFO  [commander] Takeoff detected
+
+PX4 Exiting...
+Exiting NOW.
+[ERROR] [1787049033.702455, 30.664000]: bad callback: <bound method AerialTraversabilityNode._task_center_callback of <__main__.AerialTraversabilityNode object at 0x7f40545c4ec0>>
+Traceback (most recent call last):
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 750, in _invoke_callback
+    cb(msg)
+    ~~^^^^^
+  File "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/scripts/aerial_traversability_node.py", line 225, in _task_center_callback
+    self._publish_marker(message.header.stamp)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/scripts/aerial_traversability_node.py", line 406, in _publish_marker
+    self.marker_publisher.publish(marker)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 882, in publish
+    self.impl.publish(data)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 1041, in publish
+    raise ROSException("publish() to a closed topic")
+rospy.exceptions.ROSException: publish() to a closed topic
+
+[INFO] [1787049015.522023514, 12.516000000]: Parameter 'MPC_XY_VEL_MAX' set success: 0.600000
+[INFO] [1787049015.522047679, 12.516000000]: Parameter 'MPC_ACC_HOR' set success: 2.000000
+[INFO] [1787049033.693191773, 30.660000000]: [uav_controller_node] exit...
+ sys_time loaded
+[INFO] [1787048996.483821922]: TM: Timesync mode: MAVLINK
+[INFO] [1787048996.484115599]: TM: Not publishing sim time
+[INFO] [1787048996.485069124]: Plugin sys_time initialized
+[INFO] [1787048996.485123040]: Plugin trajectory blacklisted
+[INFO] [1787048996.485155935]: Plugin tunnel blacklisted
+[INFO] [1787048996.485182544]: Plugin vfr_hud blacklisted
+[INFO] [1787048996.485200632]: Plugin vibration blacklisted
+[INFO] [1787048996.485235971]: Plugin vision_pose_estimate blacklisted
+[INFO] [1787048996.485268936]: Plugin vision_speed_estimate blacklisted
+[INFO] [1787048996.485474964]: Plugin waypoint loaded
+[INFO] [1787048996.489413169]: Plugin waypoint initialized
+[INFO] [1787048996.489485593]: Plugin wheel_odometry blacklisted
+[INFO] [1787048996.489503752]: Plugin wind_estimation blacklisted
+[INFO] [1787048996.489718021]: Autostarting mavlink via USB on PX4
+[INFO] [1787048996.489846596]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1787048996.489863078]: Built-in MAVLink package version: 2021.3.3
+[INFO] [1787048996.489877815]: Known MAVLink dialects: common ardupilotmega ASLUAV all autoquad icarous matrixpilot paparazzi standard uAvionix ualberta
+[INFO] [1787048996.489894017]: MAVROS started. MY ID 1.240, TARGET ID 1.1
+[INFO] [1787049003.573133328, 0.584000000]: udp0: Remote address: 127.0.0.1:14580
+[INFO] [1787049003.573437830, 0.584000000]: IMU: High resolution IMU detected!
+[INFO] [1787049004.543418345, 1.552000000]: CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot
+[INFO] [1787049004.555254053, 1.564000000]: IMU: High resolution IMU detected!
+[INFO] [1787049005.552766666, 2.560000000]: WP: Using MISSION_ITEM_INT
+[INFO] [1787049005.552831897, 2.560000000]: VER: 1.1: Capabilities         0x000000000000e4ef
+[INFO] [1787049005.552859204, 2.560000000]: VER: 1.1: Flight software:     010c0300 (713814f4ee160714)
+[INFO] [1787049005.552877293, 2.560000000]: VER: 1.1: Middleware software: 010c0300 (713814f4ee000000)
+[INFO] [1787049005.552895800, 2.560000000]: VER: 1.1: OS software:         050f00ff (bf660cba2af81f05)
+[INFO] [1787049005.552914028, 2.560000000]: VER: 1.1: Board hardware:      00000001
+[INFO] [1787049005.552933933, 2.560000000]: VER: 1.1: VID/PID:             0000:0000
+[INFO] [1787049005.552950694, 2.560000000]: VER: 1.1: UID:                 4954414c44494e4f
+[INFO] [1787049005.552968853, 2.560000000]: VER: 1.1: STATE: uav connect success
+[INFO] [1787049007.623229450, 4.628000000]: IMU: Attitude quaternion IMU detected!
+[INFO] [1787049019.560338900, 16.552000000]: WP: mission received
+[INFO] [1787048996.836808, 0.000000]: [m1_viewpoints] IDLE
+[INFO] [1787048999.823899, 0.372000]: [m1_viewpoints] PREFLIGHT
+[INFO] [1787049014.401930, 11.400000]: [m1_viewpoints] ARMING
+[INFO] [1787049014.602036, 11.600000]: [m1_viewpoints] ENTER_COMMAND_CONTROL
+[INFO] [1787049015.603647, 12.600000]: [m1_viewpoints] TAKEOFF
+[INFO] [1787049025.217769, 22.200000]: [m1_viewpoints] MOVING:m5_fixed_view
+[INFO] [1787049032.828864, 29.800000]: [m1_viewpoints] SAMPLING:m5_fixed_view
+[INFO] [1787049013.407454, 10.404000]: [m5_lidar_tf] REUSED uav1/base_link_gt -> uav1/lidar_link (source uav1/base_link)
+[INFO] [1787048996.752369, 0.000000]: [m1_tf] world -> uav1/base_link_gt from /uav1/prometheus/ground_truth
+Segmentation fault (core dumped)
+[31m================================================================================REQUIRED process [m5_smoke_monitor-13] has died!
+process has finished cleanly
+log file: /home/lu/.ros/log/c129827e-9aef-11f1-9727-67a8f7c53f3d/m5_smoke_monitor-13*.log
+Initiating shutdown!
+================================================================================[0m
+
+auto-starting new master
+[1mprocess[master]: started with pid [62004][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/m5-aerial-traversability/Modules/aerial_traversability/launch/m5_smoke.launch http://localhost:11311
+[1msetting /run_id to c129827e-9aef-11f1-9727-67a8f7c53f3d[0m
+[1mprocess[rosout-1]: started with pid [62014][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [62021][0m
+[1mprocess[uav1/sitl_1-3]: started with pid [62028][0m
+[1mprocess[uav1/p450_D435i_mid360_1_spawn-4]: started with pid [62040][0m
+[1mprocess[uav1/mavros-5]: started with pid [62049][0m
+[1mprocess[uav_control_main_1-6]: started with pid [62055][0m
+[1mprocess[m1_world_tf_bridge-7]: started with pid [62064][0m
+[1mprocess[m5_conditional_lidar_tf-8]: started with pid [62078][0m
+[1mprocess[m1_aerial_viewpoint_mission-9]: started with pid [62090][0m
+[1mprocess[m1_aerial_brick_pose-10]: started with pid [62099][0m
+[1mprocess[m5_livox_adapter-11]: started with pid [62106][0m
+[1mprocess[m5_aerial_traversability-12]: started with pid [62117][0m
+[1mprocess[m5_smoke_monitor-13]: started with pid [62127][0m
+[1m[uav1/p450_D435i_mid360_1_spawn-4] process has finished cleanly
+log file: /home/lu/.ros/log/c129827e-9aef-11f1-9727-67a8f7c53f3d/uav1-p450_D435i_mid360_1_spawn-4*.log[0m
+[m5_smoke_monitor-13] killing on exit
+[m5_aerial_traversability-12] killing on exit
+[m5_livox_adapter-11] killing on exit
+[m1_aerial_brick_pose-10] killing on exit
+[m1_aerial_viewpoint_mission-9] killing on exit
+[m5_conditional_lidar_tf-8] killing on exit
+[m1_world_tf_bridge-7] killing on exit
+[uav_control_main_1-6] killing on exit
+[uav1/mavros-5] killing on exit
+[uav1/sitl_1-3] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,14 @@
+# M5 Step 2 overlay only. The frozen M4 score weights and Ground safety
+# parameters remain in task_aware_approach.yaml and are loaded first.
+decision_mode: m5_task_aware
+aerial_map_topic: /m5/aerial_traversability
+aerial_status_topic: /m5/status
+aerial_frame: world
+aerial_map_max_age: 0.50
+aerial_pair_timeout: 5.0
+aerial_cache_capacity: 64
+aerial_task_center_tolerance: 0.25
+aerial_map_center_tolerance: 0.000001
+aerial_origin_planarity_tolerance: 0.000001
+aerial_free_reward: 0.05
+aerial_unknown_penalty: 0.10

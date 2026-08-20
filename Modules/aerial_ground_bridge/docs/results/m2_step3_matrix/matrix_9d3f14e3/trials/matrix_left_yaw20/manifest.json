@@ -1,0 +1,66 @@
+{
+  "acceptance_passed": true,
+  "artifacts": {
+    "overlay-build.log": {
+      "bytes": 26658,
+      "sha256": "e0cd5e818b996c349e2e50a4b50445508c50ef157c4d0c2384cef24119ee515a"
+    },
+    "overlay-manifest.json": {
+      "bytes": 2674,
+      "sha256": "a34813fc716df7734ebffca633bdf23e61c25ea5a2b20cc2818485edfdf685bb"
+    },
+    "provenance.json": {
+      "bytes": 1604,
+      "sha256": "063324b0b50c2dc272aad97c0c9f8e7c45ddc0e36870b53c056b8924606a0e9d"
+    },
+    "result.json": {
+      "bytes": 40058,
+      "sha256": "65e4356bff01df09a456752f0fe0b0ea550ea7b789aaf296ea6fa3c1559b908a"
+    },
+    "runtime.log": {
+      "bytes": 430418,
+      "sha256": "05f5f20b2845545c8971ccd03eeaeba48d2d3f22d3c94a3cd8800e06ec14065b"
+    },
+    "scenario.yaml": {
+      "bytes": 848,
+      "sha256": "129d5dd36d9751aa511941e08f7c6313b3b61e2ae8dfeb3e560084acf56c6a1e"
+    },
+    "timeouts.yaml": {
+      "bytes": 478,
+      "sha256": "f919dfb5104d901059ed4f35a90ca9b317b366ddc441ad70f3bc348bdaefacfe"
+    },
+    "viewpoint.yaml": {
+      "bytes": 363,
+      "sha256": "10cc21b2855fb444ff3581dcc3543c872010680e41bc7c531a451226e579782d"
+    }
+  },
+  "launch_exit_code": 0,
+  "lift_distance": 0.13402288163622272,
+  "provenance": {
+    "gazebo_debian_version": "11.15.1-1~focal",
+    "ground_clean_at_launch": true,
+    "ground_git_head": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+    "launch_command": "roslaunch aerial_ground_bridge m2_step3_shared_world.launch gui:=false scenario_file:=/tmp/m2_step3_matrix_jbpq_e4k/trials/matrix_left_yaw20/scenario.yaml viewpoint_file:=/tmp/m2_step3_matrix_jbpq_e4k/trials/matrix_left_yaw20/viewpoint.yaml brick_x:=3.1 brick_y:=0.15 brick_z:=0.0265 brick_yaw:=0.35 p450_initial_x:=1.35 p450_initial_y:=2.1 p450_initial_z:=0.15 p450_initial_yaw:=-0.8393996638 result_file:=/tmp/m2_step3_matrix_jbpq_e4k/trials/matrix_left_yaw20/result.json provenance_file:=/tmp/m2_step3_matrix_jbpq_e4k/trials/matrix_left_yaw20/provenance.json",
+    "m1_package_tree": "c588899461f41a86e6be771f4414305e964e9ecf",
+    "m2_git_head": "9d3f14e37450feae6ddff294034786fc78af413a",
+    "m2_package_tree": "939c3509ae1fd5870f335fb446e84016cdb304c4",
+    "m2_tracked_clean_at_launch": true,
+    "moveit_debian_version": "1.1.16-1focal.20250521.021831",
+    "overlay_manifest_sha256": "a34813fc716df7734ebffca633bdf23e61c25ea5a2b20cc2818485edfdf685bb",
+    "px4_git_head": "713814f4eea5990e49dd776a38a36ad53e171f60",
+    "ros_distro": "noetic",
+    "scenario_sha256": "129d5dd36d9751aa511941e08f7c6313b3b61e2ae8dfeb3e560084acf56c6a1e",
+    "timeout_config_sha256": "f919dfb5104d901059ed4f35a90ca9b317b366ddc441ad70f3bc348bdaefacfe",
+    "ubuntu_release": "20.04",
+    "viewpoint_sha256": "10cc21b2855fb444ff3581dcc3543c872010680e41bc7c531a451226e579782d"
+  },
+  "source_key": {
+    "nsecs": 284000000,
+    "secs": 26,
+    "seq": 1
+  },
+  "state": "BOUND",
+  "task_duration": 71.064781314024,
+  "terminal_state": "SUCCESS"
+}

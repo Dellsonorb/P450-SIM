@@ -1,0 +1,239 @@
+mesg: ttyname failed: Inappropriate ioctl for device
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+... logging to /root/.ros/log/74d3f5f4-992c-11f1-9d3b-f4b301199457/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-106.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/ws/src/bunker_aubo_project/brick_initial_discovery/launch/initial_discovery_trial.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:45187/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /brick_rgbd_perception/color_info_topic: /camera/color/cam...
+ * /brick_rgbd_perception/color_topic: /camera/color/ima...
+ * /brick_rgbd_perception/depth_info_topic: /camera/depth/cam...
+ * /brick_rgbd_perception/depth_topic: /camera/depth/ima...
+ * /brick_rgbd_perception/hue_ranges: [[0, 10], [170, 1...
+ * /brick_rgbd_perception/max_depth: 4.0
+ * /brick_rgbd_perception/min_component_pixels: 60
+ * /brick_rgbd_perception/min_depth: 0.15
+ * /brick_rgbd_perception/morphology_kernel: 3
+ * /brick_rgbd_perception/pixel_stride: 1
+ * /brick_rgbd_perception/saturation_min: 100
+ * /brick_rgbd_perception/sync_queue_size: 20
+ * /brick_rgbd_perception/sync_slop: 0.04
+ * /brick_rgbd_perception/value_min: 40
+ * /coarse_brick_pose_estimator/brick_height: 0.053
+ * /coarse_brick_pose_estimator/brick_length: 0.24
+ * /coarse_brick_pose_estimator/brick_width: 0.115
+ * /coarse_brick_pose_estimator/cloud_topic: /brick_rgbd_perce...
+ * /coarse_brick_pose_estimator/max_dimension_ratio: 1.8
+ * /coarse_brick_pose_estimator/min_cloud_points: 250
+ * /coarse_brick_pose_estimator/min_length_coverage: 0.45
+ * /coarse_brick_pose_estimator/min_pca_ratio: 1.1
+ * /coarse_brick_pose_estimator/min_top_points: 50
+ * /coarse_brick_pose_estimator/min_width_coverage: 0.35
+ * /coarse_brick_pose_estimator/target_frame: aubo_i5_base_link
+ * /coarse_brick_pose_estimator/tf_timeout: 0.15
+ * /coarse_brick_pose_estimator/top_surface_tolerance: 0.015
+ * /gazebo/enable_ros_network: True
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 20.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 10.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 200.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 12000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 200.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 5000.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 1000.0
+ * /gazebo_ro[33m[ WARN] [1786855167.464648980]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+s_control/pid_gains/wrist_2_joint/d: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 500.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 100.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /initial_discovery/border_complete_coverage: 0.92
+ * /initial_discovery/cloud_pose_slop: 0.04
+ * /initial_discovery/cloud_topic: /brick_rgbd_perce...
+ * /initial_discovery/image_border_margin: 4
+ * /initial_discovery/joint_names: ['shoulder_pan_jo...
+ * /initial_discovery/joint_state_timeout: 12.0
+ * /initial_discovery/marker_topic: /ground_pick/init...
+ * /initial_discovery/mask_topic: /brick_rgbd_perce...
+ * /initial_discovery/max_xy_spread: 0.08
+ * /initial_discovery/max_yaw_spread: 0.2
+ * /initial_discovery/max_z_spread: 0.04
+ * /initial_discovery/min_points: 250
+ * /initial_discovery/min_sample_span: 0.25
+ * /initial_discovery/min_samples: 5
+ * /initial_discovery/output_frame: odom
+ * /initial_discovery/output_topic: /ground_pick/know...
+ * /initial_discovery/pose_topic: /ground_pick/coar...
+ * /initial_discovery/quality_topic: /ground_pick/coar...
+ * /initial_discovery/required_input_frame: aubo_i5_base_link
+ * /initial_discovery/scenario_id: mid_center_20
+ * /initial_discovery/service_timeout: 8.0
+ * /initial_discovery/settle_time: 0.7
+ * /initial_discovery/status_topic: /ground_pick/init...
+ * /initial_discovery/tf_timeout: 0.15
+ * /initial_discovery/view_timeout: 3.0
+ * /initial_discovery/views: [{'positions': [0...
+ * /initial_discovery_brick_description: <?xml version="1....
+ * /initial_discovery_trial_monitor/expect_success: True
+ * /initial_discovery_trial_monitor/max_position_error: 0.14
+ * /initial_discovery_trial_monitor/max_xy_error: 0.12
+ * /initial_discovery_trial_monitor/max_yaw_error: 0.26
+ * /initial_discovery_trial_monitor/result_file: /ws/docs/results/...
+ * /initial_discovery_trial_monitor/scenario_id: mid_center_20
+ * /initial_discovery_trial_monitor/timeout: 52.0
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /robot_description: <robot name="bunk...
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+ * /use_sim_time: True
+
+NODES
+  /
+    brick_rgbd_perception (brick_rgbd_perception/brick_rgbd_node.py)
+    coarse_brick_pose_estimator (brick_initial_discovery/coarse_pose_estimator_node.py)
+    gazebo (gazebo_ros/gzserver)
+    initial_discovery (brick_initial_discovery/initial_discovery_node.py)
+    initial_discovery_trial_monitor (brick_initial_discovery/initial_discovery_trial_monitor.py)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+    spawn_initial_discovery_brick (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [127][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/ws/src/bunker_aubo_project/brick_initial_discovery/launch/initial_discovery_trial.launch http://localhost:11311
+[1msetting /run_id to 74d3f5f4-992c-11f1-9d3b-f4b301199457[0m
+[1mprocess[rosout-1]: started with pid [138][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [145][0m
+[1mprocess[spawn_bunker_aubo-3]: started with pid [150][0m
+[1mprocess[robot_state_publisher-4]: started with pid [188][0m
+[1mprocess[spawn_initial_discovery_brick-5]: started with pid [219][0m
+[1mprocess[brick_rgbd_percepALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786855168.007901, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786855168.031076, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786855168.334432, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786855168.865737, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786855168.868014, 0.000000]: Unpausing physics
+[INFO] [1786855168.356537, 0.000000]: Loading model XML from ros parameter initial_discovery_brick_description
+[INFO] [1786855168.359812, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786855168.361998, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786855170.924162, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786855171.152474, 0.225000]: brick mask has no valid depth points
+[WARN] [1786855171.152586, 0.225000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786855173.163045, 2.230000]: brick mask has no valid depth points
+[WARN] [1786855173.163159, 2.230000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786855175.170225, 4.235000]: brick mask has no valid depth points
+[WARN] [1786855175.170367, 4.235000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786855177.233645, 6.295000]: brick mask has no valid depth points
+[WARN] [1786855177.233816, 6.295000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786855179.239483, 8.300000]: brick mask has no valid depth points
+[WARN] [1786855179.239589, 8.300000]: [COARSE_ESTIMATOR] rejected: not enough points
+[INFO] [1786855181.883053, 10.940000]: [INITIAL_DISCOVERY_TRIAL] {"border_rejections": 4, "detail": "stable_pose", "detected": true, "estimated_pose": [1.2008080079241166, 0.0011401737236860967, 0.026386877352992, 0.35128960835226086], "expect_success": true, "ground_truth_pose": [1.200000000122584, 4.094645537658098e-11, 0.02549387648398179, 0.3499999981019431], "output_frame": "odom", "passed": true, "point_count": 20217, "pose_count": 1, "position_error": 0.001658409836621433, "scenario_id": "mid_center_20", "search_time": 12.816595077514648, "state": "FOUND", "view": "center_far", "view_index": 2, "xy_error": 0.0013974521938691642, "xy_spread": 0.0, "yaw_error": 0.001289610250317763, "yaw_spread": 0.0, "z_error": 0.000893000869010209, "z_spread": 0.0}
+[31m================================================================================REQUIRED process [initial_discovery_trial_monitor-9] has died!
+process has finished cleanly
+log file: /root/.ros/log/74d3f5f4-992c-11f1-9d3b-f4b301199457/initial_discovery_trial_monitor-9*.log
+Initiating shutdown!
+================================================================================[0m
+[INFO] [1786855180.046850, 9.105000]: [COARSE_ESTIMATOR] points=20217 coverage=(1.00,1.00) xyz=(1.051,0.001,-0.456) yaw=0.351
+[INFO] [1786855182.108227, 11.165000]: [COARSE_ESTIMATOR] points=20217 coverage=(1.00,1.00) xyz=(1.051,0.001,-0.456) yaw=0.351
+[INFO] [1786855168.394034, 0.000000]: brick RGB-D synchronizer ready: queue=20 slop=0.040 s
+[INFO] [1786855180.040874, 9.100000]: brick points=20217 depth=[0.459, 0.701] m sync_dt=0.000 s
+[INFO] [1786855182.105110, 11.160000]: brick points=20217 depth=[0.459, 0.701] m sync_dt=0.000 s
+[INFO] [1786855169.058511, 0.000000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "", "elapsed": null, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 0.0, "state": "IDLE", "view": null, "view_index": -1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855170.974758, 0.045000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 1.9144041538238525, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 0.045, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855172.230070, 1.300000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 3.1699421405792236, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 1.3, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855175.240382, 4.305000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 6.18015193939209, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 4.305, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855176.487799, 5.550000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 7.427138090133667, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 5.55, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855179.498373, 8.560000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 10.438377141952515, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 8.56, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855181.266626, 10.320000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 12.205721139907837, "min_points": null, "output_frame": "odom", "sample_count": 0, "scenario_id": "mid_center_20", "stamp": 10.32, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786855181.872852, 10.930000]: [INITIAL_DISCOVERY] accepted odom pose x=1.201 y=0.001 yaw=0.351 points=20217
+[INFO] [1786855181.877010, 10.935000]: [INITIAL_DISCOVERY] {"border_rejections": 4, "detail": "stable_pose", "elapsed": 12.816595077514648, "min_points": 20217, "output_frame": "odom", "sample_count": 5, "scenario_id": "mid_center_20", "stamp": 10.93, "state": "FOUND", "view": "center_far", "view_index": 2, "xy_spread": 0.0, "yaw_spread": 0.0, "z_spread": 0.0}
+[31m[gazebo-2] escalating to SIGTERM[0m
+[WARN] [1786855197.307948, 11.300000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786855169.603773, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786855170.810168, 0.000000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786855170.813138, 0.000000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786855170.817562, 0.000000]: Loading controller: joint_state_controller
+[INFO] [1786855170.824730, 0.000000]: Controller Spawner: Loaded controllers: joint_state_controller
+[INFO] [1786855170.929595, 0.005000]: Started controllers: joint_state_controller
+[INFO] [1786855182.220835, 11.275000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786855182.228585, 11.285000]: Stopping all controllers...
+[INFO] [1786855182.236556, 11.295000]: Unloading all loaded controllers...
+[INFO] [1786855182.238530, 11.295000]: Trying to unload joint_state_controller
+tion-6]: started with pid [226][0m
+[1mprocess[coarse_brick_pose_estimator-7]: started with pid [229][0m
+[1mprocess[initial_discovery-8]: started with pid [253][0m
+[1mprocess[initial_discovery_trial_monitor-9]: started with pid [302][0m
+[1m[spawn_bunker_aubo-3] process has finished cleanly
+log file: /root/.ros/log/74d3f5f4-992c-11f1-9d3b-f4b301199457/spawn_bunker_aubo-3*.log[0m
+[1m[spawn_initial_discovery_brick-5] process has finished cleanly
+log file: /root/.ros/log/74d3f5f4-992c-11f1-9d3b-f4b301199457/spawn_initial_discovery_brick-5*.log[0m
+[initial_discovery_trial_monitor-9] killing on exit
+[initial_discovery-8] killing on exit
+[coarse_brick_pose_estimator-7] killing on exit
+[brick_rgbd_perception-6] killing on exit
+[robot_state_publisher-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

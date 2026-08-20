@@ -1,0 +1,95 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="initial_x"/>
+  <arg name="initial_y"/>
+  <arg name="initial_z"/>
+  <arg name="initial_yaw"/>
+  <arg name="viewpoint_file"/>
+  <arg name="sample_duration" default="480.0"/>
+  <arg name="viewpoint_node_type" default="aerial_viewpoint_mission.py"/>
+  <arg name="brick_length" default="0.240"/>
+  <arg name="brick_width" default="0.115"/>
+  <arg name="brick_height" default="0.053"/>
+  <arg name="brick_orientation_mode" default="flat"/>
+
+  <!-- M5 Step 1 sensor model, in the existing single Gazebo world. -->
+  <include file="$(find prometheus_gazebo)/launch_basic/sitl_px4_outdoor.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="vehicle" value="p450_D435i_mid360"/>
+    <arg name="px4_vehicle" value="p450"/>
+    <arg name="uav_init_x" value="$(arg initial_x)"/>
+    <arg name="uav_init_y" value="$(arg initial_y)"/>
+    <arg name="uav_init_z" value="$(arg initial_z)"/>
+    <arg name="uav_init_yaw" value="$(arg initial_yaw)"/>
+  </include>
+
+  <group>
+    <remap from="/tf" to="/m5/uav_control_tf"/>
+    <include file="$(find prometheus_uav_control)/launch/uav_control_main_outdoor.launch">
+      <arg name="uav_id" value="$(arg uav_id)"/>
+      <arg name="sim_mode" value="true"/>
+      <arg name="joy_enable" value="false"/>
+      <arg name="flag_printf" value="false"/>
+      <arg name="command_xy_vel_max" value="0.6"/>
+      <arg name="px4_xy_vel_max" value="0.8"/>
+    </include>
+  </group>
+
+  <!-- The bundled outdoor YAML contains PX4 parameter names unsupported by
+       this frozen SITL build.  Its deferred retry reboots PX4 immediately
+       after landing and leaves Gazebo's MAVLink lockstep waiting forever.
+       This M5-only compatibility override prevents that lifecycle failure. -->
+  <param name="/uav_control_main_$(arg uav_id)/enable_px4_params_load"
+         value="false"/>
+
+  <rosparam command="load"
+            file="$(find aerial_traversability)/config/p450_lidar_extrinsic.yaml"
+            ns="uav_control_main_$(arg uav_id)"/>
+
+  <node pkg="brick_aerial_perception" type="world_tf_bridge.py"
+        name="m1_world_tf_bridge" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+  </node>
+
+  <node pkg="aerial_traversability" type="conditional_lidar_tf_node.py"
+        name="m5_conditional_lidar_tf" output="screen" required="true">
+    <remap from="/tf" to="/m5/uav_control_tf"/>
+    <param name="source_parent_frame" value="uav$(arg uav_id)/base_link"/>
+    <param name="parent_frame" value="uav$(arg uav_id)/base_link_gt"/>
+    <param name="child_frame" value="uav$(arg uav_id)/lidar_link"/>
+    <rosparam param="translation">[0.13, 0.0, 0.23]</rosparam>
+    <rosparam param="rpy">[0.0, 0.35, 0.0]</rosparam>
+    <rosparam param="sensor_translation">[0.0, 0.0, 0.05]</rosparam>
+    <rosparam param="sensor_rpy">[0.0, 0.0, 0.0]</rosparam>
+    <param name="reuse_wait" value="20.0"/>
+  </node>
+
+  <node pkg="brick_aerial_perception" type="$(arg viewpoint_node_type)"
+        name="m1_aerial_viewpoint_mission" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="autostart" value="false"/>
+    <rosparam command="load" file="$(arg viewpoint_file)"/>
+    <param name="sample_duration" value="$(arg sample_duration)"/>
+  </node>
+
+  <!-- Unlike the Step 1 map-only demo, the one-shot M1 coarse source is
+       intentionally restricted to the settled fixed-viewpoint interval. -->
+  <node pkg="brick_aerial_perception" type="aerial_brick_pose_node.py"
+        name="m1_aerial_brick_pose" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="require_sampling_state" value="true"/>
+    <rosparam command="load"
+              file="$(find brick_aerial_perception)/config/perception.yaml"/>
+    <param name="brick_length" value="$(arg brick_length)"/>
+    <param name="brick_width" value="$(arg brick_width)"/>
+    <param name="brick_height" value="$(arg brick_height)"/>
+    <param name="brick_orientation_mode" value="$(arg brick_orientation_mode)"/>
+  </node>
+
+  <node pkg="aerial_traversability" type="livox_custom_to_pointcloud2_node.py"
+        name="m5_livox_adapter" output="screen" required="true">
+    <param name="input_topic" value="/uav$(arg uav_id)/livox/lidar"/>
+    <param name="output_topic" value="/m5/aerial_points"/>
+    <param name="expected_frame" value="uav$(arg uav_id)/lidar_link"/>
+  </node>
+</launch>

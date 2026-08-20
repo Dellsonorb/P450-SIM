@@ -1,0 +1,49 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz_enable" default="true"/>
+  <arg name="world" default="$(find prometheus_gazebo)/gazebo_worlds/planning_worlds/planning_easy.world"/>
+  <arg name="side_length" default="4.0"/>
+  <arg name="route_origin_x" default="0.0"/>
+  <arg name="route_origin_y" default="-1.0"/>
+  <arg name="flight_height" default="1.5"/>
+  <arg name="cruise_speed" default="0.5"/>
+  <arg name="arrival_tolerance" default="0.30"/>
+  <arg name="corner_hover_time" default="2.0"/>
+  <arg name="waypoint_timeout" default="30.0"/>
+  <arg name="record_bag" default="true"/>
+  <arg name="record_raw_d435i" default="false"/>
+  <arg name="output_root" default="$(env HOME)/.ros/p450_rectangle_mapping"/>
+
+  <include file="$(find prometheus_gazebo)/launch_uav_with_sensor/sitl_p450_sensor_mapping.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz_enable" value="$(arg rviz_enable)"/>
+    <arg name="world" value="$(arg world)"/>
+    <arg name="pcd_save_en" value="true"/>
+    <arg name="pcd_save_path" value="$(arg output_root)/fast_lio_shutdown_map.pcd"/>
+  </include>
+
+  <include file="$(find prometheus_uav_control)/launch/uav_control_main_outdoor.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="sim_mode" value="true"/>
+    <arg name="joy_enable" value="false"/>
+    <arg name="command_xy_vel_max" value="$(arg cruise_speed)"/>
+    <arg name="px4_xy_vel_max" value="$(arg cruise_speed)"/>
+  </include>
+
+  <include file="$(find prometheus_demo)/basic/p450_rectangle_mapping/launch/p450_rectangle_mapping.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="side_length" value="$(arg side_length)"/>
+    <arg name="route_origin_x" value="$(arg route_origin_x)"/>
+    <arg name="route_origin_y" value="$(arg route_origin_y)"/>
+    <arg name="flight_height" value="$(arg flight_height)"/>
+    <arg name="cruise_speed" value="$(arg cruise_speed)"/>
+    <arg name="arrival_tolerance" value="$(arg arrival_tolerance)"/>
+    <arg name="corner_hover_time" value="$(arg corner_hover_time)"/>
+    <arg name="waypoint_timeout" value="$(arg waypoint_timeout)"/>
+    <arg name="record_bag" value="$(arg record_bag)"/>
+    <arg name="record_raw_d435i" value="$(arg record_raw_d435i)"/>
+    <arg name="output_root" value="$(arg output_root)"/>
+  </include>
+</launch>

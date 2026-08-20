@@ -1,0 +1,27 @@
+expected_count: 5
+scenarios:
+  - id: matrix_center_yaw0
+    brick_pose: [3.0, 0.0, 0.0265, 0.0]
+    p450_initial: [1.3, 2.0, 0.15, -0.8663022626]
+    viewpoint_world_pose: [1.3, 2.0, 1.26, -0.8663022626]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -0.8663022626]
+  - id: matrix_left_yaw20
+    brick_pose: [3.10, 0.15, 0.0265, 0.35]
+    p450_initial: [1.35, 2.10, 0.15, -0.8393996638]
+    viewpoint_world_pose: [1.35, 2.10, 1.26, -0.8393996638]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -0.8393996638]
+  - id: matrix_right_yawminus26
+    brick_pose: [2.85, -0.20, 0.0265, -0.45]
+    p450_initial: [1.20, 2.20, 0.15, -0.9685089807]
+    viewpoint_world_pose: [1.20, 2.20, 1.26, -0.9685089807]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -0.9685089807]
+  - id: matrix_far_yaw40
+    brick_pose: [3.20, -0.10, 0.0265, 0.70]
+    p450_initial: [1.45, 1.90, 0.15, -0.8519663272]
+    viewpoint_world_pose: [1.45, 1.90, 1.26, -0.8519663272]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -0.8519663272]
+  - id: matrix_near_yaw57
+    brick_pose: [2.90, 0.22, 0.0265, 1.00]
+    p450_initial: [1.20, 2.22, 0.15, -0.8663022626]
+    viewpoint_world_pose: [1.20, 2.22, 1.26, -0.8663022626]
+    viewpoint_command_pose: [0.0, 0.0, 1.05, -0.8663022626]

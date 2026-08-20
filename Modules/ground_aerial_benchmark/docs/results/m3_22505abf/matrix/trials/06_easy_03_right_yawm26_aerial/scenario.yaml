@@ -1,0 +1,28 @@
+id: easy_03_right_yawm26
+difficulty: Easy
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.35
+- -0.2
+- 0.0265
+- -0.45
+p450_initial:
+- 1.35
+- 1.6
+- 0.15
+- -1.350796
+viewpoint_world_pose:
+- 1.35
+- 1.6
+- 1.26
+- -1.350796
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.350796
+occluder: null

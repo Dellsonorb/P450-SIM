@@ -1,0 +1,280 @@
+{
+  "color_camera_info": {
+    "K": [
+      462.266357421875,
+      0.0,
+      320.0,
+      0.0,
+      462.266357421875,
+      240.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "frame_id": "/uav1/camera_link",
+    "height": 480,
+    "topic": "/uav1/camera/color/camera_info",
+    "width": 640
+  },
+  "depth": {
+    "encoding": "16UC1",
+    "frame_id": "/uav1/camera_depth_frame",
+    "height": 480,
+    "topic": "/uav1/camera/depth/image_raw",
+    "width": 640
+  },
+  "depth_camera_info": {
+    "K": [
+      319.9348449707031,
+      0.0,
+      320.0,
+      0.0,
+      319.9348449707031,
+      240.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "frame_id": "/uav1/camera_depth_frame",
+    "height": 480,
+    "topic": "/uav1/camera/depth/camera_info",
+    "width": 640
+  },
+  "optical_frame": "uav1/camera_color_optical_frame",
+  "pose_topic": "/m1_aerial_brick_pose/brick_pose",
+  "provenance": {
+    "git_branch": "feature/m1-aerial-perception",
+    "git_head": "694ae6b6504676d61b326cc5744d3da0f642dffd",
+    "git_status": "?? docs/results/",
+    "source_tree_sha256": "c6df63d01a1557dc32a0866a279d63e65c42eb8e711b277d6a6ec28695c4361b"
+  },
+  "results": [
+    {
+      "estimated_pose": {
+        "position": [
+          0.009117002295871098,
+          0.0022234967071682217,
+          0.02997516854681378
+        ],
+        "yaw": 0.0032948426831687543
+      },
+      "ground_truth_pose": {
+        "position": [
+          0.0,
+          0.0,
+          0.0265
+        ],
+        "yaw": 0.0
+      },
+      "last_quality": {
+        "frames": 5,
+        "points": 285,
+        "position_spread": 0.004103014429332493,
+        "state": "VALID",
+        "viewpoint": "center_low",
+        "x": 0.015306032100280198,
+        "y": 0.0042510414993261955,
+        "yaw": -0.006474906528111633,
+        "yaw_spread": 0.04833136262320048,
+        "z": 0.030318334673808702
+      },
+      "position_error": 0.01000702078035569,
+      "reason": "within_limits",
+      "sample_count": 29,
+      "scenario_id": "center_origin_yaw0",
+      "success": true,
+      "uav_world_pose": {
+        "position": [
+          -1.8542207789069458,
+          -0.0021556407527451916,
+          1.7331301813757116
+        ],
+        "yaw": -0.00044392200078378414
+      },
+      "viewpoint": "center_low",
+      "xy_error": 0.009384224446895267,
+      "yaw_error": 0.0032948426831687083,
+      "z_error": 0.0034751685468137825
+    },
+    {
+      "estimated_pose": {
+        "position": [
+          0.0779936318436611,
+          0.12400442312758396,
+          0.02962994877782135
+        ],
+        "yaw": 0.3496993285335508
+      },
+      "ground_truth_pose": {
+        "position": [
+          0.08,
+          0.12,
+          0.0265
+        ],
+        "yaw": 0.349066
+      },
+      "last_quality": {
+        "frames": 5,
+        "points": 414,
+        "position_spread": 0.0029935774984308303,
+        "state": "VALID",
+        "viewpoint": "left_low",
+        "x": 0.07842677322469234,
+        "y": 0.12396816383466669,
+        "yaw": 0.35340580379945913,
+        "yaw_spread": 0.018261057323078367,
+        "z": 0.029654937496813884
+      },
+      "position_error": 0.005464201416061224,
+      "reason": "within_limits",
+      "sample_count": 28,
+      "scenario_id": "left_offset_yaw20",
+      "success": true,
+      "uav_world_pose": {
+        "position": [
+          -1.703126537766367,
+          -0.6137961985436966,
+          1.6812857430792365
+        ],
+        "yaw": 0.3153585724216192
+      },
+      "viewpoint": "left_low",
+      "xy_error": 0.0044789415896504085,
+      "yaw_error": 0.0006333285335506922,
+      "z_error": 0.0031299487778213494
+    },
+    {
+      "estimated_pose": {
+        "position": [
+          -0.07317223761771309,
+          -0.12602355309509664,
+          0.02990137801773526
+        ],
+        "yaw": -0.3680422018283598
+      },
+      "ground_truth_pose": {
+        "position": [
+          -0.1,
+          -0.12,
+          0.0265
+        ],
+        "yaw": -0.349066
+      },
+      "last_quality": {
+        "frames": 5,
+        "points": 254,
+        "position_spread": 0.002638962181492594,
+        "state": "VALID",
+        "viewpoint": "right_low",
+        "x": -0.06721702659189342,
+        "y": -0.12772843809427362,
+        "yaw": -0.3666502643002866,
+        "yaw_spread": 0.10630887585554483,
+        "z": 0.029933520665799098
+      },
+      "position_error": 0.027705259405922007,
+      "reason": "within_limits",
+      "sample_count": 29,
+      "scenario_id": "right_offset_yaw_minus20",
+      "success": true,
+      "uav_world_pose": {
+        "position": [
+          -1.80337530752374,
+          0.5020691739517129,
+          1.7292330894209744
+        ],
+        "yaw": -0.3070020443062336
+      },
+      "viewpoint": "right_low",
+      "xy_error": 0.027495672865560088,
+      "yaw_error": 0.018976201828359684,
+      "z_error": 0.003401378017735261
+    },
+    {
+      "estimated_pose": {
+        "position": [
+          0.1186186859412061,
+          -0.036839062486475976,
+          0.030761184487890305
+        ],
+        "yaw": 1.1544284194743235
+      },
+      "ground_truth_pose": {
+        "position": [
+          0.12,
+          -0.04,
+          0.0265
+        ],
+        "yaw": 1.134464
+      },
+      "last_quality": {
+        "frames": 5,
+        "points": 341,
+        "position_spread": 0.0013680375735901345,
+        "state": "VALID",
+        "viewpoint": "center_high",
+        "x": 0.11891669576656692,
+        "y": -0.03712296925527876,
+        "yaw": 1.147590700785125,
+        "yaw_spread": 0.016661656213312837,
+        "z": 0.030723920412514674
+      },
+      "position_error": 0.0054824490634443725,
+      "reason": "within_limits",
+      "sample_count": 29,
+      "scenario_id": "high_offset_yaw65",
+      "success": true,
+      "uav_world_pose": {
+        "position": [
+          -2.2145374255116406,
+          0.020603705672239774,
+          1.8631476196601602
+        ],
+        "yaw": 0.007210750763999628
+      },
+      "viewpoint": "center_high",
+      "xy_error": 0.0034495730885756148,
+      "yaw_error": 0.01996441947432359,
+      "z_error": 0.004261184487890306
+    }
+  ],
+  "rgb": {
+    "encoding": "rgb8",
+    "frame_id": "/uav1/camera_link",
+    "height": 480,
+    "topic": "/uav1/camera/color/image_raw",
+    "width": 640
+  },
+  "summary": {
+    "expected_count": 4,
+    "position_error_m": {
+      "max": 0.027705259405922007,
+      "mean": 0.012164732666445823,
+      "median": 0.007744734921900032
+    },
+    "result_count": 4,
+    "success_count": 4,
+    "success_rate": 1.0,
+    "xy_error_m": {
+      "max": 0.027495672865560088,
+      "mean": 0.011202102997670344,
+      "median": 0.006931583018272838
+    },
+    "yaw_error_deg": {
+      "max": 1.1438769763075314,
+      "mean": 0.6140502210459422,
+      "median": 0.6380184279292864
+    },
+    "z_error_m": {
+      "max": 0.004261184487890306,
+      "mean": 0.0035669199575651747,
+      "median": 0.003438273282274522
+    }
+  },
+  "terminal_state": "COMPLETE",
+  "thresholds": {
+    "max_position_error_m": 0.12,
+    "max_yaw_error_rad": 0.2
+  },
+  "world_frame": "world"
+}

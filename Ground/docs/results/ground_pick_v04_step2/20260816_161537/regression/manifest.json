@@ -1,0 +1,21 @@
+{
+  "docker_image_id": "sha256:b948b322e7c7afa88ec2066a2fa7774d76854875b488250a1367627878be497f",
+  "git_head": "2e04b632a9bccf7942b6a0197929e9a60b8cc2fc",
+  "source_tree_sha256": "3a5feb95fe6984c11b6af7e09cc91844622fd7d76bdf541941cd49bafff0dc9c",
+  "regressions": [
+    {
+      "name": "V0.2 automatic visual pick",
+      "command": "roslaunch brick_visual_pick visual_pick_trial.launch scenario_id:=v04_step2_reg_v02 brick_x:=0.82 brick_y:=0.0 brick_yaw:=0.0 expect_pose:=true result_file:=/ws/docs/results/ground_pick_v04_step2/20260816_161537/regression/v02_center_yaw_000.json",
+      "container_exit_code": 0,
+      "result_file": "v02_center_yaw_000.json",
+      "result_sha256": "e56d838eb83c7c9e75ef6e608a7ae337dacf1138841f0ea19b53ba404cfd30f1"
+    },
+    {
+      "name": "V0.3 Approach-Refine-Pick",
+      "command": "roslaunch ground_pick_orchestrator ground_pick_trial.launch scenario_id:=v04_step2_reg_v03 brick_x:=2.0 brick_y:=0.0 brick_yaw:=0.0 known_x:=2.0 known_y:=0.0 known_yaw:=0.0 expect_success:=true result_file:=/ws/docs/results/ground_pick_v04_step2/20260816_161537/regression/v03_front_center.json",
+      "container_exit_code": 0,
+      "result_file": "v03_front_center.json",
+      "result_sha256": "ea1e0b94fcd6b62a6e4ee0ce13a1bba48382fd2c7b5d43bedc0eb841c6a5c4b8"
+    }
+  ]
+}

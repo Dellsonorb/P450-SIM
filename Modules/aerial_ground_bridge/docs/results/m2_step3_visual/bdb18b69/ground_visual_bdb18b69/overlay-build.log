@@ -1,0 +1,382 @@
+-- The C compiler identification is GNU 9.4.0
+-- The CXX compiler identification is GNU 9.4.0
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using CATKIN_DEVEL_PREFIX: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Found PY_em: /usr/lib/python3/dist-packages/em.py  
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: OFF
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- BUILD_SHARED_LIBS is on
+WARNING: package "moveit_task_constructor_core" should not depend on metapackage "moveit_planners" but on its packages instead
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- ~~  traversing 11 packages in topological order:
+-- ~~  - aubo_description
+-- ~~  - bunker_description
+-- ~~  - bunker_aubo_description
+-- ~~  - bunker_aubo_moveit_config
+-- ~~  - brick_visual_pick
+-- ~~  - brick_rgbd_perception
+-- ~~  - bunker_navigation
+-- ~~  - roboticsgroup_gazebo_plugins
+-- ~~  - bunker_aubo_gazebo
+-- ~~  - dh_ag95_description
+-- ~~  - brick_pick_demo
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- +++ processing catkin package: 'aubo_description'
+-- ==> add_subdirectory(aubo_description)
+-- +++ processing catkin package: 'bunker_description'
+-- ==> add_subdirectory(bunker_description)
+-- +++ processing catkin package: 'bunker_aubo_description'
+-- ==> add_subdirectory(bunker_aubo_description)
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_aubo_description/scripts/sanitize_urdf_names.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_aubo_description
+-- +++ processing catkin package: 'bunker_aubo_moveit_config'
+-- ==> add_subdirectory(bunker_aubo_moveit_config)
+-- +++ processing catkin package: 'brick_visual_pick'
+-- ==> add_subdirectory(brick_visual_pick)
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_visual_pick/scripts/brick_pose_gate.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_visual_pick
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_visual_pick/scripts/visual_pick_trial_monitor.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_visual_pick
+-- +++ processing catkin package: 'brick_rgbd_perception'
+-- ==> add_subdirectory(brick_rgbd_perception)
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_rgbd_perception/scripts/brick_rgbd_node.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_rgbd_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_rgbd_perception/scripts/brick_pose_estimator.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_rgbd_perception
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_rgbd_perception/scripts/validate_pose_robustness.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_rgbd_perception
+-- +++ processing catkin package: 'bunker_navigation'
+-- ==> add_subdirectory(bunker_navigation)
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.1") 
+-- Checking for module 'bullet>=2.82'
+--   Found bullet, version 2.88
+-- Found ccd: /usr/include (found suitable version "2.0", minimum required is "2.0") 
+-- Found fcl: /opt/ros/noetic/include (found suitable version "0.6.1", minimum required is "0.3.2") 
+-- Found assimp: /usr/include (found version "5.0.0") 
+-- Found DART: /usr/include (Required is at least version "6.6") found components: dart 
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.71.0/BoostConfig.cmake (found suitable version "1.71.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time 
+-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so;-lpthread (found version "3.6.1") 
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Searching for dependencies of ignition-math6
+-- Looking for OGRE...
+-- OGRE_PREFIX_WATCH changed.
+-- Checking for module 'OGRE'
+--   Found OGRE, version 1.9.0
+-- Found Ogre Ghadamon (1.9.0)
+-- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so
+-- Looking for OGRE_Paging...
+-- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so
+-- Looking for OGRE_Terrain...
+-- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so
+-- Looking for OGRE_Property...
+-- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so
+-- Looking for OGRE_RTShaderSystem...
+-- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so
+-- Looking for OGRE_Volume...
+-- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so
+-- Looking for OGRE_Overlay...
+-- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-transport8 -- found version 8.5.1
+-- Searching for dependencies of ignition-transport8
+-- Config-file not installed for ZeroMQ -- checking for pkg-config
+-- Checking for module 'libzmq >= 4'
+--   Found libzmq , version 4.3.2
+-- Found ZeroMQ: TRUE (Required is at least version "4") 
+-- Checking for module 'uuid'
+--   Found uuid, version 2.34.0
+-- Found UUID: TRUE  
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Searching for dependencies of ignition-msgs5
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 6.2.0
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Searching for dependencies of ignition-common3
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Found DL: TRUE  
+-- Searching for <ignition-common3> component [graphics]
+-- Looking for ignition-common3-graphics -- found version 3.17.1
+-- Searching for dependencies of ignition-common3-graphics
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-fuel_tools4 -- found version 4.9.2
+-- Searching for dependencies of ignition-fuel_tools4
+-- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.68.0")  
+-- Checking for module 'jsoncpp'
+--   Found jsoncpp, version 1.7.4
+-- Found JSONCPP: TRUE  
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.2
+-- Found YAML: TRUE  
+-- Checking for module 'libzip'
+--   Found libzip, version 1.5.1
+-- Found ZIP: TRUE  
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/approach_pose_node.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/approach_trial_monitor.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/heading_gate_node.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/navigation_trial_monitor.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/probe_rear_obstacle_safety.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/run_navigation_matrix.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/run_approach_matrix.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_navigation/scripts/send_approach_pose.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_navigation
+-- +++ processing catkin package: 'roboticsgroup_gazebo_plugins'
+-- ==> add_subdirectory(roboticsgroup_gazebo_plugins)
+WARNING: package 'gazebo_ros' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Found DART: /usr/include (Required is at least version "6.6") found components: dart 
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Searching for dependencies of ignition-math6
+-- Looking for OGRE...
+-- Found Ogre Ghadamon (1.9.0)
+-- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so
+-- Looking for OGRE_Paging...
+-- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so
+-- Looking for OGRE_Terrain...
+-- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so
+-- Looking for OGRE_Property...
+-- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so
+-- Looking for OGRE_RTShaderSystem...
+-- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so
+-- Looking for OGRE_Volume...
+-- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so
+-- Looking for OGRE_Overlay...
+-- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-transport8 -- found version 8.5.1
+-- Searching for dependencies of ignition-transport8
+-- Config-file not installed for ZeroMQ -- checking for pkg-config
+-- Checking for module 'libzmq >= 4'
+--   Found libzmq , version 4.3.2
+-- Checking for module 'uuid'
+--   Found uuid, version 2.34.0
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Searching for dependencies of ignition-msgs5
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 6.2.0
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Searching for dependencies of ignition-common3
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Searching for <ignition-common3> component [graphics]
+-- Looking for ignition-common3-graphics -- found version 3.17.1
+-- Searching for dependencies of ignition-common3-graphics
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-fuel_tools4 -- found version 4.9.2
+-- Searching for dependencies of ignition-fuel_tools4
+-- Checking for module 'jsoncpp'
+--   Found jsoncpp, version 1.7.4
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.2
+-- Checking for module 'libzip'
+--   Found libzip, version 1.5.1
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.71.0/BoostConfig.cmake (found version "1.71.0")  
+-- +++ processing catkin package: 'bunker_aubo_gazebo'
+-- ==> add_subdirectory(bunker_aubo_gazebo)
+WARNING: package 'gazebo_ros' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Found DART: /usr/include (Required is at least version "6.6") found components: dart 
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.71.0/BoostConfig.cmake (found suitable version "1.71.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time 
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Searching for dependencies of ignition-math6
+-- Looking for OGRE...
+-- Found Ogre Ghadamon (1.9.0)
+-- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so
+-- Looking for OGRE_Paging...
+-- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so
+-- Looking for OGRE_Terrain...
+-- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so
+-- Looking for OGRE_Property...
+-- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so
+-- Looking for OGRE_RTShaderSystem...
+-- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so
+-- Looking for OGRE_Volume...
+-- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so
+-- Looking for OGRE_Overlay...
+-- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-transport8 -- found version 8.5.1
+-- Searching for dependencies of ignition-transport8
+-- Config-file not installed for ZeroMQ -- checking for pkg-config
+-- Checking for module 'libzmq >= 4'
+--   Found libzmq , version 4.3.2
+-- Checking for module 'uuid'
+--   Found uuid, version 2.34.0
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Searching for dependencies of ignition-msgs5
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 6.2.0
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Searching for dependencies of ignition-common3
+-- Looking for dlfcn.h - found
+-- Looking for libdl - found
+-- Searching for <ignition-common3> component [graphics]
+-- Looking for ignition-common3-graphics -- found version 3.17.1
+-- Searching for dependencies of ignition-common3-graphics
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-fuel_tools4 -- found version 4.9.2
+-- Searching for dependencies of ignition-fuel_tools4
+-- Checking for module 'jsoncpp'
+--   Found jsoncpp, version 1.7.4
+-- Checking for module 'yaml-0.1'
+--   Found yaml-0.1, version 0.2.2
+-- Checking for module 'libzip'
+--   Found libzip, version 1.5.1
+-- Looking for ignition-common3 -- found version 3.17.1
+-- Looking for ignition-math6 -- found version 6.15.1
+-- Looking for ignition-msgs5 -- found version 5.11.1
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/bunker_aubo_gazebo/scripts/move_to_camera_observation.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/bunker_aubo_gazebo
+-- +++ processing catkin package: 'dh_ag95_description'
+-- ==> add_subdirectory(dh_ag95_description)
+-- +++ processing catkin package: 'brick_pick_demo'
+-- ==> add_subdirectory(brick_pick_demo)
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- Installing devel-space wrapper /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_pick_demo/scripts/manual_brick_pose_publisher.py to /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_pick_demo
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/build
+Scanning dependencies of target grasp_geometry
+[  8%] Building CXX object brick_pick_demo/CMakeFiles/grasp_geometry.dir/src/grasp_geometry.cpp.o
+Scanning dependencies of target guarded_brick_attachment
+Scanning dependencies of target bunker_planar_drive_plugin
+Scanning dependencies of target roboticsgroup_gazebo_mimic_joint_plugin
+Scanning dependencies of target roboticsgroup_gazebo_disable_link_plugin
+[ 25%] Building CXX object bunker_aubo_gazebo/CMakeFiles/guarded_brick_attachment.dir/src/guarded_brick_attachment.cpp.o
+[ 25%] Building CXX object bunker_navigation/CMakeFiles/bunker_planar_drive_plugin.dir/src/bunker_planar_drive_plugin.cpp.o
+[ 33%] Building CXX object roboticsgroup_gazebo_plugins/CMakeFiles/roboticsgroup_gazebo_mimic_joint_plugin.dir/src/mimic_joint_plugin.cpp.o
+[ 41%] Building CXX object roboticsgroup_gazebo_plugins/CMakeFiles/roboticsgroup_gazebo_disable_link_plugin.dir/src/disable_link_plugin.cpp.o
+[ 50%] Linking CXX shared library /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/libgrasp_geometry.so
+[ 50%] Built target grasp_geometry
+Scanning dependencies of target brick_pick_node
+[ 58%] Building CXX object brick_pick_demo/CMakeFiles/brick_pick_node.dir/src/brick_pick_node.cpp.o
+/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_pick_demo/src/brick_pick_node.cpp: In member function ‘bool brick_pick_demo::BrickPickNode::cartesianMove(const Pose&, const char*)’:
+/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_pick_demo/src/brick_pick_node.cpp:101:72: warning: ‘double moveit::planning_interface::MoveGroupInterface::computeCartesianPath(const std::vector<geometry_msgs::Pose_<std::allocator<void> > >&, double, double, moveit_msgs::RobotTrajectory&, bool, moveit_msgs::MoveItErrorCodes*)’ is deprecated: Drop jump_threshold [-Wdeprecated-declarations]
+  101 |                                                        trajectory, true);
+      |                                                                        ^
+In file included from /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src/brick_pick_demo/src/brick_pick_node.cpp:6:
+/opt/ros/noetic/include/moveit/move_group_interface/move_group_interface.h:783:3: note: declared here
+  783 |   computeCartesianPath(const std::vector<geometry_msgs::Pose>& waypoints, double eef_step, double /*jump_threshold*/,
+      |   ^~~~~~~~~~~~~~~~~~~~
+[ 66%] Linking CXX executable /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/brick_pick_demo/brick_pick_node
+[ 66%] Built target brick_pick_node
+[ 75%] Linking CXX shared library /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/libroboticsgroup_gazebo_disable_link_plugin.so
+[ 83%] Linking CXX shared library /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/libbunker_planar_drive_plugin.so
+[ 91%] Linking CXX shared library /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/libguarded_brick_attachment.so
+[ 91%] Built target roboticsgroup_gazebo_disable_link_plugin
+[100%] Linking CXX shared library /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel/lib/libroboticsgroup_gazebo_mimic_joint_plugin.so
+[100%] Built target bunker_planar_drive_plugin
+[100%] Built target guarded_brick_attachment
+[100%] Built target roboticsgroup_gazebo_mimic_joint_plugin
+Base path: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay
+Source space: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src
+Build space: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/build
+Devel space: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel
+Install space: /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/install
+####
+#### Running command: "cmake /home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/src -DCATKIN_ENABLE_TESTING=OFF -DPYTHON_EXECUTABLE=/usr/bin/python3 -DCATKIN_DEVEL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/devel -DCMAKE_INSTALL_PREFIX=/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/install -G Unix Makefiles" in "/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/build"
+####
+####
+#### Running command: "make -j16 -l16" in "/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay/build"
+####
+{
+  "build_command": "export PATH='/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'; unset CONDA_PREFIX CONDA_DEFAULT_ENV PYTHONHOME PYTHONPATH CMAKE_PREFIX_PATH CMAKE_MODULE_PATH PKG_CONFIG_PATH LD_LIBRARY_PATH; source /opt/ros/noetic/setup.bash && PYTHONDONTWRITEBYTECODE=1 catkin_make -C '/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay' -DCATKIN_ENABLE_TESTING=OFF -DPYTHON_EXECUTABLE=/usr/bin/python3",
+  "compatibility_replacement": {
+    "kind": "BUNKER_MOBILE_MANIPULATION_GAZEBO11",
+    "replacement_sha256": "7bf224bd8846058b2e653f031232f4f056441b554d3ca9d3e2f011ce2d372cd2",
+    "runtime_binary": "libm2_bunker_mobile_manipulation_plugin.so",
+    "runtime_binary_sha256": "e4905aabb51891e2d3800466206714ae605170d1aeb8c6678d506a6997544df0",
+    "source": "Modules/aerial_ground_bridge/compat/noetic/bunker_planar_drive_plugin.cpp",
+    "target": "bunker_navigation/src/bunker_planar_drive_plugin.cpp"
+  },
+  "gazebo_version": "11.15.1-1~focal",
+  "ground_clean": true,
+  "ground_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_root": "/home/lu/navCarProject_ws/bunker_aubo_ws",
+  "ground_source_sha256": "6bbe0d7c7ccf3f68e0a9065548acd62c9baa3477697527850299d020dffebd43",
+  "overlay": "/home/lu/navCarProject_ws/p450-sensors/build/m2_ground_complete_noetic_overlay",
+  "packages": [
+    {
+      "name": "aubo_description",
+      "path": "src/third_party/aubo_robot_melodic/aubo_description"
+    },
+    {
+      "name": "bunker_description",
+      "path": "src/third_party/ugv_gazebo_sim/bunker/bunker_description"
+    },
+    {
+      "name": "dh_ag95_description",
+      "path": "src/third_party/scout_cobot_sim/dh_ag95_description"
+    },
+    {
+      "name": "roboticsgroup_gazebo_plugins",
+      "path": "src/third_party/roboticsgroup_gazebo_plugins"
+    },
+    {
+      "name": "bunker_aubo_description",
+      "path": "src/bunker_aubo_project/bunker_aubo_description"
+    },
+    {
+      "name": "bunker_aubo_gazebo",
+      "path": "src/bunker_aubo_project/bunker_aubo_gazebo"
+    },
+    {
+      "name": "bunker_aubo_moveit_config",
+      "path": "src/bunker_aubo_project/bunker_aubo_moveit_config"
+    },
+    {
+      "name": "bunker_navigation",
+      "path": "src/bunker_aubo_project/bunker_navigation"
+    },
+    {
+      "name": "brick_rgbd_perception",
+      "path": "src/bunker_aubo_project/brick_rgbd_perception"
+    },
+    {
+      "name": "brick_visual_pick",
+      "path": "src/bunker_aubo_project/brick_visual_pick"
+    },
+    {
+      "name": "brick_pick_demo",
+      "path": "src/bunker_aubo_project/brick_pick_demo"
+    }
+  ],
+  "ros_distro": "noetic",
+  "state": "BUILT"
+}

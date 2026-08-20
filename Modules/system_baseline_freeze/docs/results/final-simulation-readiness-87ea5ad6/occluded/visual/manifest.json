@@ -1,0 +1,1072 @@
+{
+  "entries": [
+    {
+      "accepted_candidate_count": 1,
+      "candidates": [
+        {
+          "area": 1549.5,
+          "aspect_ratio": 1.9280576315496694,
+          "bounding_rect": [
+            365,
+            383,
+            57,
+            33
+          ],
+          "index": 0,
+          "rectangularity": 0.9104700812112959,
+          "rejection": "",
+          "rotated_rect": {
+            "angle_deg": -4.085616588592529,
+            "center": [
+              393.058349609375,
+              398.8172607421875
+            ],
+            "size": [
+              57.282630920410156,
+              29.710020065307617
+            ]
+          },
+          "score": 0.9452832586775961
+        }
+      ],
+      "files": {
+        "composite.png": "8363ce268ed67e343b839139d42a01fe0701296892fcb73f0aa0cb114b7cd4f9",
+        "debug_rgb.png": "acc173c03624d1adb1d901d2f7b4c1e4ba934e66790b7382a136973203839555",
+        "mask.png": "dd8eb1732f277b305bd3b4987c5829e922728f6ceb85d108ae38e8fd66e74c7c",
+        "raw_rgb.png": "87e6c5512bef45a8c4d82d66255b14cc46340d9faed570466d88ab5406b42080"
+      },
+      "image_shape": [
+        480,
+        640,
+        3
+      ],
+      "image_stamp_ns": 57794000000,
+      "measurement_stamp_ns": 57794000000,
+      "proposal_count": 1,
+      "rejected_candidate_count": 0,
+      "robot_references": [
+        {
+          "camera_xyz": [
+            2.0823333992094777,
+            0.574562984860724,
+            1.578469973583809
+          ],
+          "frame": "base_link",
+          "pixel": [
+            929.82640880078,
+            408.2649290553037
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.5701276615451272,
+            0.7748711469778491,
+            1.395837078701812
+          ],
+          "frame": "wheel1_Link",
+          "pixel": [
+            839.9870428036154,
+            496.61795925202034
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.7277665901601575,
+            0.5417233101514657,
+            2.0356753820006097
+          ],
+          "frame": "wheel2_Link",
+          "pixel": [
+            712.3456436966974,
+            363.01591085123397
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.3932806742996147,
+            0.8873135032836906,
+            1.29354597399763
+          ],
+          "frame": "wheel3_Link",
+          "pixel": [
+            1175.2716036660006,
+            557.0936242695508
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.5263378529589393,
+            0.6905220530296617,
+            1.8336097779265152
+          ],
+          "frame": "wheel4_Link",
+          "pixel": [
+            956.9081420502397,
+            414.0856304412057
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9364634181631861,
+            0.5226364499239048,
+            1.595487129603833
+          ],
+          "frame": "aubo_mount_link",
+          "pixel": [
+            881.0586722923186,
+            391.42538192847303
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9369639213582084,
+            0.44751229429406436,
+            1.5679896617666795
+          ],
+          "frame": "aubo_i5_base_link",
+          "pixel": [
+            891.0453826430181,
+            371.9331901408965
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9377271887306176,
+            0.33294795695855783,
+            1.5260560233150204
+          ],
+          "frame": "shoulder_link",
+          "pixel": [
+            906.9680244543197,
+            340.85516974661965
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.965117704053345,
+            0.29242138497340064,
+            1.6372747565998738
+          ],
+          "frame": "upper_arm_link",
+          "pixel": [
+            874.8291753086496,
+            322.5619328209974
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.8497420486621368,
+            -0.08355900421521978,
+            1.5286874410946876
+          ],
+          "frame": "forearm_link",
+          "pixel": [
+            879.3514383769697,
+            214.7322340263956
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.960566599160689,
+            -0.411500662841627,
+            1.3818944319145665
+          ],
+          "frame": "wrist_1_link",
+          "pixel": [
+            975.841690469331,
+            102.3462776205424
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9906479233933174,
+            -0.5009500273425745,
+            1.341892242939609
+          ],
+          "frame": "wrist_2_link",
+          "pixel": [
+            1005.755185856501,
+            67.42850954801861
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9050447190762176,
+            -0.5366123011447191,
+            1.3572640885641838
+          ],
+          "frame": "wrist_3_link",
+          "pixel": [
+            968.8332598151533,
+            57.23688419373579
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9050447190762176,
+            -0.5366123011447191,
+            1.3572640885641838
+          ],
+          "frame": "ee_link",
+          "pixel": [
+            968.8332598151533,
+            57.23688419373579
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.7229100262078758,
+            -0.612488838343422,
+            1.3899704297916717
+          ],
+          "frame": "gripper_tcp_link",
+          "pixel": [
+            892.9930111535629,
+            36.30287220929927
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 57794000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        }
+      ],
+      "scenario_id": "occluded_reachable_side_up",
+      "selected_candidate": {
+        "area": 1549.5,
+        "aspect_ratio": 1.9280576315496694,
+        "bounding_rect": [
+          365,
+          383,
+          57,
+          33
+        ],
+        "index": 0,
+        "rectangularity": 0.9104700812112959,
+        "rejection": "",
+        "rotated_rect": {
+          "angle_deg": -4.085616588592529,
+          "center": [
+            393.058349609375,
+            398.8172607421875
+          ],
+          "size": [
+            57.282630920410156,
+            29.710020065307617
+          ]
+        },
+        "score": 0.9452832586775961
+      },
+      "selected_mask_pixels": 1632,
+      "source_image_seq": 808,
+      "source_seq": 1,
+      "viewpoint": "north_center"
+    },
+    {
+      "accepted_candidate_count": 1,
+      "candidates": [
+        {
+          "area": 1666.0,
+          "aspect_ratio": 1.995804048073905,
+          "bounding_rect": [
+            398,
+            374,
+            56,
+            48
+          ],
+          "index": 0,
+          "rectangularity": 0.8245866783823381,
+          "rejection": "",
+          "rotated_rect": {
+            "angle_deg": -20.854459762573242,
+            "center": [
+              425.74554443359375,
+              397.64453125
+            ],
+            "size": [
+              63.500667572021484,
+              31.81708526611328
+            ]
+          },
+          "score": 0.9372416530578375
+        }
+      ],
+      "files": {
+        "composite.png": "0174b03132a0ad89e9b50f72edb504e114888eb2bb3bffdbd40c92ba098e8aca",
+        "debug_rgb.png": "399f7b0a9eede6d744105ecd1b08101b85e15e4981e4fe2050d0fd6b98d005af",
+        "mask.png": "bd9a041041161baec1cfc1d12603539133827386a12548d7d18587cbb431ffb5",
+        "raw_rgb.png": "2fe93e34e1d46f7386d17490de815cef2fbcfb1e47aff756395dd7bc5bce0bd3"
+      },
+      "image_shape": [
+        480,
+        640,
+        3
+      ],
+      "image_stamp_ns": 67827000000,
+      "measurement_stamp_ns": 67827000000,
+      "proposal_count": 1,
+      "rejected_candidate_count": 0,
+      "robot_references": [
+        {
+          "camera_xyz": [
+            2.2202161357650505,
+            0.2730974712634401,
+            2.0270725740345537
+          ],
+          "frame": "base_link",
+          "pixel": [
+            826.3120279540055,
+            302.2788620788294
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.8287845548984385,
+            0.5353914817060302,
+            1.689706272536897
+          ],
+          "frame": "wheel1_Link",
+          "pixel": [
+            820.3151070943462,
+            386.471297447079
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.7331529053673402,
+            0.2978317309600018,
+            2.340106881725916
+          ],
+          "frame": "wheel2_Link",
+          "pixel": [
+            662.3682425259145,
+            298.8338893708947
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.6465348117652843,
+            0.5353841482077426,
+            1.868513860016927
+          ],
+          "frame": "wheel3_Link",
+          "pixel": [
+            974.747087192515,
+            372.4529003018283
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.565815679829164,
+            0.33486876488849127,
+            2.4174929149833377
+          ],
+          "frame": "wheel4_Link",
+          "pixel": [
+            810.6282292615258,
+            304.03268576298274
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.071431378135137,
+            0.24136371448876826,
+            1.9936052081690743
+          ],
+          "frame": "aubo_mount_link",
+          "pixel": [
+            800.3122673918576,
+            295.96610836154775
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.071056390741747,
+            0.1662379043518823,
+            1.9661102625293505
+          ],
+          "frame": "aubo_i5_base_link",
+          "pixel": [
+            806.9409981777108,
+            279.0853920935899
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.0704845349668277,
+            0.05167104389313126,
+            1.9241804704287717
+          ],
+          "frame": "shoulder_link",
+          "pixel": [
+            817.4145402609574,
+            252.413484915654
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.0538513953884783,
+            0.01037901247967754,
+            2.0372315951888442
+          ],
+          "frame": "upper_arm_link",
+          "pixel": [
+            786.0375410798881,
+            242.35509222611088
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.932236039280919,
+            -0.34932948893250715,
+            1.8879550090454313
+          ],
+          "frame": "forearm_link",
+          "pixel": [
+            793.1085811251805,
+            154.46656852775175
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.0409498844898906,
+            -0.6922829863613369,
+            1.7786837938915134
+          ],
+          "frame": "wrist_1_link",
+          "pixel": [
+            850.4273148627352,
+            60.08092978109656
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            2.070454367802551,
+            -0.7858062806573587,
+            1.7488655295477826
+          ],
+          "frame": "wrist_2_link",
+          "pixel": [
+            867.2698630293097,
+            32.29288881196169
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9806690983644515,
+            -0.809450464123896,
+            1.7341836366136723
+          ],
+          "frame": "wrist_3_link",
+          "pixel": [
+            847.9698585709663,
+            24.231779343356408
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.9806690983644515,
+            -0.809450464123896,
+            1.7341836366136723
+          ],
+          "frame": "ee_link",
+          "pixel": [
+            847.9698585709663,
+            24.231779343356408
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        },
+        {
+          "camera_xyz": [
+            1.7896363987338,
+            -0.8597565671546212,
+            1.7029457802581613
+          ],
+          "frame": "gripper_tcp_link",
+          "pixel": [
+            805.7986136392796,
+            6.6182087677199775
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "OUTSIDE_IMAGE",
+          "selected_mask_pixels": null,
+          "tf_stamp_ns": 67827000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": false
+        }
+      ],
+      "scenario_id": "occluded_reachable_side_up",
+      "selected_candidate": {
+        "area": 1666.0,
+        "aspect_ratio": 1.995804048073905,
+        "bounding_rect": [
+          398,
+          374,
+          56,
+          48
+        ],
+        "index": 0,
+        "rectangularity": 0.8245866783823381,
+        "rejection": "",
+        "rotated_rect": {
+          "angle_deg": -20.854459762573242,
+          "center": [
+            425.74554443359375,
+            397.64453125
+          ],
+          "size": [
+            63.500667572021484,
+            31.81708526611328
+          ]
+        },
+        "score": 0.9372416530578375
+      },
+      "selected_mask_pixels": 1743,
+      "source_image_seq": 1109,
+      "source_seq": 116,
+      "viewpoint": "north_east"
+    },
+    {
+      "accepted_candidate_count": 1,
+      "candidates": [
+        {
+          "area": 1611.0,
+          "aspect_ratio": 3.5920869317207873,
+          "bounding_rect": [
+            224,
+            43,
+            44,
+            133
+          ],
+          "index": 0,
+          "rectangularity": 0.32509415450976054,
+          "rejection": "RECTANGULARITY",
+          "rotated_rect": {
+            "angle_deg": -6.536633014678955,
+            "center": [
+              241.9344482421875,
+              110.38251495361328
+            ],
+            "size": [
+              37.14238357543945,
+              133.41867065429688
+            ]
+          },
+          "score": 0.4756895628856912
+        },
+        {
+          "area": 363.0,
+          "aspect_ratio": 1.9130433864779426,
+          "bounding_rect": [
+            334,
+            240,
+            20,
+            28
+          ],
+          "index": 1,
+          "rectangularity": 0.7173913054793166,
+          "rejection": "",
+          "rotated_rect": {
+            "angle_deg": -45.0,
+            "center": [
+              343.7500305175781,
+              253.25003051757812
+            ],
+            "size": [
+              16.263456344604492,
+              31.11269760131836
+            ]
+          },
+          "score": 0.8728260575230922
+        }
+      ],
+      "files": {
+        "composite.png": "1d808b172b8075440d25416f7bd428f1b207bbb834ecbe1c1413b65cef009446",
+        "debug_rgb.png": "ceeb5dac8aec7fc761373af78bb9a37a6a2d94cd0e166a28364367a2c5f7b852",
+        "mask.png": "cf36a0104f9033bbfde48d26393dfd2d2c321dbcb52181feeefa481005a23364",
+        "raw_rgb.png": "d4fa5f495321a69314db737fd13cc80b1a5f538bc5fa7352f5b98846897dd4b3"
+      },
+      "image_shape": [
+        480,
+        640,
+        3
+      ],
+      "image_stamp_ns": 95604000000,
+      "measurement_stamp_ns": 95604000000,
+      "proposal_count": 2,
+      "rejected_candidate_count": 1,
+      "robot_references": [
+        {
+          "camera_xyz": [
+            -0.3866760460137595,
+            -0.39158262803105026,
+            3.7974674205377337
+          ],
+          "frame": "base_link",
+          "pixel": [
+            272.9298589037631,
+            192.3325798371257
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.3071372677941474,
+            -0.08043264999520305,
+            3.3150856985295056
+          ],
+          "frame": "wheel1_Link",
+          "pixel": [
+            277.1717780705681,
+            228.7842090635654
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.9120084311250853,
+            -0.2010380648032103,
+            3.6440024200406906
+          ],
+          "frame": "wheel2_Link",
+          "pixel": [
+            204.30556108425293,
+            214.4969615254303
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            0.0628740434778653,
+            -0.2721744339659212,
+            4.041043241234651
+          ],
+          "frame": "wheel3_Link",
+          "pixel": [
+            327.1923395321099,
+            208.86519726169857
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.4476752932392356,
+            -0.3739729958210346,
+            4.318669658533076
+          ],
+          "frame": "wheel4_Link",
+          "pixel": [
+            272.08125569304036,
+            199.97028061390176
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.4617364853350925,
+            -0.3871805682100793,
+            3.6610469223777393
+          ],
+          "frame": "aubo_mount_link",
+          "pixel": [
+            261.6983044221662,
+            191.1121942095288
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.46151410285799166,
+            -0.462421507217778,
+            3.63386693629839
+          ],
+          "frame": "aubo_i5_base_link",
+          "pixel": [
+            261.2905186219317,
+            181.17508717783642
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.46117496958041293,
+            -0.5771639392045192,
+            3.592417457527383
+          ],
+          "frame": "shoulder_link",
+          "pixel": [
+            260.6567650217315,
+            165.73149558320785
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.5663237574269747,
+            -0.5981215611843917,
+            3.6495730390163987
+          ],
+          "frame": "upper_arm_link",
+          "pixel": [
+            248.26765825248611,
+            164.2400487869914
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.6258609823244756,
+            -0.9291742617119703,
+            3.4186543773086413
+          ],
+          "frame": "forearm_link",
+          "pixel": [
+            235.37182627412116,
+            114.3581672886454
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.5691050042291967,
+            -1.299537812891666,
+            3.3872601277075884
+          ],
+          "frame": "wrist_1_link",
+          "pixel": [
+            242.3330693903228,
+            62.64940144883968
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.5536967356623896,
+            -1.4005011620068233,
+            3.3785861784787756
+          ],
+          "frame": "wrist_2_link",
+          "pixel": [
+            244.24186935309115,
+            48.38003338500175
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.604297821810862,
+            -1.401418214237049,
+            3.2993732433242062
+          ],
+          "frame": "wrist_3_link",
+          "pixel": [
+            235.33344902650924,
+            43.651043594169096
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.604297821810862,
+            -1.401418214237049,
+            3.2993732433242062
+          ],
+          "frame": "ee_link",
+          "pixel": [
+            235.33344902650924,
+            43.651043594169096
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        },
+        {
+          "camera_xyz": [
+            -0.7119598176693491,
+            -1.4033686655679372,
+            3.130835145591459
+          ],
+          "frame": "gripper_tcp_link",
+          "pixel": [
+            214.87946306972424,
+            32.79326729624614
+          ],
+          "raw_frame_id": "/uav1/camera_link",
+          "reason": "",
+          "selected_mask_pixels": 0,
+          "tf_stamp_ns": 95604000000,
+          "transform_frame": "uav1/camera_color_optical_frame",
+          "visible": true
+        }
+      ],
+      "scenario_id": "occluded_reachable_side_up",
+      "selected_candidate": {
+        "area": 363.0,
+        "aspect_ratio": 1.9130433864779426,
+        "bounding_rect": [
+          334,
+          240,
+          20,
+          28
+        ],
+        "index": 1,
+        "rectangularity": 0.7173913054793166,
+        "rejection": "",
+        "rotated_rect": {
+          "angle_deg": -45.0,
+          "center": [
+            343.7500305175781,
+            253.25003051757812
+          ],
+          "size": [
+            16.263456344604492,
+            31.11269760131836
+          ]
+        },
+        "score": 0.8728260575230922
+      },
+      "selected_mask_pixels": 398,
+      "source_image_seq": 1945,
+      "source_seq": 230,
+      "viewpoint": "corridor_east"
+    }
+  ],
+  "scenario_id": "occluded_reachable_side_up",
+  "schema_version": 1
+}

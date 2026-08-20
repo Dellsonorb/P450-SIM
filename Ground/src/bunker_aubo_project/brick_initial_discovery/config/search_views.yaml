@@ -1,0 +1,66 @@
+joint_names:
+  - shoulder_pan_joint
+  - shoulder_lift_joint
+  - elbow_joint
+  - wrist_1_joint
+  - wrist_2_joint
+  - wrist_3_joint
+
+# Discrete stop-and-observe viewpoints.  The centre pose is the validated
+# V0.2 eye-in-hand observation; the remaining poses only alter the search
+# view and never enter the manipulation controller.
+views:
+  - {name: center_close, positions: [0.2040, -0.9584, 1.7778, 1.0000, 1.5710, 0.2038]}
+  - {name: center_near, positions: [0.2040, -0.9584, 1.7778, 1.1465, 1.5710, 0.2038]}
+  - {name: center_far,  positions: [0.2040, -0.9584, 1.7778, 1.9000, 1.5710, 0.2038]}
+  - {name: left_close,  positions: [0.7040, -0.9584, 1.7778, 1.0000, 1.5710, 0.2038]}
+  - {name: right_close, positions: [-0.2960, -0.9584, 1.7778, 1.0000, 1.5710, 0.2038]}
+  - {name: left_near,  positions: [0.7040, -0.9584, 1.7778, 1.1465, 1.5710, 0.2038]}
+  - {name: right_near, positions: [-0.2960, -0.9584, 1.7778, 1.1465, 1.5710, 0.2038]}
+  - {name: left_far,   positions: [0.7040, -0.9584, 1.7778, 1.9000, 1.5710, 0.2038]}
+  - {name: right_far,  positions: [-0.2960, -0.9584, 1.7778, 1.9000, 1.5710, 0.2038]}
+
+settle_time: 0.70
+view_timeout: 3.0
+joint_state_timeout: 12.0
+
+# MoveIt plans each unchanged joint-space search target.  The resulting
+# trajectory is executed by the same FollowJointTrajectory contract used by
+# the real AUBO ros_control driver.
+ready_positions: [0.2040, -0.9584, 1.7778, 1.1465, 1.5710, 0.2038]
+ready_duration: 5.0
+move_group: manipulator
+trajectory_action: /arm_controller/follow_joint_trajectory
+controller_wait_timeout: 20.0
+planning_time: 5.0
+planning_attempts: 3
+velocity_scaling: 0.30
+acceleration_scaling: 0.30
+plan_endpoint_tolerance: 0.01
+trajectory_timeout_margin: 4.0
+trajectory_start_delay: 0.10
+arrival_timeout: 3.0
+arrival_position_tolerance: 0.02
+arrival_velocity_tolerance: 0.03
+arrival_stable_duration: 0.25
+
+required_input_frame: aubo_i5_base_link
+output_frame: odom
+pose_topic: /ground_pick/coarse_pose_base
+cloud_topic: /brick_rgbd_perception/points
+mask_topic: /brick_rgbd_perception/mask
+quality_topic: /ground_pick/coarse_pose_quality
+output_topic: /ground_pick/known_brick_pose
+status_topic: /ground_pick/initial_discovery_status
+marker_topic: /ground_pick/initial_discovery_marker
+cloud_pose_slop: 0.04
+image_border_margin: 4
+border_complete_coverage: 0.92
+
+min_samples: 5
+min_sample_span: 0.25
+min_points: 250
+max_xy_spread: 0.08
+max_z_spread: 0.04
+max_yaw_spread: 0.20
+tf_timeout: 0.15

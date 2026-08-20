@@ -1,0 +1,151 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+ALSA lib confmisc.c:767:(parse_card) cannot find card '0'
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory
+ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name
+ALSA lib conf.c:4528:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5007:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2495:(snd_pcm_open_noupdate) Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [1786986688.760529, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786986688.783932, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786986688.786474, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786986688.997591, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[INFO] [1786986689.000047, 0.000000]: Unpausing physics
+[INFO] [1786986689.443111, 0.000000]: Loading model XML from ros parameter brick_description
+[INFO] [1786986689.447208, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786986689.451378, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786986690.512375, 0.200000]: Spawn status: SpawnModel: Successfully spawned entity
+[33m[ WARN] [1786986691.677984124, 1.363000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead[0m
+[0m[ INFO] [1786986689.021695348]: Loading robot model 'bunker_aubo'...[0m
+[0m[ INFO] [1786986689.022571704]: No root/virtual joint specified in SRDF. Assuming fixed joint[0m
+[0m[ INFO] [1786986691.671263321, 1.356000000]: Publishing maintained planning scene on 'monitored_planning_scene'[0m
+[0m[ INFO] [1786986691.673354270, 1.358000000]: MoveGroup debug mode is OFF[0m
+[96mStarting planning scene monitors...
+[0m[0m[ INFO] [1786986691.673372428, 1.358000000]: Starting planning scene monitor[0m
+[0m[ INFO] [1786986691.674980641, 1.360000000]: Listening to '/planning_scene'[0m
+[0m[ INFO] [1786986691.674998800, 1.360000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.[0m
+[0m[ INFO] [1786986691.676471802, 1.361000000]: Listening to '/collision_object'[0m
+[0m[ INFO] [1786986691.677738775, 1.362000000]: Listening to '/planning_scene_world' for planning scene world geometry[0m
+[0m[ INFO] [1786986691.678214317, 1.363000000]: No 3D sensor plugin(s) defined for octomap updates[0m
+[0m[ INFO] [1786986701.055023582, 10.710000000]: Listening to '/attached_collision_object' for attached collision objects[0m
+[96mPlanning scene monitors started.
+[0m[0m[ INFO] [1786986701.078947806, 10.733000000]: Initializing OMPL interface using ROS parameters[0m
+[0m[ INFO] [1786986701.090294345, 10.745000000]: Using planning interface 'OMPL'[0m
+[0m[ INFO] [1786986701.093735378, 10.748000000]: Param 'default_workspace_bounds' was not set. Using default value: 10[0m
+[0m[ INFO] [1786986701.094237181, 10.749000000]: Param 'start_state_max_bounds_error' was set to 0.1[0m
+[0m[ INFO] [1786986701.094464512, 10.749000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5[0m
+[0m[ INFO] [1786986701.094953534, 10.749000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5[0m
+[0m[ INFO] [1786986701.095169619, 10.749000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02[0m
+[0m[ INFO] [1786986701.095377953, 10.750000000]: Param 'max_sampling_attempts' was not set. Using default value: 100[0m
+[0m[ INFO] [1786986701.095411407, 10.750000000]: Using planning request adapter 'Add Time Parameterization'[0m
+[0m[ INFO] [1786986701.095423210, 10.750000000]: Using planning request adapter 'Fix Workspace Bounds'[0m
+[0m[ INFO] [1786986701.095432289, 10.750000000]: Using planning request adapter 'Fix Start State Bounds'[0m
+[0m[ INFO] [1786986701.095441438, 10.750000000]: Using planning request adapter 'Fix Start State In Collision'[0m
+[0m[ INFO] [1786986701.095451425, 10.750000000]: Using planning request adapter 'Fix Start State Path Constraints'[0m
+[0m[ INFO] [1786986701.459010498, 11.111000000]: Added FollowJointTrajectory controller for arm_controller[0m
+[0m[ INFO] [1786986701.824342957, 11.475000000]: Added FollowJointTrajectory controller for gripper_controller[0m
+[0m[ INFO] [1786986701.824492904, 11.475000000]: Returned 2 controllers in list[0m
+[0m[ INFO] [1786986701.834975798, 11.486000000]: Trajectory execution is not managing controllers[0m
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[0m[ INFO] [1786986701.889119583, 11.540000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+[0m
+[0m[ INFO] [1786986701.889191379, 11.540000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner[0m
+[0m[ INFO] [1786986701.889207163, 11.540000000]: MoveGroup context initialization complete[0m
+[92m
+You can start planning now!
+
+[0m[33m[ WARN] [1786986711.510321111, 21.119000000]: [GRIPPER] controller returned ABORTED[0m
+[33m[ WARN] [1786986711.673185031, 21.279000000]: [CLOSE_GRIPPER] contact stall at 0.538 rad (threshold 0.200)[0m
+[0m[ INFO] [1786986689.258638437]: Loading robot model 'bunker_aubo'...[0m
+[0m[ INFO] [1786986689.259503619]: No root/virtual joint specified in SRDF. Assuming fixed joint[0m
+[0m[ INFO] [1786986703.328183036, 12.973000000]: Ready to take commands for planning group manipulator.[0m
+[0m[ INFO] [1786986703.345119108, 12.990000000]: [WAIT_FOR_BRICK_POSE] brick_pick_node is ready[0m
+[0m[ INFO] [1786986703.553944847, 13.197000000]: [OPEN_GRIPPER] commanding AG95 open[0m
+[0m[ INFO] [1786986705.814820089, 15.449000000]: [GENERATE_GRASP] generating geometry-based top-down poses[0m
+[0m[ INFO] [1786986705.814990290, 15.449000000]: [PLAN_PREGRASP] planning with RRTConnect[0m
+[0m[ INFO] [1786986705.894936174, 15.530000000]: [MOVE_PREGRASP] executing planned trajectory[0m
+[0m[ INFO] [1786986708.726620096, 18.350000000]: [CARTESIAN_APPROACH] computing vertical Cartesian path[0m
+[0m[ INFO] [1786986709.649249166, 19.268000000]: [CLOSE_GRIPPER] commanding AG95 close[0m
+[0m[ INFO] [1786986712.180696613, 21.779000000]: [VERIFY_GRASP] applying guarded simulation attachment[0m
+[0m[ INFO] [1786986712.184623387, 21.783000000]: [VERIFY_GRASP] brick attached (simulation-only)[0m
+[0m[ INFO] [1786986712.184648180, 21.783000000]: [LIFT] computing vertical Cartesian path[0m
+[0m[ INFO] [1786986713.123095472, 22.709000000]: [SUCCESS] brick pick and lift completed[0m
+[0m[ INFO] [1786986705.823478126, 15.458000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.[0m
+[0m[ INFO] [1786986705.827140833, 15.462000000]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.[0m
+[0m[ INFO] [1786986705.827963412, 15.463000000]: manipulator[RRTConnectkConfigDefault]: Starting planning with 1 states already in datastructure[0m
+[0m[ INFO] [1786986705.859696696, 15.494000000]: manipulator[RRTConnectkConfigDefault]: Created 4 states (2 start + 2 goal)[0m
+[0m[ INFO] [1786986705.859767863, 15.494000000]: Solution found in 0.031985 seconds[0m
+[0m[ INFO] [1786986705.890923498, 15.526000000]: SimpleSetup: Path simplification took 0.031062 seconds and changed from 3 to 2 states[0m
+[0m[ INFO] [1786986705.895343553, 15.530000000]: Execution request received[0m
+[0m[ INFO] [1786986708.715658724, 18.339000000]: Controller arm_controller successfully finished[0m
+[0m[ INFO] [1786986708.725310799, 18.348000000]: Completed trajectory execution with status SUCCEEDED ...[0m
+[0m[ INFO] [1786986708.725632972, 18.349000000]: Execution completed: SUCCEEDED[0m
+[0m[ INFO] [1786986708.726822004, 18.350000000]: Received event 'stop'[0m
+[0m[ INFO] [1786986708.728031429, 18.351000000]: Received request to compute Cartesian path[0m
+[0m[ INFO] [1786986708.728130603, 18.351000000]: Attempting to follow 1 waypoints for link 'gripper_tcp_link' using a step of 0.005000 m and jump threshold 0.000000 (in global reference frame)[0m
+[0m[ INFO] [1786986708.734169138, 18.357000000]: Computed Cartesian path with 31 points (followed 100.000000% of requested trajectory)[0m
+[0m[ INFO] [1786986708.734850151, 18.358000000]: Execution request received[0m
+[0m[ INFO] [1786986709.640202257, 19.259000000]: Controller arm_controller successfully finished[0m
+[0m[ INFO] [1786986709.648955627, 19.268000000]: Completed trajectory execution with status SUCCEEDED ...[0m
+[0m[ INFO] [1786986709.649036711, 19.268000000]: Execution completed: SUCCEEDED[0m
+[0m[ INFO] [1786986712.185370678, 21.784000000]: Received request to compute Cartesian path[0m
+[0m[ INFO] [1786986712.185441846, 21.784000000]: Attempting to follow 1 waypoints for link 'gripper_tcp_link' using a step of 0.005000 m and jump threshold 0.000000 (in global reference frame)[0m
+[0m[ INFO] [1786986712.189982586, 21.789000000]: Computed Cartesian path with 32 points (followed 100.000000% of requested trajectory)[0m
+[0m[ INFO] [1786986712.190370479, 21.789000000]: Execution request received[0m
+[0m[ INFO] [1786986713.112964501, 22.699000000]: Controller arm_controller successfully finished[0m
+[0m[ INFO] [1786986713.122789362, 22.708000000]: Completed trajectory execution with status SUCCEEDED ...[0m
+[0m[ INFO] [1786986713.122890491, 22.708000000]: Execution completed: SUCCEEDED[0m
+[WARN] [1786986728.568676, 23.125000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[INFO] [1786986688.628189, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786986690.438045, 0.156000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786986690.440122, 0.158000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786986690.441925, 0.160000]: Loading controller: joint_state_controller
+[INFO] [1786986690.448573, 0.167000]: Loading controller: arm_controller
+[INFO] [1786986690.478715, 0.197000]: Loading controller: gripper_controller
+[INFO] [1786986690.512566, 0.201000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786986690.518568, 0.207000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786986713.544268, 23.124000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786986713.545796, 23.125000]: Stopping all controllers...
+... logging to /root/.ros/log/rostest-e222d49818e5-2230.log
+[ROSUNIT] Outputting test results to /root/.ros/test_results/brick_pick_demo/rostest-test_full_pick.xml
+[Testcase: testfull_pick] ... ok
+
+[ROSTEST]-----------------------------------------------------------------------
+
+[brick_pick_demo.rosunit-full_pick/test_brick_is_lifted][passed]
+
+SUMMARY
+[32m * RESULT: SUCCESS[0m
+ * TESTS: 1
+ * ERRORS: 0
+ * FAILURES: 0
+
+rostest log file is in /root/.ros/log/rostest-e222d49818e5-2230.log

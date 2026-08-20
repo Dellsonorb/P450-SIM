@@ -1,0 +1,135 @@
+<launch>
+  <arg name="spawn_z" default="0.36"/>
+  <!-- Default true preserves every validated M2/M3 runtime.  M4 is the only
+       opt-in caller that replaces this overlay node. -->
+  <arg name="start_pose_only_approach" default="true"/>
+
+  <param name="/brick_pick_demo/success" value="false"/>
+  <param name="robot_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  --mobile-plugin-filename libm2_bunker_mobile_manipulation_plugin.so
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=true mobile_base:=true
+                  navigation_laser:=true"/>
+  <!-- Frozen Ground's validated post-navigation fixed-base model. -->
+  <param name="m2_ground_manipulation_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=false mobile_base:=false
+                  navigation_laser:=false"/>
+  <rosparam command="load"
+            file="$(find bunker_aubo_gazebo)/config/combined_controllers.yaml"/>
+
+  <!-- Reuse the Step 3A Gazebo 11-only P/D compatibility values. -->
+  <param name="/gazebo_ros_control/pid_gains/shoulder_pan_joint/p" value="1250.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_pan_joint/d" value="100.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_lift_joint/p" value="3000.0"/>
+  <param name="/gazebo_ros_control/pid_gains/shoulder_lift_joint/d" value="100.0"/>
+  <param name="/gazebo_ros_control/pid_gains/elbow_joint/p" value="750.0"/>
+  <param name="/gazebo_ros_control/pid_gains/elbow_joint/d" value="10.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_1_joint/p" value="250.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_1_joint/d" value="10.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_2_joint/p" value="125.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_2_joint/d" value="5.0"/>
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/p" value="75.0"/>
+  <!-- The complete PX4 world uses a 4 ms ODE step (the validated Step 3A
+       static world uses 1 ms).  Small derivative terms avoid a numerical
+       limit cycle.  P=20 on the commanded left joint preserves the frozen
+       0.20 rad contact qualification; P=8 keeps the mimic joint stable
+       through the mobile-to-fixed respawn. -->
+  <param name="/gazebo_ros_control/pid_gains/wrist_3_joint/d" value="0.1"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p" value="20.0"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i" value="0.0"/>
+  <param name="/gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d" value="0.01"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p" value="8.0"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i" value="0.0"/>
+  <param name="/gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d" value="0.01"/>
+
+  <node name="spawn_bunker_aubo" pkg="gazebo_ros" type="spawn_model"
+        output="screen"
+        args="-urdf -param robot_description -model bunker_aubo
+              -x 0.0 -y 0.0 -z $(arg spawn_z) -Y 0.0"/>
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        output="screen"
+        args="joint_state_controller arm_controller gripper_controller"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen"/>
+
+  <!-- Frozen Step 2 navigation and rear-heading collision gate. -->
+  <node name="heading_gate" pkg="bunker_navigation"
+        type="heading_gate_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"/>
+    <param name="costmap_topic" value="/move_base/local_costmap/costmap"/>
+    <param name="costmap_frame" value="odom"/>
+    <param name="costmap_max_age" value="0.75"/>
+    <param name="sweep_angular_step" value="0.025"/>
+    <param name="lethal_cost_threshold" value="100"/>
+  </node>
+  <node name="move_base" pkg="move_base" type="move_base" output="screen">
+    <remap from="cmd_vel" to="/navigation/raw_cmd_vel"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/move_base.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"
+              ns="global_costmap"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/costmap_common.yaml"
+              ns="local_costmap"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/global_costmap.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/local_costmap.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/local_planner.yaml"/>
+  </node>
+  <node if="$(arg start_pose_only_approach)"
+        name="approach_pose_generator" pkg="bunker_navigation"
+        type="approach_pose_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/approach_pose.yaml"/>
+    <!-- Exact V0.3 full-chain visual approach parameters from the frozen
+         ground_pick_demo.launch; estimator/grasp quality gates stay intact. -->
+    <param name="work_distance" value="0.67"/>
+    <param name="reach_min" value="0.64"/>
+    <param name="input_topic" value="/m2/approach_known_brick_pose"/>
+  </node>
+
+  <!-- Frozen Step 3A MoveIt, refine perception, and pick chain. -->
+  <include file="$(find bunker_aubo_moveit_config)/launch/moveit_planning_execution.launch">
+    <arg name="start_gazebo" value="false"/>
+    <arg name="rviz" value="false"/>
+  </include>
+  <param name="/move_group/trajectory_execution/allowed_goal_duration_margin"
+         value="2.0"/>
+  <include file="$(find brick_rgbd_perception)/launch/perception.launch"/>
+  <include file="$(find brick_rgbd_perception)/launch/pose_estimator.launch"/>
+  <include file="$(find brick_pick_demo)/launch/brick_pick.launch">
+    <arg name="planning_frame" value="aubo_i5_base_link"/>
+  </include>
+
+  <node name="m2_controller_handoff" pkg="aerial_ground_bridge"
+        type="controller_handoff_node.py" output="screen" required="true">
+    <rosparam param="controllers">[joint_state_controller, arm_controller, gripper_controller]</rosparam>
+    <param name="timeout" value="25.0"/>
+    <param name="gripper_settle_duration" value="0.8"/>
+    <param name="gripper_motion_time" value="2.0"/>
+    <param name="gripper_position_tolerance" value="0.05"/>
+    <param name="gripper_velocity_tolerance" value="0.10"/>
+    <rosparam command="load"
+              file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+  </node>
+
+  <node name="brick_pose_gate" pkg="aerial_ground_bridge"
+        type="run_ground_node_after_phase.py" output="screen" required="true"
+        args="$(find brick_visual_pick)/scripts/brick_pose_gate.py
+              --state REFINE_START --timeout 150.0">
+    <rosparam command="load"
+              file="$(find brick_visual_pick)/config/pose_gate.yaml"/>
+    <rosparam command="load"
+              file="$(find bunker_aubo_gazebo)/config/camera_observation.yaml"/>
+    <param name="output_topic" value="/m2/refined_brick_pose"/>
+  </node>
+</launch>

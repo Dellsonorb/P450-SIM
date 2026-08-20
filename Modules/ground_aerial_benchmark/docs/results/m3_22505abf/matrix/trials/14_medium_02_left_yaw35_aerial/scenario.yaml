@@ -1,0 +1,38 @@
+id: medium_02_left_yaw35
+difficulty: Medium
+bunker_pose:
+- 0.0
+- 0.0
+- 0.36
+- 0.0
+brick_pose:
+- 1.4
+- 0.2
+- 0.0265
+- 0.61
+p450_initial:
+- 1.4
+- 2.0
+- 0.15
+- -1.350796
+viewpoint_world_pose:
+- 1.4
+- 2.0
+- 1.26
+- -1.350796
+viewpoint_command_pose:
+- 0.0
+- 0.0
+- 1.05
+- -1.350796
+occluder:
+  model: medium_occluder
+  pose:
+  - 1.12
+  - 0.2
+  - 0.4
+  - 0.0
+  size:
+  - 0.08
+  - 0.2
+  - 0.8

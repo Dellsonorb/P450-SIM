@@ -1,0 +1,103 @@
+{
+  "border_rejections": 0,
+  "container_exit_code": 0,
+  "detail": "search_exhausted",
+  "detected": false,
+  "expect_success": false,
+  "motion_history": [
+    {
+      "arrival_max_error": 0.004973988497297133,
+      "detail": "motion_succeeded",
+      "duration": 1.0778558254241943,
+      "planned_duration": 0.615243099,
+      "success": true,
+      "view": "center_close"
+    },
+    {
+      "arrival_max_error": 0.00489495748573987,
+      "detail": "motion_succeeded",
+      "duration": 1.0708541870117188,
+      "planned_duration": 0.636577905,
+      "success": true,
+      "view": "center_near"
+    },
+    {
+      "arrival_max_error": 0.004978130054518748,
+      "detail": "motion_succeeded",
+      "duration": 2.572348117828369,
+      "planned_duration": 2.12143029,
+      "success": true,
+      "view": "center_far"
+    },
+    {
+      "arrival_max_error": 0.004930970178134264,
+      "detail": "motion_succeeded",
+      "duration": 2.83371901512146,
+      "planned_duration": 2.382156042,
+      "success": true,
+      "view": "left_close"
+    },
+    {
+      "arrival_max_error": 0.004884061210192248,
+      "detail": "motion_succeeded",
+      "duration": 3.4152989387512207,
+      "planned_duration": 2.962230753,
+      "success": true,
+      "view": "right_close"
+    },
+    {
+      "arrival_max_error": 0.004976329302874061,
+      "detail": "motion_succeeded",
+      "duration": 3.436305046081543,
+      "planned_duration": 2.962081899,
+      "success": true,
+      "view": "left_near"
+    },
+    {
+      "arrival_max_error": 0.004979323895763277,
+      "detail": "motion_succeeded",
+      "duration": 3.428187847137451,
+      "planned_duration": 2.962108497,
+      "success": true,
+      "view": "right_near"
+    },
+    {
+      "arrival_max_error": 0.005053041162047411,
+      "detail": "motion_succeeded",
+      "duration": 3.4294140338897705,
+      "planned_duration": 2.973997366,
+      "success": true,
+      "view": "left_far"
+    },
+    {
+      "arrival_max_error": 0.0050700787975755945,
+      "detail": "motion_succeeded",
+      "duration": 3.45865797996521,
+      "planned_duration": 2.961851744,
+      "success": true,
+      "view": "right_far"
+    }
+  ],
+  "output_frame": null,
+  "passed": true,
+  "point_count": null,
+  "pose_count": 0,
+  "position_error": null,
+  "ready_motion": {
+    "arrival_max_error": 0.0049151617302635175,
+    "detail": "ready_succeeded",
+    "duration": 5.690047025680542,
+    "success": true
+  },
+  "scenario_id": "reject_behind",
+  "search_time": 68.66962194442749,
+  "state": "REJECTED",
+  "view": "right_far",
+  "view_index": 8,
+  "xy_error": null,
+  "xy_spread": null,
+  "yaw_error": null,
+  "yaw_spread": null,
+  "z_error": null,
+  "z_spread": null
+}

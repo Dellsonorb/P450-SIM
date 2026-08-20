@@ -1,0 +1,74 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 40; 40; 40
+    Fixed Frame: world
+  Displays:
+    - Class: rviz/Grid
+      Name: World Grid
+      Enabled: true
+      Cell Size: 0.5
+    - Class: rviz/TF
+      Name: P450 TF
+      Enabled: true
+      Frame Timeout: 5
+    - Class: rviz/PointCloud2
+      Name: Raw Aerial Points
+      Enabled: true
+      Topic: /m5/aerial_points
+      Style: Points
+      Size (Pixels): 1
+      Color Transformer: FlatColor
+      Color: 170; 170; 170
+    - Class: rviz/PointCloud2
+      Name: Ground Evidence
+      Enabled: true
+      Topic: /m5/aerial_ground_points
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 30; 220; 80
+    - Class: rviz/PointCloud2
+      Name: Obstacle Evidence
+      Enabled: true
+      Topic: /m5/aerial_obstacle_points
+      Style: Points
+      Size (Pixels): 5
+      Color Transformer: FlatColor
+      Color: 255; 40; 30
+    - Class: rviz/Map
+      Name: Aerial Traversability
+      Enabled: true
+      Topic: /m5/aerial_traversability
+      Alpha: 0.65
+      Color Scheme: map
+    - Class: rviz/Marker
+      Name: Task Region
+      Enabled: true
+      Marker Topic: /m5/task_region
+    - Class: rviz/Marker
+      Name: Brick Pose
+      Enabled: true
+      Marker Topic: /m1_aerial_brick_pose/brick_pose_marker
+    - Class: rviz/Image
+      Name: P450 RGB
+      Enabled: true
+      Image Topic: /uav1/camera/color/image_raw
+      Transport Hint: raw
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Angle: 0
+      Scale: 90
+      X: 3
+      Y: 0
+Window Geometry:
+  Width: 1500
+  Height: 900

@@ -1,0 +1,1050 @@
+{
+  "checks": {
+    "brick_stability_release_ready": true,
+    "e2e_rejected": true,
+    "explicit_no_safe_candidate_rejection": true,
+    "fixture_present": true,
+    "frontend_visual_evidence": true,
+    "gripper_preopen_verified": true,
+    "infrastructure_complete": true,
+    "launch_bounded_exit": true,
+    "navigation_self_filter_audited": true,
+    "no_downstream_pose": true,
+    "no_ground_manipulation": true,
+    "no_navigation_goal": true,
+    "no_post_decision_arm_goal": true,
+    "nominal_dimensions": true,
+    "one_shot_coarse": true,
+    "paused_spawn_initialization_audited": true,
+    "physics_compatibility_audited": true,
+    "rgb_shape_frontend": true,
+    "side_up_contract": true,
+    "startup_stow_ready": true,
+    "terminal_zero_speed": true,
+    "zero_navigation_command_trace": true
+  },
+  "passed": true,
+  "result_sha256": "956004ff5d9b17ad8a0e0c24501b67f4e6e095a0545084d576919bcfac51fec6",
+  "scenario_id": "no_safe_approach_side_up",
+  "summary": {
+    "accepted_frontend_audit": {
+      "brick_grasp_span": 0.053,
+      "brick_nominal_dimensions": [
+        0.24,
+        0.115,
+        0.053
+      ],
+      "brick_orientation_mode": "side_up",
+      "brick_top_dimensions": [
+        0.24,
+        0.053
+      ],
+      "brick_vertical_height": 0.115,
+      "frames": 5,
+      "frontend": {
+        "accepted_candidate_count": 1,
+        "candidates": [
+          {
+            "area": 1557.0,
+            "aspect_ratio": 1.9363847837484687,
+            "bounding_rect": [
+              373,
+              377,
+              57,
+              37
+            ],
+            "index": 0,
+            "rectangularity": 0.9122259702906697,
+            "rejection": "",
+            "rotated_rect": {
+              "angle_deg": -82.05652618408203,
+              "center": [
+                400.8058166503906,
+                394.8915100097656
+              ],
+              "size": [
+                29.689115524291992,
+                57.48955154418945
+              ]
+            },
+            "score": 0.9486041443199866
+          }
+        ],
+        "mask_pixels": 1642,
+        "mode": "rgb_shape_component",
+        "model_target_aspect_ratio": 2.0,
+        "proposal_count": 1,
+        "selected_candidate": {
+          "area": 1557.0,
+          "aspect_ratio": 1.9363847837484687,
+          "bounding_rect": [
+            373,
+            377,
+            57,
+            37
+          ],
+          "index": 0,
+          "rectangularity": 0.9122259702906697,
+          "rejection": "",
+          "rotated_rect": {
+            "angle_deg": -82.05652618408203,
+            "center": [
+              400.8058166503906,
+              394.8915100097656
+            ],
+            "size": [
+              29.689115524291992,
+              57.48955154418945
+            ]
+          },
+          "score": 0.9486041443199866
+        }
+      },
+      "mask_frontend": "rgb_shape_component",
+      "measurement_stamp": 59.458,
+      "measurement_stamp_nsecs": 458000000,
+      "measurement_stamp_secs": 59,
+      "points": 785,
+      "position_spread": 0.0025829733001745893,
+      "source_image_seq": 842,
+      "source_seq": 1,
+      "state": "VALID",
+      "viewpoint": "north_center",
+      "x": 1.806570664663028,
+      "y": 0.000683940813065274,
+      "yaw": 0.0032718289389878697,
+      "yaw_spread": 0.004851301894412519,
+      "z": 0.057540427474501714
+    },
+    "approach_pose": null,
+    "approach_status": {
+      "candidate_count": 9,
+      "measurement_stamp_nsecs": 458000000,
+      "measurement_stamp_secs": 59,
+      "reason": "NO_TASK_FEASIBLE_CANDIDATE",
+      "rejected_candidates": [
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 53,
+            "free_ratio": 0.5760869565217391,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 91448000000,
+            "occupied_cell_count": 27,
+            "occupied_ratio": 0.29347826086956524,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 70,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 91448000000,
+            "target_excluded_cell_count": 0,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 91448000000,
+            "unique_cell_count": 92,
+            "unknown_cell_count": 12,
+            "unknown_ratio": 0.13043478260869565
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_000",
+          "manipulation": {
+            "conditioning_cost": 0.29999999999999954,
+            "lateral": 0.0,
+            "lateral_margin": 0.11499999999999999,
+            "reach": 0.6700000000000002,
+            "reach_margin": 0.025000000000000133,
+            "reachable": true,
+            "relative_yaw": 0.0
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000002,
+            "forward_margin": 0.034999999999999816,
+            "lateral": 0.0,
+            "lateral_margin": 0.08499999999999999,
+            "minimum_margin": 0.034999999999999816,
+            "observability_cost": 0.36363636363636687,
+            "observable": true
+          },
+          "path_length": 1.131058294037822,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 0.986575053653601,
+            "y": -0.0019989541302276558,
+            "yaw": 0.0032718289389879196
+          },
+          "priority": 0,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 97,
+            "free_ratio": 0.49743589743589745,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 91650000000,
+            "occupied_cell_count": 44,
+            "occupied_ratio": 0.22564102564102564,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 117,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 91650000000,
+            "target_excluded_cell_count": 1,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 91650000000,
+            "unique_cell_count": 195,
+            "unknown_cell_count": 54,
+            "unknown_ratio": 0.27692307692307694
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_045",
+          "manipulation": {
+            "conditioning_cost": 0.47500000000000003,
+            "lateral": 5.551115123125783e-17,
+            "lateral_margin": 0.11499999999999994,
+            "reach": 0.67,
+            "reach_margin": 0.025000000000000022,
+            "reachable": true,
+            "relative_yaw": -0.7853981633974483
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000001,
+            "forward_margin": 0.03499999999999993,
+            "lateral": 5.551115123125783e-17,
+            "lateral_margin": 0.08499999999999994,
+            "minimum_margin": 0.03499999999999993,
+            "observability_cost": 0.36363636363636487,
+            "observable": true
+          },
+          "path_length": 1.4799660122467087,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 1.2286433007826694,
+            "y": -0.5810376094825205,
+            "yaw": 0.7886699923364362
+          },
+          "priority": 1,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 126,
+            "free_ratio": 0.4405594405594406,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 92053000000,
+            "occupied_cell_count": 42,
+            "occupied_ratio": 0.14685314685314685,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 188,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 92053000000,
+            "target_excluded_cell_count": 0,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 92053000000,
+            "unique_cell_count": 286,
+            "unknown_cell_count": 118,
+            "unknown_ratio": 0.4125874125874126
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_090",
+          "manipulation": {
+            "conditioning_cost": 0.6499999999999996,
+            "lateral": 8.023096076392733e-17,
+            "lateral_margin": 0.11499999999999991,
+            "reach": 0.6700000000000002,
+            "reach_margin": 0.025000000000000133,
+            "reachable": true,
+            "relative_yaw": 1.5707963267948961
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000002,
+            "forward_margin": 0.034999999999999816,
+            "lateral": 8.023096076392733e-17,
+            "lateral_margin": 0.08499999999999991,
+            "minimum_margin": 0.034999999999999816,
+            "observability_cost": 0.36363636363636687,
+            "observable": true
+          },
+          "path_length": 2.1323617885898556,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 1.8092535596063213,
+            "y": -0.8193116701963618,
+            "yaw": 1.574068155733885
+          },
+          "priority": 2,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "hard_reject": false,
+            "reason": "GROUND_HARD_GATE",
+            "state": "NOT_EVALUATED_GROUND_REJECTED"
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_135",
+          "manipulation": {
+            "conditioning_cost": 0.47500000000000014,
+            "lateral": 5.551115123125783e-17,
+            "lateral_margin": 0.11499999999999994,
+            "reach": 0.67,
+            "reach_margin": 0.025000000000000022,
+            "reachable": true,
+            "relative_yaw": 0.7853981633974487
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000001,
+            "forward_margin": 0.03499999999999993,
+            "lateral": 5.551115123125783e-17,
+            "lateral_margin": 0.08499999999999994,
+            "minimum_margin": 0.03499999999999993,
+            "observability_cost": 0.36363636363636487,
+            "observable": true
+          },
+          "path_length": 2.605208200169228,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 2.3882922149586134,
+            "y": -0.5772434230672937,
+            "yaw": 2.3594663191313323
+          },
+          "priority": 3,
+          "rejection_reasons": [
+            "TARGET_SWEEP_COLLISION"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "TARGET_SWEEP_COLLISION",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "hard_reject": false,
+            "reason": "GROUND_HARD_GATE",
+            "state": "NOT_EVALUATED_GROUND_REJECTED"
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_180",
+          "manipulation": {
+            "conditioning_cost": 0.29999999999999916,
+            "lateral": -4.336808689942018e-19,
+            "lateral_margin": 0.11499999999999999,
+            "reach": 0.6700000000000003,
+            "reach_margin": 0.025000000000000244,
+            "reachable": true,
+            "relative_yaw": 0.0
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000003,
+            "forward_margin": 0.034999999999999705,
+            "lateral": -4.336808689942018e-19,
+            "lateral_margin": 0.08499999999999999,
+            "minimum_margin": 0.034999999999999705,
+            "observability_cost": 0.363636363636369,
+            "observable": true
+          },
+          "path_length": 2.7267787694668595,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 2.626566275672455,
+            "y": 0.0033668357563586683,
+            "yaw": -3.1383208246508048
+          },
+          "priority": 4,
+          "rejection_reasons": [
+            "TARGET_SWEEP_COLLISION"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "TARGET_SWEEP_COLLISION",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "hard_reject": false,
+            "reason": "GROUND_HARD_GATE",
+            "state": "NOT_EVALUATED_GROUND_REJECTED"
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_225",
+          "manipulation": {
+            "conditioning_cost": 0.47499999999999953,
+            "lateral": -1.1102230246251565e-16,
+            "lateral_margin": 0.11499999999999988,
+            "reach": 0.6700000000000002,
+            "reach_margin": 0.025000000000000133,
+            "reachable": true,
+            "relative_yaw": -0.7853981633974474
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000002,
+            "forward_margin": 0.034999999999999816,
+            "lateral": -1.1102230246251565e-16,
+            "lateral_margin": 0.08499999999999988,
+            "minimum_margin": 0.034999999999999816,
+            "observability_cost": 0.36363636363636687,
+            "observable": true
+          },
+          "path_length": 2.5972908599660816,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 2.384498028543387,
+            "y": 0.5824054911086507,
+            "yaw": -2.3529226612533574
+          },
+          "priority": 5,
+          "rejection_reasons": [
+            "TARGET_SWEEP_COLLISION"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "TARGET_SWEEP_COLLISION",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 132,
+            "free_ratio": 0.4647887323943662,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 92854000000,
+            "occupied_cell_count": 42,
+            "occupied_ratio": 0.14788732394366197,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 186,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 92854000000,
+            "target_excluded_cell_count": 0,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 92854000000,
+            "unique_cell_count": 284,
+            "unknown_cell_count": 110,
+            "unknown_ratio": 0.3873239436619718
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_270",
+          "manipulation": {
+            "conditioning_cost": 0.6499999999999996,
+            "lateral": -2.0383000842727483e-17,
+            "lateral_margin": 0.11499999999999998,
+            "reach": 0.6700000000000002,
+            "reach_margin": 0.025000000000000133,
+            "reachable": true,
+            "relative_yaw": 1.5707963267948966
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000002,
+            "forward_margin": 0.034999999999999816,
+            "lateral": -2.0383000842727483e-17,
+            "lateral_margin": 0.08499999999999998,
+            "minimum_margin": 0.034999999999999816,
+            "observability_cost": 0.36363636363636687,
+            "observable": true
+          },
+          "path_length": 2.102428864854129,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 1.8038877697197346,
+            "y": 0.8206795518224922,
+            "yaw": -1.5675244978559082
+          },
+          "priority": 6,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 100,
+            "free_ratio": 0.5208333333333334,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 93529000000,
+            "occupied_cell_count": 45,
+            "occupied_ratio": 0.234375,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 116,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 93529000000,
+            "target_excluded_cell_count": 1,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 93529000000,
+            "unique_cell_count": 192,
+            "unknown_cell_count": 47,
+            "unknown_ratio": 0.24479166666666666
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "brick_radial",
+          "id": "radial_315",
+          "manipulation": {
+            "conditioning_cost": 0.47500000000000003,
+            "lateral": 0.0,
+            "lateral_margin": 0.11499999999999999,
+            "reach": 0.67,
+            "reach_margin": 0.025000000000000022,
+            "reachable": true,
+            "relative_yaw": 0.7853981633974487
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000001,
+            "forward_margin": 0.03499999999999993,
+            "lateral": 0.0,
+            "lateral_margin": 0.08499999999999999,
+            "minimum_margin": 0.03499999999999993,
+            "observability_cost": 0.36363636363636487,
+            "observable": true
+          },
+          "path_length": 1.4688705153313812,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 1.2248491143674425,
+            "y": 0.5786113046934241,
+            "yaw": -0.7821263344584608
+          },
+          "priority": 7,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        },
+        {
+          "aerial": {
+            "aerial_adjustment": null,
+            "free_cell_count": 48,
+            "free_ratio": 0.6,
+            "hard_reject": true,
+            "map_frame": "world",
+            "map_stamp_ns": 93928000000,
+            "occupied_cell_count": 24,
+            "occupied_ratio": 0.3,
+            "outside_cell_count": 0,
+            "pair_key_exact": true,
+            "path_pose_count": 67,
+            "reason": "AERIAL_OCCUPIED",
+            "self_excluded_cell_count": 96,
+            "state": "REJECTED",
+            "status_stamp_ns": 93928000000,
+            "target_excluded_cell_count": 0,
+            "task_center_error": 0.0015761372906864005,
+            "transform_stamp_ns": 93928000000,
+            "unique_cell_count": 80,
+            "unknown_cell_count": 8,
+            "unknown_ratio": 0.1
+          },
+          "aerial_adjustment": null,
+          "base_score": null,
+          "feasible": false,
+          "final_score": null,
+          "footprint_reason": "CLEAR",
+          "heading_source": "direct",
+          "id": "direct",
+          "manipulation": {
+            "conditioning_cost": 0.30064466839614384,
+            "lateral": 0.0,
+            "lateral_margin": 0.11499999999999999,
+            "reach": 0.67,
+            "reach_margin": 0.025000000000000022,
+            "reachable": true,
+            "relative_yaw": 0.002893264996181699
+          },
+          "navigation_reason": "SUPPORTED",
+          "observability": {
+            "forward": 0.8200000000000001,
+            "forward_margin": 0.03499999999999993,
+            "lateral": 0.0,
+            "lateral_margin": 0.08499999999999999,
+            "minimum_margin": 0.03499999999999993,
+            "observability_cost": 0.36363636363636487,
+            "observable": true
+          },
+          "path_length": 1.086572629135594,
+          "plan_reason": "VALIDATED",
+          "pose": {
+            "x": 0.9865707234203973,
+            "y": 0.0003735183873786471,
+            "yaw": 0.0003785639428062204
+          },
+          "priority": 8,
+          "rejection_reasons": [
+            "AERIAL_OCCUPIED"
+          ],
+          "score": null,
+          "score_components": {},
+          "target_sweep_reason": "CLEAR",
+          "work_distance": 0.67
+        }
+      ],
+      "source_seq": 1,
+      "state": "REJECTED",
+      "status_ros_time": 94.283,
+      "status_wall_time": 1787165819.1307163
+    },
+    "brick_lift": -0.000995897227800524,
+    "brick_stability_at_release": {
+      "angular_speed": 0.0,
+      "height_error": 0.0010061016067902315,
+      "linear_speed": 0.0,
+      "model_name": "brick",
+      "position": [
+        1.8000000000050738,
+        3.397835169149487e-12,
+        0.05649389839320977
+      ],
+      "reason": "",
+      "ros_time": 90.083,
+      "rpy": [
+        -2.325278262464952e-17,
+        2.6825528887113347e-19,
+        -1.0103160478347932e-10
+      ],
+      "stable_duration": 89.55,
+      "stable_since": 0.533,
+      "stamp": 90.083,
+      "state": "READY",
+      "tilt": 2.325278262464952e-17,
+      "write_interfaces": [],
+      "xy_error": 6.106382774265812e-12,
+      "yaw_error": 1.010316275085188e-10
+    },
+    "brick_stability_status": {
+      "angular_speed": 0.0,
+      "height_error": 0.0010061016067902315,
+      "linear_speed": 0.0,
+      "model_name": "brick",
+      "position": [
+        1.8000000000050738,
+        3.397835169149487e-12,
+        0.05649389839320977
+      ],
+      "reason": "COARSE_RELEASED",
+      "ros_time": 106.074,
+      "rpy": [
+        -2.325278262464952e-17,
+        2.6825528887113347e-19,
+        -1.0103160478347932e-10
+      ],
+      "stable_duration": 105.541,
+      "stable_since": 0.533,
+      "stamp": 90.16,
+      "state": "COMPLETE",
+      "tilt": 2.325278262464952e-17,
+      "write_interfaces": [],
+      "xy_error": 6.106382774265812e-12,
+      "yaw_error": 1.010316275085188e-10
+    },
+    "failure_stage": "navigation_failed",
+    "ground_refine_pose_error": null,
+    "ground_task_status": {
+      "end_to_end_success": false,
+      "failure_detail": "NO_TASK_FEASIBLE_CANDIDATE",
+      "failure_type": "navigation_failed",
+      "final_brick_z": null,
+      "fresh_pose_after_stop": false,
+      "grasp_success": false,
+      "initial_brick_z": 0.05649389839320977,
+      "navigation_success": false,
+      "perception_success": false,
+      "pick_started": false,
+      "planning_success": false,
+      "stamp": 94.307,
+      "state": "FAILED"
+    },
+    "navigation_error": null,
+    "navigation_scan_self_filter": {
+      "latest_pair": {
+        "filtered_finite_point_count": 0,
+        "filtered_nan_count": 74,
+        "frame_id": "navigation_laser_link",
+        "raw_finite_point_count": 74,
+        "removed_self_point_count": 74,
+        "sample_count": 720,
+        "stamp_ns": 104827000000
+      },
+      "max_filtered_finite_point_count": 2,
+      "max_raw_finite_point_count": 74,
+      "max_removed_self_point_count": 74,
+      "pair_count": 512,
+      "total_removed_self_point_count": 37800
+    },
+    "phase_history": [
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "WAITING_BRICK_STABILITY",
+        "strategy": "aerial",
+        "wall_elapsed": 1.2009225259971572
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "BRICK_STABILITY_READY",
+        "strategy": "aerial",
+        "wall_elapsed": 3.452914684996358
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "PAUSING_GAZEBO_FOR_GROUND_INITIALIZATION",
+        "strategy": "aerial",
+        "wall_elapsed": 3.488393562998681
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "WAITING_STARTUP_STOW",
+        "strategy": "aerial",
+        "wall_elapsed": 9.150240548995498
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "STARTUP_STOW_READY",
+        "strategy": "aerial",
+        "wall_elapsed": 35.46239711599628
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "AERIAL_PERCEPTION",
+        "strategy": "aerial",
+        "wall_elapsed": 35.465257443000155
+      },
+      {
+        "reason": "NOT_OBSERVED",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "GROUND_COSTMAP_AUDITED",
+        "strategy": "aerial",
+        "wall_elapsed": 35.70718782799668
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "M5_MULTIVIEW_EVIDENCE_READY",
+        "strategy": "aerial",
+        "wall_elapsed": 111.50090052899759
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "COARSE_RELEASED",
+        "strategy": "aerial",
+        "wall_elapsed": 111.50282093999704
+      },
+      {
+        "reason": "REJECTED",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "M5_SOURCE_QUIESCED",
+        "strategy": "aerial",
+        "wall_elapsed": 129.19170865299384
+      },
+      {
+        "reason": "",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "COMMON_DOWNSTREAM",
+        "strategy": "aerial",
+        "wall_elapsed": 129.19414777199563
+      },
+      {
+        "reason": "navigation_failed",
+        "scenario_id": "no_safe_approach_side_up",
+        "state": "SCIENTIFIC_FAILURE",
+        "strategy": "aerial",
+        "wall_elapsed": 129.19546042900038
+      }
+    ],
+    "pick_log_compat_audit": null,
+    "side_up_fixture": {
+      "angular_speed": 0.0,
+      "linear_speed": 0.0,
+      "position": [
+        1.8,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0
+    },
+    "simulation_start_status": {
+      "controller_release_joint_audit": {
+        "expected_positions": [
+          1.7778,
+          0.0,
+          -0.9584,
+          0.704,
+          1.0,
+          1.571,
+          0.2038
+        ],
+        "joint_names": [
+          "elbow_joint",
+          "left_outer_knuckle_joint",
+          "shoulder_lift_joint",
+          "shoulder_pan_joint",
+          "wrist_1_joint",
+          "wrist_2_joint",
+          "wrist_3_joint"
+        ],
+        "maximum_error": 6.741835359858062e-05,
+        "observed_positions": [
+          1.7777799136914405,
+          9.743567339626225e-06,
+          -0.9584674183535986,
+          0.7039930329376594,
+          1.000053939533049,
+          1.5709958107026436,
+          0.2037979600166704
+        ],
+        "tolerance": 0.02
+      },
+      "controller_states": {
+        "arm_controller": "running",
+        "gripper_controller": "running",
+        "joint_state_controller": "running"
+      },
+      "initial_joint_audit": {
+        "expected_positions": [
+          1.7778,
+          0.0,
+          -0.9584,
+          0.704,
+          1.0,
+          1.571,
+          0.2038
+        ],
+        "joint_names": [
+          "elbow_joint",
+          "left_outer_knuckle_joint",
+          "shoulder_lift_joint",
+          "shoulder_pan_joint",
+          "wrist_1_joint",
+          "wrist_2_joint",
+          "wrist_3_joint"
+        ],
+        "maximum_error": 2.36168003661108e-05,
+        "observed_positions": [
+          1.7777921863279653,
+          -1.4278422277413938e-05,
+          -0.9584236168003661,
+          0.7039970578991328,
+          1.0000196445381127,
+          1.5709939023509927,
+          0.20380047192330686
+        ],
+        "tolerance": 0.02
+      },
+      "initialization_write_interfaces": [
+        "gazebo_msgs/SetModelConfiguration before mission runtime",
+        "one paused Gazebo world step to commit initial state"
+      ],
+      "paused_step_count": 2,
+      "physics_paused_during_initialization": true,
+      "reason": "PHYSICS_RELEASED_AFTER_SAFE_INITIALIZATION",
+      "ros_time": 2.652,
+      "runtime_write_interfaces": [],
+      "state": "READY",
+      "unpause_wall_time": 1787165710.7404687,
+      "wall_elapsed": 3.153777502004232
+    },
+    "startup_stow_status": {
+      "action_state": 3,
+      "action_topic": "/arm_controller/follow_joint_trajectory",
+      "arrival": {
+        "max_error": 0.0018852243158781201,
+        "max_velocity": 0.0330756545225579,
+        "sample_count": 76,
+        "stable_duration": 0.75
+      },
+      "brick_guard_pose": [
+        1.7999999960875963,
+        2.1968099955148187e-09,
+        -0.3035061442361004
+      ],
+      "collision_guards": [
+        "baseline_startup_brick_guard",
+        "baseline_startup_ground_guard"
+      ],
+      "compatibility_acm_new_pair_count": 4,
+      "compatibility_allowed_pairs": [
+        [
+          "left_finger_pad",
+          "right_finger"
+        ],
+        [
+          "right_finger_pad",
+          "left_finger"
+        ],
+        [
+          "right_finger_pad",
+          "left_outer_knuckle"
+        ],
+        [
+          "left_finger_pad",
+          "right_outer_knuckle"
+        ]
+      ],
+      "gripper_action_topic": "/gripper_controller/follow_joint_trajectory",
+      "gripper_preopen": {
+        "action_state": 3,
+        "arrival": {
+          "max_error": 0.002127743853852948,
+          "max_velocity": 0.0002123376604852507,
+          "sample_count": 287,
+          "stable_duration": 0.75
+        },
+        "controller_start": {
+          "command_initial_position": 0.0,
+          "initial_position": -1.4278422277413938e-05,
+          "joint_limits": [
+            0.0,
+            0.93
+          ],
+          "nearest_limit_margin": 0.0,
+          "numerical_clamp": 1.4278422277413938e-05,
+          "numerical_tolerance": 0.005,
+          "target": 0.0
+        },
+        "initial_position": 0.0,
+        "max_speed": 0.8,
+        "planned_duration": 2.0,
+        "state": "VERIFIED",
+        "target": 0.0,
+        "trajectory_point_count": 2
+      },
+      "initial_positions": [
+        0.7039970578991328,
+        -0.9584236168003661,
+        1.7777921863279653,
+        1.0000196445381127,
+        1.5709939023509927,
+        0.20380047192330686
+      ],
+      "joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint"
+      ],
+      "motion_interface": "MoveIt plan -> FollowJointTrajectory",
+      "planned_duration": 11.325835152,
+      "planning_group": "manipulator",
+      "planning_scene_guards_removed": true,
+      "post_action_settle_timeout": 10.0,
+      "reason": "MOVEIT_FJT_STOW_SETTLED",
+      "ros_time": 29.522,
+      "shortcut_write_interfaces": [],
+      "state": "READY",
+      "target_positions": [
+        0.0,
+        -0.3,
+        -0.6,
+        0.0,
+        1.5,
+        0.0
+      ],
+      "trajectory_point_count": 29,
+      "travel_stow_projection": "CHASSIS_CONTAINED",
+      "wall_elapsed": 30.0752519900052
+    },
+    "total_task_time": 130.97036190899962
+  },
+  "visual_checks": {
+    "artifact_hashes_valid": true,
+    "distractor_rejected": true,
+    "exact_measurement_pair": true,
+    "robot_structure_excluded": true,
+    "single_brick_component_selected": true,
+    "visual_entries_present": true
+  },
+  "visual_manifest_sha256": "c5ec3d0c7f35db5107177f81458d63509d5939a428fe49dbd2eaf33e8fa8110f"
+}

@@ -1,0 +1,593 @@
+[INFO] [1786953293.579788, 0.000000]: Loading model XML from ros parameter brick_description
+[INFO] [1786953293.581760, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786953295.089601, 0.180000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786953295.305269, 0.372000]: Spawn status: SpawnModel: Successfully spawned entity
+[ERROR] [1786953295.309168710, 0.376000000]: GetModelState: model [bunker_aubo] does not exist
+[ERROR] [1786953295.310747480, 0.376000000]: GetModelState: model [p450_D435i_0] does not exist
+... logging to /home/lu/.ros/log/eda3242a-9a10-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-1450168.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/ground_discovery_phase.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:44627/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /arm_controller/action_monitor_rate: 20
+ * /arm_controller/constraints/elbow_joint/goal: 0.08
+ * /arm_controller/constraints/goal_time: 2.0
+ * /arm_controller/constraints/shoulder_lift_joint/goal: 0.08
+ * /arm_controller/constraints/shoulder_pan_joint/goal: 0.08
+ * /arm_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /arm_controller/constraints/wrist_1_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_2_joint/goal: 0.08
+ * /arm_controller/constraints/wrist_3_joint/goal: 0.08
+ * /arm_controller/joints: ['shoulder_pan_jo...
+ * /arm_controller/state_publish_rate: 100
+ * /arm_controller/stop_trajectory_duration: 0.5
+ * /arm_controller/type: position_controll...
+ * /brick_rgbd_perception/color_info_topic: /camera/color/cam...
+ * /brick_rgbd_perception/color_topic: /camera/color/ima...
+ * /brick_rgbd_perception/depth_info_topic: /camera/depth/cam...
+ * /brick_rgbd_perception/depth_topic: /camera/depth/ima...
+ * /brick_rgbd_perception/hue_ranges: [[0, 10], [170, 1...
+ * /brick_rgbd_perception/max_depth: 4.0
+ * /brick_rgbd_perception/min_component_pixels: 60
+ * /brick_rgbd_perception/min_depth: 0.15
+ * /brick_rgbd_perception/morphology_kernel: 3
+ * /brick_rgbd_perception/pixel_stride: 1
+ * /brick_rgbd_perception/saturation_min: 100
+ * /brick_rgbd_perception/sync_queue_size: 20
+ * /brick_rgbd_perception/sync_slop: 0.04
+ * /brick_rgbd_perception/value_min: 40
+ * /coarse_brick_pose_estimator/brick_height: 0.053
+ * /coarse_brick_pose_estimator/brick_length: 0.24
+ * /coarse_brick_pose_estimator/brick_width: 0.115
+ * /coarse_brick_pose_estimator/cloud_topic: /brick_rgbd_perce...
+ * /coarse_brick_pose_estimator/max_dimension_ratio: 1.8
+ * /coarse_brick_pose_estimator/min_cloud_points: 250
+ * /coarse_brick_pose_estimator/min_length_coverage: 0.45
+ * /coarse_brick_pose_estimator/min_pca_ratio: 1.1
+ * /coarse_brick_pose_estimator/min_top_points: 50
+ * /coarse_brick_pose_estimator/min_width_coverage: 0.35
+ * /coarse_brick_pose_estimator/target_frame: aubo_i5_base_link
+ * /coarse_brick_pose_estimator/tf_timeout: 0.15
+ * /coarse_brick_pose_estimator/top_surface_tolerance: 0.015
+ * /gazebo_ros_control/pid_gains/elbow_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/elbow_joint/p: 750.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/p: 20.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/d: 0.01
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/right_outer_knuckle_joint/p: 8.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/p: 3000.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/d: 100.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/p: 1250.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/d: 10.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/p: 250.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/d: 5.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/p: 125.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/d: 0.1
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i: 0.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/i_clamp: 1.0
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/p: 75.0
+ * /gripper_controller/action_monitor_rate: 20
+ * /gripper_controller/constraints/goal_time: 1.0
+ * /gripper_controller/constraints/left_outer_knuckle_joint/goal: 0.08
+ * /gripper_controller/constraints/left_outer_knuckle_joint/trajectory: 0.12
+ * /gripper_controller/constraints/stopped_velocity_tolerance: 0.05
+ * /gripper_controller/joints: ['left_outer_knuc...
+ * /gripper_controller/state_publish_rate: 100
+ * /gripper_controller/stop_trajectory_duration: 0.3
+ * /gripper_controller/type: position_controll...
+ * /initial_discovery/acceleration_scaling: 0.3
+ * /initial_discovery/arrival_position_tolerance: 0.02
+ * /initial_discovery/arrival_stable_duration: 0.25
+ * /initial_discovery/arrival_timeout: 3.0
+ * /initial_discovery/arrival_velocity_tolerance: 0.03
+ * /initial_discovery/border_complete_coverage: 0.92
+ * /initial_discovery/cloud_pose_slop: 0.04
+ * /initial_discovery/cloud_topic: /brick_rgbd_perce...
+ * /initial_discovery/controller_wait_timeout: 20.0
+ * /initial_discovery/image_border_margin: 4
+ * /initial_discovery/joint_names: ['shoulder_pan_jo...
+ * /initial_discovery/joint_state_timeout: 12.0
+ * /initial_discovery/marker_topic: /ground_pick/init...
+ * /initial_discovery/mask_topic: /brick_rgbd_perce...
+ * /initial_discovery/max_xy_spread: 0.08
+ * /initial_discovery/max_yaw_spread: 0.2
+ * /initial_discovery/max_z_spread: 0.04
+ * /initial_discovery/min_points: 250
+ * /initial_discovery/min_sample_span: 0.25
+ * /initial_discovery/min_samples: 5
+ * /initial_discovery/move_group: manipulator
+ * /initial_discovery/output_frame: odom
+ * /initial_discovery/output_topic: /m3/raw_ground_co...
+ * /initial_discovery/plan_endpoint_tolerance: 0.01
+ * /initial_discovery/planning_attempts: 3
+ * /initial_discovery/planning_time: 5.0
+ * /initial_discovery/pose_topic: /ground_pick/coar...
+ * /initial_discovery/quality_topic: /ground_pick/coar...
+ * /initial_discovery/ready_duration: 5.0
+ * /initial_discovery/ready_positions: [0.204, -0.9584, ...
+ * /initial_discovery/required_input_frame: aubo_i5_base_link
+ * /initial_discovery/scenario_id: medium_01_center_...
+ * /initial_discovery/settle_time: 0.7
+ * /initial_discovery/status_topic: /ground_pick/init...
+ * /initial_discovery/tf_timeout: 0.15
+ * /initial_discovery/trajectory_action: /arm_controller/f...
+ * /initial_discovery/trajectory_start_delay: 0.1
+ * /initial_discovery/trajectory_timeout_margin: 4.0
+ * /initial_discovery/velocity_scaling: 0.3
+ * /initial_discovery/view_timeout: 3.0
+ * /initial_discovery/views: [{'name': 'center...
+ * /joint_state_controller/publish_rate: 100
+ * /joint_state_controller/type: joint_state_contr...
+ * /move_group/allow_trajectory_execution: False
+ * /move_group/controller_list: [{'name': 'arm_co...
+ * /move_group/manipulator/default_planner_config: RRTConnectkConfig...
+ * /move_group/manipulator/longest_valid_segment_fraction: 0.005
+ * /move_group/manipulator/planner_configs: ['RRTConnectkConf...
+ * /move_group/manipulator/projection_evaluator: joints(shoulder_p...
+ * /move_group/moveit_controller_manager: moveit_simple_con...
+ * /move_group/planner_configs/RRTConnectkConfigDefault/range: 0.0
+ * /move_group/planner_configs/RRTConnectkConfigDefault/type: geometric::RRTCon...
+ * /move_group/planning_plugin: ompl_interface/OM...
+ * /move_group/planning_scene_monitor/publish_geometry_updates: True
+ * /move_group/planning_scene_monitor/publish_planning_scene: True
+ * /move_group/planning_scene_monitor/publish_state_updates: True
+ * /move_group/planning_scene_monitor/publish_transforms_updates: True
+ * /move_group/request_adapters: default_planner_r...
+ * /move_group/start_state_max_bounds_error: 0.1
+ * /move_group/trajectory_execution/allowed_execution_duration_scaling: 1.5
+ * /move_group/trajectory_execution/allowed_goal_duration_margin: 1.0
+ * /move_group/trajectory_execution/allowed_start_tolerance: 0.05
+ * /robot_description: <robot name="bunk...
+ * /robot_description_kinematics/manipulator/kinematics_solver: kdl_kinematics_pl...
+ * /robot_description_kinematics/manipulator/kinematics_solver_search_resolution: 0.005
+ * /robot_description_kinematics/manipulator/kinematics_solver_timeout: 0.08
+ * /robot_description_planning/joint_limits/elbow_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/elbow_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/elbow_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/left_outer_knuckle_joint/max_velocity: 1.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_lift_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_acceleration: 2.0
+ * /robot_description_planning/joint_limits/shoulder_pan_joint/max_velocity: 1.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_1_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_2_joint/max_velocity: 1.8
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_acceleration_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/has_velocity_limits: True
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_acceleration: 2.5
+ * /robot_description_planning/joint_limits/wrist_3_joint/max_velocity: 1.8
+ * /robot_description_semantic: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    brick_rgbd_perception (brick_rgbd_perception/brick_rgbd_node.py)
+    coarse_brick_pose_estimator (brick_initial_discovery/coarse_pose_estimator_node.py)
+    controller_spawner (controller_manager/spawner)
+    initial_discovery (brick_initial_discovery/initial_discovery_node.py)
+    move_group (moveit_ros_move_group/move_group)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_bunker_aubo (gazebo_ros/spawn_model)
+[WARN] [1786953296.544906911]: Falling back to using the move_group node's namespace (deprecated Melodic behavior).
+[INFO] [1786953296.882970, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1786953296.894320, 1.952000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1786953296.896565, 1.956000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1786953297.306416, 1.972000]: Spawn status: SpawnModel: Successfully spawned entity
+[WARN] [1786953299.329745509, 2.544000000]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[INFO] [1786953296.554412432]: Loading robot model 'bunker_aubo'...
+[INFO] [1786953296.554446794]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786953299.321920170, 2.536000000]: Publishing maintained planning scene on 'monitored_planning_scene'
+[INFO] [1786953299.323467652, 2.540000000]: Listening to 'joint_states' for joint states
+[INFO] [1786953299.325777874, 2.540000000]: Listening to '/attached_collision_object' for attached collision objects
+[INFO] [1786953299.325801341, 2.540000000]: Starting planning scene monitor
+[INFO] [1786953299.326905328, 2.540000000]: Listening to '/planning_scene'
+[INFO] [1786953299.326927328, 2.540000000]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[INFO] [1786953299.328308238, 2.544000000]: Listening to '/collision_object'
+[INFO] [1786953299.329507419, 2.544000000]: Listening to '/planning_scene_world' for planning scene world geometry
+[INFO] [1786953299.329972355, 2.544000000]: No 3D sensor plugin(s) defined for octomap updates
+[INFO] [1786953311.657013445, 14.860000000]: Loading planning pipeline ''
+[INFO] [1786953311.685822006, 14.888000000]: Using planning interface 'OMPL'
+[INFO] [1786953311.689475702, 14.892000000]: Param 'default_workspace_bounds' was not set. Using default value: 10
+[INFO] [1786953311.689833850, 14.892000000]: Param 'start_state_max_bounds_error' was set to 0.1
+[INFO] [1786953311.690093800, 14.892000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786953311.690359548, 14.892000000]: Param 'start_state_max_dt' was not set. Using default value: 0.5
+[INFO] [1786953311.690603155, 14.892000000]: Param 'jiggle_fraction' was not set. Using default value: 0.02
+[INFO] [1786953311.691023323, 14.892000000]: Param 'max_sampling_attempts' was not set. Using default value: 100
+[INFO] [1786953311.691066555, 14.892000000]: Using planning request adapter 'Add Time Parameterization'
+[INFO] [1786953311.691084225, 14.892000000]: Using planning request adapter 'Fix Workspace Bounds'
+[INFO] [1786953311.691098752, 14.892000000]: Using planning request adapter 'Fix Start State Bounds'
+[INFO] [1786953311.691111183, 14.892000000]: Using planning request adapter 'Fix Start State In Collision'
+[INFO] [1786953311.691123615, 14.892000000]: Using planning request adapter 'Fix Start State Path Constraints'
+[INFO] [1786953311.953895819, 15.156000000]: Added FollowJointTrajectory controller for arm_controller
+[INFO] [1786953312.438228900, 15.640000000]: Added FollowJointTrajectory controller for gripper_controller
+[INFO] [1786953312.438428577, 15.640000000]: Returned 2 controllers in list
+[INFO] [1786953312.450288107, 15.652000000]: Trajectory execution is not managing controllers
+[INFO] [1786953312.450339860, 15.652000000]: MoveGroup debug mode is OFF
+[96mLoading 'move_group/ApplyPlanningSceneService'...
+[0m[96mLoading 'move_group/ClearOctomapService'...
+[0m[96mLoading 'move_group/MoveGroupCartesianPathService'...
+[0m[96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...
+[0m[96mLoading 'move_group/MoveGroupGetPlanningSceneService'...
+[0m[96mLoading 'move_group/MoveGroupKinematicsService'...
+[0m[96mLoading 'move_group/MoveGroupMoveAction'...
+[0m[96mLoading 'move_group/MoveGroupPickPlaceAction'...
+[0m[96mLoading 'move_group/MoveGroupPlanService'...
+[0m[96mLoading 'move_group/MoveGroupQueryPlannersService'...
+[0m[96mLoading 'move_group/MoveGroupStateValidationService'...
+[0m[INFO] [1786953312.485665274, 15.688000000]: 
+
+********************************************************
+* MoveGroup using: 
+*     - ApplyPlanningSceneService
+*     - ClearOctomapService
+*     - CartesianPathService
+*     - ExecuteTrajectoryAction
+*     - GetPlanningSceneService
+*     - KinematicsService
+*     - MoveAction
+*     - PickPlaceAction
+*     - MotionPlanService
+*     - QueryPlannersService
+*     - StateValidationService
+********************************************************
+
+[INFO] [1786953312.485976489, 15.688000000]: MoveGroup context using planning plugin ompl_interface/OMPLPlanner
+[INFO] [1786953312.486019022, 15.688000000]: MoveGroup context initialization complete
+[92m
+You can start planning now!
+
+[0m[INFO] [1786953297.062954, 0.000000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "", "elapsed": null, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": null, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 0.0, "state": "IDLE", "view": null, "view_index": -1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953305.270387, 8.480000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "", "elapsed": 8.206061601638794, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 8.48, "state": "IDLE", "view": null, "view_index": -1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953313.659315, 8.484000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 16.595107555389404, "last_motion": null, "min_points": null, "motion_history": [], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 8.484, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953314.740582, 17.940000]: [INITIAL_DISCOVERY] trajectory view=center_close duration=1.069 error=0.01930
+[INFO] [1786953315.442947, 18.640000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 18.378756523132324, "last_motion": {"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 18.64, "state": "SEARCHING", "view": "center_close", "view_index": 0, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953318.451340, 21.644000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 21.387136697769165, "last_motion": {"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 21.644, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953319.806703, 23.000000]: [INITIAL_DISCOVERY] trajectory view=center_near duration=1.353 error=0.01960
+[INFO] [1786953320.508700, 23.700000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 23.44452452659607, "last_motion": {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 23.7, "state": "SEARCHING", "view": "center_near", "view_index": 1, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953323.517362, 26.704000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 26.453184366226196, "last_motion": {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 26.704, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953326.074990, 29.260000]: [INITIAL_DISCOVERY] trajectory view=center_far duration=2.556 error=0.01986
+[INFO] [1786953326.777280, 29.960000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 29.713027954101562, "last_motion": {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 29.96, "state": "SEARCHING", "view": "center_far", "view_index": 2, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953313.679736316, 16.880000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953313.682323739, 16.880000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953313.683474170, 16.884000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953313.683507834, 16.884000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953313.683546247, 16.884000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953313.696917709, 16.896000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953313.697147837, 16.896000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953313.697509477, 16.896000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953313.697596779, 16.896000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.014666 seconds
+[INFO] [1786953313.713716509, 16.912000000]: SimpleSetup: Path simplification took 0.016021 seconds and changed from 3 to 2 states
+[INFO] [1786953314.740580280, 17.940000000]: Received event 'stop'
+[INFO] [1786953318.454190850, 21.648000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953318.457121125, 21.652000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953318.457940577, 21.652000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953318.458014051, 21.652000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953318.458101353, 21.652000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953318.472096569, 21.664000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953318.472835354, 21.668000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953318.473025742, 21.668000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953318.473113044, 21.668000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.015627 seconds
+[INFO] [1786953318.483094950, 21.676000000]: SimpleSetup: Path simplification took 0.009884 seconds and changed from 3 to 2 states
+[INFO] [1786953319.806669498, 23.000000000]: Received event 'stop'
+[INFO] [1786953323.519124747, 26.708000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953323.520190670, 26.708000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953323.520572983, 26.708000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953323.520639822, 26.708000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953323.520858775, 26.708000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953323.534538306, 26.720000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953323.535049966, 26.724000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953323.535416215, 26.724000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953323.535487593, 26.724000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.015151 seconds
+[INFO] [1786953323.558084084, 26.744000000]: SimpleSetup: Path simplification took 0.022525 seconds and changed from 4 to 2 states
+[INFO] [1786953326.074935944, 29.260000000]: Received event 'stop'
+[INFO] [1786953329.788004603, 32.9680[INFO] [1786953329.785835, 32.964000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 32.72162699699402, "last_motion": {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 32.964, "state": "SEARCHING", "view": "left_close", "view_index": 3, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953332.583032, 35.760000]: [INITIAL_DISCOVERY] trajectory view=left_close duration=2.795 error=0.01933
+[INFO] [1786953333.285824, 36.460000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 36.22166299819946, "last_motion": {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 36.46, "state": "SEARCHING", "view": "left_close", "view_index": 3, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953336.294039, 39.464000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 39.229777574539185, "last_motion": {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 39.464, "state": "SEARCHING", "view": "right_close", "view_index": 4, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953339.691145, 42.860000]: [INITIAL_DISCOVERY] trajectory view=right_close duration=3.396 error=0.01929
+[INFO] [1786953340.393110, 43.560000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 43.32869482040405, "last_motion": {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 43.56, "state": "SEARCHING", "view": "right_close", "view_index": 4, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953343.402861, 46.564000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 46.33825063705444, "last_motion": {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 46.564, "state": "SEARCHING", "view": "left_near", "view_index": 5, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953346.799901, 49.960000]: [INITIAL_DISCOVERY] trajectory view=left_near duration=3.395 error=0.01934
+00000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953329.789127376, 32.968000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953329.789449207, 32.968000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953329.789475397, 32.968000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953329.789510248, 32.968000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953329.806262739, 32.984000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953329.807415056, 32.988000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953329.808082392, 32.988000000]: manipulator/manipulator: Created 5 states (3 start + 2 goal)
+[INFO] [1786953329.808164806, 32.988000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.018884 seconds
+[INFO] [1786953329.819280309, 33.000000000]: SimpleSetup: Path simplification took 0.011030 seconds and changed from 3 to 2 states
+[INFO] [1786953332.582911298, 35.760000000]: Received event 'stop'
+[INFO] [1786953336.295591550, 39.468000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953336.296535808, 39.468000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953336.296831099, 39.468000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953336.296867416, 39.468000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953336.296894026, 39.468000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953336.312639887, 39.484000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953336.312790885, 39.484000000]: manipulator/manipulator: Created 5 states (3 start + 2 goal)
+[INFO] [1786953336.314340251, 39.484000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953336.314413236, 39.484000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.017740 seconds
+[INFO] [1786953336.326724147, 39.496000000]: SimpleSetup: Path simplification took 0.012252 seconds and changed from 3 to 2 states
+[INFO] [1786953339.691114104, 42.860000000]: Received event 'stop'
+[INFO] [1786953343.405332214, 46.568000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953343.406400441, 46.568000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953343.406747973, 46.568000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953343.406776119, 46.568000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953343.406818094, 46.568000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953343.419284751, 46.584000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953343.420424146, 46.584000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953343.420457112, 46.584000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953343.420540922, 46.584000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.013999 seconds
+[INFO] [1786953343.431824322, 46.596000000]: SimpleSetup: Path simplification took 0.011207 seconds and changed from 3 to 2 states
+[INFO] [1786953346.799878793, 49.960000000]: Received event 'stop'
+[INFO] [1786953350.513290254, 53.668000000]: Planning request received for[INFO] [1786953347.502147, 50.660000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 50.43786311149597, "last_motion": {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 50.66, "state": "SEARCHING", "view": "left_near", "view_index": 5, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953350.511409, 53.664000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 53.44687747955322, "last_motion": {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 53.664, "state": "SEARCHING", "view": "right_near", "view_index": 6, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953353.908720, 57.060000]: [INITIAL_DISCOVERY] trajectory view=right_near duration=3.396 error=0.01937
+[INFO] [1786953354.610683, 57.760000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 57.54650330543518, "last_motion": {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 57.76, "state": "SEARCHING", "view": "right_near", "view_index": 6, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953357.619000, 60.764000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 60.55477786064148, "last_motion": {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 60.764, "state": "SEARCHING", "view": "left_far", "view_index": 7, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953361.117810, 64.260000]: [INITIAL_DISCOVERY] trajectory view=left_far duration=3.497 error=0.01973
+[INFO] [1786953361.820772, 64.960000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 64.75656127929688, "last_motion": {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 64.96, "state": "SEARCHING", "view": "left_far", "view_index": 7, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953364.829534, 67.964000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 67.7651948928833, "last_motion": {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 67.964, "state": "SEARCHING", "view": "right_far", "view_index": 8, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953368.226279, 71.360000]: [INITIAL_DISCOVERY] trajectory view=right_far duration=3.393 error=0.01974
+[INFO] [1786953368.929337, 72.060000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "view_started", "elapsed": 71.86513209342957, "last_motion": {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}, {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 72.06, "state": "SEARCHING", "view": "right_far", "view_index": 8, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+ MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953350.514386837, 53.668000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953350.514724242, 53.668000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953350.514758604, 53.668000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953350.515135539, 53.668000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953350.532424267, 53.688000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953350.532496763, 53.688000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953350.532533360, 53.688000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953350.532658236, 53.688000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.018118 seconds
+[INFO] [1786953350.545575509, 53.700000000]: SimpleSetup: Path simplification took 0.012823 seconds and changed from 3 to 2 states
+[INFO] [1786953353.908681564, 57.060000000]: Received event 'stop'
+[INFO] [1786953357.621472511, 60.768000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953357.624156384, 60.768000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953357.625060134, 60.772000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953357.625229639, 60.772000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953357.625380288, 60.772000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953357.639521253, 60.784000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953357.639567628, 60.784000000]: manipulator/manipulator: Created 5 states (3 start + 2 goal)
+[INFO] [1786953357.639601990, 60.784000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953357.639710943, 60.784000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.015282 seconds
+[INFO] [1786953357.649514397, 60.796000000]: SimpleSetup: Path simplification took 0.009749 seconds and changed from 4 to 2 states
+[INFO] [1786953361.117619943, 64.260000000]: Received event 'stop'
+[INFO] [1786953364.833176158, 67.968000000]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[INFO] [1786953364.835785370, 67.972000000]: Planner configuration 'manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[INFO] [1786953364.836758333, 67.972000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953364.836797444, 67.972000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953364.836907026, 67.972000000]: manipulator/manipulator: Starting planning with 1 states already in datastructure
+[INFO] [1786953364.851235095, 67.988000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953364.851763866, 67.988000000]: manipulator/manipulator: Created 5 states (2 start + 3 goal)
+[INFO] [1786953364.852120826, 67.988000000]: manipulator/manipulator: Created 4 states (2 start + 2 goal)
+[INFO] [1786953364.852275036, 67.988000000]: ParallelPlan::solve(): Solution found by one or more threads in 0.016021 seconds
+[INFO] [1786953364.865545774, 68.000000000]: SimpleSetup: Path simplification took 0.013176 seconds and changed from 3 to 2 states
+[INFO] [1786953368.226243700, 71.360000000]: Received event 'stop'
+[INFO] [1786953372.097097717, 75.224000000]: Received event 'stop'
+[WARN] [1786953298.806812, 2.020000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953300.845305, 4.060000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953302.858477, 6.068000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953304.918833, 8.128000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953306.933565, 10.140000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953309.030926, 12.236000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953311.097854, 14.300000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953313.139571, 16.340000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953315.202586, 18.400000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953317.209329, 20.404000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953319.223034, 22.416000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953321.308138, 24.496000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953323.371598, 26.560000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953325.459573, 28.644000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953327.481664, 30.664000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953329.511063, 32.692000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953331.562360, 34.740000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953333.624908, 36.800000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953335.696066, 38.868000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953337.759589, 40.928000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953339.838179, 43.004000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953341.846134, 45.012000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953343.862242, 47.024000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953345.908832, 49.068000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953347.918205, 51.076000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953349.977762, 53.132000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953352.065150, 55.216000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953354.117448, 57.268000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953356.124099, 59.272000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953358.193760, 61.336000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953360.257677, 63.400000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953362.325919, 65.464000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953364.344840, 67.480000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953366.441211, 69.576000]: [COARSE_ESTIMATOR] rejected: not enough points
+[WARN] [1786953368.470926, 71.604000]: [COARSE_ESTIMATOR] rejected: inadequate dimension coverage
+[WARN] [1786953370.538718, 73.668000]: [COARSE_ESTIMATOR] rejected: inadequate dimension coverage
+[INFO] [1786953359.772342, 62.916000]: [COARSE_ESTIMATOR] points=4557 coverage=(1.23,0.53) xyz=(1.054,0.054,-0.457) yaw=-0.126
+[INFO] [1786953365.868517, 69.004000]: [COARSE_ESTIMATOR] points=7533 coverage=(1.47,0.75) xyz=(1.088,0.060,-0.456) yaw=0.059
+[WARN] [1786953298.806188, 2.020000]: brick mask has no valid depth points
+[WARN] [1786953300.844524, 4.056000]: brick mask has no valid depth points
+[WARN] [1786953302.858400, 6.068000]: brick mask has no valid depth points
+[WARN] [1786953304.918766, 8.128000]: brick mask has no valid depth points
+[WARN] [1786953306.933019, 10.140000]: brick mask has no valid depth points
+[WARN] [1786953309.030835, 12.236000]: brick mask has no valid depth points
+[WARN] [1786953311.097731, 14.300000]: brick mask has no valid depth points
+[WARN] [1786953313.139457, 16.340000]: brick mask has no valid depth points
+[WARN] [1786953315.202400, 18.400000]: brick mask has no valid depth points
+[WARN] [1786953317.208808, 20.404000]: brick mask has no valid depth points
+[WARN] [1786953319.222928, 22.416000]: brick mask has no valid depth points
+[WARN] [1786953321.307956, 24.496000]: brick mask has no valid depth points
+[WARN] [1786953323.371455, 26.556000]: brick mask has no valid depth points
+[WARN] [1786953325.459399, 28.644000]: brick mask has no valid depth points
+[WARN] [1786953327.481550, 30.664000]: brick mask has no valid depth points
+[WARN] [1786953329.510837, 32.688000]: brick mask has no valid depth points
+[WARN] [1786953331.561918, 34.736000]: brick mask has no valid depth points
+[WARN] [1786953333.624828, 36.800000]: brick mask has no valid depth points
+[WARN] [1786953335.695438, 38.864000]: brick mask has no valid depth points
+[WARN] [1786953337.698072, 40.868000]: brick mask has no valid depth points
+[WARN] [1786953339.736860, 42.904000]: brick mask has no valid depth points
+[WARN] [1786953341.804081, 44.968000]: brick mask has no valid depth points
+[WARN] [1786953343.862114, 47.024000]: brick mask has no valid depth points
+[WARN] [1786953345.908689, 49.068000]: brick mask has no valid depth points
+[WARN] [1786953347.917964, 51.076000]: brick mask has no valid depth points
+[WARN] [1786953349.977646, 53.132000]: brick mask has no valid depth points
+[WARN] [1786953352.065001, 55.216000]: brick mask has no valid depth points
+[WARN] [1786953354.117296, 57.268000]: brick mask has no valid depth points
+[WARN] [1786953356.123925, 59.272000]: brick mask has no valid depth points
+[WARN] [1786953358.193700, 61.336000]: brick mask has no valid depth points
+[WARN] [1786953360.257493, 63.400000]: brick mask has no valid depth points
+[WARN] [1786953362.325284, 65.464000]: brick mask has no valid depth points
+[WARN] [1786953364.344668, 67.480000]: brick mask has no valid depth points
+[WARN] [1786953366.441009, 69.576000]: brick mask has no valid depth points
+[INFO] [1786953297.033015, 0.000000]: brick RGB-D synchronizer ready: queue=20 slop=0.040 s
+[INFO] [1786953359.661722, 62.804000]: brick points=1434 depth=[0.230, 0.568] m sync_dt=0.000 s
+[INFO] [1786953365.722541, 68.856000]: brick points=117 depth=[0.596, 0.622] m sync_dt=0.000 s
+[INFO] [1786953367.741622, 70.876000]: brick points=4672 depth=[0.522, 0.706] m sync_dt=0.000 s
+[INFO] [1786953369.822863, 72.952000]: brick points=2701 depth=[0.525, 0.702] m sync_dt=0.000 s
+[INFO] [1786953371.916645, 75.044000]: brick points=2702 depth=[0.525, 0.703] m sync_dt=0.000 s
+[INFO] [1786953296.857891, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1786953298.969307, 2.184000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1786953298.972671, 2.188000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1786953298.975184, 2.188000]: Loading controller: joint_state_controller
+[INFO] [1786953298.983726, 2.200000]: Loading controller: arm_controller
+[INFO] [1786953299.011499, 2.228000]: Loading controller: gripper_controller
+[INFO] [1786953299.027543, 2.244000]: Controller Spawner: Loaded controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786953299.031588, 2.248000]: Started controllers: joint_state_controller, arm_controller, gripper_controller
+[INFO] [1786953372.099131, 75.228000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1786953372.100869, 75.228000]: Stopping all controllers...
+[INFO] [1786953372.106470, 75.236000]: Unloading all loaded controllers...
+[INFO] [1786953372.107935, 75.236000]: Trying to unload gripper_controller
+[INFO] [1786953372.117157, 75.244000]: Succeeded in unloading gripper_controller
+[INFO] [1786953372.117935, 75.244000]: Trying to unload arm_controller
+[INFO] [1786953372.125458, 75.252000]: Succeeded in unloading arm_controller
+[INFO] [1786953372.126517, 75.256000]: Trying to unload joint_state_controller
+[INFO] [1786953372.131523, 75.260000]: Succeeded in unloading joint_state_controller
+[INFO] [1786953371.957101, 75.084000]: [INITIAL_DISCOVERY] {"border_rejections": 0, "detail": "search_exhausted", "elapsed": 74.89266848564148, "last_motion": {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}, {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 75.084, "state": "REJECTED", "view": "right_far", "view_index": 8, "xy_spread": null, "yaw_spread": null, "z_spread": null}
+[INFO] [1786953305.279679049, 8.488000000]: Loading robot model 'bunker_aubo'...
+[INFO] [1786953305.280233941, 8.488000000]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1786953313.658596997, 16.856000000]: Ready to take commands for planning group manipulator.
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/ground_discovery_phase.launch http://localhost:11311
+[1mprocess[spawn_bunker_aubo-1]: started with pid [1450186][0m
+[1mprocess[controller_spawner-2]: started with pid [1450187][0m
+[1mprocess[robot_state_publisher-3]: started with pid [1450188][0m
+[1mprocess[move_group-4]: started with pid [1450189][0m
+[1mprocess[brick_rgbd_perception-5]: started with pid [1450190][0m
+[1mprocess[coarse_brick_pose_estimator-6]: started with pid [1450196][0m
+[1mprocess[initial_discovery-7]: started with pid [1450198][0m
+[1m[spawn_bunker_aubo-1] process has finished cleanly
+log file: /home/lu/.ros/log/eda3242a-9a10-11f1-a3f9-19ed044d4de0/spawn_bunker_aubo-1*.log[0m
+[initial_discovery-7] killing on exit
+[coarse_brick_pose_estimator-6] killing on exit
+[brick_rgbd_perception-5] killing on exit
+[move_group-4] killing on exit
+[robot_state_publisher-3] killing on exit
+[controller_spawner-2] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
+[ERROR] [1786953373.074017558, 76.200000000]: GetModelState: model [p450_D435i_0] does not exist
+[INFO] [1786953295.311097, 0.376000]: [M3_PHASE] {"reason": "", "scenario_id": "medium_01_center_yaw10", "state": "GROUND_DISCOVERY", "strategy": "ground", "wall_elapsed": 1.7030886450083926}
+[INFO] [1786953372.000568, 75.128000]: [M3_PHASE] {"reason": "search_exhausted", "scenario_id": "medium_01_center_yaw10", "state": "SCIENTIFIC_REJECTION", "strategy": "ground", "wall_elapsed": 78.39234156999737}
+[INFO] [1786953373.075346, 76.204000]: [M3_RESULT] {"DUPLICATE_IGNORED": 0, "approach_pose": null, "approach_status": null, "approach_success": false, "brick_lift": -0.000994985600668255, "bridge_status": null, "bridge_status_history": [], "bridge_terminal_status": null, "coarse_perception_time": 77.75690073499572, "coarse_pose_error": null, "coarse_publish_count": 0, "difficulty": "Medium", "downstream_source_hash": "6840d92c6c5d99a2003445a8ce09db260311e1b63dd3146d04ea12e0d53b1ca2", "end_to_end_success": false, "failure_stage": "initial_detection", "final_cmd_vel": [0.0, 0.0], "final_models": {"brick": {"angular_speed": 0.0, "linear_speed": 0.0, "position": [1.3000000000359122, 3.738197090375057e-12, 0.025493877290048882], "yaw": 0.16999999882063996}, "bunker_aubo": {"angular_speed": 1.5072067548187826e-07, "linear_speed": 3.2480463952214675e-08, "position": [-2.8893239849281382e-08, -2.407361472376614e-07, 1.7851043032646174e-08], "yaw": 4.614824221852308e-08}, "p450_D435i_0": null}, "final_odom_twist": null, "forwarded_count": 0, "grasp_success": false, "ground_discovery_status": {"border_rejections": 0, "detail": "search_exhausted", "elapsed": 74.89266848564148, "last_motion": {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}, "min_points": null, "motion_history": [{"arrival_max_error": 0.01929743639352932, "detail": "motion_succeeded", "duration": 1.0685405731201172, "planned_duration": 0.597608774, "success": true, "view": "center_close"}, {"arrival_max_error": 0.019602045148116365, "detail": "motion_succeeded", "duration": 1.353100061416626, "planned_duration": 0.910829991, "success": true, "view": "center_near"}, {"arrival_max_error": 0.019862747202336384, "detail": "motion_succeeded", "duration": 2.5560576915740967, "planned_duration": 2.138077822, "success": true, "view": "center_far"}, {"arrival_max_error": 0.01933429216460525, "detail": "motion_succeeded", "duration": 2.7950656414031982, "planned_duration": 2.358785114, "success": true, "view": "left_close"}, {"arrival_max_error": 0.01929307121374546, "detail": "motion_succeeded", "duration": 3.3957347869873047, "planned_duration": 2.962338877, "success": true, "view": "right_close"}, {"arrival_max_error": 0.01933877724875377, "detail": "motion_succeeded", "duration": 3.394791841506958, "planned_duration": 2.962068513, "success": true, "view": "left_near"}, {"arrival_max_error": 0.01937009227485753, "detail": "motion_succeeded", "duration": 3.3956522941589355, "planned_duration": 2.962095282, "success": true, "view": "right_near"}, {"arrival_max_error": 0.01973301580305986, "detail": "motion_succeeded", "duration": 3.496626853942871, "planned_duration": 2.974406344, "success": true, "view": "left_far"}, {"arrival_max_error": 0.01973913465662147, "detail": "motion_succeeded", "duration": 3.393451690673828, "planned_duration": 2.962283619, "success": true, "view": "right_far"}], "output_frame": "odom", "ready_motion": {"arrival_max_error": 0.019759929663015652, "detail": "ready_succeeded", "duration": 5.8366358280181885, "success": true}, "sample_count": 0, "scenario_id": "medium_01_center_yaw10", "stamp": 75.084, "state": "REJECTED", "view": "right_far", "view_index": 8, "xy_spread": null, "yaw_spread": null, "z_spread": null}, "ground_refine_pose_error": null, "ground_task_status": null, "infrastructure_complete": true, "infrastructure_failure": "", "initial_detection_success": false, "initial_models": {"brick": {"angular_speed": 0.025534993447956473, "linear_speed": 0.002840627676498301, "position": [1.2999992451510414, -2.624135628798163e-06, 0.026488862890717137], "yaw": 0.16999999792659468}, "bunker_aubo": null, "p450_D435i_0": null}, "navigation_error": null, "navigation_success": false, "official_pose": null, "p450_flight_distance": 0.0, "p450_flight_time": 0.0, "p450_landing": {}, "phase_history": [{"reason": "", "scenario_id": "medium_01_center_yaw10", "state": "GROUND_DISCOVERY", "strategy": "ground", "wall_elapsed": 1.7030886450083926}, {"reason": "search_exhausted", "scenario_id": "medium_01_center_yaw10", "state": "SCIENTIFIC_REJECTION", "strategy": "ground", "wall_elapsed": 78.39234156999737}], "planning_success": false, "preflight_status": null, "refine_success": false, "refined_pose": null, "relay_status": null, "runtime_teardown_remaining": [], "scenario_hash": "2bf9ab702a48b238c3abfbf139a6d9842dc30b0d2abd2f8bfd785a7b26775bcf", "scenario_id": "medium_01_center_yaw10", "source_gate_reason": "search_exhausted", "source_gate_state": "REJECTED", "source_key": null, "source_pose": null, "strategy": "ground", "terminal_recorded": true, "timings": {}, "total_task_time": 79.46651628401014, "viewpoint_state": ""}
+[INFO] [1786953293.746380174]: Finished loading Gazebo ROS API Plugin.
+[INFO] [1786953293.747335329]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...
+[INFO] [1786953294.905629357]: waitForService: Service [/gazebo/set_physics_properties] is now available.
+[INFO] [1786953294.923736857, 0.020000000]: Physics dynamic reconfigure ready.
+[INFO] [1786953297.294384934, 1.972000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786953297.297030397, 1.972000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786953297.307394341, 1.972000000]: Camera Plugin: Using the 'robotNamespace' param: '/'
+[INFO] [1786953297.309961720, 1.972000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""
+[INFO] [1786953298.556423712, 1.972000000]: Loading gazebo_ros_control plugin
+[INFO] [1786953298.556504309, 1.972000000]: Starting gazebo_ros_control plugin in namespace: /
+[INFO] [1786953298.557529585, 1.972000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.
+[INFO] [1786953298.750261772, 1.972000000]: Loaded gazebo_ros_control.
+[INFO] [1786953298.758784760, 1.972000000]: Guarded simulation-only brick attachment ready at /simulation/brick_attachment
+[31m================================================================================REQUIRED process [m3_trial_orchestrator-4] has died!
+process has finished cleanly
+log file: /home/lu/.ros/log/eda3242a-9a10-11f1-a3f9-19ed044d4de0/m3_trial_orchestrator-4*.log
+Initiating shutdown!
+================================================================================[0m
+... logging to /home/lu/.ros/log/eda3242a-9a10-11f1-a3f9-19ed044d4de0/roslaunch-lu-Lenovo-ThinkBook-16p-Gen-2-1449988.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m3_trial.launch
+[1mstarted roslaunch server http://lu-Lenovo-ThinkBook-16p-Gen-2:36459/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /brick_description: <?xml version="1....
+ * /gazebo/enable_ros_network: True
+ * /m3_trial_orchestrator/aerial_scenario_file: /tmp/m3_benchmark...
+ * /m3_trial_orchestrator/provenance_file: /tmp/m3_benchmark...
+ * /m3_trial_orchestrator/result_file: /tmp/m3_benchmark...
+ * /m3_trial_orchestrator/scenario_file: /tmp/m3_benchmark...
+ * /m3_trial_orchestrator/strategy: ground
+ * /m3_trial_orchestrator/timeout_file: /home/lu/navCarPr...
+ * /m3_trial_orchestrator/viewpoint_file: /tmp/m3_benchmark...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    m3_trial_orchestrator (ground_aerial_benchmark/m3_trial_orchestrator.py)
+    spawn_m3_brick (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [1449998][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/lu/navCarProject_ws/p450-sensors/Modules/ground_aerial_benchmark/launch/m3_trial.launch http://localhost:11311
+[1msetting /run_id to eda3242a-9a10-11f1-a3f9-19ed044d4de0[0m
+[1mprocess[rosout-1]: started with pid [1450015][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [1450022][0m
+[1mprocess[spawn_m3_brick-3]: started with pid [1450026][0m
+[1mprocess[m3_trial_orchestrator-4]: started with pid [1450028][0m
+[1m[spawn_m3_brick-3] process has finished cleanly
+log file: /home/lu/.ros/log/eda3242a-9a10-11f1-a3f9-19ed044d4de0/spawn_m3_brick-3*.log[0m
+[m3_trial_orchestrator-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
