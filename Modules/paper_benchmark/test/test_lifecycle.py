@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import time
+import unittest
+
+from paper_benchmark.lifecycle import (
+    LifecycleError,
+    LifecycleJournal,
+    ProcessSupervisor,
+    allocate_port_bundle,
+    grade_execution,
+    prepare_trial_directory,
+    wait_for_file,
+)
+
+
+FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "terminal_child.py"
+
+
+class LifecycleTest(unittest.TestCase):
+    def test_journal_enforces_state_order_and_writes_jsonl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "lifecycle.jsonl"
+            journal = LifecycleJournal(path)
+            for state in ("VALIDATED", "PREPARED", "STARTING_MASTER",
+                          "STARTING_STACK", "READY", "RUNNING", "TERMINAL",
+                          "COLLECTING", "TEARDOWN", "VERIFIED", "COMPLETE"):
+                journal.transition(state, state.lower())
+            rows = [json.loads(line) for line in path.read_text().splitlines()]
+            self.assertEqual(rows[0]["state"], "CREATED")
+            self.assertEqual(rows[-1]["state"], "COMPLETE")
+            self.assertTrue(all("wall_time" in row and "monotonic" in row
+                                for row in rows))
+            with self.assertRaises(LifecycleError):
+                journal.transition("RUNNING", "invalid backwards transition")
+
+    def test_failure_can_transition_to_teardown(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = LifecycleJournal(pathlib.Path(directory) / "states.jsonl")
+            journal.transition("VALIDATED", "ok")
+            journal.fail("input disappeared")
+            journal.transition("TEARDOWN", "mandatory cleanup")
+            self.assertEqual(journal.state, "TEARDOWN")
+
+    def test_trial_directory_must_be_new(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = pathlib.Path(directory) / "trial"
+            prepare_trial_directory(target)
+            with self.assertRaises(FileExistsError):
+                prepare_trial_directory(target)
+
+    def test_allocated_port_bundle_is_unique_and_has_explicit_uris(self):
+        first = allocate_port_bundle()
+        second = allocate_port_bundle()
+        self.assertEqual(len(set(first.all_ports)), len(first.all_ports))
+        self.assertTrue(set(first.all_ports).isdisjoint(second.all_ports))
+        environment = first.environment()
+        self.assertEqual(environment["ROS_MASTER_URI"],
+                         f"http://127.0.0.1:{first.ros_master}")
+        self.assertEqual(environment["GAZEBO_MASTER_URI"],
+                         f"http://127.0.0.1:{first.gazebo_master}")
+        self.assertEqual(environment["PX4_INSTANCE"], str(first.px4_instance))
+
+    def test_real_process_is_interrupted_and_reaped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            terminal = root / "terminal.json"
+            supervisor = ProcessSupervisor()
+            record = supervisor.start(
+                "fixture", (sys.executable, str(FIXTURE), str(terminal)),
+                root / "child.log")
+            wait_for_file(terminal, timeout=2.0)
+            self.assertTrue(record.running)
+            teardown = supervisor.teardown(sigint_grace=1.0,
+                                             sigterm_grace=0.5,
+                                             sigkill_grace=0.5)
+            self.assertTrue(teardown["clean"])
+            self.assertFalse(record.running)
+            with self.assertRaises(ProcessLookupError):
+                os.kill(record.pid, 0)
+
+    def test_wait_timeout_is_bounded(self):
+        started = time.monotonic()
+        with self.assertRaises(TimeoutError):
+            wait_for_file(pathlib.Path("/definitely/missing/s1-terminal"),
+                          timeout=0.05, poll_interval=0.01)
+        self.assertLess(time.monotonic() - started, 0.5)
+
+    def test_development_can_never_be_paper_grade(self):
+        grade = grade_execution(
+            mode="development", new_master=False, owned_processes=False,
+            clean_teardown=True, snapshots_complete=True, repo_clean=True)
+        self.assertFalse(grade["paper_grade"])
+        self.assertTrue(grade["non_paper_grade"])
+        self.assertIn("development_mode", grade["reasons"])
+
+    def test_benchmark_requires_all_isolation_evidence(self):
+        passing = grade_execution(
+            mode="benchmark", new_master=True, owned_processes=True,
+            clean_teardown=True, snapshots_complete=True, repo_clean=True)
+        self.assertTrue(passing["paper_grade"])
+        failing = grade_execution(
+            mode="benchmark", new_master=True, owned_processes=True,
+            clean_teardown=False, snapshots_complete=True, repo_clean=True)
+        self.assertFalse(failing["paper_grade"])
+        self.assertIn("unclean_teardown", failing["reasons"])
+
+
+if __name__ == "__main__":
+    unittest.main()
