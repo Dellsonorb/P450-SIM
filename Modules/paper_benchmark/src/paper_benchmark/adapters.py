@@ -85,6 +85,15 @@ class TaskAwareAdapter(FrozenAdapter):
     _DEFAULT_RUNTIME_ROOT = pathlib.Path(
         "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/"
         "system-baseline-freeze")
+    _FIXED_NETWORK_PORTS = (
+        {"protocol": "tcp", "port": 4560, "role": "PX4_Gazebo_simulator"},
+        {"protocol": "udp", "port": 14540, "role": "MAVROS_local"},
+        {"protocol": "udp", "port": 14560, "role": "Gazebo_MAVLink"},
+        {"protocol": "udp", "port": 14580, "role": "PX4_offboard_local"},
+        {"protocol": "udp", "port": 18570, "role": "PX4_GCS_local"},
+        {"protocol": "udp", "port": 14280, "role": "PX4_payload_local"},
+        {"protocol": "udp", "port": 13030, "role": "PX4_gimbal_local"},
+    )
 
     @staticmethod
     def _equal_vector(actual, expected):
@@ -184,6 +193,9 @@ class TaskAwareAdapter(FrozenAdapter):
     def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
                       gui: bool) -> ProcessSpec:
         runtime_root, runtime_identity = self._runtime_root(pathlib.Path(repo_root))
+        runtime_identity = dict(runtime_identity)
+        runtime_identity["fixed_network_ports"] = [
+            dict(item) for item in self._FIXED_NETWORK_PORTS]
         runner = self._runner(runtime_root)
         if not runner.is_file() or not runner.stat().st_mode & 0o111:
             raise AdapterError(f"frozen runner is unavailable or not executable: {runner}")

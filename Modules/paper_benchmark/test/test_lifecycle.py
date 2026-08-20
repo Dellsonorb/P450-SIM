@@ -63,7 +63,7 @@ class LifecycleTest(unittest.TestCase):
                          f"http://127.0.0.1:{first.ros_master}")
         self.assertEqual(environment["GAZEBO_MASTER_URI"],
                          f"http://127.0.0.1:{first.gazebo_master}")
-        self.assertEqual(environment["PX4_INSTANCE"], str(first.px4_instance))
+        self.assertEqual(set(environment), {"ROS_MASTER_URI", "GAZEBO_MASTER_URI"})
 
     def test_real_process_is_interrupted_and_reaped(self):
         with tempfile.TemporaryDirectory() as directory:

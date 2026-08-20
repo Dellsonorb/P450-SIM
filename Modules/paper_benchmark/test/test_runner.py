@@ -9,7 +9,13 @@ import unittest
 import yaml
 
 from paper_benchmark.adapters import ProcessSpec, TaskAwareAdapter
-from paper_benchmark.runner import TrialConfig, run_trial, validate_trial
+from paper_benchmark.runner import (
+    TrialConfig,
+    extract_aerial_map_metrics,
+    graph_ready,
+    run_trial,
+    validate_trial,
+)
 
 from test_schema import valid_baselines, valid_scenario
 
@@ -43,6 +49,32 @@ def initialize_repo(root):
 
 
 class RunnerTest(unittest.TestCase):
+    def test_ros_graph_readiness_requires_full_frozen_stack(self):
+        partial = {"/gazebo", "/rosout", "/brick_stability_gate"}
+        self.assertFalse(graph_ready(partial))
+        complete = partial | {
+            "/uav1/mavros", "/m1_aerial_brick_pose",
+            "/m5_aerial_traversability", "/task_aware_approach",
+            "/move_base", "/brick_pick_node", "/robot_state_publisher",
+        }
+        self.assertTrue(graph_ready(complete))
+
+    def test_latest_multiview_map_is_normalized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "m5.json"
+            path.write_text(json.dumps({"view_snapshots": {
+                "first": {"stamp_ns": 10, "width": 10, "height": 10,
+                          "free_count": 20, "occupied_count": 10,
+                          "unknown_count": 70},
+                "last": {"stamp_ns": 20, "width": 10, "height": 10,
+                         "free_count": 60, "occupied_count": 10,
+                         "unknown_count": 30},
+            }}))
+            metrics = extract_aerial_map_metrics(path)
+            self.assertEqual(metrics, {
+                "coverage": 0.7, "free_ratio": 0.6,
+                "occupied_ratio": 0.1, "unknown_ratio": 0.3})
+
     def make_config(self, root, mode="development", valid=True):
         scenario = valid_scenario()
         if not valid:

@@ -70,7 +70,6 @@ class LifecycleJournal:
 
 _PORT_LOCK = threading.Lock()
 _ALLOCATED_PORTS = set()
-_NEXT_PX4_INSTANCE = 20
 
 
 def _free_port() -> int:
@@ -87,41 +86,28 @@ def _free_port() -> int:
 class PortBundle:
     ros_master: int
     gazebo_master: int
-    mavros_udp: int
-    px4_mavlink: int
-    px4_instance: int
 
     @property
     def all_ports(self):
-        return (self.ros_master, self.gazebo_master, self.mavros_udp,
-                self.px4_mavlink)
+        return (self.ros_master, self.gazebo_master)
 
     def environment(self) -> Dict[str, str]:
         return {
             "ROS_MASTER_URI": f"http://127.0.0.1:{self.ros_master}",
             "GAZEBO_MASTER_URI": f"http://127.0.0.1:{self.gazebo_master}",
-            "MAVROS_UDP_PORT": str(self.mavros_udp),
-            "PX4_MAVLINK_PORT": str(self.px4_mavlink),
-            "PX4_INSTANCE": str(self.px4_instance),
         }
 
     def as_dict(self):
         return {
             "ros_master": self.ros_master,
             "gazebo_master": self.gazebo_master,
-            "mavros_udp": self.mavros_udp,
-            "px4_mavlink": self.px4_mavlink,
-            "px4_instance": self.px4_instance,
         }
 
 
 def allocate_port_bundle() -> PortBundle:
-    global _NEXT_PX4_INSTANCE
     with _PORT_LOCK:
-        ports = [_free_port() for _ in range(4)]
-        instance = _NEXT_PX4_INSTANCE
-        _NEXT_PX4_INSTANCE += 1
-    return PortBundle(*ports, px4_instance=instance)
+        ports = [_free_port() for _ in range(2)]
+    return PortBundle(*ports)
 
 
 def prepare_trial_directory(path: pathlib.Path) -> pathlib.Path:

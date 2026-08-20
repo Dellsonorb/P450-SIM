@@ -34,6 +34,13 @@ from .provenance import (
 from .schema import load_baselines, load_scenario
 
 
+REQUIRED_FROZEN_NODES = frozenset({
+    "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
+    "/m5_aerial_traversability", "/task_aware_approach", "/move_base",
+    "/brick_pick_node", "/robot_state_publisher",
+})
+
+
 @dataclass(frozen=True)
 class TrialConfig:
     scenario_path: pathlib.Path
@@ -98,6 +105,30 @@ def _port_open(port: int) -> bool:
         return probe.connect_ex(("127.0.0.1", int(port))) == 0
 
 
+def _network_port_available(protocol: str, port: int) -> bool:
+    socket_type = socket.SOCK_STREAM if protocol == "tcp" else socket.SOCK_DGRAM
+    with socket.socket(socket.AF_INET, socket_type) as probe:
+        try:
+            probe.bind(("0.0.0.0", int(port)))
+        except OSError:
+            return False
+    return True
+
+
+def _audit_fixed_ports(entries):
+    audit = []
+    for entry in entries or ():
+        protocol = str(entry["protocol"])
+        port = int(entry["port"])
+        audit.append({
+            "protocol": protocol,
+            "port": port,
+            "role": entry.get("role"),
+            "available": _network_port_available(protocol, port),
+        })
+    return audit
+
+
 def _read_json(path: pathlib.Path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -106,6 +137,36 @@ def _read_json(path: pathlib.Path):
     if not isinstance(value, dict):
         raise RuntimeError(f"terminal artifact must contain an object: {path}")
     return value
+
+
+def graph_ready(nodes) -> bool:
+    return REQUIRED_FROZEN_NODES.issubset(
+        {str(node).strip() for node in nodes})
+
+
+def extract_aerial_map_metrics(path: pathlib.Path):
+    try:
+        audit = _read_json(path)
+        snapshots = audit.get("view_snapshots")
+        if not isinstance(snapshots, Mapping) or not snapshots:
+            return None
+        latest = max(snapshots.values(), key=lambda item: int(item["stamp_ns"]))
+        width, height = int(latest["width"]), int(latest["height"])
+        free = int(latest["free_count"])
+        occupied = int(latest["occupied_count"])
+        unknown = int(latest["unknown_count"])
+        total = width * height
+        if (width <= 0 or height <= 0 or min(free, occupied, unknown) < 0 or
+                free + occupied + unknown != total):
+            return None
+        return {
+            "coverage": float(free + occupied) / total,
+            "free_ratio": float(free) / total,
+            "occupied_ratio": float(occupied) / total,
+            "unknown_ratio": float(unknown) / total,
+        }
+    except (KeyError, TypeError, ValueError, RuntimeError):
+        return None
 
 
 def _wait_for_terminal(record, result_path: pathlib.Path,
@@ -124,7 +185,7 @@ def _wait_for_terminal(record, result_path: pathlib.Path,
 
 
 def _wait_for_ros_graph(environment: Mapping[str, str], record,
-                        timeout: float, minimum_nodes: int = 5) -> None:
+                        timeout: float) -> None:
     import subprocess
     deadline = time.monotonic() + timeout
     env = os.environ.copy()
@@ -139,7 +200,7 @@ def _wait_for_ros_graph(environment: Mapping[str, str], record,
                 ("rosnode", "list"), env=env, stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL, text=True, timeout=2.0, check=False)
             nodes = [line for line in result.stdout.splitlines() if line.strip()]
-            if result.returncode == 0 and len(nodes) >= minimum_nodes:
+            if result.returncode == 0 and graph_ready(nodes):
                 return
         except (OSError, subprocess.TimeoutExpired):
             pass
@@ -190,6 +251,8 @@ def run_trial(config: TrialConfig,
     port_bundle = None
     isolation_environment = {}
     adapter_spec = None
+    fixed_port_preflight = []
+    fixed_port_postflight = []
     snapshots = {"complete": False, "reason": "not_captured"}
     teardown = {"clean": False, "processes": []}
     raw_result = {}
@@ -240,6 +303,16 @@ def run_trial(config: TrialConfig,
 
         adapter_spec = validated.adapter.build_command(
             pathlib.Path(config.repo_root), trial_dir, config.gui)
+        if config.mode == "benchmark":
+            fixed_port_preflight = _audit_fixed_ports(
+                adapter_spec.runtime_identity.get("fixed_network_ports", []))
+            unavailable = [item for item in fixed_port_preflight
+                           if not item["available"]]
+            if unavailable:
+                raise RuntimeError(
+                    "frozen PX4/MAVROS network ports are already in use: " +
+                    ", ".join(f"{item['protocol']}:{item['port']}"
+                              for item in unavailable))
         adapter_record = supervisor.start(
             adapter_spec.name, adapter_spec.command,
             trial_dir / "adapter.log", environment=environment,
@@ -261,6 +334,10 @@ def run_trial(config: TrialConfig,
         timeout = min(config.task_timeout, adapter_spec.task_timeout)
         _wait_for_terminal(adapter_record, result_path, acceptance_path, timeout)
         raw_result = _read_json(result_path)
+        aerial_map = extract_aerial_map_metrics(trial_dir / "raw/m5-audit.json")
+        if aerial_map is not None:
+            raw_result = dict(raw_result)
+            raw_result["aerial_map"] = aerial_map
         acceptance = _read_json(acceptance_path)
         journal.transition("TERMINAL", "terminal artifacts received")
         journal.transition("COLLECTING", "normalizing frozen evidence")
@@ -275,10 +352,14 @@ def run_trial(config: TrialConfig,
                              all(not _port_open(port)
                                  for port in port_bundle.all_ports))
         teardown["owned_ports_clear"] = owned_ports_clear
+        fixed_port_postflight = _audit_fixed_ports(
+            adapter_spec.runtime_identity.get("fixed_network_ports", []))
+        teardown["fixed_network_ports_clear"] = all(
+            item["available"] for item in fixed_port_postflight)
         infrastructure_complete = bool(
             raw_result.get("infrastructure_complete") is True and
             adapter_record.exit_code == 0 and teardown["clean"] and
-            owned_ports_clear)
+            owned_ports_clear and teardown["fixed_network_ports_clear"])
         if not infrastructure_complete:
             failure_reason = "terminal evidence or teardown was incomplete"
         journal.transition("VERIFIED", "process and port teardown audited")
@@ -298,6 +379,11 @@ def run_trial(config: TrialConfig,
                 not _port_open(port) for port in port_bundle.all_ports)
         else:
             teardown["owned_ports_clear"] = True
+        if adapter_spec is not None:
+            fixed_port_postflight = _audit_fixed_ports(
+                adapter_spec.runtime_identity.get("fixed_network_ports", []))
+        teardown["fixed_network_ports_clear"] = all(
+            item["available"] for item in fixed_port_postflight)
 
     metrics = normalize_task_aware(
         raw_result, acceptance,
@@ -315,7 +401,8 @@ def run_trial(config: TrialConfig,
         new_master=config.mode == "benchmark",
         owned_processes=config.mode == "benchmark",
         clean_teardown=(teardown.get("clean") is True and
-                        teardown.get("owned_ports_clear") is True),
+                        teardown.get("owned_ports_clear") is True and
+                        teardown.get("fixed_network_ports_clear") is True),
         snapshots_complete=snapshots.get("complete") is True,
         repo_clean=validated.repository["clean"] is True)
     manifest_base = {
@@ -341,6 +428,8 @@ def run_trial(config: TrialConfig,
             "gazebo_reset_used": False,
             "ros_master_reused": config.mode == "development",
             "environment": isolation_environment,
+            "fixed_network_port_preflight": fixed_port_preflight,
+            "fixed_network_port_postflight": fixed_port_postflight,
         },
         "snapshots": snapshots,
         "processes": teardown.get("processes", []),

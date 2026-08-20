@@ -134,13 +134,19 @@ reason.
 In benchmark mode, the supervisor:
 
 1. creates a never-before-used trial directory;
-2. allocates and records unique ROS/Gazebo/PX4/MAVLink ports;
+2. allocates unique ROS/Gazebo master ports and records them;
 3. starts a new `roscore` in a new POSIX session/process group;
 4. waits for the master before starting the selected frozen adapter;
 5. enforces startup, task, and teardown timeouts;
 6. collects evidence before teardown;
 7. sends `SIGINT`, then `SIGTERM`, then `SIGKILL` after bounded grace periods;
 8. verifies child PIDs are gone and owned ports are no longer listening.
+
+The frozen single-P450 launch has fixed PX4/MAVROS/Gazebo-MAVLink ports. The
+S1 runner does not rewrite that frozen launch: it fail-closes unless those
+documented TCP/UDP ports are free before the trial, records their roles, and
+verifies they are free after teardown. Paper-grade trials are therefore
+sequentially isolated; parallel port remapping is outside this milestone.
 
 The adapter's existing frozen launch starts Gazebo, PX4 SITL, MAVROS, and the
 Ground overlay under the isolated ROS/Gazebo environment. The supervisor does

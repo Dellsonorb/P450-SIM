@@ -81,6 +81,12 @@ class AdapterTest(unittest.TestCase):
             self.assertTrue(spec.runtime_identity["source_equivalent"])
             self.assertEqual(spec.runtime_identity["required_history_anchor"],
                              "119926c8")
+        self.assertEqual(
+            {(item["protocol"], item["port"]) for item in
+             spec.runtime_identity["fixed_network_ports"]},
+            {("tcp", 4560), ("udp", 14540), ("udp", 14560),
+             ("udp", 14580), ("udp", 18570), ("udp", 14280),
+             ("udp", 13030)})
 
 
 if __name__ == "__main__":
