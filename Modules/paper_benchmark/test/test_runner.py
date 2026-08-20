@@ -11,7 +11,7 @@ import yaml
 from paper_benchmark.adapters import ProcessSpec, TaskAwareAdapter
 from paper_benchmark.runner import TrialConfig, run_trial, validate_trial
 
-from Modules.paper_benchmark.test.test_schema import valid_baselines, valid_scenario
+from test_schema import valid_baselines, valid_scenario
 
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "fixture_baseline.py"

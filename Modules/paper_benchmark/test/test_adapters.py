@@ -10,7 +10,7 @@ from paper_benchmark.adapters import (
 )
 from paper_benchmark.schema import validate_scenario
 
-from Modules.paper_benchmark.test.test_schema import valid_scenario
+from test_schema import valid_scenario
 
 
 class AdapterTest(unittest.TestCase):
