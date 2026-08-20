@@ -1,0 +1,404 @@
+"""Single-trial orchestration for the S1 benchmark milestone."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import socket
+import sys
+import time
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional
+
+import yaml
+
+from .adapters import AdapterRegistry, FrozenAdapter
+from .lifecycle import (
+    LifecycleJournal,
+    ProcessSupervisor,
+    allocate_port_bundle,
+    grade_execution,
+    prepare_trial_directory,
+)
+from .metrics import normalize_task_aware
+from .provenance import (
+    collect_runtime_snapshots,
+    environment_identity,
+    git_identity,
+    seal_manifest,
+    source_tree_hash,
+    write_json,
+)
+from .schema import load_baselines, load_scenario
+
+
+@dataclass(frozen=True)
+class TrialConfig:
+    scenario_path: pathlib.Path
+    baseline_path: pathlib.Path
+    trial_dir: pathlib.Path
+    repo_root: pathlib.Path
+    mode: str = "benchmark"
+    gui: bool = False
+    startup_timeout: float = 180.0
+    task_timeout: float = 660.0
+    capture_runtime: bool = True
+
+
+@dataclass(frozen=True)
+class ValidatedTrial:
+    scenario: Any
+    baselines: Any
+    adapter: FrozenAdapter
+    repository: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class TrialOutcome:
+    manifest: Mapping[str, Any]
+    exit_code: int
+
+
+def validate_trial(config: TrialConfig,
+                   adapter: Optional[FrozenAdapter] = None) -> ValidatedTrial:
+    if config.mode not in ("benchmark", "development"):
+        raise ValueError("mode must be benchmark or development")
+    if config.startup_timeout <= 0.0 or config.task_timeout <= 0.0:
+        raise ValueError("timeouts must be positive")
+    scenario = load_scenario(pathlib.Path(config.scenario_path))
+    baselines = load_baselines(pathlib.Path(config.baseline_path))
+    method = scenario.data["task"]["method"]
+    configured_adapter = baselines.data["methods"][method]["adapter"]
+    resolved = adapter or AdapterRegistry().resolve(method)
+    if resolved.adapter_name != configured_adapter:
+        raise ValueError(
+            f"adapter mismatch: configuration={configured_adapter}, "
+            f"runtime={resolved.adapter_name}")
+    resolved.validate(scenario.data)
+    repository = git_identity(pathlib.Path(config.repo_root))
+    return ValidatedTrial(scenario, baselines, resolved, repository)
+
+
+def _wait_for_tcp(port: int, timeout: float) -> None:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            probe.settimeout(0.2)
+            if probe.connect_ex(("127.0.0.1", int(port))) == 0:
+                return
+        time.sleep(0.05)
+    raise TimeoutError(f"TCP port {port} did not become ready")
+
+
+def _port_open(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.settimeout(0.2)
+        return probe.connect_ex(("127.0.0.1", int(port))) == 0
+
+
+def _read_json(path: pathlib.Path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"invalid terminal artifact {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError(f"terminal artifact must contain an object: {path}")
+    return value
+
+
+def _wait_for_terminal(record, result_path: pathlib.Path,
+                       acceptance_path: pathlib.Path, timeout: float) -> None:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if (result_path.is_file() and result_path.stat().st_size > 0 and
+                acceptance_path.is_file() and acceptance_path.stat().st_size > 0):
+            return
+        record.refresh()
+        if not record.running:
+            raise RuntimeError(
+                f"adapter exited {record.exit_code} before terminal artifacts")
+        time.sleep(0.1)
+    raise TimeoutError("task timed out before terminal artifacts")
+
+
+def _wait_for_ros_graph(environment: Mapping[str, str], record,
+                        timeout: float, minimum_nodes: int = 5) -> None:
+    import subprocess
+    deadline = time.monotonic() + timeout
+    env = os.environ.copy()
+    env.update(environment)
+    while time.monotonic() < deadline:
+        record.refresh()
+        if not record.running:
+            raise RuntimeError(
+                f"adapter exited {record.exit_code} before ROS graph readiness")
+        try:
+            result = subprocess.run(
+                ("rosnode", "list"), env=env, stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL, text=True, timeout=2.0, check=False)
+            nodes = [line for line in result.stdout.splitlines() if line.strip()]
+            if result.returncode == 0 and len(nodes) >= minimum_nodes:
+                return
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        time.sleep(0.25)
+    raise TimeoutError("frozen stack did not reach ROS graph readiness")
+
+
+def _append_log(path: pathlib.Path, message: str) -> None:
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(f"{time.time():.6f} {message}\n")
+
+
+def _source_hashes(repo_root: pathlib.Path):
+    relative_roots = (
+        "Modules/brick_aerial_perception",
+        "Modules/aerial_traversability",
+        "Modules/task_aware_approach",
+        "Modules/system_baseline_freeze",
+        "Modules/ground_aerial_benchmark",
+    )
+    hashes = {}
+    for relative in relative_roots:
+        path = repo_root / relative
+        hashes[relative] = source_tree_hash(path) if path.is_dir() else None
+    return hashes
+
+
+def _write_inputs(trial_dir: pathlib.Path, validated: ValidatedTrial) -> None:
+    (trial_dir / "scenario.yaml").write_text(
+        yaml.safe_dump(validated.scenario.data, sort_keys=True), encoding="utf-8")
+    (trial_dir / "baseline.yaml").write_text(
+        yaml.safe_dump(validated.baselines.data, sort_keys=True), encoding="utf-8")
+
+
+def run_trial(config: TrialConfig,
+              adapter: Optional[FrozenAdapter] = None) -> TrialOutcome:
+    # Validation and repository identity precede all trial-directory side effects.
+    validated = validate_trial(config, adapter=adapter)
+    if config.mode == "benchmark" and not validated.repository["clean"]:
+        raise RuntimeError(
+            "paper-grade benchmark refuses a dirty repository: " +
+            ", ".join(validated.repository["dirty_paths"]))
+
+    trial_dir = prepare_trial_directory(pathlib.Path(config.trial_dir))
+    journal = LifecycleJournal(trial_dir / "lifecycle.jsonl")
+    runner_log = trial_dir / "runner.log"
+    supervisor = ProcessSupervisor()
+    port_bundle = None
+    isolation_environment = {}
+    adapter_spec = None
+    snapshots = {"complete": False, "reason": "not_captured"}
+    teardown = {"clean": False, "processes": []}
+    raw_result = {}
+    acceptance = {"passed": False}
+    failure_reason = None
+    infrastructure_complete = False
+
+    journal.transition("VALIDATED", "strict scenario and baseline schemas accepted")
+    _write_inputs(trial_dir, validated)
+    journal.transition("PREPARED", "canonical inputs copied")
+    environment = os.environ.copy()
+    environment.update({
+        "ROS_HOME": str(trial_dir / "ros-home"),
+        "ROS_LOG_DIR": str(trial_dir / "ros-log"),
+        "S1_TRIAL_ID": validated.scenario.data["id"],
+    })
+    if config.mode == "benchmark":
+        # ROS Noetic's Python entry points use /usr/bin/env.  A parent Conda
+        # environment can otherwise select an ABI-incompatible interpreter.
+        environment["PATH"] = (
+            "/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:"
+            "/usr/sbin:/usr/bin:/sbin:/bin")
+        inherited_python_path = environment.get("PYTHONPATH", "")
+        environment["PYTHONPATH"] = ":".join(filter(None, (
+            "/opt/ros/noetic/lib/python3/dist-packages",
+            inherited_python_path)))
+    pathlib.Path(environment["ROS_HOME"]).mkdir()
+    pathlib.Path(environment["ROS_LOG_DIR"]).mkdir()
+
+    try:
+        if config.mode == "benchmark":
+            port_bundle = allocate_port_bundle()
+            isolation_environment = port_bundle.environment()
+            environment.update(isolation_environment)
+            journal.transition("STARTING_MASTER", "starting private ROS master")
+            supervisor.start(
+                "roscore", ("roscore", "-p", str(port_bundle.ros_master)),
+                trial_dir / "roscore.log", environment=environment,
+                cwd=config.repo_root)
+            _wait_for_tcp(port_bundle.ros_master, config.startup_timeout)
+            journal.transition("STARTING_STACK", "private ROS master ready")
+        else:
+            isolation_environment = {
+                key: environment.get(key) for key in
+                ("ROS_MASTER_URI", "GAZEBO_MASTER_URI")}
+            journal.transition(
+                "STARTING_STACK", "development mode reuses external runtime")
+
+        adapter_spec = validated.adapter.build_command(
+            pathlib.Path(config.repo_root), trial_dir, config.gui)
+        adapter_record = supervisor.start(
+            adapter_spec.name, adapter_spec.command,
+            trial_dir / "adapter.log", environment=environment,
+            cwd=config.repo_root)
+        _append_log(runner_log, f"started adapter pid={adapter_record.pid}")
+        if config.capture_runtime:
+            _wait_for_ros_graph(
+                environment, adapter_record, config.startup_timeout)
+        elif not adapter_record.running:
+            raise RuntimeError(
+                f"adapter exited {adapter_record.exit_code} during startup")
+        journal.transition("READY", "frozen stack readiness accepted")
+        snapshots = collect_runtime_snapshots(
+            trial_dir, environment, enabled=config.capture_runtime)
+        journal.transition("RUNNING", "terminal contract armed")
+        contract = validated.adapter.terminal_contract()
+        result_path = trial_dir / contract.result_path
+        acceptance_path = trial_dir / contract.acceptance_path
+        timeout = min(config.task_timeout, adapter_spec.task_timeout)
+        _wait_for_terminal(adapter_record, result_path, acceptance_path, timeout)
+        raw_result = _read_json(result_path)
+        acceptance = _read_json(acceptance_path)
+        journal.transition("TERMINAL", "terminal artifacts received")
+        journal.transition("COLLECTING", "normalizing frozen evidence")
+        # Allow the frozen wrapper to finish its own acceptance script cleanly.
+        deadline = time.monotonic() + 20.0
+        while adapter_record.running and time.monotonic() < deadline:
+            time.sleep(0.1)
+        adapter_record.refresh()
+        journal.transition("TEARDOWN", "bounded process-group teardown")
+        teardown = supervisor.teardown()
+        owned_ports_clear = (port_bundle is None or
+                             all(not _port_open(port)
+                                 for port in port_bundle.all_ports))
+        teardown["owned_ports_clear"] = owned_ports_clear
+        infrastructure_complete = bool(
+            raw_result.get("infrastructure_complete") is True and
+            adapter_record.exit_code == 0 and teardown["clean"] and
+            owned_ports_clear)
+        if not infrastructure_complete:
+            failure_reason = "terminal evidence or teardown was incomplete"
+        journal.transition("VERIFIED", "process and port teardown audited")
+        journal.transition("COMPLETE", "single trial finalized")
+    except Exception as exc:
+        failure_reason = f"{type(exc).__name__}: {exc}"
+        _append_log(runner_log, failure_reason)
+        try:
+            journal.fail(failure_reason)
+        except Exception:
+            pass
+        if journal.state == "FAILED":
+            journal.transition("TEARDOWN", "mandatory cleanup after failure")
+        teardown = supervisor.teardown()
+        if port_bundle is not None:
+            teardown["owned_ports_clear"] = all(
+                not _port_open(port) for port in port_bundle.all_ports)
+        else:
+            teardown["owned_ports_clear"] = True
+
+    metrics = normalize_task_aware(
+        raw_result, acceptance,
+        {"complete": infrastructure_complete, "reason": failure_reason})
+    write_json(trial_dir / "metrics.json", metrics)
+    environment_record = environment_identity()
+    environment_record.update({
+        "mode": config.mode,
+        "ports": port_bundle.as_dict() if port_bundle else None,
+        "isolation_environment": isolation_environment,
+    })
+    write_json(trial_dir / "environment.json", environment_record)
+    grade = grade_execution(
+        mode=config.mode,
+        new_master=config.mode == "benchmark",
+        owned_processes=config.mode == "benchmark",
+        clean_teardown=(teardown.get("clean") is True and
+                        teardown.get("owned_ports_clear") is True),
+        snapshots_complete=snapshots.get("complete") is True,
+        repo_clean=validated.repository["clean"] is True)
+    manifest_base = {
+        "schema_version": 1,
+        "trial_id": validated.scenario.data["id"],
+        "method": validated.adapter.method,
+        "adapter": validated.adapter.adapter_name,
+        "candidate_policy": validated.adapter.candidate_policy,
+        "dynamic_demo_validated": validated.adapter.dynamic_demo_validated,
+        "mode": config.mode,
+        "inputs": {
+            "scenario_sha256": validated.scenario.sha256,
+            "baseline_sha256": validated.baselines.sha256,
+        },
+        "repository": dict(validated.repository),
+        "frozen_source_hashes": _source_hashes(pathlib.Path(config.repo_root)),
+        "exact_command": list(adapter_spec.command) if adapter_spec else None,
+        "isolation": {
+            "new_ros_master": config.mode == "benchmark",
+            "full_process_ownership": config.mode == "benchmark",
+            "gazebo_reset_used": False,
+            "ros_master_reused": config.mode == "development",
+            "environment": isolation_environment,
+        },
+        "snapshots": snapshots,
+        "processes": teardown.get("processes", []),
+        "teardown": teardown,
+        "metrics": metrics,
+        "execution_grade": grade,
+        "failure_reason": failure_reason,
+        "lifecycle_terminal_state": journal.state,
+    }
+    manifest = seal_manifest(trial_dir, manifest_base)
+    exit_code = 0 if infrastructure_complete else 2
+    return TrialOutcome(manifest=manifest, exit_code=exit_code)
+
+
+def build_argument_parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenario", required=True, type=pathlib.Path)
+    parser.add_argument("--baselines", required=True, type=pathlib.Path)
+    parser.add_argument("--trial-dir", required=True, type=pathlib.Path)
+    parser.add_argument("--mode", choices=("benchmark", "development"),
+                        default="benchmark")
+    parser.add_argument("--gui", action="store_true")
+    parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--repo-root", type=pathlib.Path)
+    return parser
+
+
+def main(argv=None):
+    arguments = build_argument_parser().parse_args(argv)
+    repo_root = (arguments.repo_root or
+                 pathlib.Path(__file__).resolve().parents[4])
+    config = TrialConfig(
+        scenario_path=arguments.scenario,
+        baseline_path=arguments.baselines,
+        trial_dir=arguments.trial_dir,
+        repo_root=repo_root,
+        mode=arguments.mode,
+        gui=arguments.gui)
+    try:
+        validated = validate_trial(config)
+        if arguments.validate_only:
+            print(json.dumps({
+                "valid": True,
+                "scenario_id": validated.scenario.data["id"],
+                "method": validated.adapter.method,
+                "adapter": validated.adapter.adapter_name,
+                "scenario_sha256": validated.scenario.sha256,
+                "baseline_sha256": validated.baselines.sha256,
+                "trial_directory_created": False,
+            }, indent=2, sort_keys=True))
+            return 0
+        outcome = run_trial(config)
+        print(json.dumps({
+            "trial_dir": str(arguments.trial_dir),
+            "trial_status": outcome.manifest["metrics"]["trial_status"],
+            "paper_grade": outcome.manifest["execution_grade"]["paper_grade"],
+            "manifest": str(arguments.trial_dir / "manifest.json"),
+        }, indent=2, sort_keys=True))
+        return outcome.exit_code
+    except Exception as exc:
+        print(f"benchmark validation/startup failed: {type(exc).__name__}: {exc}",
+              file=sys.stderr)
+        return 2

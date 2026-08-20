@@ -9,6 +9,7 @@ import unittest
 
 from paper_benchmark.provenance import (
     capture_command,
+    collect_runtime_snapshots,
     git_identity,
     seal_manifest,
     source_tree_hash,
@@ -96,6 +97,14 @@ class ProvenanceTest(unittest.TestCase):
             seal_manifest(root, {"schema_version": 1})
             (root / "data.txt").write_text("tampered")
             self.assertEqual(verify_sha256sums(root), ["data.txt"])
+
+    def test_runtime_snapshot_files_record_success_or_explicit_skip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            skipped = collect_runtime_snapshots(root, {}, enabled=False)
+            self.assertFalse(skipped["complete"])
+            for name in ("rosgraph.txt", "tf.yaml", "parameters.yaml"):
+                self.assertIn("capture_skipped", (root / name).read_text())
 
 
 if __name__ == "__main__":

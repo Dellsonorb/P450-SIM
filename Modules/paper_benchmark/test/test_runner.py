@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import yaml
+
+from paper_benchmark.adapters import ProcessSpec, TaskAwareAdapter
+from paper_benchmark.runner import TrialConfig, run_trial, validate_trial
+
+from Modules.paper_benchmark.test.test_schema import valid_baselines, valid_scenario
+
+
+FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "fixture_baseline.py"
+
+
+class FixtureAdapter(TaskAwareAdapter):
+    def __init__(self, fixture_mode="success"):
+        self.fixture_mode = fixture_mode
+
+    def build_command(self, repo_root, trial_dir, gui):
+        del repo_root, gui
+        return ProcessSpec(
+            name="fixture_baseline",
+            command=(sys.executable, str(FIXTURE), str(trial_dir / "raw"),
+                     self.fixture_mode),
+            task_timeout=3.0)
+
+
+def initialize_repo(root):
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "config", "user.email",
+                    "test@example.com"], check=True)
+    subprocess.run(["git", "-C", str(root), "config", "user.name", "Test"],
+                   check=True)
+    (root / "tracked.txt").write_text("frozen\n")
+    subprocess.run(["git", "-C", str(root), "add", "tracked.txt"], check=True)
+    subprocess.run(["git", "-C", str(root), "commit", "-qm", "initial"],
+                   check=True)
+
+
+class RunnerTest(unittest.TestCase):
+    def make_config(self, root, mode="development", valid=True):
+        scenario = valid_scenario()
+        if not valid:
+            scenario["unexpected"] = True
+        scenario_path = root / "scenario.yaml"
+        baseline_path = root / "baseline.yaml"
+        scenario_path.write_text(yaml.safe_dump(scenario))
+        baseline_path.write_text(yaml.safe_dump(valid_baselines()))
+        subprocess.run(["git", "-C", str(root), "add", "scenario.yaml",
+                        "baseline.yaml"], check=True)
+        subprocess.run(["git", "-C", str(root), "commit", "-qm", "inputs"],
+                       check=True)
+        return TrialConfig(
+            scenario_path=scenario_path,
+            baseline_path=baseline_path,
+            trial_dir=root.parent / (root.name + "-trial"),
+            repo_root=root,
+            mode=mode,
+            gui=False,
+            startup_timeout=5.0,
+            task_timeout=5.0,
+            capture_runtime=False,
+        )
+
+    def test_validation_has_no_trial_directory_side_effect(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory) / "repo"
+            repo.mkdir()
+            initialize_repo(repo)
+            config = self.make_config(repo, valid=False)
+            with self.assertRaises(Exception):
+                validate_trial(config)
+            self.assertFalse(config.trial_dir.exists())
+
+    def test_development_trial_succeeds_but_is_non_paper_grade(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory) / "repo"
+            repo.mkdir()
+            initialize_repo(repo)
+            config = self.make_config(repo, mode="development")
+            outcome = run_trial(config, adapter=FixtureAdapter())
+            self.assertEqual(outcome.exit_code, 0)
+            self.assertEqual(outcome.manifest["metrics"]["trial_status"], "SUCCESS")
+            grade = outcome.manifest["execution_grade"]
+            self.assertFalse(grade["paper_grade"])
+            self.assertIn("development_mode", grade["reasons"])
+            processes = outcome.manifest["processes"]
+            self.assertEqual([row["name"] for row in processes],
+                             ["fixture_baseline"])
+
+    def test_benchmark_owns_private_roscore_and_tears_it_down(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory) / "repo"
+            repo.mkdir()
+            initialize_repo(repo)
+            config = self.make_config(repo, mode="benchmark")
+            outcome = run_trial(config, adapter=FixtureAdapter())
+            names = [row["name"] for row in outcome.manifest["processes"]]
+            self.assertEqual(names, ["roscore", "fixture_baseline"])
+            self.assertTrue(outcome.manifest["teardown"]["clean"])
+            self.assertTrue(outcome.manifest["isolation"]["new_ros_master"])
+            self.assertNotEqual(
+                outcome.manifest["isolation"]["environment"]["ROS_MASTER_URI"],
+                "http://localhost:11311")
+            self.assertEqual(outcome.exit_code, 0)
+
+    def test_child_failure_still_tears_down_and_is_infrastructure_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory) / "repo"
+            repo.mkdir()
+            initialize_repo(repo)
+            config = self.make_config(repo, mode="benchmark")
+            outcome = run_trial(config, adapter=FixtureAdapter("fail"))
+            self.assertNotEqual(outcome.exit_code, 0)
+            self.assertTrue(outcome.manifest["teardown"]["clean"])
+            self.assertEqual(outcome.manifest["metrics"]["trial_status"],
+                             "INFRASTRUCTURE_FAILED")
+            self.assertTrue((config.trial_dir / "manifest.json").is_file())
+            lifecycle = [json.loads(line)["state"] for line in
+                         (config.trial_dir / "lifecycle.jsonl").read_text().splitlines()]
+            self.assertIn("FAILED", lifecycle)
+            self.assertIn("TEARDOWN", lifecycle)
+
+
+if __name__ == "__main__":
+    unittest.main()

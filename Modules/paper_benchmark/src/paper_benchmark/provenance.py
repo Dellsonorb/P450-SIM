@@ -142,6 +142,99 @@ def environment_identity() -> Dict[str, Any]:
     }
 
 
+def _plain_command(command: Sequence[str], timeout: float,
+                   environment: Mapping[str, str]):
+    env = os.environ.copy()
+    env.update({str(key): str(value) for key, value in environment.items()})
+    try:
+        result = subprocess.run(
+            tuple(command), env=env, stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            timeout=timeout, check=False)
+        return {
+            "command": list(command), "exit_code": int(result.returncode),
+            "complete": result.returncode == 0, "timed_out": False,
+            "output": result.stdout or "",
+        }
+    except subprocess.TimeoutExpired as exc:
+        output = exc.stdout or ""
+        if isinstance(output, bytes):
+            output = output.decode("utf-8", errors="replace")
+        return {
+            "command": list(command), "exit_code": None, "complete": False,
+            "timed_out": True, "output": output,
+        }
+    except OSError as exc:
+        return {
+            "command": list(command), "exit_code": None, "complete": False,
+            "timed_out": False, "output": "", "error": str(exc),
+        }
+
+
+def collect_runtime_snapshots(root: pathlib.Path,
+                              environment: Mapping[str, str],
+                              enabled: bool = True) -> Dict[str, Any]:
+    """Capture the live ROS graph, parameters and sampled TF traffic."""
+    root = pathlib.Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    paths = {
+        "rosgraph": root / "rosgraph.txt",
+        "tf": root / "tf.yaml",
+        "parameters": root / "parameters.yaml",
+    }
+    if not enabled:
+        status = {
+            "complete": False,
+            "reason": "capture_skipped",
+            "captures": {name: {"complete": False, "reason": "capture_skipped"}
+                         for name in paths},
+        }
+        for path in paths.values():
+            path.write_text(
+                json.dumps({"capture_skipped": True}, sort_keys=True) + "\n",
+                encoding="utf-8")
+        write_json(root / "snapshot-status.json", status)
+        return status
+
+    node_list = _plain_command(("rosnode", "list"), 5.0, environment)
+    topic_list = _plain_command(("rostopic", "list", "-v"), 5.0, environment)
+    parameters = _plain_command(("rosparam", "get", "/"), 12.0, environment)
+    tf_static = _plain_command(
+        ("rostopic", "echo", "-n", "1", "/tf_static"), 6.0, environment)
+    tf_dynamic = _plain_command(
+        ("rostopic", "echo", "-n", "5", "/tf"), 8.0, environment)
+    paths["rosgraph"].write_text(
+        "# rosnode list\n" + node_list.get("output", "") +
+        "\n# rostopic list -v\n" + topic_list.get("output", ""),
+        encoding="utf-8")
+    paths["parameters"].write_text(parameters.get("output", ""), encoding="utf-8")
+    paths["tf"].write_text(
+        "# /tf_static\n" + tf_static.get("output", "") +
+        "\n# /tf sampled messages\n" + tf_dynamic.get("output", ""),
+        encoding="utf-8")
+    captures = {
+        "rosgraph": {
+            "complete": node_list["complete"] and topic_list["complete"],
+            "commands": [node_list, topic_list],
+        },
+        "parameters": parameters,
+        "tf": {
+            "complete": (bool(tf_static.get("output", "").strip()) and
+                         bool(tf_dynamic.get("output", "").strip())),
+            "commands": [tf_static, tf_dynamic],
+        },
+    }
+    status = {
+        "complete": all(item["complete"] for item in captures.values()),
+        "reason": None,
+        "captures": captures,
+    }
+    if not status["complete"]:
+        status["reason"] = "one_or_more_runtime_snapshots_incomplete"
+    write_json(root / "snapshot-status.json", status)
+    return status
+
+
 def artifact_index(root: pathlib.Path,
                    excluded: Iterable[str] = ("manifest.json", "SHA256SUMS")):
     root = pathlib.Path(root)
