@@ -1,0 +1,52 @@
+{
+  "end_to_end": {
+    "failure_stage": null,
+    "retrieval_success": true,
+    "total_task_time": 250.9939547969998
+  },
+  "infrastructure": {
+    "acceptance_passed": true,
+    "complete": true,
+    "failure_reason": null
+  },
+  "manipulation": {
+    "grasp_success": true,
+    "lift_height": 0.14488137737928009,
+    "planning_success": true,
+    "refine_error": {
+      "position": 0.0014738048897037165,
+      "xy": 0.0011742263562049607,
+      "yaw": 0.0008595618244226455,
+      "z": 0.0008906701506776818
+    },
+    "refine_success": true
+  },
+  "navigation": {
+    "approach_generation": true,
+    "path_length": 0.4736586040799542,
+    "success": true,
+    "time": 40.14259350300017,
+    "xy_error": 0.026044288653987332,
+    "yaw_error": 0.0009319914216433312
+  },
+  "perception": {
+    "aerial_map": {
+      "coverage": 0.6477777777777778,
+      "free_ratio": 0.6169444444444444,
+      "occupied_ratio": 0.030833333333333334,
+      "unknown_ratio": 0.3522222222222222
+    },
+    "coarse_perception_time": 76.99825313899964,
+    "coarse_pose_error": {
+      "position": 0.005084058761989917,
+      "xy": 0.004904351643796884,
+      "yaw": 0.0018656953271585233,
+      "z": 0.001339771790027408
+    },
+    "detection_success": true,
+    "p450_flight_distance": 8.944717132017193,
+    "p450_flight_time": 93.84905498199987
+  },
+  "schema_version": 1,
+  "trial_status": "SUCCESS"
+}

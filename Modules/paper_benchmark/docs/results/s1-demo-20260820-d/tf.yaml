@@ -1,0 +1,951 @@
+# /tf_static
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ag95_base_link"
+    child_frame_id: "ag95_body"
+    transform: 
+      translation: 
+        x: -0.0405
+        y: -0.0143
+        z: 0.0147
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "aubo_mount_link"
+    child_frame_id: "aubo_i5_base_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.08
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "aubo_mount_link"
+    transform: 
+      translation: 
+        x: 0.15
+        y: 0.0
+        z: 0.042
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "camera_link"
+    child_frame_id: "camera_color_optical_frame"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.5
+        y: -0.4999999999999999
+        z: 0.5
+        w: -0.5000000000000001
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "camera_link"
+    child_frame_id: "camera_depth_optical_frame"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.5
+        y: -0.4999999999999999
+        z: 0.5
+        w: -0.5000000000000001
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "d435_mount_link"
+    child_frame_id: "camera_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ee_link"
+    child_frame_id: "d435_mount_link"
+    transform: 
+      translation: 
+        x: 0.055
+        y: 0.0
+        z: 0.075
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "wrist_3_link"
+    child_frame_id: "ee_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.5000000000000001
+        y: 0.5000000000000001
+        z: 0.5000000000000002
+        w: -0.5
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ee_link"
+    child_frame_id: "ag95_base_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: -0.4999999999999999
+        y: 0.5000000000000001
+        z: -0.4999999999999999
+        w: 0.4999999999999999
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ee_link"
+    child_frame_id: "gripper_tcp_link"
+    transform: 
+      translation: 
+        x: 0.2
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "left_outer_knuckle"
+    child_frame_id: "left_finger"
+    transform: 
+      translation: 
+        x: 0.055
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.0
+        y: 0.38019077179427485
+        z: 0.0
+        w: 0.9249080911325588
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "left_finger"
+    child_frame_id: "left_finger_pad"
+    transform: 
+      translation: 
+        x: -0.021173
+        y: 0.00875
+        z: 0.022224
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ag95_body"
+    child_frame_id: "left_inner_knuckle"
+    transform: 
+      translation: 
+        x: 0.0565
+        y: -0.0111
+        z: 0.09116
+      rotation: 
+        x: 0.0
+        y: 0.3851733103338586
+        z: 0.0
+        w: 0.9228442560944166
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "navigation_laser_link"
+    transform: 
+      translation: 
+        x: -0.3
+        y: 0.0
+        z: 0.25
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "right_outer_knuckle"
+    child_frame_id: "right_finger"
+    transform: 
+      translation: 
+        x: 0.055
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.0
+        y: 0.38019077179427485
+        z: 0.0
+        w: 0.9249080911325588
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "right_finger"
+    child_frame_id: "right_finger_pad"
+    transform: 
+      translation: 
+        x: -0.021173
+        y: 0.00875
+        z: 0.022224
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "ag95_body"
+    child_frame_id: "right_inner_knuckle"
+    transform: 
+      translation: 
+        x: 0.0245
+        y: 0.0397
+        z: 0.09116
+      rotation: 
+        x: -0.3851733103338586
+        y: -2.3585063080867503e-17
+        z: 0.9228442560944166
+        w: -5.650791321687737e-17
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel1_1_Link"
+    transform: 
+      translation: 
+        x: 0.37551
+        y: 0.3495
+        z: -0.22305
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel1_2_Link"
+    transform: 
+      translation: 
+        x: 0.29039
+        y: 0.3495
+        z: -0.28104
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel1_3_Link"
+    transform: 
+      translation: 
+        x: 0.29603
+        y: 0.3495
+        z: -0.087
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel1_Link"
+    transform: 
+      translation: 
+        x: 0.44403
+        y: 0.3495
+        z: -0.12853
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel2_1_Link"
+    transform: 
+      translation: 
+        x: 0.37551
+        y: -0.3495
+        z: -0.22305
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel2_2_Link"
+    transform: 
+      translation: 
+        x: 0.29039
+        y: -0.3495
+        z: -0.28104
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel2_3_Link"
+    transform: 
+      translation: 
+        x: 0.29603
+        y: -0.3495
+        z: -0.087
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel2_Link"
+    transform: 
+      translation: 
+        x: 0.44403
+        y: -0.3495
+        z: -0.12853
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel3_1_Link"
+    transform: 
+      translation: 
+        x: -0.23111
+        y: 0.3495
+        z: -0.27671
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel3_2_Link"
+    transform: 
+      translation: 
+        x: 0.043885
+        y: 0.3495
+        z: -0.27671
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel3_3_Link"
+    transform: 
+      translation: 
+        x: -0.28597
+        y: 0.3495
+        z: -0.087
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel3_Link"
+    transform: 
+      translation: 
+        x: -0.38871
+        y: 0.295
+        z: -0.19381
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel4_1_Link"
+    transform: 
+      translation: 
+        x: -0.23111
+        y: -0.3495
+        z: -0.27671
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel4_2_Link"
+    transform: 
+      translation: 
+        x: 0.043885
+        y: -0.3495
+        z: -0.27671
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel4_3_Link"
+    transform: 
+      translation: 
+        x: -0.28597
+        y: -0.3495
+        z: -0.087
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 2
+        nsecs: 811000000
+      frame_id: "base_link"
+    child_frame_id: "wheel4_Link"
+    transform: 
+      translation: 
+        x: -0.38871
+        y: -0.295
+        z: -0.19381
+      rotation: 
+        x: 2.597353007557415e-06
+        y: 0.7071080798547033
+        z: 0.707105482506466
+        w: 2.5973434669646147e-06
+---
+
+# /tf sampled messages
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 690000000
+      frame_id: "odom"
+    child_frame_id: "base_link"
+    transform: 
+      translation: 
+        x: -1.6320806164871193e-09
+        y: 3.7425732533902245e-08
+        z: 0.3600000055665673
+      rotation: 
+        x: -1.3318195850918164e-07
+        y: -4.980188172689313e-09
+        z: 7.052719294142771e-09
+        w: 0.9999999999999911
+---
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "upper_arm_link"
+    child_frame_id: "forearm_link"
+    transform: 
+      translation: 
+        x: 0.408
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.9550422215865877
+        y: 0.29646982135364613
+        z: -1.0889944607893431e-06
+        w: 3.5080659622677343e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "ag95_body"
+    child_frame_id: "left_outer_knuckle"
+    transform: 
+      translation: 
+        x: 0.077173
+        y: 0.00555
+        z: 0.083636
+      rotation: 
+        x: 0.0
+        y: -0.3807235727109807
+        z: 0.0
+        w: 0.9246888996750132
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "ag95_body"
+    child_frame_id: "right_outer_knuckle"
+    transform: 
+      translation: 
+        x: 0.003827000000000011
+        y: 0.02305
+        z: 0.083636
+      rotation: 
+        x: 0.3807235727109807
+        y: -2.3312595234022353e-17
+        z: 0.9246888996750132
+        w: 5.662086505970464e-17
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "shoulder_link"
+    child_frame_id: "upper_arm_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.1215
+        z: 0.0
+      rotation: 
+        x: 0.4194165175828831
+        y: 0.5692888412501169
+        z: 0.5692903818568504
+        w: -0.41941442647103555
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "aubo_i5_base_link"
+    child_frame_id: "shoulder_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.122
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.9999999992577046
+        w: 3.853038969177993e-05
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "forearm_link"
+    child_frame_id: "wrist_1_link"
+    transform: 
+      translation: 
+        x: 0.376
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.7066420295633186
+        y: 0.7075712275390666
+        z: -2.595650655442236e-06
+        w: -2.5990447103029238e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "wrist_1_link"
+    child_frame_id: "wrist_2_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.1025
+        z: 0.0
+      rotation: 
+        x: -0.517438204059401
+        y: 0.4819331297828921
+        z: 0.4819313595469113
+        w: 0.5174363034062397
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 691000000
+      frame_id: "wrist_2_link"
+    child_frame_id: "wrist_3_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: -0.094
+        z: 0.0
+      rotation: 
+        x: 0.7071080795264651
+        y: 2.170129223773092e-05
+        z: -2.1701212523313714e-05
+        w: 0.707105482178229
+---
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 709000000
+      frame_id: "odom"
+    child_frame_id: "base_link"
+    transform: 
+      translation: 
+        x: -1.6814469191994696e-09
+        y: 3.7887550201343156e-08
+        z: 0.36000000557022116
+      rotation: 
+        x: -1.3476523227833738e-07
+        y: -5.050037305778852e-09
+        z: 7.147586496833214e-09
+        w: 0.9999999999999909
+---
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "upper_arm_link"
+    child_frame_id: "forearm_link"
+    transform: 
+      translation: 
+        x: 0.408
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.9550422849859743
+        y: 0.29646961711999575
+        z: -1.088993710597256e-06
+        w: 3.5080661951466847e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "ag95_body"
+    child_frame_id: "left_outer_knuckle"
+    transform: 
+      translation: 
+        x: 0.077173
+        y: 0.00555
+        z: 0.083636
+      rotation: 
+        x: 0.0
+        y: -0.3795804675880447
+        z: 0.0
+        w: 0.9251587261792655
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "ag95_body"
+    child_frame_id: "right_outer_knuckle"
+    transform: 
+      translation: 
+        x: 0.003827000000000011
+        y: 0.02305
+        z: 0.083636
+      rotation: 
+        x: 0.37958046758804465
+        y: -2.3242600232527725e-17
+        z: 0.9251587261792656
+        w: 5.664963363593401e-17
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "shoulder_link"
+    child_frame_id: "upper_arm_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.1215
+        z: 0.0
+      rotation: 
+        x: 0.41941651969152705
+        y: 0.5692888396965996
+        z: 0.5692903803033408
+        w: -0.41941442857968525
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "aubo_i5_base_link"
+    child_frame_id: "shoulder_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.0
+        z: 0.122
+      rotation: 
+        x: 0.0
+        y: 0.0
+        z: 0.9999999992566101
+        w: 3.8558784003549526e-05
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "forearm_link"
+    child_frame_id: "wrist_1_link"
+    transform: 
+      translation: 
+        x: 0.376
+        y: 0.0
+        z: 0.0
+      rotation: 
+        x: 0.7066421083533134
+        y: 0.7075711488525318
+        z: -2.595650944852986e-06
+        w: -2.599044421270079e-06
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "wrist_1_link"
+    child_frame_id: "wrist_2_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: 0.1025
+        z: 0.0
+      rotation: 
+        x: -0.5174331558751981
+        y: 0.4819385498210171
+        z: 0.4819367795651275
+        w: 0.51743125524058
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 711000000
+      frame_id: "wrist_2_link"
+    child_frame_id: "wrist_3_link"
+    transform: 
+      translation: 
+        x: 0.0
+        y: -0.094
+        z: 0.0
+      rotation: 
+        x: 0.7071080795231965
+        y: 2.1807535701474404e-05
+        z: -2.1807455596803874e-05
+        w: 0.7071054821749604
+---
+transforms: 
+  - 
+    header: 
+      seq: 0
+      stamp: 
+        secs: 33
+        nsecs: 729000000
+      frame_id: "odom"
+    child_frame_id: "base_link"
+    transform: 
+      translation: 
+        x: -1.6320590330576312e-09
+        y: 3.742573622452644e-08
+        z: 0.36000000556657635
+      rotation: 
+        x: -1.3318199566579166e-07
+        y: -4.980161319940517e-09
+        z: 7.052716912291285e-09
+        w: 0.9999999999999911
+---

@@ -1,0 +1,10 @@
+methods:
+  aerial_bev:
+    adapter: aerial_bev_single_candidate
+  ground_only:
+    adapter: ground_only
+  pose_only_uav:
+    adapter: pose_only_uav
+  task_aware:
+    adapter: task_aware
+schema_version: 1
