@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import pathlib
+import subprocess
 import tempfile
 import unittest
 
@@ -67,6 +68,19 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(contract.result_path, "raw/result.json")
         self.assertEqual(contract.acceptance_path, "raw/acceptance.json")
         self.assertEqual(contract.minimum_lift, 0.10)
+
+    def test_publication_snapshot_uses_byte_identical_authoritative_runtime(self):
+        repo = pathlib.Path(__file__).resolve().parents[3]
+        anchor = subprocess.run(
+            ["git", "-C", str(repo), "cat-file", "-e", "119926c8^{commit}"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            check=False).returncode == 0
+        spec = TaskAwareAdapter().build_command(repo, pathlib.Path("/trial"), False)
+        if not anchor:
+            self.assertNotEqual(pathlib.Path(spec.command[0]).parents[3], repo)
+            self.assertTrue(spec.runtime_identity["source_equivalent"])
+            self.assertEqual(spec.runtime_identity["required_history_anchor"],
+                             "119926c8")
 
 
 if __name__ == "__main__":

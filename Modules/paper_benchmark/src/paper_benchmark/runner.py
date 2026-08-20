@@ -333,6 +333,8 @@ def run_trial(config: TrialConfig,
         "repository": dict(validated.repository),
         "frozen_source_hashes": _source_hashes(pathlib.Path(config.repo_root)),
         "exact_command": list(adapter_spec.command) if adapter_spec else None,
+        "adapter_runtime_identity": (
+            dict(adapter_spec.runtime_identity) if adapter_spec else None),
         "isolation": {
             "new_ros_master": config.mode == "benchmark",
             "full_process_ownership": config.mode == "benchmark",
