@@ -404,7 +404,9 @@ def run_trial(config: TrialConfig,
                         teardown.get("owned_ports_clear") is True and
                         teardown.get("fixed_network_ports_clear") is True),
         snapshots_complete=snapshots.get("complete") is True,
-        repo_clean=validated.repository["clean"] is True)
+        repo_clean=validated.repository["clean"] is True,
+        infrastructure_complete=infrastructure_complete,
+        terminal_contract_passed=acceptance.get("passed") is True)
     manifest_base = {
         "schema_version": 1,
         "trial_id": validated.scenario.data["id"],

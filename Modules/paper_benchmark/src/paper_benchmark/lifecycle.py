@@ -246,7 +246,8 @@ class ProcessSupervisor:
 
 def grade_execution(*, mode: str, new_master: bool, owned_processes: bool,
                     clean_teardown: bool, snapshots_complete: bool,
-                    repo_clean: bool):
+                    repo_clean: bool, infrastructure_complete: bool = True,
+                    terminal_contract_passed: bool = True):
     if mode not in ("benchmark", "development"):
         raise ValueError(f"unknown execution mode: {mode}")
     reasons = []
@@ -262,6 +263,10 @@ def grade_execution(*, mode: str, new_master: bool, owned_processes: bool,
         reasons.append("incomplete_runtime_snapshots")
     if not repo_clean:
         reasons.append("dirty_repository_at_launch")
+    if not infrastructure_complete:
+        reasons.append("infrastructure_incomplete")
+    if not terminal_contract_passed:
+        reasons.append("terminal_contract_failed")
     paper_grade = mode == "benchmark" and not reasons
     return {
         "paper_grade": paper_grade,

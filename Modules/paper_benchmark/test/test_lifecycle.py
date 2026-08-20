@@ -109,6 +109,15 @@ class LifecycleTest(unittest.TestCase):
         self.assertFalse(failing["paper_grade"])
         self.assertIn("unclean_teardown", failing["reasons"])
 
+    def test_benchmark_grade_requires_terminal_infrastructure_success(self):
+        grade = grade_execution(
+            mode="benchmark", new_master=True, owned_processes=True,
+            clean_teardown=True, snapshots_complete=True, repo_clean=True,
+            infrastructure_complete=False, terminal_contract_passed=False)
+        self.assertFalse(grade["paper_grade"])
+        self.assertIn("infrastructure_incomplete", grade["reasons"])
+        self.assertIn("terminal_contract_failed", grade["reasons"])
+
 
 if __name__ == "__main__":
     unittest.main()
