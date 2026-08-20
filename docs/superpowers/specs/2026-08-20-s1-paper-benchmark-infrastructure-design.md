@@ -1,7 +1,7 @@
 # S1 Paper Benchmark Infrastructure Design
 
-**Date:** 2026-08-20  
-**Status:** Approved for implementation  
+**Date:** 2026-08-20
+**Status:** Approved for implementation
 **Scope:** Minimum runnable benchmark infrastructure only
 
 ## 1. Goal and invariants
