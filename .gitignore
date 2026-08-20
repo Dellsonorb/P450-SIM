@@ -13,6 +13,7 @@ logs/
 dist/
 .vscode/
 .catkin_tools/
+.worktrees/
 *.bag
 *.db3
 Modules/object_detection_landing/
