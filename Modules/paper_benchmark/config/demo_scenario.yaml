@@ -1,0 +1,23 @@
+schema_version: 1
+id: clear_nominal_side_up
+environment:
+  type: clear
+  obstacle_density: none
+  task_region:
+    center: [1.30, 0.00]
+    size: [4.00, 4.00]
+  brick:
+    frame: world
+    pose: [1.30, 0.00, 0.0575, 0.00]
+    orientation_mode: side_up
+    dimensions: [0.240, 0.115, 0.053]
+  obstacles: []
+perception:
+  sensor_profile: p450_d435_mid360
+  viewpoint_count: 1
+  viewpoints:
+    - id: overhead
+      world_pose: [1.30, 1.80, 1.26, -1.350796]
+      command_pose: [0.00, 0.00, 1.05, -1.350796]
+task:
+  method: task_aware
