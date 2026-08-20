@@ -31,5 +31,19 @@ result = {
     "failure_stage": "",
 }
 (root / "result.json").write_text(json.dumps(result) + "\n")
-(root / "acceptance.json").write_text(
-    json.dumps({"passed": True, "checks": {"physical_lift": True}}) + "\n")
+scientific_failure = mode == "scientific_fail"
+if scientific_failure:
+    result.update({
+        "refine_success": False,
+        "planning_success": False,
+        "grasp_success": False,
+        "brick_lift": 0.0,
+        "end_to_end_success": False,
+        "failure_stage": "refine_failed",
+    })
+    (root / "result.json").write_text(json.dumps(result) + "\n")
+(root / "acceptance.json").write_text(json.dumps({
+    "passed": not scientific_failure,
+    "checks": {"physical_lift": not scientific_failure},
+}) + "\n")
+raise SystemExit(1 if scientific_failure else 0)

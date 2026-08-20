@@ -14,7 +14,11 @@ from typing import Any, Mapping, Optional
 
 import yaml
 
-from .adapters import AdapterRegistry, FrozenAdapter
+from .adapters import (
+    AdapterRegistry,
+    FrozenAdapter,
+    TASK_AWARE_SOURCE_ROOTS,
+)
 from .lifecycle import (
     LifecycleJournal,
     ProcessSupervisor,
@@ -169,6 +173,81 @@ def extract_aerial_map_metrics(path: pathlib.Path):
         return None
 
 
+def validate_provenance_bundle(
+        scenario_id: str, runtime_identity: Mapping[str, Any],
+        raw_provenance: Mapping[str, Any],
+        environment_record: Mapping[str, Any],
+        isolation_environment: Mapping[str, str],
+        process_snapshot):
+    source_roots = runtime_identity.get("source_roots")
+    external = runtime_identity.get("external_components")
+    child_environment = environment_record.get("child_environment")
+    required_external = {
+        "px4", "prometheus", "p450_sensors_overlay",
+        "ground_authority", "ground_noetic_source",
+    }
+    sources_complete = (
+        isinstance(source_roots, Mapping) and
+        set(source_roots) == set(TASK_AWARE_SOURCE_ROOTS) and
+        all(isinstance(item, Mapping) and
+            item.get("equivalent") is True and
+            item.get("publication_sha256") == item.get("runtime_sha256") and
+            bool(item.get("runtime_sha256"))
+            for item in source_roots.values()))
+    external_complete = (
+        isinstance(external, Mapping) and
+        set(external) == required_external and
+        all(isinstance(item, Mapping) and bool(item.get("head")) and
+            bool(item.get("tree")) and isinstance(item.get("dirty_paths"), list)
+            for item in external.values()) and
+        all(isinstance(external[name].get("runtime_artifact"), Mapping) and
+            bool(external[name]["runtime_artifact"].get("sha256")) and
+            int(external[name]["runtime_artifact"].get("size", 0)) > 0
+            for name in ("px4", "prometheus", "p450_sensors_overlay")))
+    version_fields = (
+        "ros_distro", "gazebo_version", "moveit_version", "p450_source_sha256")
+    checks = {
+        "runtime_source_roots": sources_complete,
+        "external_components": external_complete,
+        "scenario_id": raw_provenance.get("scenario_id") == scenario_id,
+        "runtime_commit": (
+            bool(runtime_identity.get("head")) and
+            raw_provenance.get("git_head") == runtime_identity.get("head")),
+        "ground_commits": (
+            isinstance(external, Mapping) and
+            raw_provenance.get("ground_authority_commit") ==
+            (external.get("ground_authority") or {}).get("head") and
+            raw_provenance.get("ground_commit") ==
+            (external.get("ground_noetic_source") or {}).get("head")),
+        "runtime_versions": all(bool(raw_provenance.get(key))
+                                for key in version_fields),
+        "child_environment": (
+            isinstance(child_environment, Mapping) and
+            all(child_environment.get(key) == isolation_environment.get(key)
+                for key in ("ROS_MASTER_URI", "GAZEBO_MASTER_URI")) and
+            environment_record.get("ros_master_uri") ==
+            isolation_environment.get("ROS_MASTER_URI") and
+            environment_record.get("gazebo_master_uri") ==
+            isolation_environment.get("GAZEBO_MASTER_URI")),
+        "runtime_process_environment": (
+            isinstance(process_snapshot, list) and bool(process_snapshot) and
+            any("roslaunch" in " ".join(item.get("command") or [])
+                for item in process_snapshot) and
+            all((item.get("environment") or {}).get("ROS_MASTER_URI") ==
+                isolation_environment.get("ROS_MASTER_URI") and
+                (item.get("environment") or {}).get("GAZEBO_MASTER_URI") ==
+                isolation_environment.get("GAZEBO_MASTER_URI")
+                for item in process_snapshot)),
+    }
+    return {
+        "complete": all(checks.values()),
+        "checks": checks,
+        "raw_versions": {
+            key: raw_provenance.get(key) for key in version_fields
+        },
+    }
+
+
 def _wait_for_terminal(record, result_path: pathlib.Path,
                        acceptance_path: pathlib.Path, timeout: float) -> None:
     deadline = time.monotonic() + timeout
@@ -214,15 +293,8 @@ def _append_log(path: pathlib.Path, message: str) -> None:
 
 
 def _source_hashes(repo_root: pathlib.Path):
-    relative_roots = (
-        "Modules/brick_aerial_perception",
-        "Modules/aerial_traversability",
-        "Modules/task_aware_approach",
-        "Modules/system_baseline_freeze",
-        "Modules/ground_aerial_benchmark",
-    )
     hashes = {}
-    for relative in relative_roots:
+    for relative in TASK_AWARE_SOURCE_ROOTS:
         path = repo_root / relative
         hashes[relative] = source_tree_hash(path) if path.is_dir() else None
     return hashes
@@ -259,6 +331,9 @@ def run_trial(config: TrialConfig,
     acceptance = {"passed": False}
     failure_reason = None
     infrastructure_complete = False
+    runtime_scenario_binding = {"complete": False, "reason": "not_validated"}
+    provenance_audit = {"complete": False, "reason": "not_validated"}
+    adapter_process_snapshot = []
 
     journal.transition("VALIDATED", "strict scenario and baseline schemas accepted")
     _write_inputs(trial_dir, validated)
@@ -281,12 +356,14 @@ def run_trial(config: TrialConfig,
             inherited_python_path)))
     pathlib.Path(environment["ROS_HOME"]).mkdir()
     pathlib.Path(environment["ROS_LOG_DIR"]).mkdir()
+    environment_record = environment_identity(environment)
 
     try:
         if config.mode == "benchmark":
             port_bundle = allocate_port_bundle()
             isolation_environment = port_bundle.environment()
             environment.update(isolation_environment)
+            environment_record = environment_identity(environment)
             journal.transition("STARTING_MASTER", "starting private ROS master")
             supervisor.start(
                 "roscore", ("roscore", "-p", str(port_bundle.ros_master)),
@@ -300,6 +377,7 @@ def run_trial(config: TrialConfig,
                 ("ROS_MASTER_URI", "GAZEBO_MASTER_URI")}
             journal.transition(
                 "STARTING_STACK", "development mode reuses external runtime")
+            environment_record = environment_identity(environment)
 
         adapter_spec = validated.adapter.build_command(
             pathlib.Path(config.repo_root), trial_dir, config.gui)
@@ -321,6 +399,7 @@ def run_trial(config: TrialConfig,
         if config.capture_runtime:
             _wait_for_ros_graph(
                 environment, adapter_record, config.startup_timeout)
+            adapter_process_snapshot = adapter_record.process_group_snapshot()
         elif not adapter_record.running:
             raise RuntimeError(
                 f"adapter exited {adapter_record.exit_code} during startup")
@@ -339,6 +418,21 @@ def run_trial(config: TrialConfig,
             raw_result = dict(raw_result)
             raw_result["aerial_map"] = aerial_map
         acceptance = _read_json(acceptance_path)
+        runtime_scenario_binding = dict(
+            validated.adapter.validate_runtime_evidence(
+                validated.scenario.data, trial_dir))
+        if adapter_spec.runtime_identity.get("source_roots"):
+            raw_provenance = _read_json(trial_dir / "raw/provenance.json")
+            provenance_audit = validate_provenance_bundle(
+                validated.scenario.data["id"],
+                adapter_spec.runtime_identity, raw_provenance,
+                environment_record, isolation_environment,
+                adapter_process_snapshot)
+        else:
+            provenance_audit = {
+                "complete": True,
+                "kind": "test_or_undefined_dynamic_adapter",
+            }
         journal.transition("TERMINAL", "terminal artifacts received")
         journal.transition("COLLECTING", "normalizing frozen evidence")
         # Allow the frozen wrapper to finish its own acceptance script cleanly.
@@ -346,6 +440,7 @@ def run_trial(config: TrialConfig,
         while adapter_record.running and time.monotonic() < deadline:
             time.sleep(0.1)
         adapter_record.refresh()
+        adapter_exited_before_teardown = not adapter_record.running
         journal.transition("TEARDOWN", "bounded process-group teardown")
         teardown = supervisor.teardown()
         owned_ports_clear = (port_bundle is None or
@@ -358,7 +453,11 @@ def run_trial(config: TrialConfig,
             item["available"] for item in fixed_port_postflight)
         infrastructure_complete = bool(
             raw_result.get("infrastructure_complete") is True and
-            adapter_record.exit_code == 0 and teardown["clean"] and
+            runtime_scenario_binding.get("complete") is True and
+            provenance_audit.get("complete") is True and
+            adapter_exited_before_teardown and
+            adapter_record.exit_code in contract.complete_exit_codes and
+            teardown["clean"] and
             owned_ports_clear and teardown["fixed_network_ports_clear"])
         if not infrastructure_complete:
             failure_reason = "terminal evidence or teardown was incomplete"
@@ -389,7 +488,6 @@ def run_trial(config: TrialConfig,
         raw_result, acceptance,
         {"complete": infrastructure_complete, "reason": failure_reason})
     write_json(trial_dir / "metrics.json", metrics)
-    environment_record = environment_identity()
     environment_record.update({
         "mode": config.mode,
         "ports": port_bundle.as_dict() if port_bundle else None,
@@ -406,7 +504,8 @@ def run_trial(config: TrialConfig,
         snapshots_complete=snapshots.get("complete") is True,
         repo_clean=validated.repository["clean"] is True,
         infrastructure_complete=infrastructure_complete,
-        terminal_contract_passed=acceptance.get("passed") is True)
+        terminal_contract_passed=acceptance.get("passed") is True,
+        provenance_complete=provenance_audit.get("complete") is True)
     manifest_base = {
         "schema_version": 1,
         "trial_id": validated.scenario.data["id"],
@@ -434,7 +533,10 @@ def run_trial(config: TrialConfig,
             "fixed_network_port_postflight": fixed_port_postflight,
         },
         "snapshots": snapshots,
+        "runtime_scenario_binding": runtime_scenario_binding,
+        "provenance_audit": provenance_audit,
         "processes": teardown.get("processes", []),
+        "adapter_process_snapshot": adapter_process_snapshot,
         "teardown": teardown,
         "metrics": metrics,
         "execution_grade": grade,

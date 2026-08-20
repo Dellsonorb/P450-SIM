@@ -14,10 +14,16 @@ environment:
   obstacles: []
 perception:
   sensor_profile: p450_d435_mid360
-  viewpoint_count: 1
+  viewpoint_count: 3
   viewpoints:
-    - id: overhead
-      world_pose: [1.30, 1.80, 1.26, -1.350796]
-      command_pose: [0.00, 0.00, 1.05, -1.350796]
+    - id: north_center
+      world_pose: [1.30, 1.80, 1.26, -1.3507963267948966]
+      command_pose: [0.00, 0.00, 1.05, -1.3507963267948966]
+    - id: north_east
+      world_pose: [1.95, 1.70, 1.26, -1.7159977765830698]
+      command_pose: [0.65, -0.10, 1.05, -1.7159977765830698]
+    - id: corridor_east
+      world_pose: [4.35, 0.00, 1.26, 3.141592653589793]
+      command_pose: [3.05, -1.80, 1.05, 3.141592653589793]
 task:
   method: task_aware

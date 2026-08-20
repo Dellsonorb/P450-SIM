@@ -56,21 +56,27 @@ environment:
   type: clear
   obstacle_density: none
   task_region:
-    center: [1.2, 0.0]
+    center: [1.3, 0.0]
     size: [4.0, 4.0]
   brick:
     frame: world
-    pose: [1.2, 0.0, 0.0575, 0.0]
+    pose: [1.3, 0.0, 0.0575, 0.0]
     orientation_mode: side_up
     dimensions: [0.240, 0.115, 0.053]
   obstacles: []
 perception:
   sensor_profile: p450_d435_mid360
-  viewpoint_count: 1
+  viewpoint_count: 3
   viewpoints:
-    - id: overhead
-      world_pose: [1.2, 0.0, 2.5, 0.0]
-      command_pose: [1.2, 0.0, 2.5, 0.0]
+    - id: north_center
+      world_pose: [1.30, 1.80, 1.26, -1.3507963267948966]
+      command_pose: [0.00, 0.00, 1.05, -1.3507963267948966]
+    - id: north_east
+      world_pose: [1.95, 1.70, 1.26, -1.7159977765830698]
+      command_pose: [0.65, -0.10, 1.05, -1.7159977765830698]
+    - id: corridor_east
+      world_pose: [4.35, 0.00, 1.26, 3.141592653589793]
+      command_pose: [3.05, -1.80, 1.05, 3.141592653589793]
 task:
   method: task_aware
 ```
@@ -140,7 +146,8 @@ In benchmark mode, the supervisor:
 5. enforces startup, task, and teardown timeouts;
 6. collects evidence before teardown;
 7. sends `SIGINT`, then `SIGTERM`, then `SIGKILL` after bounded grace periods;
-8. verifies child PIDs are gone and owned ports are no longer listening.
+8. verifies every member of each owned POSIX process group is gone and owned
+   ports are no longer listening.
 
 The frozen single-P450 launch has fixed PX4/MAVROS/Gazebo-MAVLink ports. The
 S1 runner does not rewrite that frozen launch: it fail-closes unless those
@@ -175,6 +182,11 @@ Infrastructure failures are not misclassified as scientific failures. They use
 `trial_status: INFRASTRUCTURE_FAILED`, leave `failure_stage: null`, and record
 the lifecycle state, timeout, and child exit codes.
 
+An algorithm/task failure may still be a valid paper-grade observation when
+the terminal artifacts, runtime/scenario binding, provenance, snapshots, and
+teardown are complete. Frozen acceptance success is the demo success criterion,
+not the definition of execution grade.
+
 ## 7. Provenance and evidence
 
 Each trial directory contains at least:
@@ -195,11 +207,15 @@ manifest.json                 final trial record
 SHA256SUMS                    every retained artifact except itself
 ```
 
-Provenance records the repository HEAD/tree state and dirty paths, hashes for
-frozen source roots, exact command and an allowlisted environment, scenario and
-baseline hashes, ROS/Gazebo/MoveIt/PX4 versions, ROS graph/TF/parameters,
+Provenance records the repository HEAD/tree state and dirty paths, byte hashes
+for all runtime/publication source roots, identities and runtime artifact hashes
+for external PX4/Prometheus/overlay components, exact command, the allowlisted
+environment actually observed from the runtime process group, scenario and
+baseline hashes, ROS/Gazebo/MoveIt/PX4 identities, ROS graph/TF/parameters,
 process IDs and exits, wall/ROS timestamps, artifact hashes, and teardown
-result. A manifest cannot be paper-grade if required snapshots are missing,
+result. The hashed scenario is also compared with rendered geometry, the full
+three-view command sequence, and M5 view snapshots. A manifest cannot be
+paper-grade if those bindings are incomplete, required snapshots are missing,
 the repository is dirty at launch, or teardown is incomplete.
 
 Existing screenshots and visual artifacts emitted by the frozen demo are

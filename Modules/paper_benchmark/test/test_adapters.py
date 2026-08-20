@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import pathlib
+import json
 import subprocess
 import tempfile
 import unittest
@@ -52,6 +53,60 @@ class AdapterTest(unittest.TestCase):
                 "--run-dir", str(root / "trial" / "raw"), "--gui=false"))
             self.assertNotIn("command", self.scenario)
 
+    def test_task_aware_binds_rendered_runtime_to_hashed_scenario(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            raw = root / "raw"
+            raw.mkdir()
+            scenario = self.scenario
+            (raw / "scenario.yaml").write_text(
+                "id: clear_nominal_side_up\n"
+                "brick_pose: [1.3, 0.0, 0.0575, 0.0]\nobstacles: []\n")
+            (raw / "aerial-scenario.yaml").write_text(
+                "scenario_id: clear_nominal_side_up\n")
+            rendered = {
+                "viewpoints": [
+                    {"id": item["id"],
+                     "position": item["command_pose"][:3],
+                     "yaw": item["command_pose"][3]}
+                    for item in scenario["perception"]["viewpoints"]
+                ]
+            }
+            (raw / "viewpoint.yaml").write_text(
+                __import__("yaml").safe_dump(rendered))
+            (raw / "render.json").write_text(json.dumps({
+                "scenario_id": scenario["id"],
+                "brick_pose": scenario["environment"]["brick"]["pose"],
+                "viewpoint_ids": [item["id"] for item in
+                                  scenario["perception"]["viewpoints"]],
+                "viewpoint_world_poses": [item["world_pose"] for item in
+                                          scenario["perception"]["viewpoints"]],
+            }))
+            snapshots = {
+                item["id"]: {"stamp_ns": index + 1, "width": 1,
+                              "height": 1, "free_count": 1,
+                              "occupied_count": 0, "unknown_count": 0}
+                for index, item in enumerate(
+                    scenario["perception"]["viewpoints"])
+            }
+            (raw / "m5-audit.json").write_text(json.dumps({
+                "view_snapshots": snapshots,
+                "viewpoint_sequence_history": [{
+                    "viewpoint_ids": list(snapshots),
+                    "completed_viewpoints": list(snapshots),
+                }],
+            }))
+            audit = TaskAwareAdapter().validate_runtime_evidence(scenario, root)
+            self.assertTrue(audit["complete"])
+            self.assertEqual(audit["viewpoint_ids"],
+                             ["north_center", "north_east", "corridor_east"])
+
+            rendered["viewpoints"].pop()
+            (raw / "viewpoint.yaml").write_text(
+                __import__("yaml").safe_dump(rendered))
+            with self.assertRaisesRegex(AdapterError, "runtime scenario"):
+                TaskAwareAdapter().validate_runtime_evidence(scenario, root)
+
     def test_task_aware_rejects_scenario_that_frozen_runner_cannot_render(self):
         scenario = valid_scenario()
         scenario["environment"]["brick"]["pose"][0] = 1.31
@@ -87,6 +142,20 @@ class AdapterTest(unittest.TestCase):
             {("tcp", 4560), ("udp", 14540), ("udp", 14560),
              ("udp", 14580), ("udp", 18570), ("udp", 14280),
              ("udp", 13030)})
+        roots = spec.runtime_identity["source_roots"]
+        self.assertEqual(set(roots), {
+            "Modules/system_baseline_freeze",
+            "Modules/task_aware_approach",
+            "Modules/aerial_traversability",
+            "Modules/ground_aerial_benchmark",
+            "Modules/aerial_ground_bridge",
+            "Modules/brick_aerial_perception",
+            "Simulator/gazebo_simulator",
+            "Modules/uav_control",
+        })
+        self.assertTrue(all(item["equivalent"] for item in roots.values()))
+        self.assertIn("px4", spec.runtime_identity["external_components"])
+        self.assertIn("prometheus", spec.runtime_identity["external_components"])
 
 
 if __name__ == "__main__":

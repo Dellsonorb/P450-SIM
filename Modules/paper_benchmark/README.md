@@ -65,11 +65,13 @@ python3 Modules/paper_benchmark/scripts/run_benchmark.py \
   --mode benchmark
 ```
 
-Benchmark mode starts a private ROS master and assigns explicit Gazebo/PX4/
-MAVLink ports. The frozen adapter starts Gazebo, PX4 SITL, MAVROS, and Ground
-overlay in that environment. On every exit path the runner applies bounded
-`SIGINT → SIGTERM → SIGKILL` cleanup and verifies its ports are closed. It does
-not call Gazebo reset services or reuse a ROS master.
+Benchmark mode starts private ROS and Gazebo masters. The frozen adapter starts
+Gazebo, PX4 SITL, MAVROS, and Ground overlay in that environment. Its frozen
+PX4/MAVLink ports are audited free before and after the sequential trial. On
+every exit path the runner applies bounded `SIGINT → SIGTERM → SIGKILL`
+cleanup to the complete owned process groups and verifies no group member or
+owned/fixed port remains. It does not call Gazebo reset services or reuse a ROS
+master.
 
 ## Trial record
 
@@ -77,6 +79,12 @@ Every trial contains canonical input copies, `lifecycle.jsonl`, child logs,
 frozen raw results, normalized `metrics.json`, ROS graph/TF/parameter snapshots,
 environment and source identity, `manifest.json`, and `SHA256SUMS`. Missing
 values remain JSON `null`; they are not replaced by zero.
+
+The hashed three-view scenario is checked against the renderer output, the
+executed viewpoint sequence, and all M5 snapshots before a run can be graded.
+Paper grade describes execution/provenance validity, independently of whether
+the scientific task succeeds; task outcome remains in `trial_status` and
+`failure_stage`.
 
 Scientific task failures use only:
 

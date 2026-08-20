@@ -35,12 +35,24 @@ def valid_scenario():
         },
         "perception": {
             "sensor_profile": "p450_d435_mid360",
-            "viewpoint_count": 1,
-            "viewpoints": [{
-                "id": "overhead",
-                "world_pose": [1.3, 1.8, 1.26, -1.350796],
-                "command_pose": [0.0, 0.0, 1.05, -1.350796],
-            }],
+            "viewpoint_count": 3,
+            "viewpoints": [
+                {
+                    "id": "north_center",
+                    "world_pose": [1.3, 1.8, 1.26, -1.3507963267948966],
+                    "command_pose": [0.0, 0.0, 1.05, -1.3507963267948966],
+                },
+                {
+                    "id": "north_east",
+                    "world_pose": [1.95, 1.7, 1.26, -1.7159977765830698],
+                    "command_pose": [0.65, -0.1, 1.05, -1.7159977765830698],
+                },
+                {
+                    "id": "corridor_east",
+                    "world_pose": [4.35, 0.0, 1.26, 3.141592653589793],
+                    "command_pose": [3.05, -1.8, 1.05, 3.141592653589793],
+                },
+            ],
         },
         "task": {"method": "task_aware"},
     }
@@ -125,9 +137,8 @@ class SchemaTest(unittest.TestCase):
         with self.assertRaisesRegex(SchemaError, "viewpoint_count"):
             validate_scenario(payload)
         payload = valid_scenario()
-        payload["perception"]["viewpoints"].append(
-            copy.deepcopy(payload["perception"]["viewpoints"][0]))
-        payload["perception"]["viewpoint_count"] = 2
+        payload["perception"]["viewpoints"][1] = copy.deepcopy(
+            payload["perception"]["viewpoints"][0])
         with self.assertRaisesRegex(SchemaError, "unique"):
             validate_scenario(payload)
 

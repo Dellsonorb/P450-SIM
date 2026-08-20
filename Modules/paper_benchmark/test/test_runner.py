@@ -15,6 +15,7 @@ from paper_benchmark.runner import (
     graph_ready,
     run_trial,
     validate_trial,
+    validate_provenance_bundle,
 )
 
 from test_schema import valid_baselines, valid_scenario
@@ -35,6 +36,10 @@ class FixtureAdapter(TaskAwareAdapter):
                      self.fixture_mode),
             task_timeout=3.0)
 
+    def validate_runtime_evidence(self, scenario, trial_dir):
+        del scenario, trial_dir
+        return {"complete": True, "kind": "fixture"}
+
 
 def initialize_repo(root):
     subprocess.run(["git", "init", "-q", str(root)], check=True)
@@ -49,6 +54,73 @@ def initialize_repo(root):
 
 
 class RunnerTest(unittest.TestCase):
+    def test_provenance_bundle_binds_runtime_sources_environment_and_versions(self):
+        roots = {
+            relative: {"publication_sha256": "a", "runtime_sha256": "a",
+                       "equivalent": True}
+            for relative in (
+                "Modules/system_baseline_freeze",
+                "Modules/task_aware_approach",
+                "Modules/aerial_traversability",
+                "Modules/ground_aerial_benchmark",
+                "Modules/aerial_ground_bridge",
+                "Modules/brick_aerial_perception",
+                "Simulator/gazebo_simulator",
+                "Modules/uav_control",
+            )
+        }
+        components = {
+            name: {"head": head, "tree": "tree", "dirty_paths": []}
+            for name, head in {
+                "px4": "px4-head", "prometheus": "prom-head",
+                "p450_sensors_overlay": "sensor-head",
+                "ground_authority": "ground-head",
+                "ground_noetic_source": "overlay-head",
+            }.items()
+        }
+        for name in ("px4", "prometheus", "p450_sensors_overlay"):
+            components[name]["runtime_artifact"] = {
+                "sha256": "binary", "size": 1, "path": "/" + name}
+        runtime = {
+            "head": "runtime-head", "source_roots": roots,
+            "external_components": components,
+        }
+        raw = {
+            "scenario_id": "clear_nominal_side_up",
+            "git_head": "runtime-head",
+            "ground_authority_commit": "ground-head",
+            "ground_commit": "overlay-head",
+            "p450_source_sha256": "p450-source",
+            "ros_distro": "noetic", "gazebo_version": "11.15.1",
+            "moveit_version": "1.1.16",
+        }
+        child = {
+            "ros_master_uri": "http://127.0.0.1:41000",
+            "gazebo_master_uri": "http://127.0.0.1:41001",
+            "child_environment": {
+                "ROS_MASTER_URI": "http://127.0.0.1:41000",
+                "GAZEBO_MASTER_URI": "http://127.0.0.1:41001",
+            },
+        }
+        process_snapshot = [{
+            "pid": 20, "process_group": 20, "command": ["roslaunch"],
+            "environment": {
+                "ROS_MASTER_URI": "http://127.0.0.1:41000",
+                "GAZEBO_MASTER_URI": "http://127.0.0.1:41001",
+            },
+        }]
+        audit = validate_provenance_bundle(
+            "clear_nominal_side_up", runtime, raw, child,
+            {"ROS_MASTER_URI": "http://127.0.0.1:41000",
+             "GAZEBO_MASTER_URI": "http://127.0.0.1:41001"},
+            process_snapshot)
+        self.assertTrue(audit["complete"])
+        raw["git_head"] = "wrong"
+        self.assertFalse(validate_provenance_bundle(
+            "clear_nominal_side_up", runtime, raw, child,
+            {"ROS_MASTER_URI": "http://127.0.0.1:41000",
+             "GAZEBO_MASTER_URI": "http://127.0.0.1:41001"},
+            process_snapshot)["complete"])
     def test_ros_graph_readiness_requires_full_frozen_stack(self):
         partial = {"/gazebo", "/rosout", "/brick_stability_gate"}
         self.assertFalse(graph_ready(partial))
@@ -157,6 +229,23 @@ class RunnerTest(unittest.TestCase):
                          (config.trial_dir / "lifecycle.jsonl").read_text().splitlines()]
             self.assertIn("FAILED", lifecycle)
             self.assertIn("TEARDOWN", lifecycle)
+
+    def test_complete_scientific_failure_is_not_infrastructure_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = pathlib.Path(directory) / "repo"
+            repo.mkdir()
+            initialize_repo(repo)
+            config = self.make_config(repo, mode="development")
+            outcome = run_trial(
+                config, adapter=FixtureAdapter("scientific_fail"))
+            self.assertEqual(outcome.exit_code, 0)
+            self.assertEqual(outcome.manifest["metrics"]["trial_status"],
+                             "TASK_FAILED")
+            self.assertEqual(
+                outcome.manifest["metrics"]["end_to_end"]["failure_stage"],
+                "REFINE_FAILED")
+            self.assertTrue(
+                outcome.manifest["metrics"]["infrastructure"]["complete"])
 
 
 if __name__ == "__main__":

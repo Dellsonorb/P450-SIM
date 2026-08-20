@@ -128,7 +128,16 @@ def capture_command(command: Sequence[str], output_path: pathlib.Path,
     return payload
 
 
-def environment_identity() -> Dict[str, Any]:
+_CHILD_ENVIRONMENT_KEYS = (
+    "ROS_MASTER_URI", "GAZEBO_MASTER_URI", "ROS_HOME", "ROS_LOG_DIR",
+    "ROS_DISTRO", "PATH", "PYTHONPATH", "ROS_PACKAGE_PATH",
+    "GAZEBO_MODEL_PATH", "GAZEBO_PLUGIN_PATH", "CMAKE_PREFIX_PATH",
+)
+
+
+def environment_identity(
+        environment: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
+    actual = os.environ if environment is None else environment
     uname = platform.uname()
     return {
         "hostname": uname.node,
@@ -136,9 +145,12 @@ def environment_identity() -> Dict[str, Any]:
         "release": uname.release,
         "machine": uname.machine,
         "python": platform.python_version(),
-        "ros_distro": os.environ.get("ROS_DISTRO"),
-        "gazebo_master_uri": os.environ.get("GAZEBO_MASTER_URI"),
-        "ros_master_uri": os.environ.get("ROS_MASTER_URI"),
+        "ros_distro": actual.get("ROS_DISTRO"),
+        "gazebo_master_uri": actual.get("GAZEBO_MASTER_URI"),
+        "ros_master_uri": actual.get("ROS_MASTER_URI"),
+        "child_environment": {
+            key: actual.get(key) for key in _CHILD_ENVIRONMENT_KEYS
+        },
     }
 
 

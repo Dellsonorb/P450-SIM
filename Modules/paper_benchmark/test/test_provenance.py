@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import hashlib
+import inspect
 import json
 import pathlib
 import subprocess
@@ -14,10 +15,28 @@ from paper_benchmark.provenance import (
     seal_manifest,
     source_tree_hash,
     verify_sha256sums,
+    environment_identity,
 )
 
 
 class ProvenanceTest(unittest.TestCase):
+    def test_environment_identity_accepts_actual_child_environment(self):
+        self.assertIn("environment", inspect.signature(
+            environment_identity).parameters)
+        identity = environment_identity({
+            "ROS_MASTER_URI": "http://127.0.0.1:40123",
+            "GAZEBO_MASTER_URI": "http://127.0.0.1:40124",
+            "ROS_HOME": "/tmp/trial/ros-home",
+            "ROS_LOG_DIR": "/tmp/trial/ros-log",
+            "PATH": "/opt/ros/noetic/bin:/usr/bin",
+            "PYTHONPATH": "/opt/ros/noetic/lib/python3/dist-packages",
+        })
+        self.assertEqual(identity["ros_master_uri"],
+                         "http://127.0.0.1:40123")
+        self.assertEqual(identity["gazebo_master_uri"],
+                         "http://127.0.0.1:40124")
+        self.assertEqual(identity["child_environment"]["ROS_HOME"],
+                         "/tmp/trial/ros-home")
     def test_source_hash_is_stable_and_ignores_generated_results(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)

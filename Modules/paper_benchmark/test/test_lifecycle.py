@@ -19,6 +19,7 @@ from paper_benchmark.lifecycle import (
 
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "terminal_child.py"
+ORPHAN_FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "orphan_child.py"
 
 
 class LifecycleTest(unittest.TestCase):
@@ -83,6 +84,55 @@ class LifecycleTest(unittest.TestCase):
             with self.assertRaises(ProcessLookupError):
                 os.kill(record.pid, 0)
 
+    def test_process_group_snapshot_records_actual_allowlisted_environment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            terminal = root / "terminal.json"
+            supervisor = ProcessSupervisor()
+            record = supervisor.start(
+                "fixture", (sys.executable, str(FIXTURE), str(terminal)),
+                root / "child.log",
+                environment={"ROS_MASTER_URI": "http://127.0.0.1:43210",
+                             "S1_PRIVATE_SECRET": "must-not-be-recorded"})
+            try:
+                wait_for_file(terminal, timeout=2.0)
+                snapshot = record.process_group_snapshot()
+                leader = next(item for item in snapshot
+                              if item["pid"] == record.pid)
+                self.assertEqual(
+                    leader["environment"]["ROS_MASTER_URI"],
+                    "http://127.0.0.1:43210")
+                self.assertNotIn("S1_PRIVATE_SECRET", leader["environment"])
+                self.assertTrue(leader["command"])
+            finally:
+                supervisor.teardown(sigint_grace=0.5)
+
+    def test_teardown_kills_same_group_child_after_wrapper_exits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            pid_file = root / "child.pid"
+            supervisor = ProcessSupervisor()
+            record = supervisor.start(
+                "orphan_fixture",
+                (sys.executable, str(ORPHAN_FIXTURE), str(pid_file)),
+                root / "orphan.log")
+            wait_for_file(pid_file, timeout=2.0)
+            child_pid = int(pid_file.read_text())
+            record.process.wait(timeout=2.0)
+            self.assertFalse(record.running)
+            try:
+                teardown = supervisor.teardown(
+                    sigint_grace=0.2, sigterm_grace=0.2,
+                    sigkill_grace=0.5)
+                self.assertTrue(teardown["clean"])
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(child_pid, 0)
+            finally:
+                try:
+                    os.kill(child_pid, 9)
+                except ProcessLookupError:
+                    pass
+
     def test_wait_timeout_is_bounded(self):
         started = time.monotonic()
         with self.assertRaises(TimeoutError):
@@ -109,14 +159,27 @@ class LifecycleTest(unittest.TestCase):
         self.assertFalse(failing["paper_grade"])
         self.assertIn("unclean_teardown", failing["reasons"])
 
-    def test_benchmark_grade_requires_terminal_infrastructure_success(self):
+    def test_benchmark_grade_requires_infrastructure_not_task_success(self):
         grade = grade_execution(
             mode="benchmark", new_master=True, owned_processes=True,
             clean_teardown=True, snapshots_complete=True, repo_clean=True,
-            infrastructure_complete=False, terminal_contract_passed=False)
+            infrastructure_complete=True, terminal_contract_passed=False)
+        self.assertTrue(grade["paper_grade"])
+        self.assertNotIn("terminal_contract_failed", grade["reasons"])
+        grade = grade_execution(
+            mode="benchmark", new_master=True, owned_processes=True,
+            clean_teardown=True, snapshots_complete=True, repo_clean=True,
+            infrastructure_complete=False, terminal_contract_passed=True)
         self.assertFalse(grade["paper_grade"])
         self.assertIn("infrastructure_incomplete", grade["reasons"])
-        self.assertIn("terminal_contract_failed", grade["reasons"])
+
+    def test_benchmark_grade_requires_complete_provenance(self):
+        grade = grade_execution(
+            mode="benchmark", new_master=True, owned_processes=True,
+            clean_teardown=True, snapshots_complete=True, repo_clean=True,
+            infrastructure_complete=True, provenance_complete=False)
+        self.assertFalse(grade["paper_grade"])
+        self.assertIn("incomplete_provenance", grade["reasons"])
 
 
 if __name__ == "__main__":

@@ -3,13 +3,28 @@
 from __future__ import annotations
 
 import math
+import json
 import os
 import pathlib
 import subprocess
 from dataclasses import dataclass, field
 from typing import Any, Dict, Mapping, Tuple
 
-from .provenance import git_identity, source_tree_hash
+from .provenance import git_identity, sha256_file, source_tree_hash
+
+import yaml
+
+
+TASK_AWARE_SOURCE_ROOTS = (
+    "Modules/system_baseline_freeze",
+    "Modules/task_aware_approach",
+    "Modules/aerial_traversability",
+    "Modules/ground_aerial_benchmark",
+    "Modules/aerial_ground_bridge",
+    "Modules/brick_aerial_perception",
+    "Simulator/gazebo_simulator",
+    "Modules/uav_control",
+)
 
 
 class AdapterError(RuntimeError):
@@ -30,6 +45,7 @@ class TerminalContract:
     result_path: str
     acceptance_path: str
     minimum_lift: float
+    complete_exit_codes: Tuple[int, ...] = (0, 1)
 
 
 class FrozenAdapter:
@@ -52,6 +68,11 @@ class FrozenAdapter:
 
     def terminal_contract(self) -> TerminalContract:
         return TerminalContract("raw/result.json", "raw/acceptance.json", 0.10)
+
+    def validate_runtime_evidence(self, scenario: Mapping[str, Any],
+                                  trial_dir: pathlib.Path) -> Mapping[str, Any]:
+        del scenario, trial_dir
+        return {"complete": True, "kind": "adapter_not_dynamically_validated"}
 
 
 class GroundOnlyAdapter(FrozenAdapter):
@@ -81,10 +102,38 @@ class TaskAwareAdapter(FrozenAdapter):
     _BRICK_POSE = (1.30, 0.00, 0.0575, 0.00)
     _VIEW_WORLD = (1.30, 1.80, 1.26, -1.350796)
     _VIEW_COMMAND = (0.00, 0.00, 1.05, -1.350796)
+    _VIEWPOINTS = (
+        ("north_center",
+         (1.30, 1.80, 1.26, -1.3507963267948966),
+         (0.00, 0.00, 1.05, -1.3507963267948966)),
+        ("north_east",
+         (1.95, 1.70, 1.26, -1.7159977765830698),
+         (0.65, -0.10, 1.05, -1.7159977765830698)),
+        ("corridor_east",
+         (4.35, 0.00, 1.26, math.pi),
+         (3.05, -1.80, 1.05, math.pi)),
+    )
     _HISTORY_ANCHOR = "119926c8"
     _DEFAULT_RUNTIME_ROOT = pathlib.Path(
         "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/"
         "system-baseline-freeze")
+    _EXTERNAL_COMPONENTS = {
+        "px4": (
+            pathlib.Path("/home/lu/P450/px4/prometheus_px4"),
+            pathlib.Path("build/amovlab_sitl_default/bin/px4")),
+        "prometheus": (
+            pathlib.Path("/home/lu/P450/prometheus/Prometheus"),
+            pathlib.Path("devel/setup.bash")),
+        "p450_sensors_overlay": (
+            pathlib.Path("/home/lu/navCarProject_ws/p450-sensors"),
+            pathlib.Path("devel/setup.bash")),
+        "ground_authority": (
+            pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws"), None),
+        "ground_noetic_source": (
+            pathlib.Path(
+                "/home/lu/.config/superpowers/worktrees/"
+                "bunker_aubo_m32_fix/system-baseline-ground"), None),
+    }
     _FIXED_NETWORK_PORTS = (
         {"protocol": "tcp", "port": 4560, "role": "PX4_Gazebo_simulator"},
         {"protocol": "udp", "port": 14540, "role": "MAVROS_local"},
@@ -107,17 +156,102 @@ class TaskAwareAdapter(FrozenAdapter):
         perception = scenario.get("perception") or {}
         viewpoints = perception.get("viewpoints") or []
         brick = environment.get("brick") or {}
+        viewpoint_contract = [
+            (item.get("id"), item.get("world_pose"), item.get("command_pose"))
+            for item in viewpoints if isinstance(item, Mapping)]
         compatible = (
             scenario.get("id") == "clear_nominal_side_up" and
             environment.get("type") == "clear" and
             environment.get("obstacles") == [] and
             self._equal_vector(brick.get("pose"), self._BRICK_POSE) and
-            len(viewpoints) == 1 and
-            self._equal_vector(viewpoints[0].get("world_pose"), self._VIEW_WORLD) and
-            self._equal_vector(viewpoints[0].get("command_pose"), self._VIEW_COMMAND))
+            len(viewpoint_contract) == len(self._VIEWPOINTS) and
+            all(actual[0] == expected[0] and
+                self._equal_vector(actual[1], expected[1]) and
+                self._equal_vector(actual[2], expected[2])
+                for actual, expected in zip(
+                    viewpoint_contract, self._VIEWPOINTS)))
         if not compatible:
             raise AdapterError(
                 "S1 task_aware dynamic demo requires the frozen demo geometry")
+
+    @staticmethod
+    def _read_mapping(path: pathlib.Path, loader) -> Mapping[str, Any]:
+        try:
+            payload = loader(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, yaml.YAMLError, json.JSONDecodeError) as exc:
+            raise AdapterError(
+                f"runtime scenario evidence is invalid: {path}: {exc}") from exc
+        if not isinstance(payload, Mapping):
+            raise AdapterError(
+                f"runtime scenario evidence is not a mapping: {path}")
+        return payload
+
+    def validate_runtime_evidence(self, scenario: Mapping[str, Any],
+                                  trial_dir: pathlib.Path) -> Mapping[str, Any]:
+        raw = pathlib.Path(trial_dir) / "raw"
+        rendered_scenario = self._read_mapping(
+            raw / "scenario.yaml", yaml.safe_load)
+        rendered_aerial = self._read_mapping(
+            raw / "aerial-scenario.yaml", yaml.safe_load)
+        rendered_viewpoints = self._read_mapping(
+            raw / "viewpoint.yaml", yaml.safe_load)
+        render_audit = self._read_mapping(
+            raw / "render.json", json.loads)
+        m5_audit = self._read_mapping(
+            raw / "m5-audit.json", json.loads)
+
+        expected_views = scenario["perception"]["viewpoints"]
+        expected_ids = [item["id"] for item in expected_views]
+        expected_world = [item["world_pose"] for item in expected_views]
+        expected_command = [item["command_pose"] for item in expected_views]
+        actual_viewpoints = rendered_viewpoints.get("viewpoints")
+        if not isinstance(actual_viewpoints, list):
+            actual_viewpoints = []
+        actual_ids = [item.get("id") for item in actual_viewpoints
+                      if isinstance(item, Mapping)]
+        actual_command = [
+            list(item.get("position") or []) + [item.get("yaw")]
+            for item in actual_viewpoints if isinstance(item, Mapping)]
+        snapshots = m5_audit.get("view_snapshots")
+        completed = set(snapshots) if isinstance(snapshots, Mapping) else set()
+        checks = {
+            "scenario_id": (
+                rendered_scenario.get("id") == scenario["id"] and
+                rendered_aerial.get("scenario_id") == scenario["id"] and
+                render_audit.get("scenario_id") == scenario["id"]),
+            "brick_pose": (
+                self._equal_vector(rendered_scenario.get("brick_pose"),
+                                   scenario["environment"]["brick"]["pose"]) and
+                self._equal_vector(render_audit.get("brick_pose"),
+                                   scenario["environment"]["brick"]["pose"])),
+            "obstacles": rendered_scenario.get("obstacles") == [],
+            "viewpoint_ids": (
+                actual_ids == expected_ids and
+                render_audit.get("viewpoint_ids") == expected_ids),
+            "viewpoint_commands": (
+                len(actual_command) == len(expected_command) and
+                all(self._equal_vector(actual, expected)
+                    for actual, expected in zip(
+                        actual_command, expected_command))),
+            "viewpoint_world_poses": (
+                isinstance(render_audit.get("viewpoint_world_poses"), list) and
+                len(render_audit["viewpoint_world_poses"]) == len(expected_world) and
+                all(self._equal_vector(actual, expected)
+                    for actual, expected in zip(
+                        render_audit["viewpoint_world_poses"], expected_world))),
+            "m5_snapshots": completed == set(expected_ids),
+        }
+        if not all(checks.values()):
+            failed = ", ".join(
+                key for key, value in checks.items() if not value)
+            raise AdapterError(
+                f"runtime scenario evidence does not match hashed scenario: {failed}")
+        return {
+            "complete": True,
+            "scenario_id": scenario["id"],
+            "viewpoint_ids": expected_ids,
+            "checks": checks,
+        }
 
     @staticmethod
     def _runner(root: pathlib.Path) -> pathlib.Path:
@@ -173,27 +307,80 @@ class TaskAwareAdapter(FrozenAdapter):
             if not identity["clean"]:
                 errors.append(f"{candidate}: dirty runtime worktree")
                 continue
-            runtime_hash = source_tree_hash(
-                candidate / "Modules/system_baseline_freeze")
-            if runtime_hash != publication_hash:
-                errors.append(f"{candidate}: frozen source hash mismatch")
+            try:
+                source_roots = cls._source_roots_identity(
+                    publication_root, candidate)
+            except AdapterError as exc:
+                errors.append(f"{candidate}: {exc}")
                 continue
+            runtime_hash = source_roots[
+                "Modules/system_baseline_freeze"]["runtime_sha256"]
             identity.update({
                 "required_history_anchor": cls._HISTORY_ANCHOR,
                 "publication_source_sha256": publication_hash,
                 "runtime_source_sha256": runtime_hash,
                 "source_equivalent": True,
                 "publication_snapshot": True,
+                "source_roots": source_roots,
             })
             return candidate, identity
         raise AdapterError(
             "no clean, history-complete, source-equivalent frozen runtime: " +
             "; ".join(errors))
 
+    @classmethod
+    def _source_roots_identity(cls, publication_root: pathlib.Path,
+                               runtime_root: pathlib.Path):
+        identities = {}
+        for relative in TASK_AWARE_SOURCE_ROOTS:
+            publication = publication_root / relative
+            runtime = runtime_root / relative
+            if not publication.is_dir() or not runtime.is_dir():
+                raise AdapterError(f"required source root unavailable: {relative}")
+            publication_hash = source_tree_hash(publication)
+            runtime_hash = source_tree_hash(runtime)
+            equivalent = publication_hash == runtime_hash
+            if not equivalent:
+                raise AdapterError(f"source root mismatch: {relative}")
+            identities[relative] = {
+                "publication_sha256": publication_hash,
+                "runtime_sha256": runtime_hash,
+                "equivalent": equivalent,
+            }
+        return identities
+
+    @classmethod
+    def _external_component_identity(cls):
+        identities = {}
+        for name, (root, artifact) in cls._EXTERNAL_COMPONENTS.items():
+            if not root.is_dir() or not cls._has_git_repository(root):
+                raise AdapterError(f"external runtime component unavailable: {name}")
+            identity = git_identity(root)
+            if artifact is not None:
+                artifact_path = root / artifact
+                if not artifact_path.is_file():
+                    raise AdapterError(
+                        f"external runtime artifact unavailable: {artifact_path}")
+                identity["runtime_artifact"] = {
+                    "path": str(artifact_path),
+                    "sha256": sha256_file(artifact_path),
+                    "size": artifact_path.stat().st_size,
+                }
+            identities[name] = identity
+        return identities
+
     def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
                       gui: bool) -> ProcessSpec:
         runtime_root, runtime_identity = self._runtime_root(pathlib.Path(repo_root))
         runtime_identity = dict(runtime_identity)
+        if "source_roots" not in runtime_identity:
+            if self._has_git_repository(repo_root):
+                runtime_identity["source_roots"] = self._source_roots_identity(
+                    pathlib.Path(repo_root), runtime_root)
+            else:
+                runtime_identity["source_roots"] = {}
+        runtime_identity["external_components"] = (
+            self._external_component_identity())
         runtime_identity["fixed_network_ports"] = [
             dict(item) for item in self._FIXED_NETWORK_PORTS]
         runner = self._runner(runtime_root)

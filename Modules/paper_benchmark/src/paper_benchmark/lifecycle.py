@@ -70,6 +70,40 @@ class LifecycleJournal:
 
 _PORT_LOCK = threading.Lock()
 _ALLOCATED_PORTS = set()
+_PROCESS_ENVIRONMENT_KEYS = (
+    "ROS_MASTER_URI", "GAZEBO_MASTER_URI", "ROS_HOME", "ROS_LOG_DIR",
+    "ROS_DISTRO", "PATH", "PYTHONPATH", "ROS_PACKAGE_PATH",
+    "GAZEBO_MODEL_PATH", "GAZEBO_PLUGIN_PATH", "CMAKE_PREFIX_PATH",
+)
+
+
+def process_group_members(process_group: int):
+    """Return live /proc members for a trial-owned POSIX process group."""
+    members = []
+    proc = pathlib.Path("/proc")
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text(encoding="utf-8")
+            command_end = stat.rfind(")")
+            if command_end < 0:
+                continue
+            fields = stat[command_end + 2:].split()
+            # fields begin at proc stat field 3: state, ppid, pgrp, session.
+            if len(fields) < 4 or int(fields[2]) != int(process_group):
+                continue
+            members.append({
+                "pid": int(entry.name),
+                "state": fields[0],
+                "ppid": int(fields[1]),
+                "process_group": int(fields[2]),
+                "session": int(fields[3]),
+            })
+        except (FileNotFoundError, PermissionError, ProcessLookupError,
+                UnicodeDecodeError, ValueError):
+            continue
+    return sorted(members, key=lambda item: item["pid"])
 
 
 def _free_port() -> int:
@@ -150,6 +184,45 @@ class ProcessRecord:
             self.exit_code = int(value)
             self.ended_wall_time = time.time()
 
+    @property
+    def group_members(self):
+        return process_group_members(self.pid)
+
+    @property
+    def group_running(self) -> bool:
+        return bool(self.group_members)
+
+    def process_group_snapshot(self):
+        snapshot = []
+        for member in self.group_members:
+            proc = pathlib.Path("/proc") / str(member["pid"])
+            try:
+                command = [
+                    item.decode("utf-8", errors="replace")
+                    for item in (proc / "cmdline").read_bytes().split(b"\0")
+                    if item
+                ]
+                raw_environment = {}
+                for item in (proc / "environ").read_bytes().split(b"\0"):
+                    if b"=" not in item:
+                        continue
+                    key, value = item.split(b"=", 1)
+                    decoded_key = key.decode("utf-8", errors="replace")
+                    if decoded_key in _PROCESS_ENVIRONMENT_KEYS:
+                        raw_environment[decoded_key] = value.decode(
+                            "utf-8", errors="replace")
+                executable = os.readlink(proc / "exe")
+            except (FileNotFoundError, PermissionError, ProcessLookupError,
+                    OSError):
+                continue
+            snapshot.append({
+                **member,
+                "command": command,
+                "executable": executable,
+                "environment": raw_environment,
+            })
+        return snapshot
+
     def as_dict(self):
         self.refresh()
         return {
@@ -162,6 +235,7 @@ class ProcessRecord:
             "exit_code": self.exit_code,
             "signals": list(self.signals),
             "log_path": str(self.log_path),
+            "remaining_group_members": self.group_members,
         }
 
 
@@ -199,7 +273,7 @@ class ProcessSupervisor:
     def _signal(records: Iterable[ProcessRecord], signum: signal.Signals) -> None:
         for record in records:
             record.refresh()
-            if not record.running:
+            if not record.group_running:
                 continue
             try:
                 os.killpg(record.pid, signum)
@@ -212,15 +286,15 @@ class ProcessSupervisor:
         deadline = time.monotonic() + timeout
         records = list(records)
         while time.monotonic() < deadline:
-            if all(not record.running for record in records):
+            if all(not record.group_running for record in records):
                 return True
             time.sleep(0.02)
-        return all(not record.running for record in records)
+        return all(not record.group_running for record in records)
 
     def teardown(self, sigint_grace: float = 5.0,
                  sigterm_grace: float = 3.0,
                  sigkill_grace: float = 1.0):
-        running = [record for record in self.records if record.running]
+        running = [record for record in self.records if record.group_running]
         escalation = ((signal.SIGINT, sigint_grace),
                       (signal.SIGTERM, sigterm_grace),
                       (signal.SIGKILL, sigkill_grace))
@@ -229,7 +303,7 @@ class ProcessSupervisor:
                 break
             self._signal(running, signum)
             self._wait(running, grace)
-            running = [record for record in running if record.running]
+            running = [record for record in running if record.group_running]
         for record in self.records:
             try:
                 record.process.wait(timeout=0.1)
@@ -239,7 +313,7 @@ class ProcessSupervisor:
             if not record.log_stream.closed:
                 record.log_stream.close()
         return {
-            "clean": all(not record.running for record in self.records),
+            "clean": all(not record.group_running for record in self.records),
             "processes": [record.as_dict() for record in self.records],
         }
 
@@ -247,7 +321,8 @@ class ProcessSupervisor:
 def grade_execution(*, mode: str, new_master: bool, owned_processes: bool,
                     clean_teardown: bool, snapshots_complete: bool,
                     repo_clean: bool, infrastructure_complete: bool = True,
-                    terminal_contract_passed: bool = True):
+                    terminal_contract_passed: bool = True,
+                    provenance_complete: bool = True):
     if mode not in ("benchmark", "development"):
         raise ValueError(f"unknown execution mode: {mode}")
     reasons = []
@@ -265,8 +340,11 @@ def grade_execution(*, mode: str, new_master: bool, owned_processes: bool,
         reasons.append("dirty_repository_at_launch")
     if not infrastructure_complete:
         reasons.append("infrastructure_incomplete")
-    if not terminal_contract_passed:
-        reasons.append("terminal_contract_failed")
+    if not provenance_complete:
+        reasons.append("incomplete_provenance")
+    # Algorithm/task success is a scientific result, not an execution-grade
+    # prerequisite. Keep the argument for API compatibility and auditing.
+    del terminal_contract_passed
     paper_grade = mode == "benchmark" and not reasons
     return {
         "paper_grade": paper_grade,
