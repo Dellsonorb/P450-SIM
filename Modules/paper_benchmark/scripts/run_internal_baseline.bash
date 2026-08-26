@@ -100,6 +100,19 @@ python3 "${REPO_ROOT}/Modules/ground_aerial_benchmark/scripts/verify_m32_overlay
   --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
   >"${RUN_ROOT}/overlay-verified.json"
 cp "${OVERLAY_ROOT}/manifest.json" "${RUN_ROOT}/overlay-manifest.json"
+GROUND_SOURCE_SHA="$(python3 - "${RUN_ROOT}/overlay-manifest.json" <<'PY'
+import json
+import pathlib
+import sys
+
+value = json.loads(pathlib.Path(sys.argv[1]).read_text(
+    encoding="utf-8")).get("ground_source_sha256", "")
+if (len(value) != 64 or
+        any(character not in "0123456789abcdef" for character in value)):
+    raise SystemExit("invalid Ground source SHA256 in overlay manifest")
+print(value)
+PY
+)"
 source "${OVERLAY_ROOT}/devel/setup.bash" --extend
 source "${PX4_ROOT}/Tools/setup_gazebo.bash" \
   "${PX4_ROOT}" "${PX4_ROOT}/build/amovlab_sitl_default" >/dev/null
@@ -183,6 +196,7 @@ payload = {
     "git_head": "${GIT_HEAD}",
     "ground_authority_commit": "${GROUND_AUTHORITY_HEAD}",
     "ground_commit": "${GROUND_HEAD}",
+    "ground_source_sha256": "${GROUND_SOURCE_SHA}",
     "downstream_source_hash": "${DOWNSTREAM_SHA}",
     "p450_source_sha256": "${P450_SOURCE_SHA}",
     "ros_distro": "${ROS_DISTRO}",

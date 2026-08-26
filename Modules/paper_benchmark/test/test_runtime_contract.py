@@ -126,6 +126,14 @@ class RuntimeContractTest(unittest.TestCase):
             source)
         self.assertIn('test -x "${UAV_CONTROL_BINARY}"', source)
 
+    def test_internal_runner_binds_ground_source_hash_to_overlay(self):
+        source = (ROOT / "scripts/run_internal_baseline.bash").read_text(
+            encoding="utf-8")
+        self.assertIn('GROUND_SOURCE_SHA=', source)
+        self.assertIn('overlay-manifest.json', source)
+        self.assertIn(
+            '"ground_source_sha256": "${GROUND_SOURCE_SHA}"', source)
+
 
 if __name__ == "__main__":
     unittest.main()
