@@ -107,6 +107,14 @@ class RuntimeContractTest(unittest.TestCase):
         obstacle_half_x = obstacle["size"][0] * 0.5
         obstacle_half_y = obstacle["size"][1] * 0.5
 
+        # The navigation laser is rear-mounted at x=-0.30 m.  A tiny object
+        # exactly on the robot centreline is hidden by the stowed AUBO and
+        # removed by the frozen self-filter.  The staged obstacle must retain
+        # a directly observed side bearing while still intersecting the
+        # frontal padded footprint below.
+        laser_bearing = abs(math.atan2(obstacle_y, obstacle_x + 0.30))
+        self.assertGreater(laser_bearing, math.radians(10.0))
+
         # The direct r670_yp000 placement is 0.82 m behind the brick after
         # accounting for the 0.15 m arm mount.  The real padded footprint is
         # 1.04 x 0.78 m.

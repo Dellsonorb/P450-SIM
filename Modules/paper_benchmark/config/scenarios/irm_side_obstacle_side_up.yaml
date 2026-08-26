@@ -15,8 +15,8 @@ environment:
     - id: irm_direct_blocker
       role: traversal
       geometry: box
-      pose: [1.25, 0.00, 0.35, 0.00]
-      size: [0.10, 0.08, 0.70]
+      pose: [1.25, 0.45, 0.35, 0.00]
+      size: [0.18, 0.20, 0.70]
 perception:
   sensor_profile: p450_d435_mid360
   viewpoint_count: 3
