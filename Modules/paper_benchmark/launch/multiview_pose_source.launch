@@ -1,0 +1,81 @@
+<launch>
+  <arg name="uav_id" default="1"/>
+  <arg name="scenario_file"/>
+  <arg name="viewpoint_file"/>
+  <arg name="p450_initial_x"/><arg name="p450_initial_y"/>
+  <arg name="p450_initial_z"/><arg name="p450_initial_yaw"/>
+  <arg name="sample_duration" default="5.0"/>
+  <arg name="brick_length" default="0.240"/>
+  <arg name="brick_width" default="0.115"/>
+  <arg name="brick_height" default="0.053"/>
+  <arg name="brick_orientation_mode" default="side_up"/>
+  <arg name="calibration_file"
+       default="$(find aerial_ground_bridge)/config/shared_gazebo_world_map_odom.yaml"/>
+  <arg name="calibration_id"
+       default="shared_gazebo_world_map_odom_2026-08-16"/>
+
+  <include file="$(find prometheus_gazebo)/launch_basic/sitl_px4_outdoor.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="vehicle" value="p450_D435i_mid360"/>
+    <arg name="px4_vehicle" value="p450"/>
+    <arg name="uav_init_x" value="$(arg p450_initial_x)"/>
+    <arg name="uav_init_y" value="$(arg p450_initial_y)"/>
+    <arg name="uav_init_z" value="$(arg p450_initial_z)"/>
+    <arg name="uav_init_yaw" value="$(arg p450_initial_yaw)"/>
+  </include>
+  <include file="$(find prometheus_uav_control)/launch/uav_control_main_outdoor.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="sim_mode" value="true"/>
+    <arg name="joy_enable" value="false"/>
+    <arg name="flag_printf" value="false"/>
+    <arg name="command_xy_vel_max" value="0.6"/>
+    <arg name="px4_xy_vel_max" value="0.8"/>
+  </include>
+  <param name="/uav_control_main_$(arg uav_id)/enable_px4_params_load"
+         value="false"/>
+
+  <node pkg="brick_aerial_perception" type="world_tf_bridge.py"
+        name="m1_world_tf_bridge" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+  </node>
+  <param name="/m1_aerial_viewpoint_mission/hold_after_last_sample"
+         value="true"/>
+  <node pkg="brick_aerial_perception"
+        type="aerial_viewpoint_mission_multiview.py"
+        name="m1_aerial_viewpoint_mission" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="autostart" value="false"/>
+    <rosparam command="load" file="$(arg viewpoint_file)"/>
+    <param name="sample_duration" value="$(arg sample_duration)"/>
+  </node>
+  <node pkg="brick_aerial_perception" type="aerial_brick_pose_node.py"
+        name="m1_aerial_brick_pose" output="screen">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="require_sampling_state" value="true"/>
+    <rosparam command="load"
+              file="$(find brick_aerial_perception)/config/perception.yaml"/>
+    <param name="brick_length" value="$(arg brick_length)"/>
+    <param name="brick_width" value="$(arg brick_width)"/>
+    <param name="brick_height" value="$(arg brick_height)"/>
+    <param name="brick_orientation_mode" value="$(arg brick_orientation_mode)"/>
+  </node>
+
+  <node pkg="aerial_ground_bridge" type="calibration_tf_publisher.py"
+        name="aerial_ground_calibration" output="screen">
+    <param name="calibration_file" value="$(arg calibration_file)"/>
+  </node>
+  <include file="$(find aerial_ground_bridge)/launch/aerial_ground_bridge.launch">
+    <arg name="calibration_id" value="$(arg calibration_id)"/>
+  </include>
+  <node pkg="aerial_ground_bridge" type="one_shot_relay_node.py"
+        name="m2_one_shot_relay" output="screen" required="true">
+    <rosparam command="load"
+              file="$(find aerial_ground_bridge)/config/one_shot_relay.yaml"/>
+    <remap from="/m2/approach_known_brick_pose" to="/m3/raw_aerial_coarse"/>
+  </node>
+  <node pkg="aerial_ground_bridge" type="shared_world_preflight_gate.py"
+        name="m2_shared_world_preflight_gate" output="screen" required="true">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+  </node>
+</launch>

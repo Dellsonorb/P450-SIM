@@ -1,0 +1,19 @@
+{
+  "gazebo_master_uri": null,
+  "hostname": "lu-Lenovo-ThinkBook-16p-Gen-2",
+  "isolation_environment": {
+    "GAZEBO_MASTER_URI": "http://127.0.0.1:51309",
+    "ROS_MASTER_URI": "http://127.0.0.1:57333"
+  },
+  "machine": "x86_64",
+  "mode": "benchmark",
+  "ports": {
+    "gazebo_master": 51309,
+    "ros_master": 57333
+  },
+  "python": "3.13.2",
+  "release": "5.15.0-139-generic",
+  "ros_distro": "noetic",
+  "ros_master_uri": "http://localhost:11311",
+  "system": "Linux"
+}

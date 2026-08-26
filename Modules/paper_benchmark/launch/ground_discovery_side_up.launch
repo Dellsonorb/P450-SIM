@@ -1,0 +1,22 @@
+<launch>
+  <arg name="scenario_id" default="clear_nominal_side_up"/>
+  <include file="$(find ground_aerial_benchmark)/launch/ground_discovery_phase.launch">
+    <arg name="scenario_id" value="$(arg scenario_id)"/>
+  </include>
+
+  <!-- These private parameters are written after the frozen config loads.
+       They select its already-validated geometry mode; no estimator gate or
+       trajectory parameter changes. -->
+  <group ns="coarse_brick_pose_estimator">
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.115"/>
+    <param name="brick_height" value="0.053"/>
+    <param name="brick_orientation_mode" value="side_up"/>
+  </group>
+  <group ns="initial_discovery">
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.115"/>
+    <param name="brick_height" value="0.053"/>
+    <param name="brick_orientation_mode" value="side_up"/>
+  </group>
+</launch>

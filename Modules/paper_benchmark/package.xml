@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>paper_benchmark</name>
+  <version>0.1.0</version>
+  <description>Isolated, auditable single-trial runner for the frozen P450/Ground baseline.</description>
+  <maintainer email="lu@example.com">lu</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>aerial_ground_bridge</exec_depend>
+  <exec_depend>aerial_traversability</exec_depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>brick_aerial_perception</exec_depend>
+  <exec_depend>bunker_navigation</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>ground_aerial_benchmark</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>move_base_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>system_baseline_freeze</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>task_aware_approach</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>rosnode</exec_depend>
+  <exec_depend>rosparam</exec_depend>
+  <exec_depend>rostopic</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <test_depend>python3-yaml</test_depend>
+</package>

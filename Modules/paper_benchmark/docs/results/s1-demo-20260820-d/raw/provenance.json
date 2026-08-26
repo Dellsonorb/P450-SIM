@@ -1,0 +1,41 @@
+{
+  "brick_contract_sha256": "4bb751a5b231a4f2bf24e7dae4459d608495f5da556bfe1bd55e505e92fed123",
+  "downstream_source_hash": "e40e6a9bc05c5f75da36e3ca3d5025f7ccf84edc2f28c3b9ebeb93e12d47c86f",
+  "fixture_sha256": "432ed65d1baa1b3aaaf16a60b85e50ea0a56f195ddde33f13d5c283833ad5813",
+  "frontend_visual_evidence_source_sha256": "7850530be8a094464cb15c12bd742f61e3be7dd49251ee6af676ef7d0814710c",
+  "gazebo_version": "11.15.1-1~focal",
+  "git_head": "c4ad8f94349cd42c4bd3d7b4ea1151857b17b5f2",
+  "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+  "ground_clean_at_launch": true,
+  "ground_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+  "ground_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+  "m1_executable": "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/system-baseline-freeze/Modules/brick_aerial_perception/scripts/aerial_brick_pose_node.py",
+  "m1_executable_target": "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/system-baseline-freeze/Modules/brick_aerial_perception/scripts/aerial_brick_pose_node.py",
+  "m1_frontend_sha256": "986c29c953b0fd55bbbdfb07129f03237464b137bb93cf6b0c9af299c4772c63",
+  "m1_perception_config_sha256": "5c586f0561444abf80da11e75c6798295f37535eb251108db725228ba5b23f4b",
+  "moveit_version": "1.1.16-1focal.20250521.021831",
+  "navigation_self_filter_sha256": "9099c0f9005e07a9aa7ae3279fc9efc4189d4019a59374477dcefa9b38534c5f",
+  "overlay_manifest_sha256": "5db9eccf47b582d8020ba73ea16bdf61e130d50208d7e6542f8c6c0cbeaa9c64",
+  "p450_source_sha256": "965059bdf071b18c57c7917b45bc770244148ca87a3699ce330848cae795a2fa",
+  "paused_spawn_source_sha256": "d5e2471d930d7840013df9e0f1c57e67b64d6cc2bbceb0431a44eefdd3a8827d",
+  "physics_compatibility": {
+    "changed_fields": [
+      "world/physics/max_step_size",
+      "world/physics/real_time_update_rate"
+    ],
+    "effective_max_step_size": 0.001,
+    "effective_real_time_update_rate": 1000.0,
+    "reason": "AG95_NOETIC_GAZEBO11_STABILITY",
+    "source_max_step_size": 0.004,
+    "source_real_time_update_rate": 250.0
+  },
+  "physics_compatibility_source_sha256": "d36af1377c0e0e15ab7fcba4d31a241fb6239460ccfb5457bcb6fd0e52b28d93",
+  "raw_world_sha256": "c69e52b7e7e774678660f2c8aeb628f67a460faa5c921d5b13d5cd3b8b68eb56",
+  "repo_clean_at_launch": true,
+  "robot_body_filter_version": "1.3.2-1focal.20250521.011200",
+  "ros_distro": "noetic",
+  "scenario_id": "clear_nominal_side_up",
+  "stability_source_sha256": "4e4a3ec5588af630bf020a88f565a337d20e829e8d5b96e333afe7b688672115",
+  "stable_world_sha256": "2eb7ba10a29035146cf7a2278d8a452f63c7a1ed4a9982ce8bcdecdc38414397",
+  "startup_stow_source_sha256": "8f652cada119998e8cd77b8b8d51e609bcbeda2e2e4626c7ac9356e862e17854"
+}

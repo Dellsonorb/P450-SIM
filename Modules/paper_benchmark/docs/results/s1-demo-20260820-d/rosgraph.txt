@@ -1,0 +1,428 @@
+# rosnode list
+/aerial_ground_bridge
+/aerial_ground_calibration
+/baseline_controller_handoff
+/baseline_ground_diagnostics
+/baseline_paused_spawn_barrier
+/baseline_startup_stow
+/brick_pick_node
+/brick_pose_estimator
+/brick_pose_gate
+/brick_rgbd_perception
+/brick_stability_gate
+/controller_spawner
+/frontend_visual_evidence
+/gazebo
+/ground_pick_orchestrator
+/heading_gate
+/m1_aerial_brick_pose
+/m1_aerial_viewpoint_mission
+/m1_world_tf_bridge
+/m2_one_shot_relay
+/m2_shared_world_preflight_gate
+/m4_restamped_source_key_relay
+/m4_smoke_monitor
+/m5_aerial_traversability
+/m5_approach_status_barrier
+/m5_conditional_lidar_tf
+/m5_livox_adapter
+/m5_step3_smoke_monitor
+/move_base
+/move_group
+/move_group_commander_wrappers_1787214225677635753
+/move_group_commander_wrappers_1787214225731997342
+/navigation_robot_body_filter
+/pick_log_contract_adapter
+/robot_state_publisher
+/rosout
+/system_baseline_trial_orchestrator
+/task_aware_approach
+/uav1/mavros
+/uav_control_main_1
+
+# rostopic list -v
+
+Published topics:
+ * /rosout_agg [rosgraph_msgs/Log] 1 publisher
+ * /rosout [rosgraph_msgs/Log] 39 publishers
+ * /baseline/brick_stability/status [std_msgs/String] 1 publisher
+ * /m3/coarse_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /cmd_vel [geometry_msgs/Twist] 3 publishers
+ * /m3/benchmark/phase [std_msgs/String] 1 publisher
+ * /m5/aerial_source_quiesced [std_msgs/String] 1 publisher
+ * /clock [rosgraph_msgs/Clock] 1 publisher
+ * /gazebo/link_states [gazebo_msgs/LinkStates] 1 publisher
+ * /gazebo/model_states [gazebo_msgs/ModelStates] 1 publisher
+ * /gazebo/performance_metrics [gazebo_msgs/PerformanceMetrics] 1 publisher
+ * /gazebo/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /tf [tf2_msgs/TFMessage] 4 publishers
+ * /tf_static [tf2_msgs/TFMessage] 5 publishers
+ * /navigation/raw_cmd_vel [geometry_msgs/Twist] 1 publisher
+ * /move_base/current_goal [geometry_msgs/PoseStamped] 1 publisher
+ * /move_base/goal [move_base_msgs/MoveBaseActionGoal] 3 publishers
+ * /move_base/recovery_status [move_base_msgs/RecoveryStatus] 1 publisher
+ * /ground_pick/mobile_manipulation/command [std_msgs/String] 1 publisher
+ * /baseline/handoff/status [std_msgs/String] 1 publisher
+ * /baseline/handoff/audit [std_msgs/String] 1 publisher
+ * /baseline/pick_log_adapter/audit [std_msgs/String] 1 publisher
+ * /heading_gate/state [std_msgs/String] 1 publisher
+ * /brick_pose_estimator/pose_debug [geometry_msgs/PoseStamped] 1 publisher
+ * /brick_pose_estimator/markers [visualization_msgs/MarkerArray] 1 publisher
+ * /baseline/simulation_start/status [std_msgs/String] 1 publisher
+ * /bunker/approach_status [std_msgs/String] 1 publisher
+ * /m5/approach_status_barrier/status [std_msgs/String] 1 publisher
+ * /m4/keyed_approach_known_brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /m4/source_key_relay_status [std_msgs/String] 1 publisher
+ * /brick_rgbd_perception/mask [sensor_msgs/Image] 1 publisher
+ * /brick_rgbd_perception/debug_rgb [sensor_msgs/Image] 1 publisher
+ * /brick_rgbd_perception/points [sensor_msgs/PointCloud2] 1 publisher
+ * /move_base/cancel [actionlib_msgs/GoalID] 2 publishers
+ * /bunker/approach_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /m5/internal_approach_status [std_msgs/String] 1 publisher
+ * /m4/task_feasibility [std_msgs/String] 1 publisher
+ * /m4/candidate_markers [visualization_msgs/MarkerArray] 1 publisher
+ * /baseline/startup_stow/status [std_msgs/String] 1 publisher
+ * /arm_controller/follow_joint_trajectory/goal [control_msgs/FollowJointTrajectoryActionGoal] 4 publishers
+ * /arm_controller/follow_joint_trajectory/cancel [actionlib_msgs/GoalID] 4 publishers
+ * /gripper_controller/follow_joint_trajectory/goal [control_msgs/FollowJointTrajectoryActionGoal] 5 publishers
+ * /gripper_controller/follow_joint_trajectory/cancel [actionlib_msgs/GoalID] 5 publishers
+ * /ground_pick/status [std_msgs/String] 1 publisher
+ * /m2/approach_known_brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /ground_pick/approved_brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /baseline/handoff/request [std_msgs/String] 1 publisher
+ * /move_group/cancel [actionlib_msgs/GoalID] 3 publishers
+ * /navigation/scan_self_filtered [sensor_msgs/LaserScan] 1 publisher
+ * /scan [sensor_msgs/LaserScan] 1 publisher
+ * /trajectory_execution_event [std_msgs/String] 2 publishers
+ * /attached_collision_object [moveit_msgs/AttachedCollisionObject] 2 publishers
+ * /d435_color/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /d435_color/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /d435_depth/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /d435_depth/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/color/image_raw/compressedDepth [sensor_msgs/CompressedImage] 1 publisher
+ * /camera/depth/image_raw_unused/compressedDepth [sensor_msgs/CompressedImage] 1 publisher
+ * /camera/color/image_raw/compressedDepth/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/depth/image_raw_unused/compressedDepth/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/color/image_raw/compressedDepth/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/depth/image_raw_unused/compressedDepth/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/depth/image_raw_unused/compressed [sensor_msgs/CompressedImage] 1 publisher
+ * /camera/color/image_raw/compressed [sensor_msgs/CompressedImage] 1 publisher
+ * /camera/depth/image_raw_unused/compressed/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/color/image_raw/compressed/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/depth/image_raw_unused/compressed/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/color/image_raw/compressed/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/depth/image_raw_unused [sensor_msgs/Image] 1 publisher
+ * /camera/color/image_raw [sensor_msgs/Image] 1 publisher
+ * /camera/depth/image_raw_unused/theora [theora_image_transport/Packet] 1 publisher
+ * /camera/color/image_raw/theora [theora_image_transport/Packet] 1 publisher
+ * /camera/depth/image_raw_unused/theora/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/color/image_raw/theora/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /camera/depth/image_raw_unused/theora/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/color/image_raw/theora/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /camera/depth/camera_info_unused [sensor_msgs/CameraInfo] 1 publisher
+ * /camera/depth/points [sensor_msgs/PointCloud2] 1 publisher
+ * /camera/depth/image_rect_raw [sensor_msgs/Image] 1 publisher
+ * /camera/color/camera_info [sensor_msgs/CameraInfo] 1 publisher
+ * /camera/depth/camera_info [sensor_msgs/CameraInfo] 1 publisher
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/shoulder_pan_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/shoulder_lift_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/elbow_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/elbow_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_1_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_2_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/wrist_3_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /gazebo_ros_control/pid_gains/left_outer_knuckle_joint/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /ground_pick/mobile_manipulation/status [std_msgs/String] 1 publisher
+ * /odom [nav_msgs/Odometry] 1 publisher
+ * /joint_states [sensor_msgs/JointState] 1 publisher
+ * /arm_controller/state [control_msgs/JointTrajectoryControllerState] 1 publisher
+ * /arm_controller/follow_joint_trajectory/result [control_msgs/FollowJointTrajectoryActionResult] 1 publisher
+ * /arm_controller/follow_joint_trajectory/feedback [control_msgs/FollowJointTrajectoryActionFeedback] 1 publisher
+ * /arm_controller/follow_joint_trajectory/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /gripper_controller/state [control_msgs/JointTrajectoryControllerState] 1 publisher
+ * /gripper_controller/follow_joint_trajectory/result [control_msgs/FollowJointTrajectoryActionResult] 1 publisher
+ * /gripper_controller/follow_joint_trajectory/feedback [control_msgs/FollowJointTrajectoryActionFeedback] 1 publisher
+ * /gripper_controller/follow_joint_trajectory/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /move_group/planning_scene_monitor/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_group/planning_scene_monitor/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_group/monitored_planning_scene [moveit_msgs/PlanningScene] 1 publisher
+ * /move_group/goal [moveit_msgs/MoveGroupActionGoal] 2 publishers
+ * /move_base/global_costmap/obstacle_layer/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/global_costmap/obstacle_layer/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/global_costmap/inflation_layer/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/global_costmap/inflation_layer/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/global_costmap/footprint [geometry_msgs/PolygonStamped] 1 publisher
+ * /move_base/global_costmap/costmap [nav_msgs/OccupancyGrid] 1 publisher
+ * /move_base/global_costmap/costmap_updates [map_msgs/OccupancyGridUpdate] 1 publisher
+ * /move_base/global_costmap/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/global_costmap/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/NavfnROS/plan [nav_msgs/Path] 1 publisher
+ * /move_base/local_costmap/obstacle_layer/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/local_costmap/obstacle_layer/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/local_costmap/inflation_layer/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/local_costmap/inflation_layer/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/local_costmap/footprint [geometry_msgs/PolygonStamped] 1 publisher
+ * /move_base/local_costmap/costmap [nav_msgs/OccupancyGrid] 1 publisher
+ * /move_base/local_costmap/costmap_updates [map_msgs/OccupancyGridUpdate] 1 publisher
+ * /move_base/local_costmap/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/local_costmap/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/DWAPlannerROS/global_plan [nav_msgs/Path] 1 publisher
+ * /move_base/DWAPlannerROS/local_plan [nav_msgs/Path] 1 publisher
+ * /move_base/DWAPlannerROS/cost_cloud [sensor_msgs/PointCloud2] 1 publisher
+ * /move_base/DWAPlannerROS/trajectory_cloud [sensor_msgs/PointCloud2] 1 publisher
+ * /move_base/DWAPlannerROS/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/DWAPlannerROS/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_base/result [move_base_msgs/MoveBaseActionResult] 1 publisher
+ * /move_base/feedback [move_base_msgs/MoveBaseActionFeedback] 1 publisher
+ * /move_base/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /move_base/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_base/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /planning_scene [moveit_msgs/PlanningScene] 1 publisher
+ * /move_group/ompl/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_group/ompl/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_group/display_planned_path [moveit_msgs/DisplayTrajectory] 1 publisher
+ * /move_group/display_contacts [visualization_msgs/MarkerArray] 1 publisher
+ * /move_group/trajectory_execution/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_group/trajectory_execution/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_group/plan_execution/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_group/plan_execution/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /move_group/sense_for_plan/parameter_descriptions [dynamic_reconfigure/ConfigDescription] 1 publisher
+ * /move_group/sense_for_plan/parameter_updates [dynamic_reconfigure/Config] 1 publisher
+ * /execute_trajectory/result [moveit_msgs/ExecuteTrajectoryActionResult] 1 publisher
+ * /execute_trajectory/feedback [moveit_msgs/ExecuteTrajectoryActionFeedback] 1 publisher
+ * /execute_trajectory/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /move_group/result [moveit_msgs/MoveGroupActionResult] 1 publisher
+ * /move_group/feedback [moveit_msgs/MoveGroupActionFeedback] 1 publisher
+ * /move_group/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /pickup/result [moveit_msgs/PickupActionResult] 1 publisher
+ * /pickup/feedback [moveit_msgs/PickupActionFeedback] 1 publisher
+ * /pickup/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /place/result [moveit_msgs/PlaceActionResult] 1 publisher
+ * /place/feedback [moveit_msgs/PlaceActionFeedback] 1 publisher
+ * /place/status [actionlib_msgs/GoalStatusArray] 1 publisher
+ * /pickup/goal [moveit_msgs/PickupActionGoal] 2 publishers
+ * /pickup/cancel [actionlib_msgs/GoalID] 2 publishers
+ * /place/goal [moveit_msgs/PlaceActionGoal] 2 publishers
+ * /place/cancel [actionlib_msgs/GoalID] 2 publishers
+ * /execute_trajectory/goal [moveit_msgs/ExecuteTrajectoryActionGoal] 2 publishers
+ * /execute_trajectory/cancel [actionlib_msgs/GoalID] 2 publishers
+ * /diagnostics [diagnostic_msgs/DiagnosticArray] 1 publisher
+ * /uav1/mavlink/from [mavros_msgs/Mavlink] 1 publisher
+ * /uav1/mavros/altitude [mavros_msgs/Altitude] 1 publisher
+ * /uav1/mavros/global_position/raw/fix [sensor_msgs/NavSatFix] 1 publisher
+ * /uav1/mavros/global_position/raw/gps_vel [geometry_msgs/TwistStamped] 1 publisher
+ * /uav1/mavros/global_position/raw/satellites [std_msgs/UInt32] 1 publisher
+ * /uav1/mavros/global_position/global [sensor_msgs/NavSatFix] 1 publisher
+ * /uav1/mavros/global_position/local [nav_msgs/Odometry] 1 publisher
+ * /uav1/mavros/global_position/rel_alt [std_msgs/Float64] 1 publisher
+ * /uav1/mavros/global_position/compass_hdg [std_msgs/Float64] 1 publisher
+ * /uav1/mavros/global_position/gp_origin [geographic_msgs/GeoPointStamped] 1 publisher
+ * /uav1/mavros/global_position/gp_lp_offset [geometry_msgs/PoseStamped] 1 publisher
+ * /uav1/mavros/gps_rtk/rtk_baseline [mavros_msgs/RTKBaseline] 1 publisher
+ * /uav1/mavros/gpsstatus/gps1/raw [mavros_msgs/GPSRAW] 1 publisher
+ * /uav1/mavros/gpsstatus/gps2/raw [mavros_msgs/GPSRAW] 1 publisher
+ * /uav1/mavros/gpsstatus/gps1/rtk [mavros_msgs/GPSRTK] 1 publisher
+ * /uav1/mavros/gpsstatus/gps2/rtk [mavros_msgs/GPSRTK] 1 publisher
+ * /uav1/mavros/home_position/home [mavros_msgs/HomePosition] 1 publisher
+ * /uav1/mavros/imu/data [sensor_msgs/Imu] 1 publisher
+ * /uav1/mavros/imu/mag [sensor_msgs/MagneticField] 1 publisher
+ * /uav1/mavros/imu/temperature_imu [sensor_msgs/Temperature] 1 publisher
+ * /uav1/mavros/imu/temperature_baro [sensor_msgs/Temperature] 1 publisher
+ * /uav1/mavros/imu/static_pressure [sensor_msgs/FluidPressure] 1 publisher
+ * /uav1/mavros/imu/diff_pressure [sensor_msgs/FluidPressure] 1 publisher
+ * /uav1/mavros/imu/data_raw [sensor_msgs/Imu] 1 publisher
+ * /uav1/mavros/local_position/pose [geometry_msgs/PoseStamped] 1 publisher
+ * /uav1/mavros/local_position/pose_cov [geometry_msgs/PoseWithCovarianceStamped] 1 publisher
+ * /uav1/mavros/local_position/velocity_local [geometry_msgs/TwistStamped] 1 publisher
+ * /uav1/mavros/local_position/velocity_body [geometry_msgs/TwistStamped] 1 publisher
+ * /uav1/mavros/local_position/velocity_body_cov [geometry_msgs/TwistWithCovarianceStamped] 1 publisher
+ * /uav1/mavros/local_position/accel [geometry_msgs/AccelWithCovarianceStamped] 1 publisher
+ * /uav1/mavros/local_position/odom [nav_msgs/Odometry] 1 publisher
+ * /uav1/mavros/param/param_value [mavros_msgs/Param] 1 publisher
+ * /uav1/mavros/rc/in [mavros_msgs/RCIn] 1 publisher
+ * /uav1/mavros/rc/out [mavros_msgs/RCOut] 1 publisher
+ * /uav1/mavros/setpoint_raw/target_local [mavros_msgs/PositionTarget] 1 publisher
+ * /uav1/mavros/setpoint_raw/target_global [mavros_msgs/GlobalPositionTarget] 1 publisher
+ * /uav1/mavros/setpoint_raw/target_attitude [mavros_msgs/AttitudeTarget] 1 publisher
+ * /uav1/mavros/state [mavros_msgs/State] 1 publisher
+ * /uav1/mavros/extended_state [mavros_msgs/ExtendedState] 1 publisher
+ * /uav1/mavros/battery [sensor_msgs/BatteryState] 1 publisher
+ * /uav1/mavros/battery2 [sensor_msgs/BatteryState] 1 publisher
+ * /uav1/mavros/estimator_status [mavros_msgs/EstimatorStatus] 1 publisher
+ * /uav1/mavros/statustext/recv [mavros_msgs/StatusText] 1 publisher
+ * /uav1/mavros/time_reference [sensor_msgs/TimeReference] 1 publisher
+ * /uav1/mavros/timesync_status [mavros_msgs/TimesyncStatus] 1 publisher
+ * /uav1/mavros/mission/waypoints [mavros_msgs/WaypointList] 1 publisher
+ * /uav1/mavros/mission/reached [mavros_msgs/WaypointReached] 1 publisher
+ * /m5/lidar_tf_status [std_msgs/String] 1 publisher
+ * /m5/aerial_points [sensor_msgs/PointCloud2] 1 publisher
+ * /m5/adapter_status [std_msgs/String] 1 publisher
+ * /m5/aerial_traversability [nav_msgs/OccupancyGrid] 1 publisher
+ * /uav1/prometheus/command [prometheus_msgs/UAVCommand] 1 publisher
+ * /m5/aerial_ground_points [sensor_msgs/PointCloud2] 1 publisher
+ * /uav1/prometheus/setup [prometheus_msgs/UAVSetup] 1 publisher
+ * /m5/aerial_obstacle_points [sensor_msgs/PointCloud2] 1 publisher
+ * /m1/viewpoint_state [std_msgs/String] 2 publishers
+ * /m1/viewpoint_sequence_status [std_msgs/String] 1 publisher
+ * /m5/task_region [visualization_msgs/Marker] 1 publisher
+ * /m5/status [std_msgs/String] 1 publisher
+ * /ground_pick/known_brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /ground_pick/aerial_perception_quality [std_msgs/String] 1 publisher
+ * /ground_pick/aerial_bridge/status [std_msgs/String] 1 publisher
+ * /ground_pick/aerial_bridge/calibration_status [std_msgs/String] 1 publisher
+ * /m2/shared_world_preflight/status [std_msgs/String] 1 publisher
+ * /m3/raw_aerial_coarse [geometry_msgs/PoseStamped] 1 publisher
+ * /m2/one_shot_relay/status [std_msgs/String] 1 publisher
+ * /m1_aerial_brick_pose/aligned_depth_to_color/image_raw [sensor_msgs/Image] 1 publisher
+ * /m1_aerial_brick_pose/aligned_depth_to_color/camera_info [sensor_msgs/CameraInfo] 1 publisher
+ * /m1_aerial_brick_pose/brick_mask [sensor_msgs/Image] 1 publisher
+ * /m1_aerial_brick_pose/brick_debug_rgb [sensor_msgs/Image] 1 publisher
+ * /m1_aerial_brick_pose/brick_points [sensor_msgs/PointCloud2] 1 publisher
+ * /m1_aerial_brick_pose/brick_pose [geometry_msgs/PoseStamped] 1 publisher
+ * /m1_aerial_brick_pose/quality_status [std_msgs/String] 1 publisher
+ * /m1_aerial_brick_pose/brick_pose_marker [visualization_msgs/Marker] 1 publisher
+ * /uav1/camera/imu [sensor_msgs/Imu] 1 publisher
+
+Subscribed topics:
+ * /rosout [rosgraph_msgs/Log] 2 subscribers
+ * /clock [rosgraph_msgs/Clock] 39 subscribers
+ * /m5/aerial_traversability [nav_msgs/OccupancyGrid] 3 subscribers
+ * /m5/status [std_msgs/String] 3 subscribers
+ * /m1/viewpoint_sequence_status [std_msgs/String] 2 subscribers
+ * /m4/task_feasibility [std_msgs/String] 2 subscribers
+ * /m4/source_key_relay_status [std_msgs/String] 2 subscribers
+ * /bunker/approach_status [std_msgs/String] 4 subscribers
+ * /bunker/approach_pose [geometry_msgs/PoseStamped] 2 subscribers
+ * /ground_pick/status [std_msgs/String] 4 subscribers
+ * /move_base/goal [move_base_msgs/MoveBaseActionGoal] 3 subscribers
+ * /arm_controller/follow_joint_trajectory/goal [control_msgs/FollowJointTrajectoryActionGoal] 3 subscribers
+ * /gazebo/model_states [gazebo_msgs/ModelStates] 2 subscribers
+ * /m3/coarse_pose [geometry_msgs/PoseStamped] 3 subscribers
+ * /m3/benchmark/phase [std_msgs/String] 1 subscriber
+ * /ground_pick/refine_status [std_msgs/String] 2 subscribers
+ * /brick_rgbd_perception/points [sensor_msgs/PointCloud2] 2 subscribers
+ * /brick_rgbd_perception/mask [sensor_msgs/Image] 1 subscriber
+ * /joint_states [sensor_msgs/JointState] 6 subscribers
+ * /gazebo/link_states [gazebo_msgs/LinkStates] 1 subscriber
+ * /arm_controller/follow_joint_trajectory/result [control_msgs/FollowJointTrajectoryActionResult] 5 subscribers
+ * /arm_controller/state [control_msgs/JointTrajectoryControllerState] 1 subscriber
+ * /tf [tf2_msgs/TFMessage] 15 subscribers
+ * /tf_static [tf2_msgs/TFMessage] 16 subscribers
+ * /m3/raw_ground_coarse [geometry_msgs/PoseStamped] 1 subscriber
+ * /m3/raw_aerial_coarse [geometry_msgs/PoseStamped] 1 subscriber
+ * /ground_pick/known_brick_pose [geometry_msgs/PoseStamped] 2 subscribers
+ * /ground_pick/initial_discovery_status [std_msgs/String] 1 subscriber
+ * /ground_pick/aerial_bridge/status [std_msgs/String] 2 subscribers
+ * /m2/one_shot_relay/status [std_msgs/String] 2 subscribers
+ * /m2/shared_world_preflight/status [std_msgs/String] 1 subscriber
+ * /m1/viewpoint_state [std_msgs/String] 4 subscribers
+ * /ground_pick/refined_brick_pose [geometry_msgs/PoseStamped] 2 subscribers
+ * /brick_pose [geometry_msgs/PoseStamped] 2 subscribers
+ * /odom [nav_msgs/Odometry] 4 subscribers
+ * /move_base/global_costmap/costmap [nav_msgs/OccupancyGrid] 2 subscribers
+ * /cmd_vel [geometry_msgs/Twist] 3 subscribers
+ * /uav1/prometheus/state [prometheus_msgs/UAVState] 2 subscribers
+ * /m5/internal_approach_status [std_msgs/String] 2 subscribers
+ * /ground_pick/aerial_perception_quality [std_msgs/String] 2 subscribers
+ * /m1_aerial_brick_pose/quality_status [std_msgs/String] 3 subscribers
+ * /baseline/brick_stability/status [std_msgs/String] 1 subscriber
+ * /baseline/startup_stow/status [std_msgs/String] 1 subscriber
+ * /baseline/simulation_start/status [std_msgs/String] 1 subscriber
+ * /baseline/handoff/audit [std_msgs/String] 1 subscriber
+ * /baseline/pick_log_adapter/audit [std_msgs/String] 1 subscriber
+ * /scan [sensor_msgs/LaserScan] 2 subscribers
+ * /navigation/scan_self_filtered [sensor_msgs/LaserScan] 2 subscribers
+ * /navigation/raw_cmd_vel [geometry_msgs/Twist] 2 subscribers
+ * /heading_gate/state [std_msgs/String] 1 subscriber
+ * /uav1/camera/color/image_raw [sensor_msgs/Image] 2 subscribers
+ * /uav1/camera/color/camera_info [sensor_msgs/CameraInfo] 3 subscribers
+ * /m1_aerial_brick_pose/brick_mask [sensor_msgs/Image] 1 subscriber
+ * /m1_aerial_brick_pose/brick_debug_rgb [sensor_msgs/Image] 1 subscriber
+ * /gazebo/set_link_state [gazebo_msgs/LinkState] 1 subscriber
+ * /gazebo/set_model_state [gazebo_msgs/ModelState] 1 subscriber
+ * /move_base_simple/goal [geometry_msgs/PoseStamped] 1 subscriber
+ * /dynamic_robot_model_server/parameter_updates [dynamic_reconfigure/Config] 1 subscriber
+ * /baseline/handoff/request [std_msgs/String] 1 subscriber
+ * /ground_pick/mobile_manipulation/status [std_msgs/String] 1 subscriber
+ * /move_base/local_costmap/costmap [nav_msgs/OccupancyGrid] 1 subscriber
+ * /move_base/cancel [actionlib_msgs/GoalID] 2 subscribers
+ * /move_base/result [move_base_msgs/MoveBaseActionResult] 3 subscribers
+ * /camera/depth/camera_info [sensor_msgs/CameraInfo] 2 subscribers
+ * /m5/aerial_source_quiesced [std_msgs/String] 1 subscriber
+ * /m2/approach_known_brick_pose [geometry_msgs/PoseStamped] 1 subscriber
+ * /camera/color/image_raw [sensor_msgs/Image] 1 subscriber
+ * /camera/depth/image_rect_raw [sensor_msgs/Image] 1 subscriber
+ * /camera/color/camera_info [sensor_msgs/CameraInfo] 1 subscriber
+ * /move_base/status [actionlib_msgs/GoalStatusArray] 2 subscribers
+ * /move_base/feedback [move_base_msgs/MoveBaseActionFeedback] 2 subscribers
+ * /m4/keyed_approach_known_brick_pose [geometry_msgs/PoseStamped] 1 subscriber
+ * /arm_controller/follow_joint_trajectory/status [actionlib_msgs/GoalStatusArray] 4 subscribers
+ * /arm_controller/follow_joint_trajectory/feedback [control_msgs/FollowJointTrajectoryActionFeedback] 4 subscribers
+ * /gripper_controller/follow_joint_trajectory/status [actionlib_msgs/GoalStatusArray] 5 subscribers
+ * /gripper_controller/follow_joint_trajectory/result [control_msgs/FollowJointTrajectoryActionResult] 5 subscribers
+ * /gripper_controller/follow_joint_trajectory/feedback [control_msgs/FollowJointTrajectoryActionFeedback] 5 subscribers
+ * /baseline/handoff/status [std_msgs/String] 1 subscriber
+ * /rosout_agg [rosgraph_msgs/Log] 1 subscriber
+ * /ground_pick/mobile_manipulation/command [std_msgs/String] 1 subscriber
+ * /arm_controller/command [trajectory_msgs/JointTrajectory] 1 subscriber
+ * /arm_controller/follow_joint_trajectory/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /gripper_controller/command [trajectory_msgs/JointTrajectory] 1 subscriber
+ * /gripper_controller/follow_joint_trajectory/goal [control_msgs/FollowJointTrajectoryActionGoal] 1 subscriber
+ * /gripper_controller/follow_joint_trajectory/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /attached_collision_object [moveit_msgs/AttachedCollisionObject] 1 subscriber
+ * /planning_scene [moveit_msgs/PlanningScene] 1 subscriber
+ * /collision_object [moveit_msgs/CollisionObject] 1 subscriber
+ * /planning_scene_world [moveit_msgs/PlanningSceneWorld] 1 subscriber
+ * /move_group/status [actionlib_msgs/GoalStatusArray] 2 subscribers
+ * /move_group/feedback [moveit_msgs/MoveGroupActionFeedback] 2 subscribers
+ * /move_group/result [moveit_msgs/MoveGroupActionResult] 2 subscribers
+ * /move_base/global_costmap/footprint [geometry_msgs/PolygonStamped] 1 subscriber
+ * /move_base/local_costmap/footprint [geometry_msgs/PolygonStamped] 1 subscriber
+ * /trajectory_execution_event [std_msgs/String] 1 subscriber
+ * /execute_trajectory/goal [moveit_msgs/ExecuteTrajectoryActionGoal] 1 subscriber
+ * /execute_trajectory/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /move_group/goal [moveit_msgs/MoveGroupActionGoal] 1 subscriber
+ * /move_group/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /pickup/goal [moveit_msgs/PickupActionGoal] 1 subscriber
+ * /pickup/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /place/goal [moveit_msgs/PlaceActionGoal] 1 subscriber
+ * /place/cancel [actionlib_msgs/GoalID] 1 subscriber
+ * /pickup/status [actionlib_msgs/GoalStatusArray] 2 subscribers
+ * /pickup/feedback [moveit_msgs/PickupActionFeedback] 2 subscribers
+ * /pickup/result [moveit_msgs/PickupActionResult] 2 subscribers
+ * /place/status [actionlib_msgs/GoalStatusArray] 2 subscribers
+ * /place/feedback [moveit_msgs/PlaceActionFeedback] 2 subscribers
+ * /place/result [moveit_msgs/PlaceActionResult] 2 subscribers
+ * /execute_trajectory/status [actionlib_msgs/GoalStatusArray] 2 subscribers
+ * /execute_trajectory/feedback [moveit_msgs/ExecuteTrajectoryActionFeedback] 2 subscribers
+ * /execute_trajectory/result [moveit_msgs/ExecuteTrajectoryActionResult] 2 subscribers
+ * /uav1/mavlink/to [mavros_msgs/Mavlink] 1 subscriber
+ * /uav1/mavros/companion_process/status [mavros_msgs/CompanionProcessStatus] 1 subscriber
+ * /uav1/mavros/global_position/set_gp_origin [geographic_msgs/GeoPointStamped] 1 subscriber
+ * /uav1/mavros/global_position/home [mavros_msgs/HomePosition] 1 subscriber
+ * /uav1/mavros/gps_rtk/send_rtcm [mavros_msgs/RTCM] 1 subscriber
+ * /uav1/mavros/home_position/set [mavros_msgs/HomePosition] 1 subscriber
+ * /uav1/mavros/rc/override [mavros_msgs/OverrideRCIn] 1 subscriber
+ * /uav1/mavros/setpoint_raw/local [mavros_msgs/PositionTarget] 1 subscriber
+ * /uav1/mavros/setpoint_raw/global [mavros_msgs/GlobalPositionTarget] 1 subscriber
+ * /uav1/mavros/setpoint_raw/attitude [mavros_msgs/AttitudeTarget] 1 subscriber
+ * /uav1/mavros/statustext/send [mavros_msgs/StatusText] 1 subscriber
+ * /m5/uav_control_tf [tf2_msgs/TFMessage] 1 subscriber
+ * /uav1/prometheus/ground_truth [nav_msgs/Odometry] 1 subscriber
+ * /uav1/livox/lidar [prometheus_msgs/LivoxCustomMsg] 1 subscriber
+ * /uav1/prometheus/control_state [prometheus_msgs/UAVControlState] 1 subscriber
+ * /m1_aerial_brick_pose/brick_pose [geometry_msgs/PoseStamped] 2 subscribers
+ * /uav1/mavros/state [mavros_msgs/State] 1 subscriber
+ * /m5/aerial_points [sensor_msgs/PointCloud2] 1 subscriber
+ * /m2/raw_viewpoint_state [std_msgs/String] 1 subscriber
+ * /uav1/camera/depth/image_raw [sensor_msgs/Image] 1 subscriber
+ * /uav1/camera/depth/camera_info [sensor_msgs/CameraInfo] 1 subscriber
+

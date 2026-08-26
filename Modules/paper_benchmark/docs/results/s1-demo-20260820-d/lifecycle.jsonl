@@ -1,0 +1,12 @@
+{"monotonic": 4889.502784685, "reason": "trial lifecycle created", "state": "CREATED", "wall_time": 1787214206.8893847}
+{"monotonic": 4889.502940363, "reason": "strict scenario and baseline schemas accepted", "state": "VALIDATED", "wall_time": 1787214206.889541}
+{"monotonic": 4889.50646013, "reason": "canonical inputs copied", "state": "PREPARED", "wall_time": 1787214206.8930602}
+{"monotonic": 4889.506992467, "reason": "starting private ROS master", "state": "STARTING_MASTER", "wall_time": 1787214206.8935928}
+{"monotonic": 4890.110701797, "reason": "private ROS master ready", "state": "STARTING_STACK", "wall_time": 1787214207.4973023}
+{"monotonic": 4943.001202671, "reason": "frozen stack readiness accepted", "state": "READY", "wall_time": 1787214260.3878036}
+{"monotonic": 4948.101678975, "reason": "terminal contract armed", "state": "RUNNING", "wall_time": 1787214265.4882796}
+{"monotonic": 5156.653184499, "reason": "terminal artifacts received", "state": "TERMINAL", "wall_time": 1787214474.0397854}
+{"monotonic": 5156.653241141, "reason": "normalizing frozen evidence", "state": "COLLECTING", "wall_time": 1787214474.0398421}
+{"monotonic": 5156.653303021, "reason": "bounded process-group teardown", "state": "TEARDOWN", "wall_time": 1787214474.039904}
+{"monotonic": 5157.257047678, "reason": "process and port teardown audited", "state": "VERIFIED", "wall_time": 1787214474.6436474}
+{"monotonic": 5157.257233458, "reason": "single trial finalized", "state": "COMPLETE", "wall_time": 1787214474.6438334}

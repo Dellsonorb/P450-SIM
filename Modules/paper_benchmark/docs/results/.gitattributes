@@ -1,0 +1,4 @@
+# Captured ROS/TF/parameter outputs are retained byte-for-byte and may contain
+# generator-produced trailing whitespace. Their integrity is enforced by the
+# per-trial SHA256 manifests instead of source whitespace rules.
+** -whitespace
