@@ -1,0 +1,38 @@
+<launch>
+  <include file="$(find system_baseline_freeze)/launch/baseline_ground_downstream.launch"/>
+
+  <!-- Exactly one frozen Pose-only candidate.  Only its action transport is
+       interposed; its geometry, Ground checks and published pose are intact. -->
+  <node name="approach_pose_generator" pkg="bunker_navigation"
+        type="approach_pose_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/approach_pose.yaml"/>
+    <param name="work_distance" value="0.67"/>
+    <param name="reach_min" value="0.64"/>
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.053"/>
+    <param name="input_topic" value="/m2/approach_known_brick_pose"/>
+    <param name="status_topic" value="/paper/pose_only_approach_status"/>
+    <remap from="/move_base/goal" to="/paper/aerial_bev_move_base/goal"/>
+    <remap from="/move_base/cancel" to="/paper/aerial_bev_move_base/cancel"/>
+    <remap from="/move_base/status" to="/paper/aerial_bev_move_base/status"/>
+    <remap from="/move_base/feedback" to="/paper/aerial_bev_move_base/feedback"/>
+    <remap from="/move_base/result" to="/paper/aerial_bev_move_base/result"/>
+  </node>
+
+  <node name="paper_aerial_bev_gate" pkg="paper_benchmark"
+        type="aerial_bev_action_gate_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/task_aware_approach.yaml"/>
+    <rosparam command="load"
+              file="$(find task_aware_approach)/config/m5_task_aware.yaml"/>
+    <param name="action_name" value="/paper/aerial_bev_move_base"/>
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.053"/>
+  </node>
+
+  <!-- Preserve the frozen M5 safe landing/quiescence barrier. -->
+  <node name="m5_approach_status_barrier" pkg="task_aware_approach"
+        type="m5_approach_status_barrier_node.py" output="screen"
+        required="true"/>
+</launch>

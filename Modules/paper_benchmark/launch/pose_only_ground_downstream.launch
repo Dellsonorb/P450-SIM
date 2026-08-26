@@ -1,0 +1,16 @@
+<launch>
+  <include file="$(find system_baseline_freeze)/launch/baseline_ground_downstream.launch"/>
+
+  <!-- The single frozen Pose-only candidate generator.  Side-up changes only
+       the task target OBB exposed to its existing target sweep. -->
+  <node name="approach_pose_generator" pkg="bunker_navigation"
+        type="approach_pose_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find bunker_navigation)/config/approach_pose.yaml"/>
+    <param name="work_distance" value="0.67"/>
+    <param name="reach_min" value="0.64"/>
+    <param name="brick_length" value="0.240"/>
+    <param name="brick_width" value="0.053"/>
+    <param name="input_topic" value="/m2/approach_known_brick_pose"/>
+  </node>
+</launch>

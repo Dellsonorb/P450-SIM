@@ -167,8 +167,8 @@ def _read_json(path: pathlib.Path):
     return value
 
 
-def graph_ready(nodes) -> bool:
-    return REQUIRED_FROZEN_NODES.issubset(
+def graph_ready(nodes, required_nodes=REQUIRED_FROZEN_NODES) -> bool:
+    return frozenset(required_nodes).issubset(
         {str(node).strip() for node in nodes})
 
 
@@ -206,13 +206,15 @@ def validate_provenance_bundle(
     source_roots = runtime_identity.get("source_roots")
     external = runtime_identity.get("external_components")
     child_environment = environment_record.get("child_environment")
-    required_external = {
-        "px4", "prometheus", "p450_sensors_overlay",
-        "ground_authority", "ground_noetic_source",
-    }
+    required_roots = set(runtime_identity.get(
+        "required_source_roots") or TASK_AWARE_SOURCE_ROOTS)
+    required_external = set(runtime_identity.get(
+        "required_external_components") or (
+            "px4", "prometheus", "p450_sensors_overlay",
+            "ground_authority", "ground_noetic_source"))
     sources_complete = (
         isinstance(source_roots, Mapping) and
-        set(source_roots) == set(TASK_AWARE_SOURCE_ROOTS) and
+        set(source_roots) == required_roots and
         all(isinstance(item, Mapping) and
             item.get("equivalent") is True and
             item.get("publication_sha256") == item.get("runtime_sha256") and
@@ -224,9 +226,10 @@ def validate_provenance_bundle(
         all(isinstance(item, Mapping) and bool(item.get("head")) and
             bool(item.get("tree")) and isinstance(item.get("dirty_paths"), list)
             for item in external.values()) and
-        all(isinstance(external[name].get("runtime_artifact"), Mapping) and
-            bool(external[name]["runtime_artifact"].get("sha256")) and
-            int(external[name]["runtime_artifact"].get("size", 0)) > 0
+        all(name not in required_external or
+            (isinstance(external[name].get("runtime_artifact"), Mapping) and
+             bool(external[name]["runtime_artifact"].get("sha256")) and
+             int(external[name]["runtime_artifact"].get("size", 0)) > 0)
             for name in ("px4", "prometheus", "p450_sensors_overlay")))
     version_fields = (
         "ros_distro", "gazebo_version", "moveit_version", "p450_source_sha256")
@@ -288,7 +291,7 @@ def _wait_for_terminal(record, result_path: pathlib.Path,
 
 
 def _wait_for_ros_graph(environment: Mapping[str, str], record,
-                        timeout: float) -> None:
+                        timeout: float, required_nodes) -> None:
     import subprocess
     deadline = time.monotonic() + timeout
     env = os.environ.copy()
@@ -303,7 +306,7 @@ def _wait_for_ros_graph(environment: Mapping[str, str], record,
                 ("rosnode", "list"), env=env, stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL, text=True, timeout=2.0, check=False)
             nodes = [line for line in result.stdout.splitlines() if line.strip()]
-            if result.returncode == 0 and graph_ready(nodes):
+            if result.returncode == 0 and graph_ready(nodes, required_nodes):
                 return
         except (OSError, subprocess.TimeoutExpired):
             pass
@@ -426,7 +429,8 @@ def run_trial(config: TrialConfig,
         _append_log(runner_log, f"started adapter pid={adapter_record.pid}")
         if config.capture_runtime:
             _wait_for_ros_graph(
-                environment, adapter_record, config.startup_timeout)
+                environment, adapter_record, config.startup_timeout,
+                validated.adapter.required_nodes)
             adapter_process_snapshot = adapter_record.process_group_snapshot()
         elif not adapter_record.running:
             raise RuntimeError(

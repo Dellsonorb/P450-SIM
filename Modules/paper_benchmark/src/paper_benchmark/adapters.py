@@ -53,6 +53,7 @@ class FrozenAdapter:
     adapter_name = ""
     candidate_policy = ""
     dynamic_demo_validated = False
+    required_nodes = frozenset()
 
     def validate(self, scenario: Mapping[str, Any]) -> None:
         method = (scenario.get("task") or {}).get("method")
@@ -75,29 +76,16 @@ class FrozenAdapter:
         return {"complete": True, "kind": "adapter_not_dynamically_validated"}
 
 
-class GroundOnlyAdapter(FrozenAdapter):
-    method = "ground_only"
-    adapter_name = "ground_only"
-    candidate_policy = "ground_initial_discovery"
-
-
-class PoseOnlyUavAdapter(FrozenAdapter):
-    method = "pose_only_uav"
-    adapter_name = "pose_only_uav"
-    candidate_policy = "pose_only_single_candidate"
-
-
-class AerialBevAdapter(FrozenAdapter):
-    method = "aerial_bev"
-    adapter_name = "aerial_bev_single_candidate"
-    candidate_policy = "pose_only_single_candidate"
-
-
 class TaskAwareAdapter(FrozenAdapter):
     method = "task_aware"
     adapter_name = "task_aware"
     candidate_policy = "m4_multi_candidate"
     dynamic_demo_validated = True
+    required_nodes = frozenset({
+        "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
+        "/m5_aerial_traversability", "/task_aware_approach", "/move_base",
+        "/brick_pick_node", "/robot_state_publisher",
+    })
 
     _BRICK_POSE = (1.30, 0.00, 0.0575, 0.00)
     _VIEW_WORLD = (1.30, 1.80, 1.26, -1.350796)
@@ -383,6 +371,10 @@ class TaskAwareAdapter(FrozenAdapter):
             self._external_component_identity())
         runtime_identity["fixed_network_ports"] = [
             dict(item) for item in self._FIXED_NETWORK_PORTS]
+        runtime_identity["required_source_roots"] = list(
+            TASK_AWARE_SOURCE_ROOTS)
+        runtime_identity["required_external_components"] = sorted(
+            self._EXTERNAL_COMPONENTS)
         runner = self._runner(runtime_root)
         if not runner.is_file() or not runner.stat().st_mode & 0o111:
             raise AdapterError(f"frozen runner is unavailable or not executable: {runner}")
@@ -394,6 +386,157 @@ class TaskAwareAdapter(FrozenAdapter):
                 f"--gui={'true' if gui else 'false'}"),
             runtime_identity=runtime_identity,
             task_timeout=620.0)
+
+
+class InternalFrozenAdapter(TaskAwareAdapter):
+    """Current-tree composition of frozen modules for the other baselines."""
+
+    dynamic_demo_validated = True
+    _INTERNAL_SOURCE_ROOTS = (
+        "Modules/paper_benchmark",
+        "Modules/system_baseline_freeze",
+        "Modules/ground_aerial_benchmark",
+        "Modules/aerial_ground_bridge",
+        "Modules/brick_aerial_perception",
+        "Simulator/gazebo_simulator",
+        "Modules/uav_control",
+    )
+
+    @staticmethod
+    def _runner(root: pathlib.Path) -> pathlib.Path:
+        return (root / "Modules" / "paper_benchmark" / "scripts" /
+                "run_internal_baseline.bash")
+
+    def _source_roots(self):
+        roots = list(self._INTERNAL_SOURCE_ROOTS)
+        if self.method == "aerial_bev":
+            roots.extend((
+                "Modules/aerial_traversability",
+                "Modules/task_aware_approach",
+            ))
+        return tuple(roots)
+
+    def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
+                      gui: bool) -> ProcessSpec:
+        repo_root = pathlib.Path(repo_root).resolve()
+        runner = self._runner(repo_root)
+        if not runner.is_file() or not runner.stat().st_mode & 0o111:
+            raise AdapterError(
+                "internal baseline runner is unavailable or not executable: " +
+                str(runner))
+        repository = git_identity(repo_root)
+        source_roots = {}
+        for relative in self._source_roots():
+            source = repo_root / relative
+            if not source.is_dir():
+                raise AdapterError("required source root unavailable: " + relative)
+            digest = source_tree_hash(source)
+            source_roots[relative] = {
+                "publication_sha256": digest,
+                "runtime_sha256": digest,
+                "equivalent": True,
+            }
+        runtime_identity = dict(repository)
+        runtime_identity.update({
+            "benchmark_method": self.method,
+            "publication_snapshot": False,
+            "source_equivalent": True,
+            "source_roots": source_roots,
+            "required_source_roots": list(self._source_roots()),
+            "external_components": self._external_component_identity(),
+            "required_external_components": sorted(self._EXTERNAL_COMPONENTS),
+            "fixed_network_ports": (
+                [] if self.method == "ground_only" else
+                [dict(item) for item in self._FIXED_NETWORK_PORTS]),
+        })
+        return ProcessSpec(
+            name=self.method + "_frozen_baseline",
+            command=(
+                str(runner), "--method", self.method,
+                "--scenario-id", "clear_nominal_side_up",
+                "--run-dir", str(pathlib.Path(trial_dir) / "raw"),
+                "--gui=" + ("true" if gui else "false"),
+            ),
+            runtime_identity=runtime_identity,
+            task_timeout=620.0,
+        )
+
+    def validate_runtime_evidence(self, scenario: Mapping[str, Any],
+                                  trial_dir: pathlib.Path) -> Mapping[str, Any]:
+        raw = pathlib.Path(trial_dir) / "raw"
+        rendered = self._read_mapping(raw / "scenario.yaml", yaml.safe_load)
+        render_audit = self._read_mapping(raw / "render.json", json.loads)
+        result = self._read_mapping(raw / "result.json", json.loads)
+        expected_brick = scenario["environment"]["brick"]["pose"]
+        expected_views = scenario["perception"]["viewpoints"]
+        expected_ids = [item["id"] for item in expected_views]
+        checks = {
+            "scenario_id": (
+                rendered.get("id") == scenario["id"] and
+                render_audit.get("scenario_id") == scenario["id"]),
+            "brick_pose": (
+                self._equal_vector(rendered.get("brick_pose"), expected_brick) and
+                self._equal_vector(render_audit.get("brick_pose"), expected_brick)),
+            "obstacles": rendered.get("obstacles") == [],
+            "viewpoint_ids": render_audit.get("viewpoint_ids") == expected_ids,
+            "method": result.get("benchmark_method") == self.method,
+            "candidate_policy": (
+                (result.get("method_runtime_audit") or {}).get(
+                    "candidate_policy") == self.candidate_policy),
+        }
+        if self.method == "ground_only":
+            checks["source_contract"] = (
+                (result.get("ground_discovery_status") or {}).get("state") ==
+                "FOUND")
+        elif self.method == "pose_only_uav":
+            sequence = result.get("viewpoint_sequence_status") or {}
+            checks["source_contract"] = (
+                sequence.get("ready") is True and
+                sequence.get("completed_viewpoints") == expected_ids)
+        else:
+            m5_audit = self._read_mapping(raw / "m5-audit.json", json.loads)
+            snapshots = m5_audit.get("view_snapshots") or {}
+            checks["source_contract"] = (
+                set(snapshots) == set(expected_ids) and
+                isinstance(result.get("aerial_bev_evidence"), Mapping))
+        if not all(checks.values()):
+            failed = ", ".join(key for key, value in checks.items() if not value)
+            raise AdapterError(
+                "runtime scenario evidence does not match hashed scenario: " +
+                failed)
+        return {"complete": True, "scenario_id": scenario["id"],
+                "method": self.method, "checks": checks}
+
+
+class GroundOnlyAdapter(InternalFrozenAdapter):
+    method = "ground_only"
+    adapter_name = "ground_only"
+    candidate_policy = "ground_initial_discovery"
+    required_nodes = frozenset({
+        "/gazebo", "/initial_discovery", "/move_group",
+        "/robot_state_publisher",
+    })
+
+
+class PoseOnlyUavAdapter(InternalFrozenAdapter):
+    method = "pose_only_uav"
+    adapter_name = "pose_only_uav"
+    candidate_policy = "pose_only_single_candidate"
+    required_nodes = frozenset({
+        "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
+        "/move_base", "/brick_pick_node", "/robot_state_publisher",
+    })
+
+
+class AerialBevAdapter(InternalFrozenAdapter):
+    method = "aerial_bev"
+    adapter_name = "aerial_bev_single_candidate"
+    candidate_policy = "pose_only_single_candidate"
+    required_nodes = frozenset({
+        "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
+        "/m5_aerial_traversability", "/paper_aerial_bev_gate", "/move_base",
+        "/brick_pick_node", "/robot_state_publisher",
+    })
 
 
 class AdapterRegistry:

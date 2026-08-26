@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+import os
+import pathlib
+import unittest
+import xml.etree.ElementTree as ET
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class RuntimeContractTest(unittest.TestCase):
+    def test_method_runtime_entrypoints_exist_and_are_installed(self):
+        scripts = (
+            ROOT / "scripts/paper_trial_orchestrator.py",
+            ROOT / "scripts/aerial_bev_action_gate_node.py",
+            ROOT / "scripts/run_internal_baseline.bash",
+        )
+        cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+        for script in scripts:
+            self.assertTrue(script.is_file(), script)
+            self.assertTrue(os.access(script, os.X_OK), script)
+            self.assertIn(str(script.relative_to(ROOT)), cmake)
+        self.assertIn("install(DIRECTORY launch", cmake)
+
+    def test_all_paper_launch_files_are_well_formed(self):
+        expected = (
+            "paper_trial.launch",
+            "pose_only_ground_downstream.launch",
+            "aerial_bev_ground_downstream.launch",
+            "ground_discovery_side_up.launch",
+            "multiview_pose_source.launch",
+        )
+        for name in expected:
+            path = ROOT / "launch" / name
+            self.assertTrue(path.is_file(), path)
+            self.assertEqual(ET.parse(path).getroot().tag, "launch")
+
+    def test_orchestrator_maps_only_the_three_new_frozen_compositions(self):
+        source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
+            encoding="utf-8")
+        self.assertIn('"ground_only": "ground"', source)
+        self.assertIn('"pose_only_uav": "aerial"', source)
+        self.assertIn('"aerial_bev": "aerial"', source)
+        self.assertIn('"pose_only_ground_downstream.launch"', source)
+        self.assertIn('"aerial_bev_ground_downstream.launch"', source)
+        self.assertIn('"ground_discovery_side_up.launch"', source)
+        self.assertIn('"multiview_pose_source.launch"', source)
+        self.assertIn("unsupported paper benchmark method", source)
+
+    def test_pose_only_composition_has_no_m4_or_m5_runtime(self):
+        downstream = (ROOT / "launch/pose_only_ground_downstream.launch").read_text(
+            encoding="utf-8")
+        source = (ROOT / "launch/multiview_pose_source.launch").read_text(
+            encoding="utf-8")
+        combined = downstream + source
+        self.assertIn("baseline_ground_downstream.launch", downstream)
+        self.assertIn("approach_pose_node.py", downstream)
+        self.assertIn("aerial_viewpoint_mission_multiview.py", source)
+        self.assertNotIn("task_aware_approach_multiview_node.py", combined)
+        self.assertNotIn("aerial_traversability_node.py", combined)
+        self.assertNotIn("m5_aerial_traversability", combined)
+
+    def test_aerial_bev_is_one_frozen_candidate_plus_independent_gate(self):
+        source = (ROOT / "launch/aerial_bev_ground_downstream.launch").read_text(
+            encoding="utf-8")
+        self.assertIn("approach_pose_node.py", source)
+        self.assertIn("aerial_bev_action_gate_node.py", source)
+        self.assertIn("/paper/aerial_bev_move_base", source)
+        self.assertNotIn("task_aware_approach_node.py", source)
+        self.assertNotIn("task_aware_approach_multiview_node.py", source)
+
+    def test_ground_discovery_overrides_side_up_geometry_after_configs(self):
+        source = (ROOT / "launch/ground_discovery_side_up.launch").read_text(
+            encoding="utf-8")
+        self.assertIn("ground_discovery_phase.launch", source)
+        self.assertIn('name="brick_orientation_mode" value="side_up"', source)
+        self.assertIn('name="brick_length" value="0.240"', source)
+        self.assertIn('name="brick_width" value="0.115"', source)
+        self.assertIn('name="brick_height" value="0.053"', source)
+
+
+if __name__ == "__main__":
+    unittest.main()

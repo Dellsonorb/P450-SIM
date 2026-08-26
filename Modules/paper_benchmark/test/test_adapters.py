@@ -28,14 +28,35 @@ class AdapterTest(unittest.TestCase):
         adapter = self.registry.resolve("aerial_bev")
         self.assertEqual(adapter.adapter_name, "aerial_bev_single_candidate")
         self.assertEqual(adapter.candidate_policy, "pose_only_single_candidate")
-        self.assertFalse(adapter.dynamic_demo_validated)
+        self.assertTrue(adapter.dynamic_demo_validated)
 
-    def test_only_task_aware_dynamic_demo_is_enabled(self):
+    def test_all_four_baselines_have_bounded_runtime_entrypoints(self):
         self.assertTrue(self.registry.resolve("task_aware").dynamic_demo_validated)
+        repo = pathlib.Path(__file__).resolve().parents[3]
         for method in ("ground_only", "pose_only_uav", "aerial_bev"):
-            with self.assertRaisesRegex(AdapterError, "not dynamically validated"):
-                self.registry.resolve(method).build_command(
-                    pathlib.Path("/repo"), pathlib.Path("/trial"), False)
+            adapter = self.registry.resolve(method)
+            self.assertTrue(adapter.dynamic_demo_validated)
+            spec = adapter.build_command(repo, pathlib.Path("/trial"), False)
+            self.assertEqual(spec.command[0], str(
+                repo / "Modules/paper_benchmark/scripts/run_internal_baseline.bash"))
+            self.assertIn(method, spec.command)
+            self.assertEqual(spec.runtime_identity["benchmark_method"], method)
+            self.assertTrue(spec.runtime_identity["source_roots"])
+
+    def test_method_specific_graph_contracts_do_not_require_disabled_modules(self):
+        ground = self.registry.resolve("ground_only").required_nodes
+        pose = self.registry.resolve("pose_only_uav").required_nodes
+        bev = self.registry.resolve("aerial_bev").required_nodes
+        task = self.registry.resolve("task_aware").required_nodes
+        self.assertIn("/initial_discovery", ground)
+        self.assertNotIn("/uav1/mavros", ground)
+        self.assertIn("/uav1/mavros", pose)
+        self.assertNotIn("/m5_aerial_traversability", pose)
+        self.assertNotIn("/task_aware_approach", pose)
+        self.assertIn("/m5_aerial_traversability", bev)
+        self.assertIn("/paper_aerial_bev_gate", bev)
+        self.assertNotIn("/task_aware_approach", bev)
+        self.assertIn("/task_aware_approach", task)
 
     def test_task_aware_builds_only_vetted_frozen_command(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,68 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="world"/><arg name="scenario_id"/>
+  <arg name="scenario_file"/><arg name="aerial_scenario_file"/>
+  <arg name="viewpoint_file"/><arg name="result_file"/>
+  <arg name="diagnostic_file"/><arg name="provenance_file"/>
+  <arg name="method"/><arg name="strategy"/>
+  <arg name="brick_x"/><arg name="brick_y"/>
+  <arg name="brick_z"/><arg name="brick_yaw"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <node name="spawn_side_up_fixture" pkg="gazebo_ros"
+        type="spawn_model" output="screen"
+        args="-sdf -file $(find system_baseline_freeze)/models/side_up_fixture/model.sdf
+              -model side_up_fixture -x $(arg brick_x) -y $(arg brick_y)
+              -Y $(arg brick_yaw)"/>
+  <param name="brick_description"
+         command="$(find xacro)/xacro
+                  '$(find bunker_aubo_gazebo)/urdf/brick.urdf.xacro'
+                  length:=0.240 width:=0.115 height:=0.053
+                  orientation_mode:=side_up"/>
+  <node name="spawn_baseline_side_up_brick" pkg="gazebo_ros"
+        type="spawn_model" output="screen"
+        args="-urdf -param brick_description -model brick
+              -x $(arg brick_x) -y $(arg brick_y) -z $(arg brick_z)
+              -Y $(arg brick_yaw)"/>
+
+  <node name="brick_stability_gate" pkg="system_baseline_freeze"
+        type="brick_stability_gate_node.py" output="screen" required="true">
+    <param name="model_name" value="brick"/>
+    <param name="expected_x" value="$(arg brick_x)"/>
+    <param name="expected_y" value="$(arg brick_y)"/>
+    <param name="expected_z" value="$(arg brick_z)"/>
+    <param name="expected_yaw" value="$(arg brick_yaw)"/>
+    <param name="max_xy_error" value="0.008"/>
+    <param name="max_height_error" value="0.003"/>
+    <param name="max_tilt" value="0.0523598776"/>
+    <param name="max_yaw_error" value="0.0698131701"/>
+    <param name="max_linear_speed" value="0.005"/>
+    <param name="max_angular_speed" value="0.03"/>
+    <param name="settle_duration" value="2.0"/>
+    <param name="max_update_age" value="0.25"/>
+  </node>
+
+  <node name="paper_ground_diagnostics" pkg="ground_aerial_benchmark"
+        type="m32_diagnostics.py" output="screen" required="false">
+    <param name="output_file" value="$(arg diagnostic_file)"/>
+  </node>
+  <node name="paper_trial_orchestrator" pkg="paper_benchmark"
+        type="paper_trial_orchestrator.py" output="screen" required="true">
+    <param name="benchmark_method" value="$(arg method)"/>
+    <param name="strategy" value="$(arg strategy)"/>
+    <param name="scenario_file" value="$(arg scenario_file)"/>
+    <param name="aerial_scenario_file" value="$(arg aerial_scenario_file)"/>
+    <param name="viewpoint_file" value="$(arg viewpoint_file)"/>
+    <param name="result_file" value="$(arg result_file)"/>
+    <param name="provenance_file" value="$(arg provenance_file)"/>
+    <param name="downstream_mode" value="pose_only"/>
+    <param name="timeout_file"
+           value="$(find ground_aerial_benchmark)/config/benchmark_timeouts.yaml"/>
+  </node>
+</launch>

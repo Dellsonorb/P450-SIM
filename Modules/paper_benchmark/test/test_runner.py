@@ -178,6 +178,11 @@ class RunnerTest(unittest.TestCase):
         }
         self.assertTrue(graph_ready(complete))
 
+    def test_ros_graph_readiness_uses_adapter_specific_contract(self):
+        required = frozenset({"/gazebo", "/move_base", "/initial_discovery"})
+        self.assertTrue(graph_ready(required | {"/rosout"}, required))
+        self.assertFalse(graph_ready({"/gazebo", "/move_base"}, required))
+
     def test_latest_multiview_map_is_normalized(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "m5.json"
