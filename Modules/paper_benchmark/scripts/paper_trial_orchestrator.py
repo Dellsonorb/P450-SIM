@@ -44,6 +44,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
     def __init__(self):
         self.benchmark_method = rospy.get_param("~benchmark_method")
         self.aerial_bev_evidence = None
+        self.pose_only_ready_sequence = None
         if self.benchmark_method not in METHOD_STRATEGIES:
             raise ValueError("unsupported paper benchmark method")
         expected_strategy = METHOD_STRATEGIES[self.benchmark_method]
@@ -166,6 +167,9 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         self._wait(self._sequence_ready,
                    self.timeouts["aerial_acquisition"],
                    "pose_only_viewpoint_sequence")
+        with self.lock:
+            self.pose_only_ready_sequence = copy.deepcopy(
+                self.viewpoint_sequence_status)
         self.source_finished = time.monotonic()
         self._phase("POSE_ONLY_MULTIVIEW_COMPLETE")
         self._abort_and_land_p450()
@@ -214,7 +218,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             self.method_runtime_audit)
         if self.benchmark_method == "pose_only_uav":
             result["viewpoint_sequence_status"] = copy.deepcopy(
-                self.viewpoint_sequence_status)
+                self.pose_only_ready_sequence)
             result["expected_viewpoint_ids"] = list(
                 self.expected_viewpoint_ids)
         elif self.benchmark_method == "aerial_bev":

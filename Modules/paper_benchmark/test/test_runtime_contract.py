@@ -64,6 +64,16 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertNotIn("aerial_traversability_node.py", combined)
         self.assertNotIn("m5_aerial_traversability", combined)
 
+    def test_pose_only_preserves_the_ready_sequence_used_for_handoff(self):
+        source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
+            encoding="utf-8")
+        self.assertIn("self.pose_only_ready_sequence = None", source)
+        self.assertIn("self.pose_only_ready_sequence = copy.deepcopy(", source)
+        self.assertIn("self.viewpoint_sequence_status)", source)
+        self.assertIn('result["viewpoint_sequence_status"] = copy.deepcopy(',
+                      source)
+        self.assertIn("self.pose_only_ready_sequence)", source)
+
     def test_aerial_bev_is_one_frozen_candidate_plus_independent_gate(self):
         source = (ROOT / "launch/aerial_bev_ground_downstream.launch").read_text(
             encoding="utf-8")
