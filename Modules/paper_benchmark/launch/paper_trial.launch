@@ -4,6 +4,7 @@
   <arg name="scenario_file"/><arg name="aerial_scenario_file"/>
   <arg name="viewpoint_file"/><arg name="result_file"/>
   <arg name="diagnostic_file"/><arg name="provenance_file"/>
+  <arg name="m5_audit_file"/>
   <arg name="method"/><arg name="strategy"/>
   <arg name="brick_x"/><arg name="brick_y"/>
   <arg name="brick_z"/><arg name="brick_yaw"/>
@@ -51,6 +52,11 @@
   <node name="paper_ground_diagnostics" pkg="ground_aerial_benchmark"
         type="m32_diagnostics.py" output="screen" required="false">
     <param name="output_file" value="$(arg diagnostic_file)"/>
+  </node>
+  <node if="$(eval arg('method') == 'aerial_bev')"
+        name="paper_m5_evidence_monitor" pkg="task_aware_approach"
+        type="m5_step3_smoke_monitor.py" output="screen" required="false">
+    <param name="output_file" value="$(arg m5_audit_file)"/>
   </node>
   <node name="paper_trial_orchestrator" pkg="paper_benchmark"
         type="paper_trial_orchestrator.py" output="screen" required="true">

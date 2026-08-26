@@ -179,6 +179,7 @@ timeout --signal=INT --kill-after=25s 620s \
     viewpoint_file:="${RUN_ROOT}/viewpoint.yaml" \
     result_file:="${RUN_ROOT}/result.json" \
     diagnostic_file:="${RUN_ROOT}/ground-diagnostics.json" \
+    m5_audit_file:="${RUN_ROOT}/m5-audit.json" \
     provenance_file:="${RUN_ROOT}/provenance.json" \
     brick_x:="${BRICK_POSE[0]}" brick_y:="${BRICK_POSE[1]}" \
     brick_z:="${BRICK_POSE[2]}" brick_yaw:="${BRICK_POSE[3]}" \

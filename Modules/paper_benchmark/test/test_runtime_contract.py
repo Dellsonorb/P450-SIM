@@ -83,6 +83,16 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertNotIn("task_aware_approach_node.py", source)
         self.assertNotIn("task_aware_approach_multiview_node.py", source)
 
+    def test_aerial_bev_records_exact_multiview_map_evidence(self):
+        launch = (ROOT / "launch/paper_trial.launch").read_text(
+            encoding="utf-8")
+        runner = (ROOT / "scripts/run_internal_baseline.bash").read_text(
+            encoding="utf-8")
+        self.assertIn('<arg name="m5_audit_file"/>', launch)
+        self.assertIn('name="paper_m5_evidence_monitor"', launch)
+        self.assertIn('type="m5_step3_smoke_monitor.py"', launch)
+        self.assertIn("m5_audit_file:=\"${RUN_ROOT}/m5-audit.json\"", runner)
+
     def test_ground_discovery_overrides_side_up_geometry_after_configs(self):
         source = (ROOT / "launch/ground_discovery_side_up.launch").read_text(
             encoding="utf-8")
