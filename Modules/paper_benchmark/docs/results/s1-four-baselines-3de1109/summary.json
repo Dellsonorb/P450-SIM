@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scope": "S1 four internal baseline paper-grade smoke",
+  "scenario_contract": "clear_nominal_side_up with identical Brick and obstacle geometry; method is the only intentional adapter difference",
+  "tested_repository": {
+    "branch": "feature/s1-paper-benchmark-infrastructure",
+    "commit": "3de11097e2dfa741d62cfd6f1f387c177ef15155",
+    "tree": "3910b70688ad5d4c0ea3e0cb0404ae0dbcb9a986",
+    "clean_at_launch": true
+  },
+  "common_runtime": {
+    "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+    "ros_distro": "noetic",
+    "gazebo_version": "11.15.1",
+    "moveit_version": "1.1.16-1focal.20250521.021831"
+  },
+  "trials": {
+    "ground_only": {
+      "paper_grade": true,
+      "trial_status": "SUCCESS",
+      "lifecycle_terminal_state": "COMPLETE",
+      "teardown_clean": true,
+      "total_task_time_s": 176.13593380300154,
+      "navigation_xy_error_m": 0.02301087386188086,
+      "refine_position_error_m": 0.001435657852838506,
+      "brick_lift_m": 0.14492145188640138,
+      "manifest_sha256": "85121c71fe1bff5c83cca864baa68f49c85058d52da4ac939e3fe7edf8eaedce",
+      "metrics_sha256": "d056a51d86aaf46c9adf00c9bf1606bec9c4ce564ccffc661c4132e662ec14c3",
+      "result_sha256": "002f81bdd7e128101ec200f144d122a98a8a4c9c4389f345c6bca505290f3c15",
+      "external_archive_sha256": "eba301a55b751ce0a637be76d5b5c37e068f7303482eace3c56cc9ac315da973"
+    },
+    "pose_only_uav": {
+      "paper_grade": true,
+      "trial_status": "SUCCESS",
+      "lifecycle_terminal_state": "COMPLETE",
+      "teardown_clean": true,
+      "total_task_time_s": 308.7307975399963,
+      "navigation_xy_error_m": 0.02236602736863922,
+      "refine_position_error_m": 0.001529641241851956,
+      "brick_lift_m": 0.14456613414771874,
+      "manifest_sha256": "7b4d0569794d9748cf69f54e3f05cfbd12ac5f17b9dd82e29bd928fe07e2adec",
+      "metrics_sha256": "87a56c5a53ab5e17f88fd0ecf9827a94cc9a119b390e449b8685e7016d586c07",
+      "result_sha256": "972450c9c87d5ff7cb9a2893a4f1bb69060aa7a0e8b317100c0ad8f054882629",
+      "external_archive_sha256": "b35497d6c09d157c2016c2c962fe6745e2ef71b11bf2aa485d1823bb979cb9a0"
+    },
+    "aerial_bev": {
+      "paper_grade": true,
+      "trial_status": "SUCCESS",
+      "lifecycle_terminal_state": "COMPLETE",
+      "teardown_clean": true,
+      "total_task_time_s": 282.2504615680009,
+      "navigation_xy_error_m": 0.026333163416722632,
+      "refine_position_error_m": 0.001372361623681666,
+      "brick_lift_m": 0.14592350549064956,
+      "aerial_coverage_ratio": 0.6525,
+      "manifest_sha256": "f5be75d423920a6dda13935b4a3e20d2c30e0ffafcbb5d164144eea71a821bda",
+      "metrics_sha256": "95f8f52e62480f41a495df4689c33a16864c74897c6a759b07690c674d4cc493",
+      "result_sha256": "58e217829a3fc74b580928cc5792110ad96be7b52a95879ef1fe287de06f6058",
+      "external_archive_sha256": "ff1cb8baaf07a56a54b42d1de5b860be6603ae090c50b3b01f04e99caf0a07fd"
+    },
+    "task_aware": {
+      "paper_grade": true,
+      "trial_status": "SUCCESS",
+      "lifecycle_terminal_state": "COMPLETE",
+      "teardown_clean": true,
+      "total_task_time_s": 295.81055722600286,
+      "navigation_xy_error_m": 0.0240784969360047,
+      "refine_position_error_m": 0.0013948761373396815,
+      "brick_lift_m": 0.14446909568512972,
+      "aerial_coverage_ratio": 0.6477777777777778,
+      "manifest_sha256": "2d3347d0c16e94f1bfb7f2c03047b8958eef2ad089cb507f24e661733b628afd",
+      "metrics_sha256": "eac28c56ba933dfc9ee8194fe5db0bb531cb2cc9666cb0cf10b69d1f17352888",
+      "result_sha256": "5f3d59afe71d6c34c15e00fda1c0e9b4c03589316e7fe4ebbb391762a42b78f3",
+      "external_archive_sha256": "7b17c740e62b909a3f6ca33e65f092c1270612cf9d5b7cb2307c8e8b097319d0"
+    }
+  },
+  "external_artifact_policy": "Full trial archives are retained outside Git; the repository retains this summary and cryptographic hashes."
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "IRM paper-release directed dynamic smoke",
+  "tested_repository": {
+    "branch": "feature/irm-baseline",
+    "commit": "bde79745cb961d90dc55d5f7ca33680ae5b81e1c",
+    "tree": "f993bf24b932cfa69a1dbc7213b1e82a1d8116fa",
+    "clean_at_launch": true
+  },
+  "runtime_provenance": {
+    "ground_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "ground_commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
+    "ground_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+    "p450_source_sha256": "f283f31854c75d5658c0b822cd8fe811244e751db3a98345e1581e7fa0ee05d3",
+    "ros_distro": "noetic",
+    "gazebo_version": "11.15.1",
+    "moveit_version": "1.1.16-1focal.20250521.021831"
+  },
+  "reachability_map": {
+    "sample_count": 36,
+    "tested_seed_count_per_sample": 32,
+    "map_sha256": "915e8a2faf8651d0ec900a3b7594605d169abeac851d6d3e1b0076bb66ed9d82",
+    "kinematic_sha256": "7f53ac2cc5e95b99d00e1ed061cd78b9509c918a653024c69e928641c52ff91d"
+  },
+  "clear_nominal_side_up": {
+    "paper_grade": true,
+    "trial_status": "SUCCESS",
+    "lifecycle_terminal_state": "COMPLETE",
+    "teardown_clean": true,
+    "candidate_count": 36,
+    "safe_candidate_count": 3,
+    "selected_candidate": "r670_yp000",
+    "navigation_xy_error_m": 0.024421910310472843,
+    "navigation_yaw_error_rad": 0.018541677545832323,
+    "refine_position_error_m": 0.0013832404822694763,
+    "brick_lift_m": 0.14525076676113854,
+    "total_task_time_s": 261.43324015700637,
+    "manifest_sha256": "29451b164bbdd39803778bc2af7cee93a47fa7f54670ef53fac4baebad8ab108",
+    "metrics_sha256": "e664cdd1f9a8c0dd93d3943191975437fe183b7eaceeeecf9e36b7cb00d49ccc",
+    "result_sha256": "3c01a22fe6dd99c982a88ef38f89d8803a78bc1178e9bfb4e3f77b6f2db89c51",
+    "external_archive_sha256": "9d1be792703b22c1e2604b182046932f2714849b3fd0db7deac3811283ddd037"
+  },
+  "irm_side_obstacle_side_up": {
+    "paper_grade": true,
+    "trial_status": "TASK_FAILED",
+    "lifecycle_terminal_state": "COMPLETE",
+    "teardown_clean": true,
+    "scientific_failure_not_infrastructure_failure": true,
+    "obstacle_observed_in_ground_costmap": true,
+    "candidate_count": 36,
+    "safe_candidate_count": 9,
+    "selected_candidate": "r720_ym060",
+    "unsafe_candidate_rejections_include": [
+      "GOAL_COLLISION",
+      "PATH_COLLISION",
+      "TARGET_SWEEP_COLLISION"
+    ],
+    "navigation_success": true,
+    "refine_success": true,
+    "planning_success": true,
+    "failure_stage": "GRASP_FAILED",
+    "failure_detail": "Cartesian approach failed",
+    "pose_arrival_tolerance_m": 0.01,
+    "observed_cartesian_arrival_errors_m": [
+      0.010026,
+      0.010116
+    ],
+    "repeated_fresh_trial_count": 2,
+    "representative_manifest_sha256": "6fe9ed3f0ca4e19bc2fb1b84b97477519399e4c4fd865d7357930add6373258c",
+    "representative_metrics_sha256": "bc3ec77ec23833c926f2862dfbb5ca450c4b177ed54bec3a659eddb95c47a64c",
+    "representative_result_sha256": "0d53e1de749399931e425da8ceaffa575e212604c32ebbed95600388cae07289",
+    "external_archive_sha256": "9ebb74ba23e0b85d3642acee77c0863d275f3b435d141c71e2bae10aacddc07e"
+  },
+  "interpretation": "The IRM baseline completed the frozen downstream and physical lift in the clear trial. The obstacle trial dynamically proved obstacle observation, collision filtering, alternative placement, navigation and refine, then failed closed at the unchanged Ground Cartesian arrival tolerance. No Ground threshold or frozen algorithm was changed to convert this scientific failure into a success.",
+  "external_artifact_policy": "Full trial archives are retained outside Git; the repository retains this summary and cryptographic hashes."
+}

@@ -52,3 +52,17 @@ infrastructure or provenance failures are classified separately.
 The artifact demonstrates simulation reproducibility. It does not validate
 real MID360/D435 timing, BUNKER slip, physical AUBO/AG95 force/contact,
 calibration, time synchronization or emergency-stop integration.
+
+## Smoke evidence boundary
+
+All four internal methods completed the common clear side-up trial in
+paper-grade full-isolation mode at S1 commit `3de1109`. The compact record is
+[`Modules/paper_benchmark/docs/results/s1-four-baselines-3de1109/summary.json`](../Modules/paper_benchmark/docs/results/s1-four-baselines-3de1109/summary.json).
+
+The external IRM baseline completed clear navigation, refine, physical grasp
+and a `0.14525 m` lift at commit `bde7974`. Its obstacle smoke was also a valid
+paper-grade trial: obstacle observation, collision filtering, lateral approach,
+navigation and refine passed, while the frozen Cartesian arrival gate rejected
+the grasp twice at approximately `10.0 mm`. That scientific failure is not
+relabelled as an infrastructure failure or hidden by threshold changes. See
+[`Modules/baselines/irm_base_placement/docs/results/paper-release-bde7974/summary.json`](../Modules/baselines/irm_base_placement/docs/results/paper-release-bde7974/summary.json).

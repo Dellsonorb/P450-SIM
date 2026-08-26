@@ -116,6 +116,23 @@ is rejected as physically infeasible; the side-up target needs `0.055 m` and
 is lifted through controlled motion, contact gating and guarded attachment.
 Historical evidence remains under module `docs/results/` directories.
 
+Paper-grade adapter smoke on the common clear side-up contract:
+
+| Baseline | Trial status | Brick lift |
+|---|---:|---:|
+| Ground-only | SUCCESS | 0.14492 m |
+| Pose-only UAV | SUCCESS | 0.14457 m |
+| Aerial-BEV | SUCCESS | 0.14592 m |
+| Task-aware | SUCCESS | 0.14447 m |
+| IRM | SUCCESS | 0.14525 m |
+
+The internal four-method record is [here](Modules/paper_benchmark/docs/results/s1-four-baselines-3de1109/summary.json),
+and the IRM clear/obstacle record is [here](Modules/baselines/irm_base_placement/docs/results/paper-release-bde7974/summary.json).
+The IRM obstacle trial is intentionally reported as a scientific failure after
+successful obstacle-aware placement, navigation and refine; the frozen Ground
+Cartesian arrival gate safely withheld attachment instead of relaxing its
+threshold.
+
 ## Citation and License
 
 A paper citation is not yet assigned. Until a publication record exists, cite

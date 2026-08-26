@@ -59,8 +59,13 @@ class ReleaseLayoutTest(unittest.TestCase):
             ".github/workflows/ci.yml",
             "docs/ARTIFACT_STORAGE_POLICY.md",
             "docs/PAPER_ARTIFACT.md",
+            "docs/PRE_SUBMISSION_REPO_AUDIT.md",
             "THIRD_PARTY_LICENSES.md",
             "manifests/paper-artifact-lock.json",
+            "Modules/baselines/irm_base_placement/docs/results/"
+            "paper-release-bde7974/summary.json",
+            "Modules/paper_benchmark/docs/results/"
+            "s1-four-baselines-3de1109/summary.json",
         )
         for relative in required:
             self.assertTrue((ROOT / relative).exists(), relative)
@@ -114,6 +119,17 @@ class ReleaseLayoutTest(unittest.TestCase):
         locked = set(json.loads(
             (ROOT / "manifests/paper-artifact-lock.json").read_text())["files"])
         required = {
+            "Modules/paper_benchmark/scripts/run_internal_baseline.bash",
+            "Modules/paper_benchmark/scripts/paper_trial_orchestrator.py",
+            "Modules/paper_benchmark/launch/paper_trial.launch",
+            "Modules/paper_benchmark/launch/ground_discovery_side_up.launch",
+            "Modules/paper_benchmark/launch/multiview_pose_source.launch",
+            "Modules/paper_benchmark/launch/pose_only_ground_downstream.launch",
+            "Modules/paper_benchmark/launch/aerial_bev_ground_downstream.launch",
+            "Modules/paper_benchmark/config/scenarios/clear_nominal_side_up_ground_only.yaml",
+            "Modules/paper_benchmark/config/scenarios/clear_nominal_side_up_pose_only_uav.yaml",
+            "Modules/paper_benchmark/config/scenarios/clear_nominal_side_up_aerial_bev.yaml",
+            "Modules/paper_benchmark/config/scenarios/clear_nominal_side_up_task_aware.yaml",
             "Modules/system_baseline_freeze/scripts/run_baseline_smoke.bash",
             "Modules/task_aware_approach/config/task_aware_approach.yaml",
             "Modules/task_aware_approach/config/m5_task_aware.yaml",
@@ -135,6 +151,7 @@ class ReleaseLayoutTest(unittest.TestCase):
             "Modules/baselines/irm_base_placement/scripts/irm_base_placement_node.py",
             "Modules/baselines/irm_base_placement/scripts/generate_reachability_map.py",
             "Modules/baselines/irm_base_placement/launch/generate_reachability_map.launch",
+            "Modules/baselines/irm_base_placement/launch/irm_ground_downstream.launch",
         }
         self.assertEqual(required - locked, set())
 
