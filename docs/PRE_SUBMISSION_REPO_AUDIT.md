@@ -108,7 +108,7 @@ The release content was verified on 2026-08-27 with these results:
 - Portable-path scan: zero active runtime files containing `/home/lu/`; five
   matches remain only in historical test/result provenance.
 - Artifact lock: 45 files checked, zero hash mismatch.
-- Repository: 4,308 tracked files, 335.584 MiB total; zero file at or above
+- Repository: 4,311 tracked files, 335.598 MiB total; zero file at or above
   100 MiB. Largest tracked file is 28,668,384 bytes.
 - Credential scan: zero private-key/token signatures and zero credential-like
   filenames. Tracked generated/build/cache directories: zero.
