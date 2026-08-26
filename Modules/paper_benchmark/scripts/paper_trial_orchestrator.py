@@ -45,11 +45,30 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         self.aerial_bev_evidence = None
         if self.benchmark_method not in METHOD_STRATEGIES:
             raise ValueError("unsupported paper benchmark method")
-        super().__init__()
         expected_strategy = METHOD_STRATEGIES[self.benchmark_method]
-        if self.strategy != expected_strategy:
+        requested_strategy = rospy.get_param("~strategy")
+        requested_downstream = rospy.get_param("~downstream_mode", "pose_only")
+        if requested_strategy != expected_strategy or \
+                requested_downstream != "pose_only":
             raise ValueError("paper benchmark method/strategy mismatch")
-        self.downstream_mode = "pose_only"
+        # The frozen physical orchestrator inherits through M5 Step 2, whose
+        # constructor intentionally accepts only aerial/task_aware.  Bootstrap
+        # that constructor contract, then restore the paper method before any
+        # child process or measurement is started.  This changes no runtime
+        # algorithm: source gate, process wiring and audit all use the restored
+        # requested method.
+        bootstrap_strategy = "aerial"
+        bootstrap_downstream = "task_aware"
+        rospy.set_param("~strategy", bootstrap_strategy)
+        rospy.set_param("~downstream_mode", bootstrap_downstream)
+        try:
+            super().__init__()
+        finally:
+            rospy.set_param("~strategy", requested_strategy)
+            rospy.set_param("~downstream_mode", requested_downstream)
+        self.strategy = requested_strategy
+        self.downstream_mode = requested_downstream
+        self.source_gate = type(self.source_gate)(self.strategy)
         self.downstream_package = "paper_benchmark"
         if self.benchmark_method == "aerial_bev":
             self.downstream_launch = "aerial_bev_ground_downstream.launch"
