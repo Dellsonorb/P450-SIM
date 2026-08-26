@@ -17,6 +17,15 @@ from paper_benchmark.schema import (
 )
 
 
+PACKAGE_ROOT = pathlib.Path(__file__).resolve().parents[1]
+FOUR_BASELINE_SCENARIOS = (
+    PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_ground_only.yaml",
+    PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_pose_only_uav.yaml",
+    PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_aerial_bev.yaml",
+    PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_task_aware.yaml",
+)
+
+
 def valid_scenario():
     return {
         "schema_version": 1,
@@ -71,6 +80,19 @@ def valid_baselines():
 
 
 class SchemaTest(unittest.TestCase):
+    def test_four_demo_inputs_share_one_scientific_geometry(self):
+        documents = [load_scenario(path).data
+                     for path in FOUR_BASELINE_SCENARIOS]
+        self.assertEqual(
+            [item["task"]["method"] for item in documents],
+            ["ground_only", "pose_only_uav", "aerial_bev", "task_aware"])
+        geometry_hashes = set()
+        for document in documents:
+            geometry = copy.deepcopy(document)
+            del geometry["task"]["method"]
+            geometry_hashes.add(canonical_hash(geometry))
+        self.assertEqual(len(geometry_hashes), 1)
+
     def test_valid_documents_have_stable_hashes_and_copies(self):
         source = valid_scenario()
         validated = validate_scenario(source)
