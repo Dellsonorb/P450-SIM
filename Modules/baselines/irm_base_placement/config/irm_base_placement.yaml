@@ -1,0 +1,30 @@
+input_topic: /m2/approach_known_brick_pose
+output_topic: /bunker/approach_pose
+status_topic: /bunker/approach_status
+marker_topic: /irm/reachability_markers
+target_frame: odom
+robot_frame: base_link
+costmap_topic: /move_base/global_costmap/costmap
+make_plan_service: /move_base/make_plan
+reachability_map: ''
+minimum_reachability: 0.03125
+arm_mount: [0.15, 0.0]
+footprint: [[-0.50, -0.37], [-0.50, 0.37], [0.50, 0.37], [0.50, -0.37]]
+footprint_padding: 0.02
+brick_length: 0.240
+brick_width: 0.053
+target_safety_padding: 0.03
+path_linear_step: 0.025
+path_angular_step: 0.025
+lethal_cost_threshold: 100
+costmap_max_age: 1.0
+costmap_future_tolerance: 0.05
+costmap_settle_duration: 0.8
+input_wait_timeout: 10.0
+plan_service_timeout: 3.0
+plan_tolerance: 0.05
+plan_start_tolerance: 0.15
+plan_goal_tolerance: 0.08
+plan_goal_yaw_tolerance: 0.20
+direct_drive_bearing_limit_deg: 30.0
+navigation_timeout: 90.0

@@ -14,6 +14,7 @@ OVERLAY_ROOT="${REPO_ROOT}/build/system_baseline_ground_noetic_overlay"
 OVERLAY_CONFIG="${REPO_ROOT}/Modules/system_baseline_freeze/config/ground_overlay.yaml"
 PHYSICAL_MOBILE_PLUGIN="${REPO_ROOT}/Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp"
 MATRIX="${REPO_ROOT}/Modules/system_baseline_freeze/config/smoke_scenarios.yaml"
+IRM_MATRIX="${REPO_ROOT}/Modules/baselines/irm_base_placement/config/irm_smoke_scenarios.yaml"
 SYSTEM_PATH="/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 METHOD=""
 SCENARIO_ID=""
@@ -47,10 +48,17 @@ done
 
 case "${METHOD}" in
   ground_only) STRATEGY="ground" ;;
-  pose_only_uav|aerial_bev) STRATEGY="aerial" ;;
+  pose_only_uav|aerial_bev|irm) STRATEGY="aerial" ;;
   *) printf 'unsupported internal baseline method: %s\n' "${METHOD}" >&2; exit 2 ;;
 esac
-test "${SCENARIO_ID}" = "clear_nominal_side_up"
+if [[ "${METHOD}" == "irm" ]]; then
+  case "${SCENARIO_ID}" in
+    clear_nominal_side_up|irm_side_obstacle_side_up) MATRIX="${IRM_MATRIX}" ;;
+    *) printf 'unsupported IRM smoke scenario: %s\n' "${SCENARIO_ID}" >&2; exit 2 ;;
+  esac
+else
+  test "${SCENARIO_ID}" = "clear_nominal_side_up"
+fi
 test -n "${RUN_ROOT}"
 test ! -e "${RUN_ROOT}"
 test -z "$(git -C "${REPO_ROOT}" status --porcelain=v1 --untracked-files=all)"
@@ -116,9 +124,9 @@ if [[ "${METHOD}" == "aerial_bev" ]]; then
   export GAZEBO_PLUGIN_PATH="${RUN_ROOT}/plugin:${GAZEBO_PLUGIN_PATH:-}"
 fi
 
-export PYTHONPATH="${PACKAGE_ROOT}/src:${REPO_ROOT}/Modules/system_baseline_freeze/src:${REPO_ROOT}/Modules/system_baseline_freeze/scripts:${REPO_ROOT}/Modules/task_aware_approach/scripts:${REPO_ROOT}/Modules/task_aware_approach/src:${REPO_ROOT}/Modules/aerial_traversability/src:${REPO_ROOT}/Modules/ground_aerial_benchmark/src:${REPO_ROOT}/Modules/aerial_ground_bridge/src:${REPO_ROOT}/Modules/brick_aerial_perception/src:${PYTHONPATH:-}"
+export PYTHONPATH="${PACKAGE_ROOT}/src:${REPO_ROOT}/Modules/baselines/irm_base_placement/src:${REPO_ROOT}/Modules/system_baseline_freeze/src:${REPO_ROOT}/Modules/system_baseline_freeze/scripts:${REPO_ROOT}/Modules/task_aware_approach/scripts:${REPO_ROOT}/Modules/task_aware_approach/src:${REPO_ROOT}/Modules/aerial_traversability/src:${REPO_ROOT}/Modules/ground_aerial_benchmark/src:${REPO_ROOT}/Modules/aerial_ground_bridge/src:${REPO_ROOT}/Modules/brick_aerial_perception/src:${PYTHONPATH:-}"
 export GAZEBO_PLUGIN_PATH="${OVERLAY_ROOT}/devel/lib:${GAZEBO_PLUGIN_PATH:-}"
-export ROS_PACKAGE_PATH="${PACKAGE_ROOT}:${REPO_ROOT}/Modules/system_baseline_freeze:${REPO_ROOT}/Modules/task_aware_approach:${REPO_ROOT}/Modules/aerial_traversability:${REPO_ROOT}/Modules/ground_aerial_benchmark:${REPO_ROOT}/Modules/aerial_ground_bridge:${REPO_ROOT}/Modules/brick_aerial_perception:${REPO_ROOT}/Simulator/gazebo_simulator:${REPO_ROOT}/Modules/uav_control:${REPO_ROOT}/Modules:${PX4_ROOT}:${PX4_ROOT}/Tools/sitl_gazebo:${ROS_PACKAGE_PATH}"
+export ROS_PACKAGE_PATH="${PACKAGE_ROOT}:${REPO_ROOT}/Modules/baselines/irm_base_placement:${REPO_ROOT}/Modules/system_baseline_freeze:${REPO_ROOT}/Modules/task_aware_approach:${REPO_ROOT}/Modules/aerial_traversability:${REPO_ROOT}/Modules/ground_aerial_benchmark:${REPO_ROOT}/Modules/aerial_ground_bridge:${REPO_ROOT}/Modules/brick_aerial_perception:${REPO_ROOT}/Simulator/gazebo_simulator:${REPO_ROOT}/Modules/uav_control:${REPO_ROOT}/Modules:${PX4_ROOT}:${PX4_ROOT}/Tools/sitl_gazebo:${ROS_PACKAGE_PATH}"
 CMAKE_PREFIX_PATH="$(filter_colon_path "${CMAKE_PREFIX_PATH}" "${P450_BASE_DEVEL}")"
 export CMAKE_PREFIX_PATH="${SOURCE_LIBEXEC}:${CMAKE_PREFIX_PATH}"
 export ROS_PACKAGE_PATH
@@ -218,7 +226,13 @@ else:
         "infrastructure_complete": result.get("infrastructure_complete") is True,
         "method_bound": result.get("benchmark_method") == method,
         "one_shot_coarse": result.get("coarse_publish_count") == 1,
-        "candidate_policy": audit.get("m4_candidate_generation_enabled") is False,
+        "candidate_policy": (
+            audit.get("m4_candidate_generation_enabled") is False and
+            audit.get("candidate_policy") == (
+                "inverse_reachability" if method == "irm" else
+                "pose_only_single_candidate" if method in
+                ("pose_only_uav", "aerial_bev") else
+                "ground_initial_discovery")),
         "navigation_success": result.get("navigation_success") is True,
         "refine_success": result.get("refine_success") is True,
         "planning_success": result.get("planning_success") is True,
@@ -239,6 +253,13 @@ else:
         checks["aerial_bev_gate"] = (
             audit.get("m5_mapper_required") is True and
             isinstance(result.get("aerial_bev_evidence"), dict))
+    elif method == "irm":
+        approach = result.get("approach_status") or {}
+        checks["irm_reachability"] = (
+            audit.get("irm_map_required") is True and
+            approach.get("baseline") == "irm" and
+            int(approach.get("candidate_count", 0)) > 1 and
+            isinstance(approach.get("selected_candidate"), dict))
     payload = {"passed": all(checks.values()), "checks": checks,
                "method": method}
 (root / "acceptance.json").write_text(

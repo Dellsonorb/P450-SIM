@@ -6,15 +6,17 @@ The paper artifact freezes one common Ground downstream:
 
 `Approach → move_base navigation → stable stop → D435 refine → MoveIt/AG95 pick → lift`
 
-Four internal adapters change only the initial coarse perception/evidence and
-approach policy:
+Four internal adapters and one external classical comparison change only the
+initial coarse perception/evidence and approach policy:
 
 1. `ground_only`: Ground D435 discovery and the frozen single-candidate
    downstream.
 2. `pose_only_uav`: P450 pose and the same frozen single candidate.
 3. `aerial_bev`: P450 pose plus M5 evidence applied to that one candidate;
    occupied is a hard rejection and no M4 fallback is allowed.
-4. `task_aware`: P450 pose plus M5 BEV and M4 multi-candidate selection.
+4. `irm`: P450 pose plus an offline MoveIt/AUBO i5 inverse-reachability table,
+   followed by common Ground safety/path filters. It uses neither M5 nor M4.
+5. `task_aware`: P450 pose plus M5 BEV and M4 multi-candidate selection.
 
 The canonical input files are
 `Modules/paper_benchmark/config/demo_scenario.yaml` and `baseline.yaml`.

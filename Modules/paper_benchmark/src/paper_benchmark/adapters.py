@@ -1,4 +1,4 @@
-"""Controlled adapters for the four frozen benchmark methods."""
+"""Controlled adapters for four frozen methods and the isolated IRM baseline."""
 
 from __future__ import annotations
 
@@ -453,6 +453,8 @@ class InternalFrozenAdapter(TaskAwareAdapter):
                 "Modules/aerial_traversability",
                 "Modules/task_aware_approach",
             ))
+        if self.method == "irm":
+            roots.append("Modules/baselines/irm_base_placement")
         return tuple(roots)
 
     def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
@@ -578,11 +580,110 @@ class AerialBevAdapter(InternalFrozenAdapter):
     })
 
 
+class IrmAdapter(InternalFrozenAdapter):
+    method = "irm"
+    adapter_name = "irm_base_placement"
+    candidate_policy = "inverse_reachability"
+    required_nodes = frozenset({
+        "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
+        "/irm_base_placement", "/move_base", "/brick_pick_node",
+        "/robot_state_publisher",
+    })
+
+    _SCENARIOS = {
+        "clear_nominal_side_up": {
+            "brick": [1.30, 0.00, 0.0575, 0.00],
+            "obstacles": [],
+        },
+        "irm_side_obstacle_side_up": {
+            "brick": [1.80, 0.00, 0.0575, 0.00],
+            "obstacles": [{
+                "id": "irm_direct_blocker", "role": "traversal",
+                "geometry": "box", "pose": [0.90, 0.00, 0.30, 0.00],
+                "size": [0.18, 0.50, 0.60],
+            }],
+        },
+    }
+
+    def validate(self, scenario: Mapping[str, Any]) -> None:
+        FrozenAdapter.validate(self, scenario)
+        expected = self._SCENARIOS.get(scenario.get("id"))
+        environment = scenario.get("environment") or {}
+        brick = environment.get("brick") or {}
+        if (expected is None or
+                not self._equal_vector(brick.get("pose"), expected["brick"]) or
+                environment.get("obstacles") != expected["obstacles"]):
+            raise AdapterError(
+                "IRM smoke requires one of the two fixed IRM geometries")
+
+    def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
+                      gui: bool) -> ProcessSpec:
+        specification = super().build_command(repo_root, trial_dir, gui)
+        scenario_id = "clear_nominal_side_up"
+        scenario_path = pathlib.Path(trial_dir) / "scenario.yaml"
+        if scenario_path.is_file():
+            try:
+                document = yaml.safe_load(scenario_path.read_text(
+                    encoding="utf-8"))
+                scenario_id = str(document["id"])
+            except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+                raise AdapterError("cannot bind IRM runner scenario") from exc
+        command = list(specification.command)
+        command[command.index("--scenario-id") + 1] = scenario_id
+        return ProcessSpec(
+            specification.name, tuple(command), specification.environment,
+            specification.runtime_identity, specification.task_timeout)
+
+    def validate_runtime_evidence(self, scenario: Mapping[str, Any],
+                                  trial_dir: pathlib.Path) -> Mapping[str, Any]:
+        raw = pathlib.Path(trial_dir) / "raw"
+        rendered = self._read_mapping(raw / "scenario.yaml", yaml.safe_load)
+        render_audit = self._read_mapping(raw / "render.json", json.loads)
+        result = self._read_mapping(raw / "result.json", json.loads)
+        expected_obstacles = [{
+            "model": item["id"], "role": item["role"],
+            "pose": item["pose"], "size": item["size"],
+        } for item in scenario["environment"]["obstacles"]]
+        approach = result.get("approach_status") or {}
+        selected = approach.get("selected_candidate") or {}
+        checks = {
+            "scenario_id": (
+                rendered.get("id") == scenario["id"] and
+                render_audit.get("scenario_id") == scenario["id"]),
+            "brick_pose": self._equal_vector(
+                rendered.get("brick_pose"),
+                scenario["environment"]["brick"]["pose"]),
+            "obstacles": rendered.get("obstacles") == expected_obstacles,
+            "method": result.get("benchmark_method") == "irm",
+            "candidate_policy": (
+                (result.get("method_runtime_audit") or {}).get(
+                    "candidate_policy") == "inverse_reachability"),
+            "irm_selected": (
+                approach.get("baseline") == "irm" and
+                isinstance(selected.get("id"), str) and
+                int(approach.get("candidate_count", 0)) > 1),
+        }
+        if scenario["id"] == "irm_side_obstacle_side_up":
+            checks["physical_obstacle_audited"] = (
+                (result.get("traversal_obstacle_audit") or {}).get(
+                    "costmap_observed") is True)
+            checks["unsafe_candidate_rejected"] = any(
+                str(item.get("rejection_reason", "")).startswith(
+                    ("GOAL_", "PATH_", "PLAN_"))
+                for item in approach.get("candidates", []))
+        if not all(checks.values()):
+            failed = ", ".join(key for key, value in checks.items() if not value)
+            raise AdapterError(
+                "IRM runtime evidence does not match hashed scenario: " + failed)
+        return {"complete": True, "scenario_id": scenario["id"],
+                "method": "irm", "checks": checks}
+
+
 class AdapterRegistry:
     def __init__(self):
         adapters = (
             GroundOnlyAdapter(), PoseOnlyUavAdapter(), AerialBevAdapter(),
-            TaskAwareAdapter())
+            IrmAdapter(), TaskAwareAdapter())
         self._adapters: Dict[str, FrozenAdapter] = {
             adapter.method: adapter for adapter in adapters}
 

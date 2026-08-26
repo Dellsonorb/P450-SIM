@@ -35,6 +35,7 @@ METHOD_STRATEGIES = {
     "ground_only": "ground",
     "pose_only_uav": "aerial",
     "aerial_bev": "aerial",
+    "irm": "aerial",
 }
 
 
@@ -74,6 +75,9 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         self.downstream_package = "paper_benchmark"
         if self.benchmark_method == "aerial_bev":
             self.downstream_launch = "aerial_bev_ground_downstream.launch"
+        elif self.benchmark_method == "irm":
+            self.downstream_package = "irm_base_placement"
+            self.downstream_launch = "irm_ground_downstream.launch"
         else:
             self.downstream_launch = "pose_only_ground_downstream.launch"
         self.method_runtime_audit = {
@@ -82,9 +86,11 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             "candidate_policy": (
                 "pose_only_single_candidate" if
                 self.benchmark_method in ("pose_only_uav", "aerial_bev") else
+                "inverse_reachability" if self.benchmark_method == "irm" else
                 "ground_initial_discovery"),
             "m4_candidate_generation_enabled": False,
             "m5_mapper_required": self.benchmark_method == "aerial_bev",
+            "irm_map_required": self.benchmark_method == "irm",
         }
 
     def _subscribe(self):
@@ -108,11 +114,18 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             launch_file = "ground_discovery_side_up.launch"
             package = "paper_benchmark"
         elif (name == "source" and
-              self.benchmark_method == "pose_only_uav" and
+              self.benchmark_method in ("pose_only_uav", "irm") and
               launch_file == "m5_step3_aerial_source.launch"):
             launch_file = "multiview_pose_source.launch"
             package = "paper_benchmark"
         return super()._start_child(name, launch_file, arguments, package)
+
+    def _start_downstream(self):
+        super()._start_downstream()
+        if self.benchmark_method == "irm":
+            self._wait(
+                lambda: (self.approach_status or {}).get("state") == "READY",
+                self.timeouts["downstream_ready"], "irm_approach_ready")
 
     def _run_ground_source(self):
         self._phase("WAITING_BRICK_STABILITY")
@@ -186,7 +199,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             "brick_stability_preflight")
         self._phase("BRICK_STABILITY_READY")
         self.stability_enforced = True
-        if self.benchmark_method == "pose_only_uav":
+        if self.benchmark_method in ("pose_only_uav", "irm"):
             return self._run_pose_only_aerial_source()
         return super()._run_aerial_source()
 
@@ -214,7 +227,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         result["benchmark_method"] = self.benchmark_method
         result["method_runtime_audit"] = copy.deepcopy(
             self.method_runtime_audit)
-        if self.benchmark_method == "pose_only_uav":
+        if self.benchmark_method in ("pose_only_uav", "irm"):
             result["viewpoint_sequence_status"] = copy.deepcopy(
                 self.pose_only_ready_sequence)
             result["expected_viewpoint_ids"] = list(

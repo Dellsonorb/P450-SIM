@@ -6,17 +6,20 @@ navigation, approach generation, refine, MoveIt, or grasp algorithms.
 
 ## First milestone
 
-The v1 schemas define four controlled baseline adapters:
+The v1 schemas define five controlled baseline adapters:
 
 | Method | Fixed meaning | S1 dynamic demo |
 |---|---|---|
-| `ground_only` | Ground initial discovery → frozen downstream | Not yet run |
-| `pose_only_uav` | P450 pose → one frozen Pose-only approach → downstream | Not yet run |
-| `aerial_bev` | the same one Pose-only approach, audited/gated by `AerialEvidenceEvaluator` | Not yet run |
+| `ground_only` | Ground initial discovery → frozen downstream | `clear_nominal_side_up` |
+| `pose_only_uav` | P450 pose → one frozen Pose-only approach → downstream | `clear_nominal_side_up` |
+| `aerial_bev` | the same one Pose-only approach, audited/gated by `AerialEvidenceEvaluator` | `clear_nominal_side_up` |
+| `irm` | P450 pose → AUBO i5 inverse-reachability candidates → common Ground safety/downstream | directed clear + obstacle only |
 | `task_aware` | P450 pose + M5 evidence + M4 multi-candidate selection → downstream | `clear_nominal_side_up` |
 
 `aerial_bev` never invokes M4 multi-candidate generation or the task-aware
 scorer. YAML selects a registered adapter; it cannot provide a shell command.
+The external `irm` adapter never starts M5/M4 and ranks only offline MoveIt IK
+reachability/joint margin before Ground travel tie-breaks.
 
 ## Validate inputs
 
@@ -100,7 +103,6 @@ Scientific task failures use only:
 Runtime/bootstrap/teardown failures are recorded separately as
 `INFRASTRUCTURE_FAILED`; they are never counted as an algorithm failure.
 
-This first milestone runs one baseline demo only. It intentionally has no
-matrix scheduler, Docker orchestration, paper-scale statistics, or new capture
-framework. Existing visual evidence emitted by the frozen task-aware runner is
-retained and hashed when present.
+The runner intentionally has no distributed scheduler, Docker orchestration,
+paper-scale statistics, or new capture framework. Existing visual evidence
+emitted by the frozen runtime is retained and hashed when present.

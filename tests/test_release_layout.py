@@ -49,6 +49,7 @@ class ReleaseLayoutTest(unittest.TestCase):
             "Modules/task_aware_approach/package.xml",
             "Modules/aerial_traversability/package.xml",
             "Modules/system_baseline_freeze/package.xml",
+            "Modules/baselines/irm_base_placement/package.xml",
             "Ground/src/bunker_aubo_project",
             "Simulator/gazebo_simulator",
             "manifests/source-lock.json",
@@ -71,8 +72,21 @@ class ReleaseLayoutTest(unittest.TestCase):
             "system_baseline_ground_noetic_overlay/devel/setup.bash")
         ground_consumer = script.index(
             "ground_aerial_benchmark task_aware_approach")
+        irm_consumer = script.index(
+            "Modules/baselines/irm_base_placement")
+        paper_consumer = script.index(
+            'build_space "${REPO_ROOT}/Modules/paper_benchmark"')
         self.assertLess(overlay_build, overlay_source)
         self.assertLess(overlay_source, ground_consumer)
+        self.assertLess(overlay_source, irm_consumer)
+        self.assertLess(irm_consumer, paper_consumer)
+
+    def test_bootstrap_and_verify_cover_px4_python_toml_dependency(self):
+        bootstrap = (ROOT / "Scripts/bootstrap_dependencies.sh").read_text()
+        verifier = (ROOT / "Scripts/verify_environment.py").read_text()
+        self.assertIn("python3-toml", bootstrap)
+        self.assertIn('"toml"', verifier)
+        self.assertIn("px4_python_modules", verifier)
 
     def test_source_lock_has_authoritative_commits(self):
         lock = json.loads((ROOT / "manifests/source-lock.json").read_text())
@@ -105,6 +119,22 @@ class ReleaseLayoutTest(unittest.TestCase):
             "Modules/task_aware_approach/config/m5_task_aware.yaml",
             "Modules/task_aware_approach/src/task_aware_approach/aerial_evidence.py",
             "Modules/task_aware_approach/scripts/task_aware_approach_node.py",
+        }
+        self.assertEqual(required - locked, set())
+
+    def test_paper_artifact_lock_covers_external_irm_method(self):
+        locked = set(json.loads(
+            (ROOT / "manifests/paper-artifact-lock.json").read_text())["files"])
+        required = {
+            "Modules/baselines/irm_base_placement/config/aubo_i5_side_up_irm.json",
+            "Modules/baselines/irm_base_placement/config/irm_base_placement.yaml",
+            "Modules/baselines/irm_base_placement/config/irm_smoke_scenarios.yaml",
+            "Modules/baselines/irm_base_placement/src/irm_base_placement/model.py",
+            "Modules/baselines/irm_base_placement/src/irm_base_placement/map_generation.py",
+            "Modules/baselines/irm_base_placement/src/deterministic_ik_service.cpp",
+            "Modules/baselines/irm_base_placement/scripts/irm_base_placement_node.py",
+            "Modules/baselines/irm_base_placement/scripts/generate_reachability_map.py",
+            "Modules/baselines/irm_base_placement/launch/generate_reachability_map.launch",
         }
         self.assertEqual(required - locked, set())
 

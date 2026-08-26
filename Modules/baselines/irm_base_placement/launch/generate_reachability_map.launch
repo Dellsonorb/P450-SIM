@@ -1,0 +1,30 @@
+<launch>
+  <arg name="output"
+       default="$(find irm_base_placement)/config/aubo_i5_side_up_irm.json"/>
+  <arg name="seed_count" default="32"/>
+
+  <!-- Use the same audited Noetic wrapper and true AUBO i5 kinematic chain
+       as the frozen physical downstream.  No Gazebo or controller is needed
+       for this offline MoveIt IK sampling job. -->
+  <param name="robot_description"
+         command="/usr/bin/python3 $(find aerial_ground_bridge)/scripts/noetic_ground_urdf_adapter.py
+                  $(find bunker_aubo_description)/scripts/sanitize_urdf_names.py
+                  '$(find bunker_aubo_description)/urdf/bunker_aubo.urdf.xacro'
+                  camera_enable_rgbd:=false mobile_base:=false
+                  navigation_laser:=false brick_width:=0.115
+                  brick_height:=0.053 brick_orientation_mode:=side_up"/>
+  <node name="irm_offline_robot_state_publisher"
+        pkg="robot_state_publisher" type="robot_state_publisher"
+        output="screen"/>
+  <include file="$(find bunker_aubo_moveit_config)/launch/move_group.launch">
+    <arg name="allow_trajectory_execution" value="false"/>
+  </include>
+  <rosparam param="/move_group/controller_list">[]</rosparam>
+  <node name="irm_deterministic_ik_service" pkg="irm_base_placement"
+        type="deterministic_ik_service" required="true" output="screen"/>
+  <node name="irm_reachability_map_generator" pkg="irm_base_placement"
+        type="generate_reachability_map.py" required="true" output="screen"
+        args="--output $(arg output) --radii 0.62,0.67,0.72
+              --yaw-step-degrees 30 --seed-count $(arg seed_count)
+              --service-timeout 75"/>
+</launch>

@@ -1,0 +1,29 @@
+schema_version: 1
+id: clear_nominal_side_up
+environment:
+  type: clear
+  obstacle_density: none
+  task_region:
+    center: [1.30, 0.00]
+    size: [4.00, 4.00]
+  brick:
+    frame: world
+    pose: [1.30, 0.00, 0.0575, 0.00]
+    orientation_mode: side_up
+    dimensions: [0.240, 0.115, 0.053]
+  obstacles: []
+perception:
+  sensor_profile: p450_d435_mid360
+  viewpoint_count: 3
+  viewpoints:
+    - id: north_center
+      world_pose: [1.30, 1.80, 1.26, -1.3507963267948966]
+      command_pose: [0.00, 0.00, 1.05, -1.3507963267948966]
+    - id: north_east
+      world_pose: [1.95, 1.70, 1.26, -1.7159977765830698]
+      command_pose: [0.65, -0.10, 1.05, -1.7159977765830698]
+    - id: corridor_east
+      world_pose: [4.35, 0.00, 1.26, 3.141592653589793]
+      command_pose: [3.05, -1.80, 1.05, 3.141592653589793]
+task:
+  method: irm

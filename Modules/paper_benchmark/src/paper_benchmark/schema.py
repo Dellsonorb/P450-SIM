@@ -18,6 +18,7 @@ ADAPTERS = {
     "ground_only": "ground_only",
     "pose_only_uav": "pose_only_uav",
     "aerial_bev": "aerial_bev_single_candidate",
+    "irm": "irm_base_placement",
     "task_aware": "task_aware",
 }
 BRICK_DIMENSIONS = (0.240, 0.115, 0.053)
@@ -185,7 +186,7 @@ def validate_baselines(payload: Any) -> ValidatedDocument:
         raise SchemaError("baseline.schema_version must be 1")
     methods = _mapping(data["methods"], "baseline.methods")
     if set(methods) != set(ADAPTERS):
-        raise SchemaError("baseline.methods must define exactly the four frozen methods")
+        raise SchemaError("baseline.methods must define exactly the five controlled methods")
     for method, expected_adapter in ADAPTERS.items():
         entry = _mapping(methods[method], f"baseline.methods.{method}")
         _keys(entry, ("adapter",), f"baseline.methods.{method}")

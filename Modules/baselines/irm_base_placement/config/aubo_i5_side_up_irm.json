@@ -1,0 +1,432 @@
+{
+  "generation": {
+    "collision_checking": true,
+    "generator_sha256": "ddf5624f7bb6239e9c1994df2743aedb67b821862e815c122d6e592e113fccdb",
+    "group": "manipulator",
+    "ik_solver_call": "getPositionIK_no_random_reseed",
+    "method": "moveit_compute_ik_then_state_validity",
+    "moveit_core_version": "1.1.16",
+    "radii": [
+      0.62,
+      0.67,
+      0.72
+    ],
+    "reachable_sample_count": 36,
+    "requested_sample_count": 36,
+    "ros_distro": "noetic",
+    "seed_count": 32,
+    "seed_strategy": "midpoint_then_halton_85_percent_joint_range",
+    "urdf_sha256": "7efb1795845af1a10b8deca26aa0f6b3772ac4ce37f5eed8d72d6d1ee0603baa",
+    "yaw_step_degrees": 30.0
+  },
+  "robot": {
+    "base_frame": "aubo_i5_base_link",
+    "joint_limits": {
+      "elbow_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      },
+      "shoulder_lift_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      },
+      "shoulder_pan_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      },
+      "wrist_1_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      },
+      "wrist_2_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      },
+      "wrist_3_joint": {
+        "lower": -3.04,
+        "upper": 3.04
+      }
+    },
+    "kinematic_sha256": "7f53ac2cc5e95b99d00e1ed061cd78b9509c918a653024c69e928641c52ff91d",
+    "model": "AUBO i5",
+    "tip_frame": "gripper_tcp_link"
+  },
+  "samples": [
+    {
+      "id": "r620_ym180",
+      "joint_margin": 0.03146489736197338,
+      "reachability": 0.09375,
+      "relative_tool_yaw": -3.141592653589793,
+      "successful_seeds": 3,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_ym150",
+      "joint_margin": 0.03146399601253692,
+      "reachability": 0.03125,
+      "relative_tool_yaw": -2.6179938779914944,
+      "successful_seeds": 1,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_ym120",
+      "joint_margin": 0.2461700052566864,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -2.0943951023931953,
+      "successful_seeds": 2,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_ym090",
+      "joint_margin": 0.4184062648974356,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -1.5707963267948966,
+      "successful_seeds": 2,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_ym060",
+      "joint_margin": 0.433962626866075,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -1.0471975511965976,
+      "successful_seeds": 2,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_ym030",
+      "joint_margin": 0.4339630388316888,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -0.5235987755982988,
+      "successful_seeds": 2,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp000",
+      "joint_margin": 0.43396302787387514,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 0.0,
+      "successful_seeds": 3,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp030",
+      "joint_margin": 0.4339630350257809,
+      "reachability": 0.15625,
+      "relative_tool_yaw": 0.5235987755982988,
+      "successful_seeds": 5,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp060",
+      "joint_margin": 0.43396303872974884,
+      "reachability": 0.125,
+      "relative_tool_yaw": 1.0471975511965976,
+      "successful_seeds": 4,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp090",
+      "joint_margin": 0.43396303842999706,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 1.5707963267948966,
+      "successful_seeds": 3,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp120",
+      "joint_margin": 0.37593804444852036,
+      "reachability": 0.125,
+      "relative_tool_yaw": 2.0943951023931953,
+      "successful_seeds": 4,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r620_yp150",
+      "joint_margin": 0.20370131171034173,
+      "reachability": 0.125,
+      "relative_tool_yaw": 2.6179938779914944,
+      "successful_seeds": 4,
+      "target_x": 0.62,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym180",
+      "joint_margin": 0.026566005309083963,
+      "reachability": 0.09375,
+      "relative_tool_yaw": -3.141592653589793,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym150",
+      "joint_margin": 0.026565496027298213,
+      "reachability": 0.03125,
+      "relative_tool_yaw": -2.6179938779914944,
+      "successful_seeds": 1,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym120",
+      "joint_margin": 0.2510689729206083,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -2.0943951023931953,
+      "successful_seeds": 2,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym090",
+      "joint_margin": 0.42330541331261345,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -1.5707963267948966,
+      "successful_seeds": 2,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym060",
+      "joint_margin": 0.4832860431648654,
+      "reachability": 0.09375,
+      "relative_tool_yaw": -1.0471975511965976,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_ym030",
+      "joint_margin": 0.4832860260231853,
+      "reachability": 0.09375,
+      "relative_tool_yaw": -0.5235987755982988,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp000",
+      "joint_margin": 0.48328602395650017,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 0.0,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp030",
+      "joint_margin": 0.4832861694331193,
+      "reachability": 0.125,
+      "relative_tool_yaw": 0.5235987755982988,
+      "successful_seeds": 4,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp060",
+      "joint_margin": 0.4832860238914265,
+      "reachability": 0.125,
+      "relative_tool_yaw": 1.0471975511965976,
+      "successful_seeds": 4,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp090",
+      "joint_margin": 0.4832861727660445,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 1.5707963267948966,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp120",
+      "joint_margin": 0.37103913714846715,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 2.0943951023931953,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r670_yp150",
+      "joint_margin": 0.19880230167031926,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 2.6179938779914944,
+      "successful_seeds": 3,
+      "target_x": 0.67,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym180",
+      "joint_margin": 0.022357445777346364,
+      "reachability": 0.03125,
+      "relative_tool_yaw": -3.141592653589793,
+      "successful_seeds": 1,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym150",
+      "joint_margin": 0.022358128536408662,
+      "reachability": 0.03125,
+      "relative_tool_yaw": -2.6179938779914944,
+      "successful_seeds": 1,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym120",
+      "joint_margin": 0.2552767718915373,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -2.0943951023931953,
+      "successful_seeds": 2,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym090",
+      "joint_margin": 0.4275131244020297,
+      "reachability": 0.0625,
+      "relative_tool_yaw": -1.5707963267948966,
+      "successful_seeds": 2,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym060",
+      "joint_margin": 0.48328617998948986,
+      "reachability": 0.15625,
+      "relative_tool_yaw": -1.0471975511965976,
+      "successful_seeds": 5,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_ym030",
+      "joint_margin": 0.4832861731689036,
+      "reachability": 0.09375,
+      "relative_tool_yaw": -0.5235987755982988,
+      "successful_seeds": 3,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp000",
+      "joint_margin": 0.48328629659107497,
+      "reachability": 0.0625,
+      "relative_tool_yaw": 0.0,
+      "successful_seeds": 2,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp030",
+      "joint_margin": 0.4832861733153178,
+      "reachability": 0.125,
+      "relative_tool_yaw": 0.5235987755982988,
+      "successful_seeds": 4,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp060",
+      "joint_margin": 0.4832861727852252,
+      "reachability": 0.09375,
+      "relative_tool_yaw": 1.0471975511965976,
+      "successful_seeds": 3,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp090",
+      "joint_margin": 0.48328617302366444,
+      "reachability": 0.125,
+      "relative_tool_yaw": 1.5707963267948966,
+      "successful_seeds": 4,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp120",
+      "joint_margin": 0.3668314687074506,
+      "reachability": 0.125,
+      "relative_tool_yaw": 2.0943951023931953,
+      "successful_seeds": 4,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    },
+    {
+      "id": "r720_yp150",
+      "joint_margin": 0.19459472014365273,
+      "reachability": 0.125,
+      "relative_tool_yaw": 2.6179938779914944,
+      "successful_seeds": 4,
+      "target_x": 0.72,
+      "target_y": 0.0,
+      "tested_seeds": 32
+    }
+  ],
+  "schema_version": 1,
+  "target_contract": {
+    "dimensions": [
+      0.24,
+      0.115,
+      0.053
+    ],
+    "grasp_z": -0.4026,
+    "orientation_mode": "side_up",
+    "pregrasp_z": -0.2526,
+    "tool_rpy": [
+      0.0,
+      1.5707963267948966,
+      0.0
+    ]
+  }
+}

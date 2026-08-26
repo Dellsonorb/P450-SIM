@@ -1,0 +1,13 @@
+<launch>
+  <!-- Frozen Ground Navigation/Refine/Pick; replace only its Pose-only
+       Approach producer with the isolated classical IRM baseline. -->
+  <include file="$(find system_baseline_freeze)/launch/baseline_ground_downstream.launch"/>
+
+  <node name="irm_base_placement" pkg="irm_base_placement"
+        type="irm_base_placement_node.py" required="true" output="screen">
+    <rosparam command="load"
+              file="$(find irm_base_placement)/config/irm_base_placement.yaml"/>
+    <param name="reachability_map"
+           value="$(find irm_base_placement)/config/aubo_i5_side_up_irm.json"/>
+  </node>
+</launch>

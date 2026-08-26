@@ -46,8 +46,11 @@ source "${REPO_ROOT}/build/system_baseline_ground_noetic_overlay/devel/setup.bas
 # These packages consume the frozen Ground overlay (notably bunker_navigation),
 # so they must be configured only after that overlay has been built and sourced.
 for package in ground_aerial_benchmark task_aware_approach \
-    system_baseline_freeze paper_benchmark; do
+    system_baseline_freeze; do
   build_space "${REPO_ROOT}/Modules/${package}" "${package}"
 done
+build_space "${REPO_ROOT}/Modules/baselines/irm_base_placement" \
+  irm_base_placement
+build_space "${REPO_ROOT}/Modules/paper_benchmark" paper_benchmark
 
 printf 'Paper baseline build complete. Source %s/devel/setup.bash\n' "${REPO_ROOT}"

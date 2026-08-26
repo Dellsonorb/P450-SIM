@@ -35,14 +35,16 @@ class RuntimeContractTest(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
             self.assertEqual(ET.parse(path).getroot().tag, "launch")
 
-    def test_orchestrator_maps_only_the_three_new_frozen_compositions(self):
+    def test_orchestrator_maps_frozen_internal_and_isolated_irm_compositions(self):
         source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
             encoding="utf-8")
         self.assertIn('"ground_only": "ground"', source)
         self.assertIn('"pose_only_uav": "aerial"', source)
         self.assertIn('"aerial_bev": "aerial"', source)
+        self.assertIn('"irm": "aerial"', source)
         self.assertIn('"pose_only_ground_downstream.launch"', source)
         self.assertIn('"aerial_bev_ground_downstream.launch"', source)
+        self.assertIn('"irm_ground_downstream.launch"', source)
         self.assertIn('"ground_discovery_side_up.launch"', source)
         self.assertIn('"multiview_pose_source.launch"', source)
         self.assertIn("unsupported paper benchmark method", source)

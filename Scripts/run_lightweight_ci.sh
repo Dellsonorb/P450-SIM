@@ -12,11 +12,12 @@ cleanup_ci_cache() {
   find "${CI_PYCACHE_ROOT}" -depth -delete
 }
 trap cleanup_ci_cache EXIT
-export PYTHONPATH="${REPO_ROOT}/Modules/paper_benchmark/src:${REPO_ROOT}/Modules/aerial_ground_bridge/src:${REPO_ROOT}/Modules/ground_aerial_benchmark/src:${REPO_ROOT}/Modules/system_baseline_freeze/src:${REPO_ROOT}/Modules/task_aware_approach/src:${REPO_ROOT}/Modules/aerial_traversability/src:${REPO_ROOT}/Modules/brick_aerial_perception/src"
+export PYTHONPATH="${REPO_ROOT}/Modules/paper_benchmark/src:${REPO_ROOT}/Modules/baselines/irm_base_placement/src:${REPO_ROOT}/Modules/aerial_ground_bridge/src:${REPO_ROOT}/Modules/ground_aerial_benchmark/src:${REPO_ROOT}/Modules/system_baseline_freeze/src:${REPO_ROOT}/Modules/task_aware_approach/src:${REPO_ROOT}/Modules/aerial_traversability/src:${REPO_ROOT}/Modules/brick_aerial_perception/src"
 
 python3 tests/test_release_layout.py
 for suite in \
     Modules/paper_benchmark/test \
+    Modules/baselines/irm_base_placement/test \
     Modules/brick_aerial_perception/test \
     Modules/aerial_ground_bridge/test \
     Modules/task_aware_approach/test \
@@ -37,11 +38,12 @@ import yaml
 
 root = pathlib.Path.cwd()
 packages = (
-    "paper_benchmark", "brick_aerial_perception", "aerial_ground_bridge",
-    "task_aware_approach", "aerial_traversability",
-    "system_baseline_freeze", "ground_aerial_benchmark")
+    "Modules/paper_benchmark", "Modules/baselines/irm_base_placement",
+    "Modules/brick_aerial_perception", "Modules/aerial_ground_bridge",
+    "Modules/task_aware_approach", "Modules/aerial_traversability",
+    "Modules/system_baseline_freeze", "Modules/ground_aerial_benchmark")
 for package in packages:
-    base = root / "Modules" / package
+    base = root / package
     for path in list((base / "src").rglob("*.py")) + list(
             (base / "scripts").glob("*.py")):
         compile(path.read_text(encoding="utf-8"), str(path), "exec")

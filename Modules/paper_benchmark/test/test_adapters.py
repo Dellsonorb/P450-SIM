@@ -23,7 +23,16 @@ class AdapterTest(unittest.TestCase):
 
     def test_registry_has_exact_frozen_methods(self):
         self.assertEqual(set(self.registry.methods), {
-            "ground_only", "pose_only_uav", "aerial_bev", "task_aware"})
+            "ground_only", "pose_only_uav", "aerial_bev", "irm",
+            "task_aware"})
+
+    def test_irm_is_classical_reachability_without_m4_or_m5(self):
+        adapter = self.registry.resolve("irm")
+        self.assertEqual("irm_base_placement", adapter.adapter_name)
+        self.assertEqual("inverse_reachability", adapter.candidate_policy)
+        self.assertIn("/irm_base_placement", adapter.required_nodes)
+        self.assertNotIn("/task_aware_approach", adapter.required_nodes)
+        self.assertNotIn("/m5_aerial_traversability", adapter.required_nodes)
 
     def test_aerial_bev_is_single_pose_only_candidate(self):
         adapter = self.registry.resolve("aerial_bev")
@@ -31,13 +40,14 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(adapter.candidate_policy, "pose_only_single_candidate")
         self.assertTrue(adapter.dynamic_demo_validated)
 
-    def test_all_four_baselines_have_bounded_runtime_entrypoints(self):
+    def test_all_five_baselines_have_bounded_runtime_entrypoints(self):
         self.assertTrue(self.registry.resolve("task_aware").dynamic_demo_validated)
         repo = pathlib.Path(__file__).resolve().parents[3]
         with mock.patch.object(
                 TaskAwareAdapter, "_external_component_identity",
                 return_value={"test": {"clean": True}}):
-            for method in ("ground_only", "pose_only_uav", "aerial_bev"):
+            for method in ("ground_only", "pose_only_uav", "aerial_bev",
+                           "irm"):
                 adapter = self.registry.resolve(method)
                 self.assertTrue(adapter.dynamic_demo_validated)
                 spec = adapter.build_command(repo, pathlib.Path("/trial"), False)
@@ -51,6 +61,7 @@ class AdapterTest(unittest.TestCase):
         ground = self.registry.resolve("ground_only").required_nodes
         pose = self.registry.resolve("pose_only_uav").required_nodes
         bev = self.registry.resolve("aerial_bev").required_nodes
+        irm = self.registry.resolve("irm").required_nodes
         task = self.registry.resolve("task_aware").required_nodes
         self.assertIn("/initial_discovery", ground)
         self.assertNotIn("/uav1/mavros", ground)
@@ -60,6 +71,8 @@ class AdapterTest(unittest.TestCase):
         self.assertIn("/m5_aerial_traversability", bev)
         self.assertIn("/paper_aerial_bev_gate", bev)
         self.assertNotIn("/task_aware_approach", bev)
+        self.assertIn("/irm_base_placement", irm)
+        self.assertNotIn("/m5_aerial_traversability", irm)
         self.assertIn("/task_aware_approach", task)
 
     def test_task_aware_builds_only_vetted_frozen_command(self):

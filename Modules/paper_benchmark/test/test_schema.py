@@ -18,10 +18,11 @@ from paper_benchmark.schema import (
 
 
 PACKAGE_ROOT = pathlib.Path(__file__).resolve().parents[1]
-FOUR_BASELINE_SCENARIOS = (
+FIVE_BASELINE_SCENARIOS = (
     PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_ground_only.yaml",
     PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_pose_only_uav.yaml",
     PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_aerial_bev.yaml",
+    PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_irm.yaml",
     PACKAGE_ROOT / "config/scenarios/clear_nominal_side_up_task_aware.yaml",
 )
 
@@ -74,18 +75,20 @@ def valid_baselines():
             "ground_only": {"adapter": "ground_only"},
             "pose_only_uav": {"adapter": "pose_only_uav"},
             "aerial_bev": {"adapter": "aerial_bev_single_candidate"},
+            "irm": {"adapter": "irm_base_placement"},
             "task_aware": {"adapter": "task_aware"},
         },
     }
 
 
 class SchemaTest(unittest.TestCase):
-    def test_four_demo_inputs_share_one_scientific_geometry(self):
+    def test_five_demo_inputs_share_one_scientific_geometry(self):
         documents = [load_scenario(path).data
-                     for path in FOUR_BASELINE_SCENARIOS]
+                     for path in FIVE_BASELINE_SCENARIOS]
         self.assertEqual(
             [item["task"]["method"] for item in documents],
-            ["ground_only", "pose_only_uav", "aerial_bev", "task_aware"])
+            ["ground_only", "pose_only_uav", "aerial_bev", "irm",
+             "task_aware"])
         geometry_hashes = set()
         for document in documents:
             geometry = copy.deepcopy(document)
@@ -164,10 +167,11 @@ class SchemaTest(unittest.TestCase):
         with self.assertRaisesRegex(SchemaError, "unique"):
             validate_scenario(payload)
 
-    def test_only_four_exact_baseline_definitions_are_accepted(self):
+    def test_only_five_exact_baseline_definitions_are_accepted(self):
         validated = validate_baselines(valid_baselines())
         self.assertEqual(set(validated.data["methods"]), {
-            "ground_only", "pose_only_uav", "aerial_bev", "task_aware"})
+            "ground_only", "pose_only_uav", "aerial_bev", "irm",
+            "task_aware"})
         payload = valid_baselines()
         payload["methods"]["task_aware"]["command"] = "unsafe"
         with self.assertRaisesRegex(SchemaError, "command"):
