@@ -88,11 +88,27 @@ else
   test "$(realpath "${GROUND_SOURCE}")" = "$(realpath "${REPO_ROOT}/Ground")"
 fi
 test -z "$(git -C "${REPO_ROOT}" status --porcelain=v1 --untracked-files=all)"
-git -C "${REPO_ROOT}" diff --quiet 119926c8..HEAD -- \
-  Modules/task_aware_approach/config/task_aware_approach.yaml \
-  Modules/task_aware_approach/config/m5_task_aware.yaml \
-  Modules/task_aware_approach/src/task_aware_approach/aerial_evidence.py \
-  Modules/task_aware_approach/scripts/task_aware_approach_node.py
+python3 - "${REPO_ROOT}" <<'PY'
+import hashlib
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+lock = json.loads((root / "manifests/paper-artifact-lock.json").read_text())
+required = (
+    "Modules/system_baseline_freeze/scripts/run_baseline_smoke.bash",
+    "Modules/task_aware_approach/config/task_aware_approach.yaml",
+    "Modules/task_aware_approach/config/m5_task_aware.yaml",
+    "Modules/task_aware_approach/src/task_aware_approach/aerial_evidence.py",
+    "Modules/task_aware_approach/scripts/task_aware_approach_node.py",
+)
+for relative in required:
+    expected = lock["files"].get(relative)
+    actual = hashlib.sha256((root / relative).read_bytes()).hexdigest()
+    if not expected or actual != expected:
+        raise SystemExit("frozen runtime lock mismatch: " + relative)
+PY
 
 mkdir -p "${RUN_ROOT}"
 export ROS_HOME="${RUN_ROOT}/ros-home"

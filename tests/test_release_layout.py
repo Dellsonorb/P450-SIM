@@ -96,6 +96,18 @@ class ReleaseLayoutTest(unittest.TestCase):
                 mismatches.append((relative, expected, actual))
         self.assertEqual(mismatches, [])
 
+    def test_paper_artifact_lock_covers_frozen_runtime_guard(self):
+        locked = set(json.loads(
+            (ROOT / "manifests/paper-artifact-lock.json").read_text())["files"])
+        required = {
+            "Modules/system_baseline_freeze/scripts/run_baseline_smoke.bash",
+            "Modules/task_aware_approach/config/task_aware_approach.yaml",
+            "Modules/task_aware_approach/config/m5_task_aware.yaml",
+            "Modules/task_aware_approach/src/task_aware_approach/aerial_evidence.py",
+            "Modules/task_aware_approach/scripts/task_aware_approach_node.py",
+        }
+        self.assertEqual(required - locked, set())
+
     def test_generated_and_nested_git_directories_are_absent(self):
         forbidden = {"build", "devel", "install", "logs", "__pycache__"}
         violations = [
