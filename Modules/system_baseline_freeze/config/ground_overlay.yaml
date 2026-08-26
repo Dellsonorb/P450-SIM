@@ -1,4 +1,4 @@
-ground_root: /home/lu/.config/superpowers/worktrees/bunker_aubo_m32_fix/system-baseline-ground
+ground_root: ../../../.external/ground-noetic-source
 expected_commit: e3db0f95b9f827c1862d04555e575f5db3711b41
 packages:
   - {name: aubo_description, path: src/third_party/aubo_robot_melodic/aubo_description}

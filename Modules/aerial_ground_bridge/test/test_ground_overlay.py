@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 import yaml
 
@@ -138,7 +139,10 @@ class GroundOverlayTest(unittest.TestCase):
             self.assertFalse(pathlib.Path(item.relative_path).is_absolute())
 
     def test_authoritative_ground_repository_matches_and_hash_is_deterministic(self):
-        config = load_overlay_config(PACKAGE / "config" / "ground_overlay.yaml")
+        config = replace(
+            load_overlay_config(PACKAGE / "config" / "ground_overlay.yaml"),
+            ground_root=str(GROUND.resolve()),
+        )
         provenance = verify_ground_repository(GROUND, config)
         self.assertEqual(config.expected_commit, provenance.commit)
         self.assertTrue(provenance.clean)
@@ -186,6 +190,24 @@ class GroundOverlayTest(unittest.TestCase):
             stream.flush()
             with self.assertRaises(GroundOverlayError):
                 load_overlay_config(stream.name)
+
+    def test_relative_ground_root_is_resolved_from_config_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            config_dir = root / "repository" / "Modules" / "bridge" / "config"
+            config_dir.mkdir(parents=True)
+            document = {
+                "ground_root": "../../../../.external/ground-authority",
+                "expected_commit": "0" * 40,
+                "packages": [{"name": "example", "path": "src/example"}],
+            }
+            config_path = config_dir / "overlay.yaml"
+            config_path.write_text(yaml.safe_dump(document), encoding="utf-8")
+            config = load_overlay_config(config_path)
+            self.assertEqual(
+                str((root / ".external" / "ground-authority").resolve()),
+                config.ground_root,
+            )
 
 
 if __name__ == "__main__":

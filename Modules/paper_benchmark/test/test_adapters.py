@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 import pathlib
 import json
+import os
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from paper_benchmark.adapters import (
     AdapterError,
@@ -33,15 +35,18 @@ class AdapterTest(unittest.TestCase):
     def test_all_four_baselines_have_bounded_runtime_entrypoints(self):
         self.assertTrue(self.registry.resolve("task_aware").dynamic_demo_validated)
         repo = pathlib.Path(__file__).resolve().parents[3]
-        for method in ("ground_only", "pose_only_uav", "aerial_bev"):
-            adapter = self.registry.resolve(method)
-            self.assertTrue(adapter.dynamic_demo_validated)
-            spec = adapter.build_command(repo, pathlib.Path("/trial"), False)
-            self.assertEqual(spec.command[0], str(
-                repo / "Modules/paper_benchmark/scripts/run_internal_baseline.bash"))
-            self.assertIn(method, spec.command)
-            self.assertEqual(spec.runtime_identity["benchmark_method"], method)
-            self.assertTrue(spec.runtime_identity["source_roots"])
+        with mock.patch.object(
+                TaskAwareAdapter, "_external_component_identity",
+                return_value={"test": {"clean": True}}):
+            for method in ("ground_only", "pose_only_uav", "aerial_bev"):
+                adapter = self.registry.resolve(method)
+                self.assertTrue(adapter.dynamic_demo_validated)
+                spec = adapter.build_command(repo, pathlib.Path("/trial"), False)
+                self.assertEqual(spec.command[0], str(
+                    repo / "Modules/paper_benchmark/scripts/run_internal_baseline.bash"))
+                self.assertIn(method, spec.command)
+                self.assertEqual(spec.runtime_identity["benchmark_method"], method)
+                self.assertTrue(spec.runtime_identity["source_roots"])
 
     def test_method_specific_graph_contracts_do_not_require_disabled_modules(self):
         ground = self.registry.resolve("ground_only").required_nodes
@@ -67,7 +72,10 @@ class AdapterTest(unittest.TestCase):
             runner.chmod(0o755)
             adapter = TaskAwareAdapter()
             adapter.validate(self.scenario)
-            spec = adapter.build_command(root, root / "trial", gui=False)
+            with mock.patch.object(
+                    TaskAwareAdapter, "_external_component_identity",
+                    return_value={"test": {"clean": True}}):
+                spec = adapter.build_command(root, root / "trial", gui=False)
             self.assertEqual(spec.name, "task_aware_frozen_baseline")
             self.assertEqual(spec.command, (
                 str(runner), "--scenario-id", "clear_nominal_side_up",
@@ -151,7 +159,23 @@ class AdapterTest(unittest.TestCase):
             ["git", "-C", str(repo), "cat-file", "-e", "119926c8^{commit}"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             check=False).returncode == 0
-        spec = TaskAwareAdapter().build_command(repo, pathlib.Path("/trial"), False)
+        configured_runtime = os.environ.get("P450_FROZEN_RUNTIME_ROOT")
+        default_runtime = repo / ".external" / "frozen-runtime"
+        if not anchor and not configured_runtime and not default_runtime.is_dir():
+            with self.assertRaisesRegex(
+                    AdapterError, "P450_FROZEN_RUNTIME_ROOT"):
+                TaskAwareAdapter().build_command(
+                    repo, pathlib.Path("/trial"), False)
+            return
+        external = {
+            "px4": {"clean": True},
+            "prometheus": {"clean": True},
+        }
+        with mock.patch.object(
+                TaskAwareAdapter, "_external_component_identity",
+                return_value=external):
+            spec = TaskAwareAdapter().build_command(
+                repo, pathlib.Path("/trial"), False)
         if not anchor:
             self.assertNotEqual(pathlib.Path(spec.command[0]).parents[3], repo)
             self.assertTrue(spec.runtime_identity["source_equivalent"])

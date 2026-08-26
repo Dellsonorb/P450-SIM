@@ -5,8 +5,10 @@ set -euo pipefail
 
 PACKAGE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "${PACKAGE_ROOT}/../.." && pwd)"
-GROUND_ROOT="/home/lu/navCarProject_ws/bunker_aubo_ws"
+GROUND_ROOT="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/.external/ground-authority}"
 GROUND_COMMIT="72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
+PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
+PROMETHEUS_ROOT="${P450_PROMETHEUS_ROOT:-${REPO_ROOT}}"
 OVERLAY_ROOT="${REPO_ROOT}/build/m2_ground_noetic_overlay"
 RUN_ID="${M2_STEP2_RUN_ID:-$(date +%Y%m%d_%H%M%S)}"
 RUN_ROOT="${PACKAGE_ROOT}/docs/results/m2_step2_shared_world/${RUN_ID}"
@@ -18,18 +20,18 @@ test -z "$(git -C "${GROUND_ROOT}" status --porcelain --untracked-files=all)"
 test -z "$(git -C "${REPO_ROOT}" status --porcelain --untracked-files=all)"
 
 source /opt/ros/noetic/setup.bash
-source /home/lu/P450/prometheus/Prometheus/devel/setup.bash --extend
+source "${PROMETHEUS_ROOT}/devel/setup.bash" --extend
 source "${REPO_ROOT}/devel/setup.bash" --extend
 
 PYTHONDONTWRITEBYTECODE=1 rosrun aerial_ground_bridge \
   prepare_ground_noetic_overlay.py --build > /tmp/m2_step2_overlay_prepare.log
 source "${OVERLAY_ROOT}/devel/setup.bash" --extend
-source /home/lu/P450/px4/prometheus_px4/Tools/setup_gazebo.bash \
-  /home/lu/P450/px4/prometheus_px4 \
-  /home/lu/P450/px4/prometheus_px4/build/amovlab_sitl_default \
+source "${PX4_ROOT}/Tools/setup_gazebo.bash" \
+  "${PX4_ROOT}" \
+  "${PX4_ROOT}/build/amovlab_sitl_default" \
   > /tmp/m2_step2_gazebo_env.log
 
-export ROS_PACKAGE_PATH="${REPO_ROOT}/Modules/brick_aerial_perception:${REPO_ROOT}/Simulator/gazebo_simulator:${REPO_ROOT}/Modules/uav_control:/home/lu/P450/px4/prometheus_px4:/home/lu/P450/px4/prometheus_px4/Tools/sitl_gazebo:${ROS_PACKAGE_PATH}"
+export ROS_PACKAGE_PATH="${REPO_ROOT}/Modules/brick_aerial_perception:${REPO_ROOT}/Simulator/gazebo_simulator:${REPO_ROOT}/Modules/uav_control:${PX4_ROOT}:${PX4_ROOT}/Tools/sitl_gazebo:${ROS_PACKAGE_PATH}"
 export GAZEBO_MODEL_PATH="${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/uav_models:${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/ugv_models:${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/sensor_models:${GAZEBO_MODEL_PATH:-}"
 
 mkdir -p "${RUN_ROOT}"
@@ -61,7 +63,7 @@ with open(sys.argv[1], "w", encoding="utf-8") as stream:
 PY
 
 set +e
-bash -lc "source /opt/ros/noetic/setup.bash && source /home/lu/P450/prometheus/Prometheus/devel/setup.bash --extend && source '${REPO_ROOT}/devel/setup.bash' --extend && source '${OVERLAY_ROOT}/devel/setup.bash' --extend && source /home/lu/P450/px4/prometheus_px4/Tools/setup_gazebo.bash /home/lu/P450/px4/prometheus_px4 /home/lu/P450/px4/prometheus_px4/build/amovlab_sitl_default >/dev/null && export ROS_PACKAGE_PATH='${ROS_PACKAGE_PATH}' && export GAZEBO_MODEL_PATH='${GAZEBO_MODEL_PATH}' && ${LAUNCH_COMMAND}" \
+bash -lc "source /opt/ros/noetic/setup.bash && source '${PROMETHEUS_ROOT}/devel/setup.bash' --extend && source '${REPO_ROOT}/devel/setup.bash' --extend && source '${OVERLAY_ROOT}/devel/setup.bash' --extend && source '${PX4_ROOT}/Tools/setup_gazebo.bash' '${PX4_ROOT}' '${PX4_ROOT}/build/amovlab_sitl_default' >/dev/null && export ROS_PACKAGE_PATH='${ROS_PACKAGE_PATH}' && export GAZEBO_MODEL_PATH='${GAZEBO_MODEL_PATH}' && ${LAUNCH_COMMAND}" \
   2>&1 | tee "${RUN_ROOT}/runtime.log"
 LAUNCH_EXIT="${PIPESTATUS[0]}"
 set -e

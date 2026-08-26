@@ -11,6 +11,25 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 class ReleaseLayoutTest(unittest.TestCase):
+    def test_active_runtime_files_do_not_embed_developer_home(self):
+        runtime_roots = (ROOT / "Modules", ROOT / "Scripts", ROOT / "Ground" / "docker")
+        runtime_parts = {"config", "launch", "scripts", "src", "docker"}
+        suffixes = {".bash", ".launch", ".py", ".sh", ".yaml", ".yml", ".xml"}
+        violations = []
+        for runtime_root in runtime_roots:
+            for path in runtime_root.rglob("*"):
+                if not path.is_file() or path.suffix not in suffixes:
+                    continue
+                relative = path.relative_to(ROOT)
+                if any(part in {"docs", "results", "test", "tests"}
+                       for part in relative.parts):
+                    continue
+                if not runtime_parts.intersection(relative.parts):
+                    continue
+                if "/home/lu/" in path.read_text(encoding="utf-8", errors="replace"):
+                    violations.append(str(relative))
+        self.assertEqual(violations, [])
+
     def test_required_sources_exist(self):
         required = (
             "Modules/brick_aerial_perception/package.xml",

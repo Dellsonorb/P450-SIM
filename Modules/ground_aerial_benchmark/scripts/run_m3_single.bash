@@ -5,10 +5,10 @@ set -euo pipefail
 
 PACKAGE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "${PACKAGE_ROOT}/../.." && pwd)"
-GROUND_ROOT="/home/lu/navCarProject_ws/bunker_aubo_ws"
+GROUND_ROOT="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/.external/ground-authority}"
 GROUND_COMMIT="72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
-PX4_ROOT="/home/lu/P450/px4/prometheus_px4"
-PROMETHEUS_ROOT="/home/lu/P450/prometheus/Prometheus"
+PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
+PROMETHEUS_ROOT="${P450_PROMETHEUS_ROOT:-${REPO_ROOT}}"
 OVERLAY_ROOT="${REPO_ROOT}/build/m3_ground_noetic_overlay"
 OVERLAY_CONFIG="${PACKAGE_ROOT}/config/ground_benchmark_overlay.yaml"
 MOBILE_PLUGIN="${REPO_ROOT}/Modules/aerial_ground_bridge/compat/noetic/bunker_planar_drive_plugin.cpp"

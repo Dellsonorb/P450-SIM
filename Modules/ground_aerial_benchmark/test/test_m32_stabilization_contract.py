@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -17,7 +18,8 @@ from aerial_ground_bridge.ground_overlay import (  # noqa: E402
 )
 
 
-GROUND_AUTHORITY = pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws")
+GROUND_AUTHORITY = pathlib.Path(os.environ.get(
+    "P450_GROUND_AUTHORITY", str(REPO / ".external" / "ground-authority")))
 GROUND_AUTHORITY_COMMIT = "72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
 GROUND_FEATURE_COMMIT = "f452de316a11abd9259ce1139b37d7edc1625e31"
 
@@ -26,10 +28,10 @@ class M32StabilizationContractTest(unittest.TestCase):
     def test_overlay_pins_clean_ground_feature_and_preserves_authority(self):
         config = load_overlay_config(str(
             PACKAGE / "config" / "m32_ground_overlay.yaml"))
-        self.assertEqual(
-            "/home/lu/navCarProject_ws/bunker_aubo_m32_fix",
-            config.ground_root)
+        self.assertTrue(config.ground_root.endswith("/.external/ground-m32-source"))
         self.assertEqual(GROUND_FEATURE_COMMIT, config.expected_commit)
+        if not pathlib.Path(config.ground_root).is_dir():
+            self.skipTest("provide .external/ground-m32-source for verification")
         provenance = verify_ground_repository(config.ground_root, config)
         self.assertTrue(provenance.clean)
         self.assertEqual(GROUND_FEATURE_COMMIT, provenance.commit)

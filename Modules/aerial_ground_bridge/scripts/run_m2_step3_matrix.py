@@ -25,7 +25,8 @@ if str(SOURCE) not in sys.path:
 from aerial_ground_bridge.step3_matrix import summarize_matrix  # noqa: E402
 
 
-GROUND_ROOT = pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws")
+GROUND_ROOT = pathlib.Path(os.environ.get(
+    "P450_GROUND_AUTHORITY", str(REPO / ".external" / "ground-authority")))
 GROUND_COMMIT = "72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
 DEFAULT_MATRIX = PACKAGE / "config" / "m2_step3_matrix.yaml"
 BASE_SCENARIO = PACKAGE / "config" / "m2_step3_scenario.yaml"

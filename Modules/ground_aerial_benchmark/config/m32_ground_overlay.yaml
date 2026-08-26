@@ -1,4 +1,4 @@
-ground_root: /home/lu/navCarProject_ws/bunker_aubo_m32_fix
+ground_root: ../../../.external/ground-m32-source
 expected_commit: f452de316a11abd9259ce1139b37d7edc1625e31
 packages:
   - {name: aubo_description, path: src/third_party/aubo_robot_melodic/aubo_description}

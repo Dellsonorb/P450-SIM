@@ -1,4 +1,4 @@
-ground_root: /home/lu/navCarProject_ws/bunker_aubo_ws
+ground_root: ../../../.external/ground-authority
 expected_commit: 72bea5be3a5d7944ee7413ca2bdcdab51baf6400
 packages:
   - {name: aubo_description, path: src/third_party/aubo_robot_melodic/aubo_description}

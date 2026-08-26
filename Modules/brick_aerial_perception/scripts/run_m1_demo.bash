@@ -3,8 +3,8 @@ set -eo pipefail
 
 M1_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 M1_WS_ROOT="$(realpath "${M1_SCRIPT_DIR}/../../..")"
-M1_PROMETHEUS_ROOT="${M1_PROMETHEUS_ROOT:-/home/lu/P450/prometheus/Prometheus}"
-M1_PX4_ROOT="${M1_PX4_ROOT:-/home/lu/P450/px4/prometheus_px4}"
+M1_PROMETHEUS_ROOT="${M1_PROMETHEUS_ROOT:-${M1_WS_ROOT}}"
+M1_PX4_ROOT="${M1_PX4_ROOT:-${M1_WS_ROOT}/.external/px4}"
 M1_PX4_BUILD="${M1_PX4_BUILD:-${M1_PX4_ROOT}/build/amovlab_sitl_default}"
 
 # These setup paths intentionally come from the configurable local ROS/PX4

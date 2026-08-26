@@ -102,25 +102,23 @@ class TaskAwareAdapter(FrozenAdapter):
          (3.05, -1.80, 1.05, math.pi)),
     )
     _HISTORY_ANCHOR = "119926c8"
-    _DEFAULT_RUNTIME_ROOT = pathlib.Path(
-        "/home/lu/.config/superpowers/worktrees/p450_m4_task_aware/"
-        "system-baseline-freeze")
+    _DEFAULT_RUNTIME_ROOT = pathlib.Path(".external/frozen-runtime")
     _EXTERNAL_COMPONENTS = {
         "px4": (
-            pathlib.Path("/home/lu/P450/px4/prometheus_px4"),
+            "P450_PX4_ROOT", pathlib.Path(".external/px4"),
             pathlib.Path("build/amovlab_sitl_default/bin/px4")),
         "prometheus": (
-            pathlib.Path("/home/lu/P450/prometheus/Prometheus"),
+            "P450_PROMETHEUS_ROOT", pathlib.Path("."),
             pathlib.Path("devel/setup.bash")),
         "p450_sensors_overlay": (
-            pathlib.Path("/home/lu/navCarProject_ws/p450-sensors"),
+            "P450_SENSOR_OVERLAY_ROOT", pathlib.Path("."),
             pathlib.Path("devel/setup.bash")),
         "ground_authority": (
-            pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws"), None),
+            "P450_GROUND_AUTHORITY", pathlib.Path(".external/ground-authority"),
+            None),
         "ground_noetic_source": (
-            pathlib.Path(
-                "/home/lu/.config/superpowers/worktrees/"
-                "bunker_aubo_m32_fix/system-baseline-ground"), None),
+            "P450_GROUND_NOETIC_SOURCE",
+            pathlib.Path(".external/ground-noetic-source"), None),
     }
     _FIXED_NETWORK_PORTS = (
         {"protocol": "tcp", "port": 4560, "role": "PX4_Gazebo_simulator"},
@@ -277,8 +275,13 @@ class TaskAwareAdapter(FrozenAdapter):
             return publication_root, identity
 
         configured = os.environ.get("P450_FROZEN_RUNTIME_ROOT")
-        candidates = ([pathlib.Path(configured)] if configured else [])
-        candidates.append(cls._DEFAULT_RUNTIME_ROOT)
+        candidates = []
+        if configured:
+            configured_path = pathlib.Path(configured).expanduser()
+            if not configured_path.is_absolute():
+                configured_path = publication_root / configured_path
+            candidates.append(configured_path)
+        candidates.append(publication_root / cls._DEFAULT_RUNTIME_ROOT)
         publication_package = publication_root / "Modules/system_baseline_freeze"
         publication_hash = source_tree_hash(publication_package)
         errors = []
@@ -313,7 +316,8 @@ class TaskAwareAdapter(FrozenAdapter):
             })
             return candidate, identity
         raise AdapterError(
-            "no clean, history-complete, source-equivalent frozen runtime: " +
+            "no clean, history-complete, source-equivalent frozen runtime; "
+            "set P450_FROZEN_RUNTIME_ROOT: " +
             "; ".join(errors))
 
     @classmethod
@@ -338,11 +342,20 @@ class TaskAwareAdapter(FrozenAdapter):
         return identities
 
     @classmethod
-    def _external_component_identity(cls):
+    def _external_component_identity(cls, repo_root: pathlib.Path):
         identities = {}
-        for name, (root, artifact) in cls._EXTERNAL_COMPONENTS.items():
+        for name, (environment_name, default_root, artifact) in (
+                cls._EXTERNAL_COMPONENTS.items()):
+            configured = os.environ.get(environment_name)
+            root = pathlib.Path(configured).expanduser() if configured else (
+                pathlib.Path(repo_root) / default_root)
+            if not root.is_absolute():
+                root = pathlib.Path(repo_root) / root
+            root = root.resolve()
             if not root.is_dir() or not cls._has_git_repository(root):
-                raise AdapterError(f"external runtime component unavailable: {name}")
+                raise AdapterError(
+                    f"external runtime component unavailable: {name}; "
+                    f"set {environment_name} (checked {root})")
             identity = git_identity(root)
             if artifact is not None:
                 artifact_path = root / artifact
@@ -368,7 +381,7 @@ class TaskAwareAdapter(FrozenAdapter):
             else:
                 runtime_identity["source_roots"] = {}
         runtime_identity["external_components"] = (
-            self._external_component_identity())
+            self._external_component_identity(pathlib.Path(repo_root)))
         runtime_identity["fixed_network_ports"] = [
             dict(item) for item in self._FIXED_NETWORK_PORTS]
         runtime_identity["required_source_roots"] = list(
@@ -443,7 +456,7 @@ class InternalFrozenAdapter(TaskAwareAdapter):
             "source_equivalent": True,
             "source_roots": source_roots,
             "required_source_roots": list(self._source_roots()),
-            "external_components": self._external_component_identity(),
+            "external_components": self._external_component_identity(repo_root),
             "required_external_components": sorted(self._EXTERNAL_COMPONENTS),
             "fixed_network_ports": (
                 [] if self.method == "ground_only" else

@@ -1,4 +1,5 @@
 import pathlib
+import os
 import sys
 import unittest
 
@@ -28,7 +29,14 @@ class GroundBenchmarkOverlayTest(unittest.TestCase):
             "brick_visual_pick", "brick_pick_demo",
             "brick_initial_discovery", "ground_pick_orchestrator",
         }, {item.name for item in config.packages})
-        provenance = verify_ground_repository(config.ground_root, config)
+        ground = pathlib.Path(os.environ.get(
+            "P450_GROUND_AUTHORITY",
+            str(REPO / ".external" / "ground-authority")))
+        if not ground.is_dir():
+            self.skipTest("set P450_GROUND_AUTHORITY for repository verification")
+        config = config.__class__(str(ground.resolve()), config.expected_commit,
+                                  config.packages)
+        provenance = verify_ground_repository(ground, config)
         self.assertTrue(provenance.clean)
         self.assertEqual(config.expected_commit, provenance.commit)
 

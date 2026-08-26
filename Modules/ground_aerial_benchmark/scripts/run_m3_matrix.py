@@ -4,6 +4,7 @@
 import argparse
 import datetime
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -34,7 +35,8 @@ from ground_aerial_benchmark.scenarios import (  # noqa: E402
 )
 
 
-GROUND = pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws")
+GROUND = pathlib.Path(os.environ.get(
+    "P450_GROUND_AUTHORITY", str(REPO / ".external" / "ground-authority")))
 GROUND_COMMIT = "72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
 
 

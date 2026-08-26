@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -20,7 +21,8 @@ from ground_aerial_benchmark.evidence import (  # noqa: E402
 )
 
 
-GROUND = pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws")
+GROUND = pathlib.Path(os.environ.get(
+    "P450_GROUND_AUTHORITY", str(REPO / ".external" / "ground-authority")))
 
 
 def _git(root, *arguments):

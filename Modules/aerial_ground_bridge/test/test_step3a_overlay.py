@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import pathlib
+import os
 import unittest
 
 from aerial_ground_bridge.ground_overlay import (
@@ -10,7 +11,9 @@ from aerial_ground_bridge.ground_overlay import (
 
 
 PACKAGE = pathlib.Path(__file__).resolve().parents[1]
-GROUND = pathlib.Path("/home/lu/navCarProject_ws/bunker_aubo_ws")
+REPO = PACKAGE.parents[1]
+GROUND = pathlib.Path(os.environ.get(
+    "P450_GROUND_AUTHORITY", str(REPO / ".external" / "ground-authority")))
 EXPECTED_COMMIT = "72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
 EXPECTED_PACKAGES = {
     "aubo_description",
@@ -42,6 +45,10 @@ class Step3AOverlayTest(unittest.TestCase):
     def test_authoritative_ground_matches_exact_commit_and_is_clean(self):
         config = load_overlay_config(
             PACKAGE / "config" / "ground_manipulation_overlay.yaml")
+        if not GROUND.is_dir():
+            self.skipTest("set P450_GROUND_AUTHORITY for repository verification")
+        config = config.__class__(str(GROUND.resolve()), config.expected_commit,
+                                  config.packages)
         provenance = verify_ground_repository(GROUND, config)
         self.assertTrue(provenance.clean)
         self.assertEqual(EXPECTED_COMMIT, provenance.commit)

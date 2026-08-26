@@ -145,7 +145,8 @@ class BaselineContractTest(unittest.TestCase):
             "e3db0f95b9f827c1862d04555e575f5db3711b41",
             config["expected_commit"],
         )
-        self.assertTrue(config["ground_root"].endswith("/system-baseline-ground"))
+        self.assertEqual(
+            "../../../.external/ground-noetic-source", config["ground_root"])
 
     def test_contract_metadata_is_audit_not_a_second_pose_quality_gate(self):
         source = (ROOT / "scripts/baseline_trial_orchestrator.py").read_text()

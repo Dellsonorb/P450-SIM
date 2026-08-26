@@ -150,8 +150,9 @@ def _validate_relative_path(value):
 
 
 def load_overlay_config(path):
+    config_path = pathlib.Path(path).resolve()
     try:
-        with open(path, "r", encoding="utf-8") as stream:
+        with open(config_path, "r", encoding="utf-8") as stream:
             document = yaml.safe_load(stream)
     except (OSError, yaml.YAMLError) as error:
         raise GroundOverlayError("cannot load overlay configuration: {}".format(error))
@@ -161,8 +162,12 @@ def load_overlay_config(path):
     ground_root = document["ground_root"]
     expected_commit = document["expected_commit"]
     raw_packages = document["packages"]
-    if not isinstance(ground_root, str) or not pathlib.Path(ground_root).is_absolute():
-        raise GroundOverlayError("ground_root must be an absolute path")
+    if not isinstance(ground_root, str) or not ground_root:
+        raise GroundOverlayError("ground_root must be a non-empty path")
+    root_path = pathlib.Path(ground_root).expanduser()
+    if not root_path.is_absolute():
+        root_path = config_path.parent / root_path
+    ground_root = str(root_path.resolve())
     if (not isinstance(expected_commit, str) or len(expected_commit) != 40 or
             any(character not in "0123456789abcdef" for character in expected_commit)):
         raise GroundOverlayError("expected_commit must be a full lowercase Git SHA")
