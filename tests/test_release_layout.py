@@ -5,10 +5,21 @@ import json
 import hashlib
 import pathlib
 import re
+import subprocess
 import unittest
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def tracked_files():
+    """Return public snapshot files, excluding ignored local build/dependency state."""
+    output = subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-files", "-z"])
+    return tuple(
+        ROOT / item.decode("utf-8")
+        for item in output.split(b"\0") if item
+    )
 
 
 class ReleaseLayoutTest(unittest.TestCase):
@@ -53,6 +64,16 @@ class ReleaseLayoutTest(unittest.TestCase):
         for relative in required:
             self.assertTrue((ROOT / relative).exists(), relative)
 
+    def test_release_build_sources_ground_before_ground_consumers(self):
+        script = (ROOT / "Scripts/build_paper_baseline.sh").read_text()
+        overlay_build = script.index("prepare_ground_noetic_overlay.py")
+        overlay_source = script.index(
+            "system_baseline_ground_noetic_overlay/devel/setup.bash")
+        ground_consumer = script.index(
+            "ground_aerial_benchmark task_aware_approach")
+        self.assertLess(overlay_build, overlay_source)
+        self.assertLess(overlay_source, ground_consumer)
+
     def test_source_lock_has_authoritative_commits(self):
         lock = json.loads((ROOT / "manifests/source-lock.json").read_text())
         self.assertEqual(
@@ -77,15 +98,12 @@ class ReleaseLayoutTest(unittest.TestCase):
 
     def test_generated_and_nested_git_directories_are_absent(self):
         forbidden = {"build", "devel", "install", "logs", "__pycache__"}
-        violations = []
-        for path in ROOT.rglob("*"):
-            relative = path.relative_to(ROOT)
-            if relative.parts and relative.parts[0] == ".git":
-                continue
-            if path.is_dir() and path.name in forbidden:
-                violations.append(str(relative))
-            if path.is_dir() and path.name == ".git":
-                violations.append(str(relative))
+        violations = [
+            str(path.relative_to(ROOT))
+            for path in tracked_files()
+            if forbidden.intersection(path.relative_to(ROOT).parts)
+            or ".git" in path.relative_to(ROOT).parts
+        ]
         self.assertEqual(violations, [])
 
     def test_unused_airsim_prebuilt_tree_is_absent(self):
@@ -93,10 +111,9 @@ class ReleaseLayoutTest(unittest.TestCase):
 
     def test_no_github_blocking_file_size(self):
         oversized = []
-        for path in ROOT.rglob("*"):
-            if path.is_file() and ".git" not in path.parts:
-                if path.stat().st_size >= 100 * 1024 * 1024:
-                    oversized.append(str(path.relative_to(ROOT)))
+        for path in tracked_files():
+            if path.is_file() and path.stat().st_size >= 100 * 1024 * 1024:
+                oversized.append(str(path.relative_to(ROOT)))
         self.assertEqual(oversized, [])
 
     def test_no_obvious_private_key_or_token(self):
@@ -105,8 +122,8 @@ class ReleaseLayoutTest(unittest.TestCase):
             rb"github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}"
         )
         hits = []
-        for path in ROOT.rglob("*"):
-            if not path.is_file() or ".git" in path.parts:
+        for path in tracked_files():
+            if not path.is_file():
                 continue
             try:
                 data = path.read_bytes()

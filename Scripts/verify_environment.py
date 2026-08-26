@@ -97,10 +97,11 @@ def inspect_environment(repo_root):
                             cwd=repo_root)
     missing = [line for line in submodules.splitlines() if line.startswith("-")]
     drift = [line for line in submodules.splitlines() if line.startswith("+")]
-    level = "FAIL" if code != 0 or missing else ("WARN" if drift else "PASS")
+    level = "WARN" if code != 0 or missing or drift else "PASS"
     checks.append(_result(
         "git_submodules", level,
-        "missing={}, drift={}".format(len(missing), len(drift))))
+        "optional modules: missing={}, drift={}".format(
+            len(missing), len(drift)), False))
 
     px4_root = pathlib.Path(os.environ.get(
         "P450_PX4_ROOT", str(repo_root / ".external" / "px4"))).resolve()

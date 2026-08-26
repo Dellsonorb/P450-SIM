@@ -6,9 +6,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 APPLY=false
 INSTALL_ROSDEPS=false
+OPTIONAL_SUBMODULES=false
 
 usage() {
-  printf 'usage: %s [--apply] [--install-rosdeps]\n' "$0"
+  printf 'usage: %s [--apply] [--install-rosdeps] [--with-optional-submodules]\n' "$0"
   printf 'default is a read-only plan; --apply fetches pinned source dependencies.\n'
 }
 
@@ -16,6 +17,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --apply) APPLY=true; shift ;;
     --install-rosdeps) INSTALL_ROSDEPS=true; shift ;;
+    --with-optional-submodules) OPTIONAL_SUBMODULES=true; shift ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -29,7 +31,8 @@ GROUND_VENDOR="${REPO_ROOT}/Ground/src/third_party"
 printf 'Repository: %s\nPX4: %s\nGround vendor: %s\n' \
   "${REPO_ROOT}" "${PX4_ROOT}" "${GROUND_VENDOR}"
 if [[ "${APPLY}" != true ]]; then
-  printf 'PLAN git submodule update --init --recursive\n'
+  [[ "${OPTIONAL_SUBMODULES}" == true ]] && \
+    printf 'PLAN initialize optional Prometheus submodules\n'
   printf 'PLAN clone/checkout PX4 %s\n' "${PX4_COMMIT}"
   printf 'PLAN vcs import Ground dependencies from Ground/upstream.repos\n'
   [[ "${INSTALL_ROSDEPS}" == true ]] && \
@@ -37,14 +40,16 @@ if [[ "${APPLY}" != true ]]; then
   exit 0
 fi
 
-git -C "${REPO_ROOT}" submodule update --init --recursive
+if [[ "${OPTIONAL_SUBMODULES}" == true ]]; then
+  GIT_TERMINAL_PROMPT=0 git -C "${REPO_ROOT}" submodule update --init --recursive
+fi
 mkdir -p "$(dirname "${PX4_ROOT}")"
 if [[ ! -e "${PX4_ROOT}/.git" ]]; then
-  git clone "${PX4_URL}" "${PX4_ROOT}"
+  GIT_TERMINAL_PROMPT=0 git clone "${PX4_URL}" "${PX4_ROOT}"
 fi
-git -C "${PX4_ROOT}" fetch --tags origin
+GIT_TERMINAL_PROMPT=0 git -C "${PX4_ROOT}" fetch --tags origin
 git -C "${PX4_ROOT}" checkout --detach "${PX4_COMMIT}"
-git -C "${PX4_ROOT}" submodule update --init --recursive
+GIT_TERMINAL_PROMPT=0 git -C "${PX4_ROOT}" submodule update --init --recursive
 
 command -v vcs >/dev/null || {
   printf 'ERROR vcs is required (Ubuntu package: python3-vcstool).\n' >&2

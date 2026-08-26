@@ -12,7 +12,7 @@ Noetic/Gazebo 11 compatibility overlay.
 1. Clone this repository with its optional Prometheus submodules:
 
    ```bash
-   git clone --recurse-submodules https://github.com/Dellsonorb/P450-SIM.git
+   git clone https://github.com/Dellsonorb/P450-SIM.git
    ```
 
 2. Run `Scripts/bootstrap_dependencies.sh` to inspect the exact plan, then
@@ -24,6 +24,11 @@ Noetic/Gazebo 11 compatibility overlay.
    paper-grade trial; DISPLAY/GPU warnings only affect GUI/rendering choices.
 4. Run `Scripts/build_paper_baseline.sh`. Build/devel and the generated Ground
    compatibility overlay remain ignored by Git.
+
+The legacy swarm/Matlab/search submodules are not used by the paper baseline.
+Initialize them only when needed with
+`Scripts/bootstrap_dependencies.sh --apply --with-optional-submodules`; some
+upstream Gitee URLs may require separate access.
 
 Historical evidence intentionally records original absolute paths as
 provenance. Active runners derive defaults from the repository root and permit

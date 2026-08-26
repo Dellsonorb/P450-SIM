@@ -23,7 +23,7 @@ MoveIt 1. A full trial also needs a display-capable Gazebo installation and
 the pinned PX4/Ground dependencies.
 
 ```bash
-git clone --recurse-submodules https://github.com/Dellsonorb/P450-SIM.git
+git clone https://github.com/Dellsonorb/P450-SIM.git
 cd P450-SIM
 
 # Read-only plan first; --apply performs only pinned source checkout/import.
@@ -37,8 +37,9 @@ Scripts/build_paper_baseline.sh
 ```
 
 The bootstrap script does not upgrade Ubuntu, replace ROS, or alter system
-configuration. See [Reproduction Notes](docs/REPRODUCTION.md) for dependency
-and GUI details.
+configuration. Legacy Prometheus submodules are optional and require the
+explicit `--with-optional-submodules` flag. See
+[Reproduction Notes](docs/REPRODUCTION.md) for dependency and GUI details.
 
 ## Reproduce a Paper-Grade Trial
 
