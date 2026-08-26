@@ -93,6 +93,18 @@ def inspect_environment(repo_root):
     checks.append(_result(
         "python", "PASS" if py_ok else "FAIL", platform.python_version()))
 
+    px4_python_modules = ("toml",)
+    missing_python_modules = []
+    for module in px4_python_modules:
+        code, _ = _run(("/usr/bin/python3", "-c", "import " + module))
+        if code != 0:
+            missing_python_modules.append(module)
+    checks.append(_result(
+        "px4_python_modules",
+        "PASS" if not missing_python_modules else "FAIL",
+        "interpreter=/usr/bin/python3, missing={}".format(
+            ",".join(missing_python_modules) or "none")))
+
     code, submodules = _run(("git", "submodule", "status", "--recursive"),
                             cwd=repo_root)
     missing = [line for line in submodules.splitlines() if line.startswith("-")]

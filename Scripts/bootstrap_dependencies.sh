@@ -27,6 +27,7 @@ PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
 PX4_URL="https://gitee.com/amovlab/prometheus_px4.git"
 PX4_COMMIT="713814f4eea5990e49dd776a38a36ad53e171f60"
 GROUND_VENDOR="${REPO_ROOT}/Ground/src/third_party"
+PX4_APT_PACKAGES=(python3-toml)
 
 printf 'Repository: %s\nPX4: %s\nGround vendor: %s\n' \
   "${REPO_ROOT}" "${PX4_ROOT}" "${GROUND_VENDOR}"
@@ -35,8 +36,10 @@ if [[ "${APPLY}" != true ]]; then
     printf 'PLAN initialize optional Prometheus submodules\n'
   printf 'PLAN clone/checkout PX4 %s\n' "${PX4_COMMIT}"
   printf 'PLAN vcs import Ground dependencies from Ground/upstream.repos\n'
-  [[ "${INSTALL_ROSDEPS}" == true ]] && \
+  if [[ "${INSTALL_ROSDEPS}" == true ]]; then
+    printf 'PLAN apt install (no upgrade): %s\n' "${PX4_APT_PACKAGES[*]}"
     printf 'PLAN rosdep install (may invoke apt/sudo; no upgrade)\n'
+  fi
   exit 0
 fi
 
@@ -65,6 +68,7 @@ if [[ "${INSTALL_ROSDEPS}" == true ]]; then
     exit 2
   }
   printf 'NOTICE rosdep may request sudo for missing apt packages; no upgrade is run.\n'
+  sudo apt-get install --no-install-recommends -y "${PX4_APT_PACKAGES[@]}"
   source /opt/ros/noetic/setup.bash
   rosdep install --from-paths \
     "${REPO_ROOT}/Modules" "${REPO_ROOT}/Simulator" "${REPO_ROOT}/Ground/src" \
