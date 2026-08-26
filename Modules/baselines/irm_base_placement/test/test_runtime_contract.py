@@ -83,6 +83,19 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertNotIn("searchPositionIK", server)
         self.assertIn("deterministic_ik_service", launch)
 
+    def test_obstacle_smoke_geometry_intersects_navigation_laser_plane(self):
+        matrix = yaml.safe_load(
+            (ROOT / "config/irm_smoke_scenarios.yaml").read_text())
+        scenario = next(
+            item for item in matrix["scenarios"]
+            if item["id"] == "irm_side_obstacle_side_up")
+        obstacle = scenario["obstacles"][0]
+        laser_height = float(scenario["bunker_pose"][2]) + 0.25
+        obstacle_bottom = obstacle["pose"][2] - obstacle["size"][2] * 0.5
+        obstacle_top = obstacle["pose"][2] + obstacle["size"][2] * 0.5
+        self.assertLessEqual(obstacle_bottom, laser_height)
+        self.assertGreaterEqual(obstacle_top, laser_height + 0.02)
+
 
 if __name__ == "__main__":
     unittest.main()

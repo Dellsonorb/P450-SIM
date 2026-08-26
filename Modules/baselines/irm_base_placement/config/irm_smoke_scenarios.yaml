@@ -25,5 +25,5 @@ scenarios:
     obstacles:
       - model: irm_direct_blocker
         role: traversal
-        pose: [0.90, 0.00, 0.30, 0.00]
-        size: [0.18, 0.50, 0.60]
+        pose: [0.90, 0.00, 0.35, 0.00]
+        size: [0.18, 0.50, 0.70]

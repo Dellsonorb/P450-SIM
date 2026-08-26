@@ -599,8 +599,8 @@ class IrmAdapter(InternalFrozenAdapter):
             "brick": [1.80, 0.00, 0.0575, 0.00],
             "obstacles": [{
                 "id": "irm_direct_blocker", "role": "traversal",
-                "geometry": "box", "pose": [0.90, 0.00, 0.30, 0.00],
-                "size": [0.18, 0.50, 0.60],
+                "geometry": "box", "pose": [0.90, 0.00, 0.35, 0.00],
+                "size": [0.18, 0.50, 0.70],
             }],
         },
     }
