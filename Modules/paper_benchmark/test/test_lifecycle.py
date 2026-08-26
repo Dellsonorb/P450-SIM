@@ -22,6 +22,8 @@ FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "terminal_child.py"
 ORPHAN_FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "orphan_child.py"
 NESTED_GROUP_FIXTURE = (
     pathlib.Path(__file__).parent / "fixtures" / "nested_process_group.py")
+DETACHED_SESSION_FIXTURE = (
+    pathlib.Path(__file__).parent / "fixtures" / "detached_session_child.py")
 
 
 class LifecycleTest(unittest.TestCase):
@@ -163,6 +165,37 @@ class LifecycleTest(unittest.TestCase):
             finally:
                 try:
                     os.killpg(timeout_pid, 9)
+                except ProcessLookupError:
+                    pass
+
+    def test_lineage_teardown_covers_child_that_creates_a_new_session(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            pid_file = root / "detached.pid"
+            supervisor = ProcessSupervisor()
+            record = supervisor.start(
+                "detached_session_fixture",
+                (sys.executable, str(DETACHED_SESSION_FIXTURE), str(pid_file)),
+                root / "detached.log")
+            wait_for_file(pid_file, timeout=2.0)
+            child_pid = int(pid_file.read_text())
+            record.process.wait(timeout=2.0)
+            self.assertFalse(record.running)
+            try:
+                snapshot = record.process_lineage_snapshot()
+                child = next(item for item in snapshot
+                             if item["pid"] == child_pid)
+                self.assertNotEqual(child["session"], record.session_id)
+                teardown = supervisor.teardown(
+                    sigint_grace=0.2, sigterm_grace=0.2,
+                    sigkill_grace=0.5)
+                self.assertTrue(teardown["clean"])
+                self.assertEqual(record.lineage_members, [])
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(child_pid, 0)
+            finally:
+                try:
+                    os.kill(child_pid, 9)
                 except ProcessLookupError:
                     pass
 

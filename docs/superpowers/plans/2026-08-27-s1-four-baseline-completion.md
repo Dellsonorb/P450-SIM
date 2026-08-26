@@ -4,13 +4,13 @@
 
 **Goal:** Make all four frozen internal methods run the same side-up scenario through one isolated, auditable paper-benchmark runner and locally merge the verified S1 branch into `main`.
 
-**Architecture:** Keep `Modules/paper_benchmark` as the experiment authority. Correct lifecycle ownership at the POSIX-session boundary, add bounded port-release auditing, and compose the existing frozen source/downstream through method-specific wrappers. Aerial-BEV uses an action proxy around exactly one frozen Pose-only candidate; it never invokes M4 candidate generation or scoring.
+**Architecture:** Keep `Modules/paper_benchmark` as the experiment authority. Correct lifecycle ownership using recursively sampled process lineage (including descendants that create new POSIX sessions), add bounded port-release auditing, and compose the existing frozen source/downstream through method-specific wrappers. Aerial-BEV uses an action proxy around exactly one frozen Pose-only candidate; it never invokes M4 candidate generation or scoring.
 
 **Tech Stack:** Python 3.8, ROS Noetic, roslaunch/actionlib, Gazebo 11, PX4 SITL/MAVROS, MoveIt 1, `unittest`, YAML, Bash, Git worktrees.
 
 ---
 
-### Task 1: Own every descendant process in the supervised POSIX session
+### Task 1: Own every recursively observed descendant process
 
 **Files:**
 - Modify: `Modules/paper_benchmark/src/paper_benchmark/lifecycle.py`
@@ -84,6 +84,17 @@ git add Modules/paper_benchmark/src/paper_benchmark/lifecycle.py \
   Modules/paper_benchmark/test/test_lifecycle.py
 git commit -m "fix: supervise complete benchmark process sessions"
 ```
+
+- [ ] **Step 6: Cover descendants that create their own session**
+
+The first dynamic audit showed that Gazebo and ROS nodes may call `setsid()`;
+session membership alone is not an ownership boundary. Add a RED fixture that
+starts a `start_new_session=True` child, exits, and leaves it re-parented. Track
+recursive descendants in a background `/proc` sampler, add an inherited
+per-root ownership token for the fast-orphan window, retain `(pid, start_time)`
+identities to prevent PID-reuse errors, and signal every live owned process
+group during teardown. Require the lineage snapshot to include the detached
+child and teardown to remove it.
 
 ### Task 2: Make port postflight condition-based and auditable
 

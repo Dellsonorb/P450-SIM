@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import secrets
 import signal
 import socket
 import subprocess
@@ -70,69 +71,98 @@ class LifecycleJournal:
 
 _PORT_LOCK = threading.Lock()
 _ALLOCATED_PORTS = set()
+_OWNERSHIP_ENV_KEY = "PAPER_BENCHMARK_PROCESS_OWNER"
 _PROCESS_ENVIRONMENT_KEYS = (
     "ROS_MASTER_URI", "GAZEBO_MASTER_URI", "ROS_HOME", "ROS_LOG_DIR",
     "ROS_DISTRO", "PATH", "PYTHONPATH", "ROS_PACKAGE_PATH",
     "GAZEBO_MODEL_PATH", "GAZEBO_PLUGIN_PATH", "CMAKE_PREFIX_PATH",
+    _OWNERSHIP_ENV_KEY,
 )
+
+
+def _process_table():
+    """Return one internally consistent best-effort snapshot of Linux /proc."""
+    processes = {}
+    proc = pathlib.Path("/proc")
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text(encoding="utf-8")
+            command_end = stat.rfind(")")
+            if command_end < 0:
+                continue
+            fields = stat[command_end + 2:].split()
+            # fields begin at proc stat field 3: state, ppid, pgrp, session.
+            if len(fields) < 20:
+                continue
+            processes[int(entry.name)] = {
+                "pid": int(entry.name),
+                "state": fields[0],
+                "ppid": int(fields[1]),
+                "process_group": int(fields[2]),
+                "session": int(fields[3]),
+                # Linux /proc/<pid>/stat field 22.  Pairing this value with
+                # pid prevents a later PID reuse from inheriting ownership.
+                "start_time_ticks": int(fields[19]),
+            }
+        except (FileNotFoundError, PermissionError, ProcessLookupError,
+                UnicodeDecodeError, ValueError):
+            continue
+    return processes
 
 
 def process_group_members(process_group: int):
     """Return live /proc members for a trial-owned POSIX process group."""
-    members = []
-    proc = pathlib.Path("/proc")
-    for entry in proc.iterdir():
-        if not entry.name.isdigit():
-            continue
-        try:
-            stat = (entry / "stat").read_text(encoding="utf-8")
-            command_end = stat.rfind(")")
-            if command_end < 0:
-                continue
-            fields = stat[command_end + 2:].split()
-            # fields begin at proc stat field 3: state, ppid, pgrp, session.
-            if len(fields) < 4 or int(fields[2]) != int(process_group):
-                continue
-            members.append({
-                "pid": int(entry.name),
-                "state": fields[0],
-                "ppid": int(fields[1]),
-                "process_group": int(fields[2]),
-                "session": int(fields[3]),
-            })
-        except (FileNotFoundError, PermissionError, ProcessLookupError,
-                UnicodeDecodeError, ValueError):
-            continue
-    return sorted(members, key=lambda item: item["pid"])
+    return sorted(
+        (item for item in _process_table().values()
+         if item["process_group"] == int(process_group)),
+        key=lambda item: item["pid"])
 
 
 def process_session_members(session_id: int):
     """Return /proc members owned by one supervised POSIX session."""
-    members = []
-    proc = pathlib.Path("/proc")
-    for entry in proc.iterdir():
-        if not entry.name.isdigit():
-            continue
-        try:
-            stat = (entry / "stat").read_text(encoding="utf-8")
-            command_end = stat.rfind(")")
-            if command_end < 0:
+    return sorted(
+        (item for item in _process_table().values()
+         if item["session"] == int(session_id)),
+        key=lambda item: item["pid"])
+
+
+def _process_has_ownership_token(pid: int, token: str) -> bool:
+    try:
+        entries = (pathlib.Path("/proc") / str(pid) / "environ").read_bytes()
+    except (FileNotFoundError, PermissionError, ProcessLookupError, OSError):
+        return False
+    expected = (_OWNERSHIP_ENV_KEY + "=" + token).encode("utf-8")
+    return expected in entries.split(b"\0")
+
+
+def _snapshot_process(member):
+    proc = pathlib.Path("/proc") / str(member["pid"])
+    try:
+        command = [
+            item.decode("utf-8", errors="replace")
+            for item in (proc / "cmdline").read_bytes().split(b"\0")
+            if item
+        ]
+        raw_environment = {}
+        for item in (proc / "environ").read_bytes().split(b"\0"):
+            if b"=" not in item:
                 continue
-            fields = stat[command_end + 2:].split()
-            # fields begin at proc stat field 3: state, ppid, pgrp, session.
-            if len(fields) < 4 or int(fields[3]) != int(session_id):
-                continue
-            members.append({
-                "pid": int(entry.name),
-                "state": fields[0],
-                "ppid": int(fields[1]),
-                "process_group": int(fields[2]),
-                "session": int(fields[3]),
-            })
-        except (FileNotFoundError, PermissionError, ProcessLookupError,
-                UnicodeDecodeError, ValueError):
-            continue
-    return sorted(members, key=lambda item: item["pid"])
+            key, value = item.split(b"=", 1)
+            decoded_key = key.decode("utf-8", errors="replace")
+            if decoded_key in _PROCESS_ENVIRONMENT_KEYS:
+                raw_environment[decoded_key] = value.decode(
+                    "utf-8", errors="replace")
+        executable = os.readlink(proc / "exe")
+    except (FileNotFoundError, PermissionError, ProcessLookupError, OSError):
+        return None
+    return {
+        **member,
+        "command": command,
+        "executable": executable,
+        "environment": raw_environment,
+    }
 
 
 def _free_port() -> int:
@@ -200,9 +230,16 @@ class ProcessRecord:
     process: subprocess.Popen = field(repr=False)
     log_stream: TextIO = field(repr=False)
     session_id: int
+    ownership_token: str = field(repr=False)
+    _known_identities: Dict[int, int] = field(default_factory=dict, repr=False)
+    _lineage_lock: threading.RLock = field(
+        default_factory=threading.RLock, repr=False)
     ended_wall_time: Optional[float] = None
     exit_code: Optional[int] = None
     signals: List[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self.discover_lineage()
 
     @property
     def running(self) -> bool:
@@ -230,40 +267,81 @@ class ProcessRecord:
     def session_running(self) -> bool:
         return any(item["state"] != "Z" for item in self.session_members)
 
+    def discover_lineage(self, process_table=None, scan_ownership_token=True):
+        """Remember descendants even after they re-parent or call setsid().
+
+        ROS launchers commonly create a fresh POSIX session per node.  Session
+        membership therefore is useful evidence, but it is not the ownership
+        boundary.  Ownership is the recursively observed parent/child lineage,
+        keyed by (pid, process start time) to reject PID reuse.
+        """
+        table = process_table if process_table is not None else _process_table()
+        with self._lineage_lock:
+            root = table.get(self.pid)
+            if root is not None:
+                self._known_identities.setdefault(
+                    self.pid, root["start_time_ticks"])
+
+            owned = {
+                pid for pid, start_time in self._known_identities.items()
+                if pid in table and
+                table[pid]["start_time_ticks"] == start_time
+            }
+            if scan_ownership_token:
+                for pid in table:
+                    if (pid not in owned and
+                            _process_has_ownership_token(
+                                pid, self.ownership_token)):
+                        owned.add(pid)
+            # A process cannot join an unrelated pre-existing session.  Only
+            # expand the session while an already known member is alive; this
+            # prevents a future reused session-leader PID from being adopted.
+            original_session_is_alive = any(
+                table[pid]["session"] == self.session_id for pid in owned)
+            if original_session_is_alive:
+                for pid, item in table.items():
+                    if item["session"] == self.session_id:
+                        owned.add(pid)
+
+            changed = True
+            while changed:
+                changed = False
+                for pid, item in table.items():
+                    if pid not in owned and item["ppid"] in owned:
+                        owned.add(pid)
+                        changed = True
+
+            for pid in owned:
+                self._known_identities[pid] = table[pid]["start_time_ticks"]
+
+            return sorted(
+                (table[pid] for pid, start_time in
+                 self._known_identities.items()
+                 if pid in table and
+                 table[pid]["start_time_ticks"] == start_time),
+                key=lambda item: item["pid"])
+
+    @property
+    def lineage_members(self):
+        return self.discover_lineage()
+
+    @property
+    def lineage_running(self) -> bool:
+        return any(item["state"] != "Z" for item in self.lineage_members)
+
     def process_group_snapshot(self):
-        """Compatibility alias for the complete owned-session snapshot."""
-        return self.process_session_snapshot()
+        """Compatibility alias for the complete descendant-lineage snapshot."""
+        return self.process_lineage_snapshot()
 
     def process_session_snapshot(self):
-        snapshot = []
-        for member in self.session_members:
-            proc = pathlib.Path("/proc") / str(member["pid"])
-            try:
-                command = [
-                    item.decode("utf-8", errors="replace")
-                    for item in (proc / "cmdline").read_bytes().split(b"\0")
-                    if item
-                ]
-                raw_environment = {}
-                for item in (proc / "environ").read_bytes().split(b"\0"):
-                    if b"=" not in item:
-                        continue
-                    key, value = item.split(b"=", 1)
-                    decoded_key = key.decode("utf-8", errors="replace")
-                    if decoded_key in _PROCESS_ENVIRONMENT_KEYS:
-                        raw_environment[decoded_key] = value.decode(
-                            "utf-8", errors="replace")
-                executable = os.readlink(proc / "exe")
-            except (FileNotFoundError, PermissionError, ProcessLookupError,
-                    OSError):
-                continue
-            snapshot.append({
-                **member,
-                "command": command,
-                "executable": executable,
-                "environment": raw_environment,
-            })
-        return snapshot
+        return [item for item in
+                (_snapshot_process(member) for member in self.session_members)
+                if item is not None]
+
+    def process_lineage_snapshot(self):
+        return [item for item in
+                (_snapshot_process(member) for member in self.lineage_members)
+                if item is not None]
 
     def as_dict(self):
         self.refresh()
@@ -280,12 +358,40 @@ class ProcessRecord:
             "log_path": str(self.log_path),
             "remaining_group_members": self.group_members,
             "remaining_session_members": self.session_members,
+            "remaining_lineage_members": self.lineage_members,
+            "tracked_lineage_identity_count": len(self._known_identities),
         }
 
 
 class ProcessSupervisor:
     def __init__(self):
         self.records: List[ProcessRecord] = []
+        self._records_lock = threading.RLock()
+        self._tracker_stop = threading.Event()
+        self._tracker_thread = None
+
+    def _track_lineages(self) -> None:
+        last_token_scan = 0.0
+        while not self._tracker_stop.wait(0.02):
+            table = _process_table()
+            now = time.monotonic()
+            scan_tokens = now - last_token_scan >= 0.20
+            if scan_tokens:
+                last_token_scan = now
+            with self._records_lock:
+                records = list(self.records)
+            for record in records:
+                record.discover_lineage(
+                    table, scan_ownership_token=scan_tokens)
+
+    def _ensure_tracker(self) -> None:
+        if self._tracker_thread is not None:
+            return
+        self._tracker_thread = threading.Thread(
+            target=self._track_lineages,
+            name="paper-benchmark-process-lineage",
+            daemon=True)
+        self._tracker_thread.start()
 
     def start(self, name: str, command: Sequence[str], log_path: pathlib.Path,
               environment: Optional[Mapping[str, str]] = None,
@@ -298,6 +404,8 @@ class ProcessSupervisor:
         env = os.environ.copy()
         if environment:
             env.update({str(key): str(value) for key, value in environment.items()})
+        ownership_token = secrets.token_hex(16)
+        env[_OWNERSHIP_ENV_KEY] = ownership_token
         try:
             process = subprocess.Popen(
                 tuple(command), cwd=str(cwd) if cwd else None, env=env,
@@ -309,21 +417,27 @@ class ProcessSupervisor:
         record = ProcessRecord(
             name=name, command=tuple(command), pid=process.pid,
             started_wall_time=time.time(), log_path=log_path,
-            process=process, log_stream=stream, session_id=process.pid)
-        self.records.append(record)
+            process=process, log_stream=stream, session_id=process.pid,
+            ownership_token=ownership_token)
+        with self._records_lock:
+            self.records.append(record)
+        self._ensure_tracker()
         return record
 
     @staticmethod
     def _signal(records: Iterable[ProcessRecord], signum: signal.Signals) -> None:
         for record in records:
             record.refresh()
-            members = [item for item in record.session_members
+            members = [item for item in record.lineage_members
                        if item["state"] != "Z"]
             if not members:
                 continue
             signalled = False
             for process_group in sorted({
                     item["process_group"] for item in members}):
+                if process_group == os.getpgrp():
+                    raise LifecycleError(
+                        "refusing to signal benchmark runner process group")
                 try:
                     os.killpg(process_group, signum)
                     signalled = True
@@ -338,15 +452,18 @@ class ProcessSupervisor:
         deadline = time.monotonic() + timeout
         records = list(records)
         while time.monotonic() < deadline:
-            if all(not record.session_running for record in records):
+            if all(not record.lineage_running for record in records):
                 return True
             time.sleep(0.02)
-        return all(not record.session_running for record in records)
+        return all(not record.lineage_running for record in records)
 
     def teardown(self, sigint_grace: float = 5.0,
                  sigterm_grace: float = 3.0,
                  sigkill_grace: float = 1.0):
-        running = [record for record in self.records if record.session_running]
+        table = _process_table()
+        for record in self.records:
+            record.discover_lineage(table)
+        running = [record for record in self.records if record.lineage_running]
         escalation = ((signal.SIGINT, sigint_grace),
                       (signal.SIGTERM, sigterm_grace),
                       (signal.SIGKILL, sigkill_grace))
@@ -355,7 +472,10 @@ class ProcessSupervisor:
                 break
             self._signal(running, signum)
             self._wait(running, grace)
-            running = [record for record in running if record.session_running]
+            running = [record for record in running if record.lineage_running]
+        self._tracker_stop.set()
+        if self._tracker_thread is not None:
+            self._tracker_thread.join(timeout=1.0)
         for record in self.records:
             try:
                 record.process.wait(timeout=0.1)
@@ -365,7 +485,7 @@ class ProcessSupervisor:
             if not record.log_stream.closed:
                 record.log_stream.close()
         return {
-            "clean": all(not record.session_running for record in self.records),
+            "clean": all(not record.lineage_running for record in self.records),
             "processes": [record.as_dict() for record in self.records],
         }
 

@@ -53,13 +53,17 @@ do not invoke the M4 scorer.
 
 ## Lifecycle and provenance correction
 
-The process ownership unit is the POSIX session created for each supervised
-top-level process, not only its initial process group. This is necessary
-because GNU `timeout` creates a child process group inside the same session.
+The process ownership unit is the recursively observed descendant lineage of
+each supervised top-level process, not only its initial process group or POSIX
+session. GNU `timeout` creates a child process group, while `roslaunch`, Gazebo,
+and individual ROS nodes may create entirely new sessions. A background `/proc`
+sampler therefore retains descendant identities as `(pid, start_time)` even
+after re-parenting; an inherited per-root ownership token closes the fast-orphan
+window, while the start time prevents PID reuse from inheriting ownership.
 Snapshots, signals, teardown verification, and remaining-member reports cover
-all session members and their process groups. This closes the observed gap in
-which the wrapper was captured but its roslaunch/PX4/Gazebo descendants were
-not.
+every observed descendant process group and session. This closes both observed
+gaps: missing the `timeout`/`roslaunch` group and missing ROS/Gazebo descendants
+that call `setsid()`.
 
 Port postflight uses bounded condition polling. TCP `TIME_WAIT` after a clean
 PX4/Gazebo close is not silently accepted, but the runner waits a short fixed
@@ -69,8 +73,8 @@ fails closed. The manifest records every probe and elapsed wait.
 
 Each paper-grade trial records canonical inputs, method, source commit and
 source-tree hashes, exact child command and environment, ROS graph, TF,
-parameters, method-specific evidence, normalized metrics, lifecycle, process
-session teardown, port pre/postflight, manifest, and checksums. Scientific
+parameters, method-specific evidence, normalized metrics, lifecycle, process-
+lineage teardown, port pre/postflight, manifest, and checksums. Scientific
 failure remains separate from infrastructure validity.
 
 ## Portable repository hardening
