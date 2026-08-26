@@ -262,6 +262,15 @@ class BaselineContractTest(unittest.TestCase):
         self.assertIn("roslib.packages.find_node", runner)
         self.assertIn('"m1_executable_target"', runner)
 
+    def test_runner_keeps_prometheus_libexec_when_sensor_overlay_is_same_checkout(self):
+        runner = (ROOT / "scripts/run_baseline_smoke.bash").read_text()
+        self.assertIn('PROMETHEUS_DEVEL="$(realpath "${PROMETHEUS_ROOT}/devel")"',
+                      runner)
+        self.assertIn('P450_BASE_DEVEL_REAL="$(realpath "${P450_BASE_DEVEL}")"',
+                      runner)
+        self.assertIn('if [[ "${P450_BASE_DEVEL_REAL}" != "${PROMETHEUS_DEVEL}" ]]',
+                      runner)
+
     def test_freeze_deliverables_record_the_honest_readiness_boundary(self):
         docs = ROOT / "docs"
         expected = (

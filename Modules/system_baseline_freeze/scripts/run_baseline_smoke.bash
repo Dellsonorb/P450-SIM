@@ -12,6 +12,8 @@ GROUND_COMMIT="e3db0f95b9f827c1862d04555e575f5db3711b41"
 PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
 PROMETHEUS_ROOT="${P450_PROMETHEUS_ROOT:-${REPO_ROOT}}"
 P450_BASE_DEVEL="${P450_SENSOR_OVERLAY_DEVEL:-${REPO_ROOT}/devel}"
+PROMETHEUS_DEVEL="$(realpath "${PROMETHEUS_ROOT}/devel")"
+P450_BASE_DEVEL_REAL="$(realpath "${P450_BASE_DEVEL}")"
 P450_LEGACY_MODULES="${P450_LEGACY_MODULES:-${REPO_ROOT}/Modules}"
 OVERLAY_ROOT="${REPO_ROOT}/build/system_baseline_ground_noetic_overlay"
 OVERLAY_CONFIG="${PACKAGE_ROOT}/config/ground_overlay.yaml"
@@ -186,7 +188,14 @@ ROS_PACKAGE_PATH="$(filter_colon_path "${ROS_PACKAGE_PATH}" \
   "${P450_LEGACY_MODULES}/aerial_ground_bridge" \
   "${P450_LEGACY_MODULES}/brick_aerial_perception" \
   "${P450_LEGACY_MODULES}/uav_control")"
-CMAKE_PREFIX_PATH="$(filter_colon_path "${CMAKE_PREFIX_PATH}" "${P450_BASE_DEVEL}")"
+# A historical deployment used a separate sensor overlay and removed that
+# devel prefix to prevent stale M1 wrappers.  In a public all-in-one checkout
+# the same prefix also owns uav_control_main, so removing it makes the frozen
+# stack unlaunchable.  SOURCE_LIBEXEC below already pins the audited M1 nodes.
+if [[ "${P450_BASE_DEVEL_REAL}" != "${PROMETHEUS_DEVEL}" ]]; then
+  CMAKE_PREFIX_PATH="$(filter_colon_path \
+    "${CMAKE_PREFIX_PATH}" "${P450_BASE_DEVEL_REAL}")"
+fi
 export CMAKE_PREFIX_PATH="${SOURCE_LIBEXEC}:${CMAKE_PREFIX_PATH}"
 export ROS_PACKAGE_PATH
 export GAZEBO_MODEL_PATH="${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/uav_models:${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/ugv_models:${REPO_ROOT}/Simulator/gazebo_simulator/gazebo_models/sensor_models:${GAZEBO_MODEL_PATH:-}"
