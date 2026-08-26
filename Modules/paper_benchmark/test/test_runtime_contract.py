@@ -78,6 +78,13 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn('name="brick_width" value="0.115"', source)
         self.assertIn('name="brick_height" value="0.053"', source)
 
+    def test_version_probe_does_not_trip_pipefail_with_head_sigpipe(self):
+        source = (ROOT / "scripts/run_internal_baseline.bash").read_text(
+            encoding="utf-8")
+        self.assertNotIn("gzserver --version | head", source)
+        self.assertIn("gzserver --version 2>/dev/null", source)
+        self.assertIn("sed -n -E '1s/^Gazebo", source)
+
 
 if __name__ == "__main__":
     unittest.main()

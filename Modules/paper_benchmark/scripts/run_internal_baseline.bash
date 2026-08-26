@@ -143,7 +143,8 @@ P450_SOURCE_SHA="$(printf '%s:%s:%s' \
   "$(git -C "${PROMETHEUS_ROOT}" rev-parse HEAD)" \
   "$(git -C "$(cd "${P450_BASE_DEVEL}/.." && pwd)" rev-parse HEAD)" |
   sha256sum | awk '{print $1}')"
-GAZEBO_VERSION="$(gzserver --version | head -n 1 | sed -E 's/^Gazebo multi-robot simulator, version //')"
+GAZEBO_VERSION="$(gzserver --version 2>/dev/null |
+  sed -n -E '1s/^Gazebo multi-robot simulator, version //p')"
 MOVEIT_VERSION="$(dpkg-query -W -f='${Version}' ros-noetic-moveit 2>/dev/null)"
 python3 - "${RUN_ROOT}/provenance.json" <<PY
 import json, pathlib, sys
