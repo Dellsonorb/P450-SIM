@@ -113,6 +113,11 @@ for node_source in "${REPO_ROOT}"/Modules/brick_aerial_perception/scripts/*.py; 
       "${SOURCE_LIBEXEC}/lib/brick_aerial_perception/$(basename "${node_source}")"
   fi
 done
+UAV_CONTROL_BINARY="${PROMETHEUS_ROOT}/devel/lib/prometheus_uav_control/uav_control_main"
+test -x "${UAV_CONTROL_BINARY}"
+mkdir -p "${SOURCE_LIBEXEC}/lib/prometheus_uav_control"
+ln -s "${UAV_CONTROL_BINARY}" \
+  "${SOURCE_LIBEXEC}/lib/prometheus_uav_control/uav_control_main"
 
 if [[ "${METHOD}" == "aerial_bev" ]]; then
   mkdir -p "${RUN_ROOT}/plugin"

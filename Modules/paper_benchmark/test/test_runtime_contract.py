@@ -116,6 +116,16 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn("gzserver --version 2>/dev/null || true", source)
         self.assertIn("GAZEBO_VERSION_OUTPUT", source)
 
+    def test_internal_runner_rebinds_compiled_prometheus_controller(self):
+        source = (ROOT / "scripts/run_internal_baseline.bash").read_text(
+            encoding="utf-8")
+        self.assertIn(
+            'devel/lib/prometheus_uav_control/uav_control_main', source)
+        self.assertIn(
+            'SOURCE_LIBEXEC}/lib/prometheus_uav_control/uav_control_main',
+            source)
+        self.assertIn('test -x "${UAV_CONTROL_BINARY}"', source)
+
 
 if __name__ == "__main__":
     unittest.main()
