@@ -96,6 +96,49 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertLessEqual(obstacle_bottom, laser_height)
         self.assertGreaterEqual(obstacle_top, laser_height + 0.02)
 
+    def test_obstacle_smoke_blocks_direct_but_leaves_lateral_irm_path(self):
+        matrix = yaml.safe_load(
+            (ROOT / "config/irm_smoke_scenarios.yaml").read_text())
+        scenario = next(
+            item for item in matrix["scenarios"]
+            if item["id"] == "irm_side_obstacle_side_up")
+        obstacle = scenario["obstacles"][0]
+        obstacle_x, obstacle_y = obstacle["pose"][:2]
+        obstacle_half_x = obstacle["size"][0] * 0.5
+        obstacle_half_y = obstacle["size"][1] * 0.5
+
+        # The direct r670_yp000 placement is 0.82 m behind the brick after
+        # accounting for the 0.15 m arm mount.  The real padded footprint is
+        # 1.04 x 0.78 m.
+        brick_x, brick_y = scenario["brick_pose"][:2]
+        direct_x, direct_y = brick_x - 0.82, brick_y
+        self.assertLessEqual(
+            abs(obstacle_x - direct_x), 0.52 + obstacle_half_x)
+        self.assertLessEqual(
+            abs(obstacle_y - direct_y), 0.39 + obstacle_half_y)
+
+        # r720_ym060 is an existing map sample (not a new candidate).  Its
+        # straight-line bearing is below the frozen 30-degree DWA gate.  At
+        # the obstacle x, the path must clear the yaw-projected padded
+        # footprint; its endpoint must also clear the circumscribed footprint.
+        lateral_yaw = math.radians(60.0)
+        arm_radius = 0.15 + 0.72
+        lateral_x = brick_x - math.cos(lateral_yaw) * arm_radius
+        lateral_y = brick_y - math.sin(lateral_yaw) * arm_radius
+        path_y = lateral_y * obstacle_x / lateral_x
+        path_yaw = math.atan2(lateral_y, lateral_x)
+        projected_half_y = (0.39 * abs(math.cos(path_yaw)) +
+                            0.52 * abs(math.sin(path_yaw)))
+        self.assertGreater(
+            abs(path_y - obstacle_y),
+            projected_half_y + obstacle_half_y + 0.02)
+        endpoint_clearance = math.hypot(
+            lateral_x - obstacle_x, lateral_y - obstacle_y)
+        self.assertGreater(
+            endpoint_clearance,
+            math.hypot(0.52, 0.39) +
+            math.hypot(obstacle_half_x, obstacle_half_y) + 0.02)
+
 
 if __name__ == "__main__":
     unittest.main()
