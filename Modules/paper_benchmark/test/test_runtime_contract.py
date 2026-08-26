@@ -48,6 +48,7 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn("unsupported paper benchmark method", source)
         self.assertIn("bootstrap_strategy", source)
         self.assertIn("self.source_gate = type(self.source_gate)", source)
+        self.assertIn("M3TrialOrchestrator._run_downstream(self)", source)
 
     def test_pose_only_composition_has_no_m4_or_m5_runtime(self):
         downstream = (ROOT / "launch/pose_only_ground_downstream.launch").read_text(

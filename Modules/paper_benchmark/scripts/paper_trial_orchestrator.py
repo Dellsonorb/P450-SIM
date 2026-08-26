@@ -28,6 +28,7 @@ from baseline_trial_orchestrator import (  # noqa: E402
     _key,
 )
 from m5_step3_trial_orchestrator import M5Step3TrialOrchestrator  # noqa: E402
+from m5_step2_trial_orchestrator import M3TrialOrchestrator  # noqa: E402
 
 
 METHOD_STRATEGIES = {
@@ -196,6 +197,15 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         # the inherited M3 implementation.
         M5Step3TrialOrchestrator._publish_coarse_once(self)
         self.stability_enforced = False
+
+    def _run_downstream(self):
+        if self.benchmark_method == "aerial_bev":
+            # M5 evidence remains live until the gated decision is made, then
+            # the inherited quiescence barrier lands P450 before manipulation.
+            return super()._run_downstream()
+        # Ground-only and Pose-only have no M5 source and therefore no M5
+        # quiescence event.  Reuse the frozen common Ground terminal wait.
+        return M3TrialOrchestrator._run_downstream(self)
 
     def _build_result(self):
         result = super()._build_result()
