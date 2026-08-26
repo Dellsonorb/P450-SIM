@@ -5,8 +5,8 @@ set -euo pipefail
 
 PACKAGE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "${PACKAGE_ROOT}/../.." && pwd)"
-GROUND_AUTHORITY="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/.external/ground-authority}"
-GROUND_SOURCE="${P450_GROUND_NOETIC_SOURCE:-${REPO_ROOT}/.external/ground-noetic-source}"
+GROUND_AUTHORITY="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/Ground}"
+GROUND_SOURCE="${P450_GROUND_NOETIC_SOURCE:-${REPO_ROOT}/Ground}"
 PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
 PROMETHEUS_ROOT="${P450_PROMETHEUS_ROOT:-${REPO_ROOT}}"
 P450_BASE_DEVEL="${P450_SENSOR_OVERLAY_DEVEL:-${REPO_ROOT}/devel}"
@@ -54,8 +54,16 @@ test "${SCENARIO_ID}" = "clear_nominal_side_up"
 test -n "${RUN_ROOT}"
 test ! -e "${RUN_ROOT}"
 test -z "$(git -C "${REPO_ROOT}" status --porcelain=v1 --untracked-files=all)"
-test -z "$(git -C "${GROUND_AUTHORITY}" status --porcelain=v1 --untracked-files=all)"
-test -z "$(git -C "${GROUND_SOURCE}" status --porcelain=v1 --untracked-files=all)"
+if [[ -e "${GROUND_AUTHORITY}/.git" ]]; then
+  test -z "$(git -C "${GROUND_AUTHORITY}" status --porcelain=v1 --untracked-files=all)"
+else
+  test "$(realpath "${GROUND_AUTHORITY}")" = "$(realpath "${REPO_ROOT}/Ground")"
+fi
+if [[ -e "${GROUND_SOURCE}/.git" ]]; then
+  test -z "$(git -C "${GROUND_SOURCE}" status --porcelain=v1 --untracked-files=all)"
+else
+  test "$(realpath "${GROUND_SOURCE}")" = "$(realpath "${REPO_ROOT}/Ground")"
+fi
 
 mkdir -p "${RUN_ROOT}"
 export ROS_HOME="${RUN_ROOT}/ros-home"
@@ -135,8 +143,14 @@ PY
 )
 
 GIT_HEAD="$(git -C "${REPO_ROOT}" rev-parse HEAD)"
-GROUND_HEAD="$(git -C "${GROUND_SOURCE}" rev-parse HEAD)"
-GROUND_AUTHORITY_HEAD="$(git -C "${GROUND_AUTHORITY}" rev-parse HEAD)"
+GROUND_HEAD="e3db0f95b9f827c1862d04555e575f5db3711b41"
+GROUND_AUTHORITY_HEAD="72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
+if [[ -e "${GROUND_SOURCE}/.git" ]]; then
+  GROUND_HEAD="$(git -C "${GROUND_SOURCE}" rev-parse HEAD)"
+fi
+if [[ -e "${GROUND_AUTHORITY}/.git" ]]; then
+  GROUND_AUTHORITY_HEAD="$(git -C "${GROUND_AUTHORITY}" rev-parse HEAD)"
+fi
 DOWNSTREAM_SHA="$(printf '%s:%s' "${GIT_HEAD}" "${GROUND_HEAD}" | sha256sum | awk '{print $1}')"
 P450_SOURCE_SHA="$(printf '%s:%s:%s' \
   "$(git -C "${PX4_ROOT}" rev-parse HEAD)" \

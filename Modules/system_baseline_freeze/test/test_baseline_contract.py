@@ -146,7 +146,11 @@ class BaselineContractTest(unittest.TestCase):
             config["expected_commit"],
         )
         self.assertEqual(
-            "../../../.external/ground-noetic-source", config["ground_root"])
+            "../../../Ground", config["ground_root"])
+        self.assertEqual(
+            "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd",
+            config["expected_source_sha256"],
+        )
 
     def test_contract_metadata_is_audit_not_a_second_pose_quality_gate(self):
         source = (ROOT / "scripts/baseline_trial_orchestrator.py").read_text()

@@ -11,6 +11,7 @@
   },
   "ground": {
     "local_authority_commit": "72bea5be3a5d7944ee7413ca2bdcdab51baf6400",
+    "local_authority_tree": "927472c56bf2d4772f20298fe1a9f0277097edcf",
     "commit": "e3db0f95b9f827c1862d04555e575f5db3711b41",
     "tree": "011478e073ddb40f79158188c070582bb1c28fba",
     "selected_source_sha256": "c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd"

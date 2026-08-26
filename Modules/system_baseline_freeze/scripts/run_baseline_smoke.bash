@@ -5,9 +5,9 @@ set -euo pipefail
 
 PACKAGE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "${PACKAGE_ROOT}/../.." && pwd)"
-GROUND_AUTHORITY="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/.external/ground-authority}"
+GROUND_AUTHORITY="${P450_GROUND_AUTHORITY:-${REPO_ROOT}/Ground}"
 GROUND_AUTHORITY_COMMIT="72bea5be3a5d7944ee7413ca2bdcdab51baf6400"
-GROUND_SOURCE="${P450_GROUND_NOETIC_SOURCE:-${REPO_ROOT}/.external/ground-noetic-source}"
+GROUND_SOURCE="${P450_GROUND_NOETIC_SOURCE:-${REPO_ROOT}/Ground}"
 GROUND_COMMIT="e3db0f95b9f827c1862d04555e575f5db3711b41"
 PX4_ROOT="${P450_PX4_ROOT:-${REPO_ROOT}/.external/px4}"
 PROMETHEUS_ROOT="${P450_PROMETHEUS_ROOT:-${REPO_ROOT}}"
@@ -75,10 +75,18 @@ done
 test -n "${SCENARIO_ID}"
 test -n "${RUN_ROOT}"
 test ! -e "${RUN_ROOT}"
-test "$(git -C "${GROUND_AUTHORITY}" rev-parse HEAD)" = "${GROUND_AUTHORITY_COMMIT}"
-test -z "$(git -C "${GROUND_AUTHORITY}" status --porcelain=v1 --untracked-files=all)"
-test "$(git -C "${GROUND_SOURCE}" rev-parse HEAD)" = "${GROUND_COMMIT}"
-test -z "$(git -C "${GROUND_SOURCE}" status --porcelain=v1 --untracked-files=all)"
+if [[ -e "${GROUND_AUTHORITY}/.git" ]]; then
+  test "$(git -C "${GROUND_AUTHORITY}" rev-parse HEAD)" = "${GROUND_AUTHORITY_COMMIT}"
+  test -z "$(git -C "${GROUND_AUTHORITY}" status --porcelain=v1 --untracked-files=all)"
+else
+  test "$(realpath "${GROUND_AUTHORITY}")" = "$(realpath "${REPO_ROOT}/Ground")"
+fi
+if [[ -e "${GROUND_SOURCE}/.git" ]]; then
+  test "$(git -C "${GROUND_SOURCE}" rev-parse HEAD)" = "${GROUND_COMMIT}"
+  test -z "$(git -C "${GROUND_SOURCE}" status --porcelain=v1 --untracked-files=all)"
+else
+  test "$(realpath "${GROUND_SOURCE}")" = "$(realpath "${REPO_ROOT}/Ground")"
+fi
 test -z "$(git -C "${REPO_ROOT}" status --porcelain=v1 --untracked-files=all)"
 git -C "${REPO_ROOT}" diff --quiet 119926c8..HEAD -- \
   Modules/task_aware_approach/config/task_aware_approach.yaml \

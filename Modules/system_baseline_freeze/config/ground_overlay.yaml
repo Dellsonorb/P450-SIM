@@ -1,5 +1,6 @@
-ground_root: ../../../.external/ground-noetic-source
+ground_root: ../../../Ground
 expected_commit: e3db0f95b9f827c1862d04555e575f5db3711b41
+expected_source_sha256: c71f64c655749130ffe0390d1561a8b048269d5fa894e53a937fc2762d0e2bdd
 packages:
   - {name: aubo_description, path: src/third_party/aubo_robot_melodic/aubo_description}
   - {name: bunker_description, path: src/third_party/ugv_gazebo_sim/bunker/bunker_description}

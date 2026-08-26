@@ -53,6 +53,15 @@ class PackageContractTest(unittest.TestCase):
         self.assertIn('packages=["aerial_traversability"]', setup_text)
 
     def test_package_is_new_and_does_not_edit_frozen_modules(self):
+        for commit in (M5_STEP1_PARENT, M5_STEP1_EVIDENCE):
+            available = subprocess.run(
+                ["git", "cat-file", "-e", commit + "^{commit}"],
+                cwd=str(REPOSITORY_ROOT), check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL).returncode == 0
+            if not available:
+                self.skipTest(
+                    "historical development commits are not in publication history")
         changed = subprocess.check_output(
             [
                 "git",

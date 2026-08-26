@@ -70,7 +70,10 @@ class GroundOverlayTest(unittest.TestCase):
             add_revolute_joint_damping(raw_xml, ["left_outer_knuckle_joint"], 0.0)
 
     def test_gazebo_version_is_read_from_package_metadata(self):
-        version = installed_debian_version("gazebo11")
+        try:
+            version = installed_debian_version("gazebo11")
+        except GroundOverlayError:
+            self.skipTest("gazebo11 package metadata is unavailable")
         self.assertTrue(version.startswith("11."), version)
 
     def test_builder_selects_overlay_as_catkin_base_directory(self):
@@ -208,6 +211,29 @@ class GroundOverlayTest(unittest.TestCase):
                 str((root / ".external" / "ground-authority").resolve()),
                 config.ground_root,
             )
+
+    def test_locked_non_git_snapshot_is_verified_by_selected_source_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            package = root / "src" / "example"
+            package.mkdir(parents=True)
+            (package / "package.xml").write_text(
+                "<package><name>example</name></package>", encoding="utf-8")
+            (package / "payload.txt").write_text("frozen\n", encoding="utf-8")
+            packages = (type("Package", (), {
+                "name": "example", "relative_path": "src/example"})(),)
+            digest = hash_selected_sources(root, packages)
+            config = type("Config", (), {
+                "ground_root": str(root),
+                "expected_commit": "1" * 40,
+                "expected_source_sha256": digest,
+                "packages": packages,
+            })()
+            provenance = verify_ground_repository(root, config)
+            self.assertEqual(digest, provenance.source_sha256)
+            (package / "payload.txt").write_text("changed\n", encoding="utf-8")
+            with self.assertRaisesRegex(GroundOverlayError, "hash mismatch"):
+                verify_ground_repository(root, config)
 
 
 if __name__ == "__main__":

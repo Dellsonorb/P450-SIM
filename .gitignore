@@ -15,6 +15,7 @@ dist/
 .catkin_tools/
 .worktrees/
 .external/
+Ground/src/third_party/
 *.bag
 *.db3
 Modules/object_detection_landing/

@@ -133,7 +133,8 @@ class RosContractTest(unittest.TestCase):
     def test_demo_runner_sources_noetic_prometheus_px4_and_local_overlay(self):
         source = (PACKAGE / "scripts" / "run_m1_demo.bash").read_text()
         for token in (
-            "/opt/ros/noetic/setup.bash", "P450/prometheus/Prometheus",
+            "/opt/ros/noetic/setup.bash", "M1_PROMETHEUS_ROOT",
+            "M1_WS_ROOT", ".external/px4",
             "Tools/setup_gazebo.bash", "devel/setup.bash",
             "m1_aerial_perception.launch", '"$@"',
         ):

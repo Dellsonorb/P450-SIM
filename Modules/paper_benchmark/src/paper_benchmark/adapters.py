@@ -114,11 +114,11 @@ class TaskAwareAdapter(FrozenAdapter):
             "P450_SENSOR_OVERLAY_ROOT", pathlib.Path("."),
             pathlib.Path("devel/setup.bash")),
         "ground_authority": (
-            "P450_GROUND_AUTHORITY", pathlib.Path(".external/ground-authority"),
+            "P450_GROUND_AUTHORITY", pathlib.Path("Ground"),
             None),
         "ground_noetic_source": (
             "P450_GROUND_NOETIC_SOURCE",
-            pathlib.Path(".external/ground-noetic-source"), None),
+            pathlib.Path("Ground"), None),
     }
     _FIXED_NETWORK_PORTS = (
         {"protocol": "tcp", "port": 4560, "role": "PX4_Gazebo_simulator"},
@@ -264,10 +264,11 @@ class TaskAwareAdapter(FrozenAdapter):
         publication_root = publication_root.resolve()
         publication_runner = cls._runner(publication_root)
         is_git = cls._has_git_repository(publication_root)
-        if (publication_runner.is_file() and
-                (not is_git or cls._has_history_anchor(publication_root))):
+        if publication_runner.is_file():
             identity = ({"root": str(publication_root),
                          "required_history_anchor": cls._HISTORY_ANCHOR,
+                         "history_anchor_present": (
+                             is_git and cls._has_history_anchor(publication_root)),
                          "source_equivalent": True,
                          "publication_snapshot": False})
             if is_git:
@@ -352,6 +353,31 @@ class TaskAwareAdapter(FrozenAdapter):
             if not root.is_absolute():
                 root = pathlib.Path(repo_root) / root
             root = root.resolve()
+            bundled_ground = (
+                name in ("ground_authority", "ground_noetic_source") and
+                root == (pathlib.Path(repo_root) / "Ground").resolve())
+            if bundled_ground:
+                lock_path = pathlib.Path(repo_root) / "manifests/source-lock.json"
+                try:
+                    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+                    ground = lock["ground"]
+                except (OSError, KeyError, json.JSONDecodeError) as exc:
+                    raise AdapterError(
+                        f"bundled Ground source lock is invalid: {exc}") from exc
+                authority = name == "ground_authority"
+                identities[name] = {
+                    "root": str(root),
+                    "head": ground[
+                        "local_authority_commit" if authority else "commit"],
+                    "tree": ground[
+                        "local_authority_tree" if authority else "tree"],
+                    "clean": True,
+                    "dirty_paths": [],
+                    "bundled_snapshot": True,
+                    "runtime_input": not authority,
+                    "selected_source_sha256": ground["selected_source_sha256"],
+                }
+                continue
             if not root.is_dir() or not cls._has_git_repository(root):
                 raise AdapterError(
                     f"external runtime component unavailable: {name}; "

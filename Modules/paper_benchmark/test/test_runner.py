@@ -17,6 +17,7 @@ from paper_benchmark.runner import (
     TrialConfig,
     extract_aerial_map_metrics,
     graph_ready,
+    resolve_trial_directory,
     run_trial,
     validate_trial,
     validate_provenance_bundle,
@@ -58,6 +59,18 @@ def initialize_repo(root):
 
 
 class RunnerTest(unittest.TestCase):
+    def test_external_artifact_root_requires_safe_relative_trial_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            self.assertEqual(
+                (root / "paper" / "trial-01").resolve(),
+                resolve_trial_directory(
+                    pathlib.Path("paper/trial-01"), root),
+            )
+            for unsafe in (pathlib.Path("/tmp/trial"), pathlib.Path("../trial")):
+                with self.assertRaises(ValueError):
+                    resolve_trial_directory(unsafe, root)
+
     @staticmethod
     def _bound_tcp_socket():
         listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

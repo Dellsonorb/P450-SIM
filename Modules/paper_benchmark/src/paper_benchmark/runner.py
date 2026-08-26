@@ -72,6 +72,24 @@ class TrialOutcome:
     exit_code: int
 
 
+def resolve_trial_directory(trial_dir: pathlib.Path,
+                            artifact_root: Optional[pathlib.Path] = None):
+    """Resolve a trial path while preventing escape from external storage."""
+    trial_dir = pathlib.Path(trial_dir)
+    if artifact_root is None:
+        return trial_dir
+    if trial_dir.is_absolute() or ".." in trial_dir.parts:
+        raise ValueError(
+            "--trial-dir must be a safe relative path with --artifact-root")
+    root = pathlib.Path(artifact_root).expanduser().resolve()
+    resolved = (root / trial_dir).resolve()
+    try:
+        resolved.relative_to(root)
+    except ValueError as exc:
+        raise ValueError("trial directory escapes --artifact-root") from exc
+    return resolved
+
+
 def validate_trial(config: TrialConfig,
                    adapter: Optional[FrozenAdapter] = None) -> ValidatedTrial:
     if config.mode not in ("benchmark", "development"):
@@ -246,6 +264,12 @@ def validate_provenance_bundle(
             (external.get("ground_authority") or {}).get("head") and
             raw_provenance.get("ground_commit") ==
             (external.get("ground_noetic_source") or {}).get("head")),
+        "ground_source_hash": (
+            not isinstance(external, Mapping) or
+            not (external.get("ground_noetic_source") or {}).get(
+                "selected_source_sha256") or
+            raw_provenance.get("ground_source_sha256") ==
+            external["ground_noetic_source"]["selected_source_sha256"]),
         "runtime_versions": all(bool(raw_provenance.get(key))
                                 for key in version_fields),
         "child_environment": (
@@ -591,6 +615,9 @@ def build_argument_parser():
     parser.add_argument("--scenario", required=True, type=pathlib.Path)
     parser.add_argument("--baselines", required=True, type=pathlib.Path)
     parser.add_argument("--trial-dir", required=True, type=pathlib.Path)
+    parser.add_argument(
+        "--artifact-root", type=pathlib.Path,
+        help="external root for large artifacts; requires relative --trial-dir")
     parser.add_argument("--mode", choices=("benchmark", "development"),
                         default="benchmark")
     parser.add_argument("--gui", action="store_true")
@@ -603,10 +630,12 @@ def main(argv=None):
     arguments = build_argument_parser().parse_args(argv)
     repo_root = (arguments.repo_root or
                  pathlib.Path(__file__).resolve().parents[4])
+    trial_dir = resolve_trial_directory(
+        arguments.trial_dir, arguments.artifact_root)
     config = TrialConfig(
         scenario_path=arguments.scenario,
         baseline_path=arguments.baselines,
-        trial_dir=arguments.trial_dir,
+        trial_dir=trial_dir,
         repo_root=repo_root,
         mode=arguments.mode,
         gui=arguments.gui)
@@ -625,10 +654,10 @@ def main(argv=None):
             return 0
         outcome = run_trial(config)
         print(json.dumps({
-            "trial_dir": str(arguments.trial_dir),
+            "trial_dir": str(trial_dir),
             "trial_status": outcome.manifest["metrics"]["trial_status"],
             "paper_grade": outcome.manifest["execution_grade"]["paper_grade"],
-            "manifest": str(arguments.trial_dir / "manifest.json"),
+            "manifest": str(trial_dir / "manifest.json"),
         }, indent=2, sort_keys=True))
         return outcome.exit_code
     except Exception as exc:

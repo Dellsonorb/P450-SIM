@@ -26,6 +26,7 @@ class OverlayConfig:
     ground_root: str
     expected_commit: str
     packages: tuple
+    expected_source_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -156,12 +157,15 @@ def load_overlay_config(path):
             document = yaml.safe_load(stream)
     except (OSError, yaml.YAMLError) as error:
         raise GroundOverlayError("cannot load overlay configuration: {}".format(error))
-    if not isinstance(document, dict) or set(document) != {
-            "ground_root", "expected_commit", "packages"}:
+    if not isinstance(document, dict) or set(document) not in ({
+            "ground_root", "expected_commit", "packages"}, {
+            "ground_root", "expected_commit", "packages",
+            "expected_source_sha256"}):
         raise GroundOverlayError("overlay configuration keys are invalid")
     ground_root = document["ground_root"]
     expected_commit = document["expected_commit"]
     raw_packages = document["packages"]
+    expected_source_sha256 = document.get("expected_source_sha256", "")
     if not isinstance(ground_root, str) or not ground_root:
         raise GroundOverlayError("ground_root must be a non-empty path")
     root_path = pathlib.Path(ground_root).expanduser()
@@ -171,6 +175,13 @@ def load_overlay_config(path):
     if (not isinstance(expected_commit, str) or len(expected_commit) != 40 or
             any(character not in "0123456789abcdef" for character in expected_commit)):
         raise GroundOverlayError("expected_commit must be a full lowercase Git SHA")
+    if (expected_source_sha256 and
+            (not isinstance(expected_source_sha256, str) or
+             len(expected_source_sha256) != 64 or
+             any(character not in "0123456789abcdef"
+                 for character in expected_source_sha256))):
+        raise GroundOverlayError(
+            "expected_source_sha256 must be a lowercase SHA-256")
     if not isinstance(raw_packages, list) or not raw_packages:
         raise GroundOverlayError("packages must be a non-empty list")
     packages = []
@@ -188,7 +199,8 @@ def load_overlay_config(path):
         names.add(name)
         paths.add(relative_path)
         packages.append(OverlayPackage(name, relative_path))
-    return OverlayConfig(ground_root, expected_commit, tuple(packages))
+    return OverlayConfig(
+        ground_root, expected_commit, tuple(packages), expected_source_sha256)
 
 
 def _included_files(package_root):
@@ -246,7 +258,16 @@ def verify_ground_repository(root, config):
             "Ground root does not match audited configuration: {} != {}".format(
                 root, configured_root))
     if not (root / ".git").exists():
-        raise GroundOverlayError("Ground root is not a Git repository")
+        if not config.expected_source_sha256:
+            raise GroundOverlayError(
+                "Ground snapshot requires expected_source_sha256")
+        source_sha256 = hash_selected_sources(root, config.packages)
+        if source_sha256 != config.expected_source_sha256:
+            raise GroundOverlayError(
+                "Ground snapshot hash mismatch: expected {} got {}".format(
+                    config.expected_source_sha256, source_sha256))
+        return GroundProvenance(
+            str(root), config.expected_commit, True, source_sha256)
     commit = _git(root, "rev-parse", "HEAD")
     if commit != config.expected_commit:
         raise GroundOverlayError(

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import pathlib
 import json
-import os
 import subprocess
 import tempfile
 import unittest
@@ -159,14 +158,6 @@ class AdapterTest(unittest.TestCase):
             ["git", "-C", str(repo), "cat-file", "-e", "119926c8^{commit}"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             check=False).returncode == 0
-        configured_runtime = os.environ.get("P450_FROZEN_RUNTIME_ROOT")
-        default_runtime = repo / ".external" / "frozen-runtime"
-        if not anchor and not configured_runtime and not default_runtime.is_dir():
-            with self.assertRaisesRegex(
-                    AdapterError, "P450_FROZEN_RUNTIME_ROOT"):
-                TaskAwareAdapter().build_command(
-                    repo, pathlib.Path("/trial"), False)
-            return
         external = {
             "px4": {"clean": True},
             "prometheus": {"clean": True},
@@ -176,11 +167,12 @@ class AdapterTest(unittest.TestCase):
                 return_value=external):
             spec = TaskAwareAdapter().build_command(
                 repo, pathlib.Path("/trial"), False)
-        if not anchor:
-            self.assertNotEqual(pathlib.Path(spec.command[0]).parents[3], repo)
-            self.assertTrue(spec.runtime_identity["source_equivalent"])
-            self.assertEqual(spec.runtime_identity["required_history_anchor"],
-                             "119926c8")
+        self.assertEqual(pathlib.Path(spec.command[0]).parents[3], repo)
+        self.assertTrue(spec.runtime_identity["source_equivalent"])
+        self.assertEqual(spec.runtime_identity["required_history_anchor"],
+                         "119926c8")
+        self.assertEqual(
+            spec.runtime_identity["history_anchor_present"], anchor)
         self.assertEqual(
             {(item["protocol"], item["port"]) for item in
              spec.runtime_identity["fixed_network_ports"]},
