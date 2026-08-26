@@ -106,6 +106,35 @@ def process_group_members(process_group: int):
     return sorted(members, key=lambda item: item["pid"])
 
 
+def process_session_members(session_id: int):
+    """Return /proc members owned by one supervised POSIX session."""
+    members = []
+    proc = pathlib.Path("/proc")
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text(encoding="utf-8")
+            command_end = stat.rfind(")")
+            if command_end < 0:
+                continue
+            fields = stat[command_end + 2:].split()
+            # fields begin at proc stat field 3: state, ppid, pgrp, session.
+            if len(fields) < 4 or int(fields[3]) != int(session_id):
+                continue
+            members.append({
+                "pid": int(entry.name),
+                "state": fields[0],
+                "ppid": int(fields[1]),
+                "process_group": int(fields[2]),
+                "session": int(fields[3]),
+            })
+        except (FileNotFoundError, PermissionError, ProcessLookupError,
+                UnicodeDecodeError, ValueError):
+            continue
+    return sorted(members, key=lambda item: item["pid"])
+
+
 def _free_port() -> int:
     while True:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as candidate:
@@ -170,6 +199,7 @@ class ProcessRecord:
     log_path: pathlib.Path
     process: subprocess.Popen = field(repr=False)
     log_stream: TextIO = field(repr=False)
+    session_id: int
     ended_wall_time: Optional[float] = None
     exit_code: Optional[int] = None
     signals: List[str] = field(default_factory=list)
@@ -192,9 +222,21 @@ class ProcessRecord:
     def group_running(self) -> bool:
         return bool(self.group_members)
 
+    @property
+    def session_members(self):
+        return process_session_members(self.session_id)
+
+    @property
+    def session_running(self) -> bool:
+        return any(item["state"] != "Z" for item in self.session_members)
+
     def process_group_snapshot(self):
+        """Compatibility alias for the complete owned-session snapshot."""
+        return self.process_session_snapshot()
+
+    def process_session_snapshot(self):
         snapshot = []
-        for member in self.group_members:
+        for member in self.session_members:
             proc = pathlib.Path("/proc") / str(member["pid"])
             try:
                 command = [
@@ -230,12 +272,14 @@ class ProcessRecord:
             "command": list(self.command),
             "pid": self.pid,
             "process_group": self.pid,
+            "session_id": self.session_id,
             "started_wall_time": self.started_wall_time,
             "ended_wall_time": self.ended_wall_time,
             "exit_code": self.exit_code,
             "signals": list(self.signals),
             "log_path": str(self.log_path),
             "remaining_group_members": self.group_members,
+            "remaining_session_members": self.session_members,
         }
 
 
@@ -265,7 +309,7 @@ class ProcessSupervisor:
         record = ProcessRecord(
             name=name, command=tuple(command), pid=process.pid,
             started_wall_time=time.time(), log_path=log_path,
-            process=process, log_stream=stream)
+            process=process, log_stream=stream, session_id=process.pid)
         self.records.append(record)
         return record
 
@@ -273,28 +317,36 @@ class ProcessSupervisor:
     def _signal(records: Iterable[ProcessRecord], signum: signal.Signals) -> None:
         for record in records:
             record.refresh()
-            if not record.group_running:
+            members = [item for item in record.session_members
+                       if item["state"] != "Z"]
+            if not members:
                 continue
-            try:
-                os.killpg(record.pid, signum)
+            signalled = False
+            for process_group in sorted({
+                    item["process_group"] for item in members}):
+                try:
+                    os.killpg(process_group, signum)
+                    signalled = True
+                except ProcessLookupError:
+                    continue
+            if signalled:
                 record.signals.append(signum.name)
-            except ProcessLookupError:
-                record.refresh()
+            record.refresh()
 
     @staticmethod
     def _wait(records: Iterable[ProcessRecord], timeout: float) -> bool:
         deadline = time.monotonic() + timeout
         records = list(records)
         while time.monotonic() < deadline:
-            if all(not record.group_running for record in records):
+            if all(not record.session_running for record in records):
                 return True
             time.sleep(0.02)
-        return all(not record.group_running for record in records)
+        return all(not record.session_running for record in records)
 
     def teardown(self, sigint_grace: float = 5.0,
                  sigterm_grace: float = 3.0,
                  sigkill_grace: float = 1.0):
-        running = [record for record in self.records if record.group_running]
+        running = [record for record in self.records if record.session_running]
         escalation = ((signal.SIGINT, sigint_grace),
                       (signal.SIGTERM, sigterm_grace),
                       (signal.SIGKILL, sigkill_grace))
@@ -303,7 +355,7 @@ class ProcessSupervisor:
                 break
             self._signal(running, signum)
             self._wait(running, grace)
-            running = [record for record in running if record.group_running]
+            running = [record for record in running if record.session_running]
         for record in self.records:
             try:
                 record.process.wait(timeout=0.1)
@@ -313,7 +365,7 @@ class ProcessSupervisor:
             if not record.log_stream.closed:
                 record.log_stream.close()
         return {
-            "clean": all(not record.group_running for record in self.records),
+            "clean": all(not record.session_running for record in self.records),
             "processes": [record.as_dict() for record in self.records],
         }
 

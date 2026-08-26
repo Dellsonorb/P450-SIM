@@ -20,6 +20,8 @@ from paper_benchmark.lifecycle import (
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "terminal_child.py"
 ORPHAN_FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "orphan_child.py"
+NESTED_GROUP_FIXTURE = (
+    pathlib.Path(__file__).parent / "fixtures" / "nested_process_group.py")
 
 
 class LifecycleTest(unittest.TestCase):
@@ -130,6 +132,37 @@ class LifecycleTest(unittest.TestCase):
             finally:
                 try:
                     os.kill(child_pid, 9)
+                except ProcessLookupError:
+                    pass
+
+    def test_snapshot_and_teardown_cover_nested_process_groups(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            pid_file = root / "timeout.pid"
+            supervisor = ProcessSupervisor()
+            record = supervisor.start(
+                "nested_group_fixture",
+                (sys.executable, str(NESTED_GROUP_FIXTURE), str(pid_file)),
+                root / "nested.log")
+            wait_for_file(pid_file, timeout=2.0)
+            timeout_pid = int(pid_file.read_text())
+            try:
+                snapshot = record.process_session_snapshot()
+                self.assertGreaterEqual(len(snapshot), 3)
+                self.assertGreater(
+                    len({item["process_group"] for item in snapshot}), 1)
+                self.assertIn(timeout_pid,
+                              {item["pid"] for item in snapshot})
+                teardown = supervisor.teardown(
+                    sigint_grace=0.2, sigterm_grace=0.2,
+                    sigkill_grace=0.5)
+                self.assertTrue(teardown["clean"])
+                self.assertEqual(record.session_members, [])
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(timeout_pid, 0)
+            finally:
+                try:
+                    os.killpg(timeout_pid, 9)
                 except ProcessLookupError:
                     pass
 
