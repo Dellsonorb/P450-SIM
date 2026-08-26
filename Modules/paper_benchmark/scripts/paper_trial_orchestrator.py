@@ -124,6 +124,11 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         self.stability_enforced = True
         return super()._run_ground_source()
 
+    def _model_state(self, name):
+        if self.benchmark_method == "pose_only_uav":
+            return M3TrialOrchestrator._model_state(self, name)
+        return super()._model_state(name)
+
     def _run_pose_only_aerial_source(self):
         self._start_downstream()
         self.source_started = time.monotonic()
