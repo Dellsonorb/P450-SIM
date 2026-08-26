@@ -1,0 +1,52 @@
+# Paper Artifact
+
+## Baseline architecture
+
+The paper artifact freezes one common Ground downstream:
+
+`Approach → move_base navigation → stable stop → D435 refine → MoveIt/AG95 pick → lift`
+
+Four internal adapters change only the initial coarse perception/evidence and
+approach policy:
+
+1. `ground_only`: Ground D435 discovery and the frozen single-candidate
+   downstream.
+2. `pose_only_uav`: P450 pose and the same frozen single candidate.
+3. `aerial_bev`: P450 pose plus M5 evidence applied to that one candidate;
+   occupied is a hard rejection and no M4 fallback is allowed.
+4. `task_aware`: P450 pose plus M5 BEV and M4 multi-candidate selection.
+
+The canonical input files are
+`Modules/paper_benchmark/config/demo_scenario.yaml` and `baseline.yaml`.
+
+## Paper-grade execution
+
+`--mode benchmark` requires a clean repository, starts a private ROS master,
+allocates an isolated Gazebo master, owns descendant process groups, checks
+fixed PX4/MAVROS ports, captures runtime snapshots and requires clean teardown.
+Every trial writes canonical input copies, environment, parameters, ROS graph,
+TF, lifecycle journal, normalized metrics, manifest and checksums.
+
+`--mode development` may reuse an external runtime. It is permanently marked
+`non_paper_grade` and cannot be promoted by copying its artifacts.
+
+## Metrics and failure semantics
+
+The normalized schema covers detection and coarse-pose error; aerial
+free/occupied/unknown coverage; approach/navigation success, error, distance
+and duration; refine/planning/grasp success and lift height; total duration and
+the terminal failure stage. Scientific failures remain valid completed trials;
+infrastructure or provenance failures are classified separately.
+
+## Version boundary
+
+- `manifests/source-lock.json` records upstream and frozen Ground/PX4 identity.
+- `manifests/paper-artifact-lock.json` hashes the canonical scenario, baseline,
+  sensor/method parameters and runner source.
+- Historical evidence paths and hostnames are immutable provenance, not active
+  runtime defaults.
+- The accepted simulator is Ubuntu 20.04 / ROS Noetic / Gazebo 11 / MoveIt 1.
+
+The artifact demonstrates simulation reproducibility. It does not validate
+real MID360/D435 timing, BUNKER slip, physical AUBO/AG95 force/contact,
+calibration, time synchronization or emergency-stop integration.

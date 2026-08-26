@@ -2,6 +2,7 @@
 """Fail-closed checks for the public source snapshot."""
 
 import json
+import hashlib
 import pathlib
 import re
 import unittest
@@ -40,6 +41,14 @@ class ReleaseLayoutTest(unittest.TestCase):
             "Ground/src/bunker_aubo_project",
             "Simulator/gazebo_simulator",
             "manifests/source-lock.json",
+            "Scripts/verify_environment.py",
+            "Scripts/bootstrap_dependencies.sh",
+            "Scripts/build_paper_baseline.sh",
+            ".github/workflows/ci.yml",
+            "docs/ARTIFACT_STORAGE_POLICY.md",
+            "docs/PAPER_ARTIFACT.md",
+            "THIRD_PARTY_LICENSES.md",
+            "manifests/paper-artifact-lock.json",
         )
         for relative in required:
             self.assertTrue((ROOT / relative).exists(), relative)
@@ -54,6 +63,17 @@ class ReleaseLayoutTest(unittest.TestCase):
             lock["ground"]["commit"],
             "e3db0f95b9f827c1862d04555e575f5db3711b41",
         )
+
+    def test_paper_artifact_lock_matches_repository_bytes(self):
+        lock = json.loads(
+            (ROOT / "manifests/paper-artifact-lock.json").read_text())
+        mismatches = []
+        for relative, expected in lock["files"].items():
+            path = ROOT / relative
+            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            if actual != expected:
+                mismatches.append((relative, expected, actual))
+        self.assertEqual(mismatches, [])
 
     def test_generated_and_nested_git_directories_are_absent(self):
         forbidden = {"build", "devel", "install", "logs", "__pycache__"}
