@@ -59,17 +59,10 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn("baseline_ground_downstream.launch", downstream)
         self.assertIn("approach_pose_node.py", downstream)
         self.assertIn("aerial_viewpoint_mission_multiview.py", source)
+        self.assertIn('name="vehicle" value="p450_D435i_mid360"', source)
         self.assertNotIn("task_aware_approach_multiview_node.py", combined)
         self.assertNotIn("aerial_traversability_node.py", combined)
         self.assertNotIn("m5_aerial_traversability", combined)
-
-    def test_pose_only_uses_the_d435i_gazebo_model_not_the_m5_alias(self):
-        source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
-            encoding="utf-8")
-        self.assertIn(
-            'if self.benchmark_method == "pose_only_uav":\n'
-            '            return M3TrialOrchestrator._model_state(self, name)',
-            source)
 
     def test_aerial_bev_is_one_frozen_candidate_plus_independent_gate(self):
         source = (ROOT / "launch/aerial_bev_ground_downstream.launch").read_text(

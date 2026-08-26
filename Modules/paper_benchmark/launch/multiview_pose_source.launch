@@ -16,7 +16,7 @@
 
   <include file="$(find prometheus_gazebo)/launch_basic/sitl_px4_outdoor.launch">
     <arg name="uav_id" value="$(arg uav_id)"/>
-    <arg name="vehicle" value="p450_D435i"/>
+    <arg name="vehicle" value="p450_D435i_mid360"/>
     <arg name="px4_vehicle" value="p450"/>
     <arg name="uav_init_x" value="$(arg p450_initial_x)"/>
     <arg name="uav_init_y" value="$(arg p450_initial_y)"/>
