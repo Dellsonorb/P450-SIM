@@ -82,6 +82,11 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn("/paper/aerial_bev_move_base", source)
         self.assertNotIn("task_aware_approach_node.py", source)
         self.assertNotIn("task_aware_approach_multiview_node.py", source)
+        orchestrator = (
+            ROOT / "scripts/paper_trial_orchestrator.py").read_text(
+                encoding="utf-8")
+        self.assertNotIn('"aerial_bev_single_candidate" if', orchestrator)
+        self.assertIn('"pose_only_single_candidate" if', orchestrator)
 
     def test_aerial_bev_records_exact_multiview_map_evidence(self):
         launch = (ROOT / "launch/paper_trial.launch").read_text(

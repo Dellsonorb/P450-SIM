@@ -80,10 +80,8 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             "method": self.benchmark_method,
             "strategy": self.strategy,
             "candidate_policy": (
-                "aerial_bev_single_candidate" if
-                self.benchmark_method == "aerial_bev" else
                 "pose_only_single_candidate" if
-                self.benchmark_method == "pose_only_uav" else
+                self.benchmark_method in ("pose_only_uav", "aerial_bev") else
                 "ground_initial_discovery"),
             "m4_candidate_generation_enabled": False,
             "m5_mapper_required": self.benchmark_method == "aerial_bev",
