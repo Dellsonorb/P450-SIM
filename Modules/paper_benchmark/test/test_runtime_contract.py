@@ -82,8 +82,8 @@ class RuntimeContractTest(unittest.TestCase):
         source = (ROOT / "scripts/run_internal_baseline.bash").read_text(
             encoding="utf-8")
         self.assertNotIn("gzserver --version | head", source)
-        self.assertIn("gzserver --version 2>/dev/null", source)
-        self.assertIn("sed -n -E '1s/^Gazebo", source)
+        self.assertIn("gzserver --version 2>/dev/null || true", source)
+        self.assertIn("GAZEBO_VERSION_OUTPUT", source)
 
 
 if __name__ == "__main__":
