@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 import json
 import pathlib
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 import yaml
 
+import paper_benchmark.runner as runner_module
 from paper_benchmark.adapters import ProcessSpec, TaskAwareAdapter
 from paper_benchmark.runner import (
     TrialConfig,
@@ -54,6 +58,49 @@ def initialize_repo(root):
 
 
 class RunnerTest(unittest.TestCase):
+    @staticmethod
+    def _bound_tcp_socket():
+        listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        listener.bind(("0.0.0.0", 0))
+        return listener, int(listener.getsockname()[1])
+
+    def test_port_release_waits_for_transient_unavailability(self):
+        listener, port = self._bound_tcp_socket()
+        released = threading.Event()
+
+        def release():
+            time.sleep(0.12)
+            listener.close()
+            released.set()
+
+        worker = threading.Thread(target=release)
+        worker.start()
+        try:
+            audit = runner_module.wait_for_port_release(({
+                "protocol": "tcp", "port": port, "role": "transient",
+            },), timeout=1.0, poll_interval=0.02)
+            self.assertTrue(audit["complete"])
+            self.assertTrue(released.is_set())
+            self.assertGreater(audit["probe_count"], 1)
+            self.assertTrue(audit["ports"][0]["available"])
+        finally:
+            listener.close()
+            worker.join(timeout=1.0)
+
+    def test_port_release_fails_closed_at_deadline(self):
+        listener, port = self._bound_tcp_socket()
+        try:
+            started = time.monotonic()
+            audit = runner_module.wait_for_port_release(({
+                "protocol": "tcp", "port": port, "role": "persistent",
+            },), timeout=0.08, poll_interval=0.01)
+            self.assertFalse(audit["complete"])
+            self.assertFalse(audit["ports"][0]["available"])
+            self.assertGreaterEqual(audit["elapsed"], 0.07)
+            self.assertLess(time.monotonic() - started, 0.5)
+        finally:
+            listener.close()
+
     def test_provenance_bundle_binds_runtime_sources_environment_and_versions(self):
         roots = {
             relative: {"publication_sha256": "a", "runtime_sha256": "a",

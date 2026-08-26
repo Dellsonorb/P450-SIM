@@ -133,6 +133,30 @@ def _audit_fixed_ports(entries):
     return audit
 
 
+def wait_for_port_release(entries, timeout=15.0, poll_interval=0.10):
+    """Wait a bounded interval for fixed runtime ports to become bindable."""
+    if float(timeout) < 0.0 or float(poll_interval) <= 0.0:
+        raise ValueError("port release timing must be non-negative")
+    entries = tuple(entries or ())
+    started = time.monotonic()
+    probe_count = 0
+    ports = []
+    while True:
+        probe_count += 1
+        ports = _audit_fixed_ports(entries)
+        complete = all(item["available"] for item in ports)
+        elapsed = time.monotonic() - started
+        if complete or elapsed >= float(timeout):
+            return {
+                "complete": complete,
+                "elapsed": elapsed,
+                "probe_count": probe_count,
+                "ports": ports,
+            }
+        time.sleep(min(float(poll_interval),
+                       max(0.0, float(timeout) - elapsed)))
+
+
 def _read_json(path: pathlib.Path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -325,6 +349,10 @@ def run_trial(config: TrialConfig,
     adapter_spec = None
     fixed_port_preflight = []
     fixed_port_postflight = []
+    fixed_port_release_wait = {
+        "complete": False, "elapsed": 0.0,
+        "probe_count": 0, "ports": [],
+    }
     snapshots = {"complete": False, "reason": "not_captured"}
     teardown = {"clean": False, "processes": []}
     raw_result = {}
@@ -447,10 +475,12 @@ def run_trial(config: TrialConfig,
                              all(not _port_open(port)
                                  for port in port_bundle.all_ports))
         teardown["owned_ports_clear"] = owned_ports_clear
-        fixed_port_postflight = _audit_fixed_ports(
+        fixed_port_release_wait = wait_for_port_release(
             adapter_spec.runtime_identity.get("fixed_network_ports", []))
-        teardown["fixed_network_ports_clear"] = all(
-            item["available"] for item in fixed_port_postflight)
+        fixed_port_postflight = fixed_port_release_wait["ports"]
+        teardown["fixed_port_release_wait"] = fixed_port_release_wait
+        teardown["fixed_network_ports_clear"] = (
+            fixed_port_release_wait["complete"])
         infrastructure_complete = bool(
             raw_result.get("infrastructure_complete") is True and
             runtime_scenario_binding.get("complete") is True and
@@ -479,10 +509,14 @@ def run_trial(config: TrialConfig,
         else:
             teardown["owned_ports_clear"] = True
         if adapter_spec is not None:
-            fixed_port_postflight = _audit_fixed_ports(
+            fixed_port_release_wait = wait_for_port_release(
                 adapter_spec.runtime_identity.get("fixed_network_ports", []))
-        teardown["fixed_network_ports_clear"] = all(
-            item["available"] for item in fixed_port_postflight)
+            fixed_port_postflight = fixed_port_release_wait["ports"]
+        else:
+            fixed_port_release_wait = wait_for_port_release(())
+        teardown["fixed_port_release_wait"] = fixed_port_release_wait
+        teardown["fixed_network_ports_clear"] = (
+            fixed_port_release_wait["complete"])
 
     metrics = normalize_task_aware(
         raw_result, acceptance,
