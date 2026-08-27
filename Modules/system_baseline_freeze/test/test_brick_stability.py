@@ -65,7 +65,7 @@ class BrickStabilityGateTest(unittest.TestCase):
         self.assertEqual("WAITING", gate.observe(_observation(4.0), 4.0).state)
         self.assertEqual("READY", gate.observe(_observation(4.11), 4.11).state)
 
-    def test_tip_after_ready_latches_terminal_failure(self):
+    def test_tip_after_ready_before_t0_latches_terminal_failure(self):
         gate = BrickStabilityGate(_config())
         gate.observe(_observation(1.0), 1.0)
         gate.observe(_observation(3.1), 3.1)
@@ -124,6 +124,24 @@ class BrickStabilityGateTest(unittest.TestCase):
 
         self.assertEqual("COMPLETE", complete.state)
         self.assertEqual("COMPLETE", after_lift.state)
+
+    def test_t0_latch_is_one_way_and_records_boundary(self):
+        gate = BrickStabilityGate(_config())
+        gate.observe(_observation(1.0), 1.0)
+        gate.observe(_observation(3.1), 3.1)
+
+        latched = gate.mark_t0(3.2)
+        repeated = gate.mark_t0(3.3)
+        after_tip = gate.observe(
+            _observation(3.4, roll=math.radians(20.0)), 3.4)
+
+        self.assertEqual("COMPLETE", latched.state)
+        self.assertEqual("T0_LATCHED", latched.reason)
+        self.assertEqual(3.2, latched.audit["t0_ros_time"])
+        self.assertEqual("COMPLETE", repeated.state)
+        self.assertEqual(3.2, repeated.audit["t0_ros_time"])
+        self.assertEqual("COMPLETE", after_tip.state)
+        self.assertEqual("T0_LATCHED", after_tip.reason)
 
     def test_nonfinite_observation_is_rejected(self):
         gate = BrickStabilityGate(_config())

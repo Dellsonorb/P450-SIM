@@ -104,6 +104,20 @@ class PreflightTest(unittest.TestCase):
             "OUTSIDE_IMAGE_MARGIN:u=820.000,v=240.000,depth=1.000",
             str(context.exception))
 
+    def test_runtime_preflight_source_does_not_project_brick_truth_after_start(self):
+        source = (PACKAGE / "scripts/shared_world_preflight_gate.py").read_text(
+            encoding="utf-8")
+        runtime = source.split("def _release_sampling", 1)[1].split(
+            "def _raw_state_cb", 1)[0]
+        self.assertNotIn("_brick_in_optical_frame", source)
+        self.assertNotIn("check_optical_visibility", source)
+        self.assertNotIn("model_names[\"brick\"]", runtime)
+        self.assertIn("/baseline/brick_stability/mark_t0", source)
+        coordinate = source.split("def _coordinate_start", 1)[1].split(
+            "def _release_sampling", 1)[0]
+        self.assertLess(coordinate.index("mark_t0"),
+                        coordinate.index("start_mission"))
+
 
 if __name__ == "__main__":
     unittest.main()

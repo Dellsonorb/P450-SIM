@@ -1,0 +1,67 @@
+--- brick_pick_node.cpp
++++ brick_pick_node.cpp
+@@ -6,7 +6,6 @@
+ #include <actionlib/client/simple_action_client.h>
+ #include <control_msgs/FollowJointTrajectoryAction.h>
+ #include <geometry_msgs/PoseStamped.h>
+-#include <gazebo_msgs/GetModelState.h>
+ #include <moveit/move_group_interface/move_group_interface.h>
+ #include <moveit_msgs/RobotTrajectory.h>
+ #include <ros/ros.h>
+@@ -70,9 +69,7 @@
+     pnh_.param("simulation/use_link_attacher", use_attacher_, true);
+     pnh_.param("simulation/attachment_service", attachment_service_,
+                std::string("/simulation/brick_attachment"));
+-    pnh_.param("simulation/brick_model", brick_model_,
+-               std::string("brick"));
+-    pnh_.param("simulation/minimum_brick_lift", minimum_brick_lift_, 0.10);
++    ros::param::set("/brick_pick_demo/runtime_task_state", "WAITING");
+     if (!std::isfinite(approach_speed_) || approach_speed_ <= 0.0) {
+       throw std::runtime_error("grasp/approach_speed must be positive and finite");
+     }
+@@ -245,17 +241,0 @@
+-  bool brickWorldHeight(double* height) {
+-    if (!height) return false;
+-    ros::ServiceClient client =
+-        nh_.serviceClient<gazebo_msgs::GetModelState>(
+-            "/gazebo/get_model_state");
+-    if (!client.waitForExistence(ros::Duration(5.0))) return false;
+-    gazebo_msgs::GetModelState request;
+-    request.request.model_name = brick_model_;
+-    request.request.relative_entity_name = "world";
+-    if (!client.call(request) || !request.response.success ||
+-        !std::isfinite(request.response.pose.position.z)) {
+-      return false;
+-    }
+-    *height = request.response.pose.position.z;
+-    return true;
+-  }
+-
+@@ -360,3 +339,0 @@
+-    double initial_brick_height = 0.0;
+-    if (use_attacher_ && !brickWorldHeight(&initial_brick_height))
+-      return fail("initial Gazebo Brick height is unavailable");
+@@ -367,16 +344,2 @@
+-    if (use_attacher_) {
+-      double final_brick_height = 0.0;
+-      if (!brickWorldHeight(&final_brick_height))
+-        return fail("final Gazebo Brick height is unavailable");
+-      double measured_lift = 0.0;
+-      const bool lift_passed = verifiedLift(
+-          initial_brick_height, final_brick_height, minimum_brick_lift_,
+-          &measured_lift);
+-      ROS_INFO("[VERIFY_LIFT] initial_z=%.6f final_z=%.6f delta=%.6f "
+-               "minimum=%.6f pass=%s", initial_brick_height,
+-               final_brick_height, measured_lift, minimum_brick_lift_,
+-               lift_passed ? "true" : "false");
+-      if (!lift_passed) return fail("Brick did not achieve minimum physical lift");
+-    }
+-    ROS_INFO("[SUCCESS] brick pick and lift completed");
+-    ros::param::set("/brick_pick_demo/success", true);
++    ROS_INFO("[RUNTIME_SUCCESS] planned pick and lift trajectory completed");
++    ros::param::set("/brick_pick_demo/runtime_task_state", "SUCCEEDED");
+@@ -399 +361,0 @@
+-  double minimum_brick_lift_;
+@@ -401 +363 @@
+-  std::string attachment_service_, brick_model_;
++  std::string attachment_service_;

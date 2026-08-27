@@ -19,6 +19,9 @@ class MetricsTest(unittest.TestCase):
                                   "position": 0.0102, "yaw": 0.03},
             "coarse_perception_time": 8.0,
             "approach_success": True,
+            "approach_selection_time": 0.7,
+            "approach_status": {"candidate_count": 9,
+                                "safe_candidate_count": 3},
             "navigation_success": True,
             "navigation_error": {"xy": 0.02, "yaw": 0.01},
             "navigation_trace": [
@@ -49,6 +52,10 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(result["trial_status"], "SUCCESS")
         self.assertAlmostEqual(result["navigation"]["path_length"], 1.0)
         self.assertAlmostEqual(result["navigation"]["time"], 4.5)
+        self.assertAlmostEqual(
+            result["navigation"]["approach_selection_time"], 0.7)
+        self.assertEqual(result["navigation"]["candidate_count"], 9)
+        self.assertEqual(result["navigation"]["feasible_candidate_count"], 3)
         self.assertEqual(result["perception"]["aerial_map"]["free_ratio"], 0.7)
         self.assertEqual(result["manipulation"]["lift_height"], 0.14)
         self.assertTrue(result["end_to_end"]["retrieval_success"])

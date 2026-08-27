@@ -2,7 +2,7 @@
 <package format="2">
   <name>irm_base_placement</name>
   <version>0.1.0</version>
-  <description>Classical inverse-reachability base-placement baseline for AUBO i5 on BUNKER.</description>
+  <description>Sampled IK Reachability-Based Base Placement baseline for AUBO i5 on BUNKER.</description>
   <maintainer email="lu@example.com">lu</maintainer>
   <license>Apache-2.0</license>
 

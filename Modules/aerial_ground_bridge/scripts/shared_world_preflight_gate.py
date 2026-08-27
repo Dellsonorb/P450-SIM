@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
-"""Arm M2 before flight and gate M1 sampling on actual shared-world visibility."""
+"""Validate the shared world before t0, then arm M2 before M1 flight."""
 
 import json
 import math
 import threading
 import time
 
-import numpy as np
 import rospy
-import tf2_ros
 from gazebo_msgs.srv import GetModelState
 from sensor_msgs.msg import CameraInfo
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
-from tf.transformations import quaternion_matrix
 
 from aerial_ground_bridge.preflight import (
     PreflightError,
     check_initial_geometry,
-    check_optical_visibility,
     load_scenario,
 )
 
@@ -36,14 +32,14 @@ class SharedWorldPreflightGate:
         self.sampling_released = False
         self.camera_info = None
         self.relay_state = "UNSEEN"
-        self.tf_buffer = tf2_ros.Buffer(cache_time=rospy.Duration(30.0))
-        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
         self.get_model_state = rospy.ServiceProxy(
             "/gazebo/get_model_state", GetModelState)
         # Ordering is a safety contract: arm is called and observed before start.
         self.arm_relay = rospy.ServiceProxy("/m2/one_shot_relay/arm", Trigger)
         self.start_mission = rospy.ServiceProxy(
             "/m1_aerial_viewpoint_mission/start", Trigger)
+        self.mark_t0 = rospy.ServiceProxy(
+            "/baseline/brick_stability/mark_t0", Trigger)
         self.state_pub = rospy.Publisher(
             "/m1/viewpoint_state", String, queue_size=10, latch=True)
         self.status_pub = rospy.Publisher(
@@ -160,6 +156,12 @@ class SharedWorldPreflightGate:
             if not self.relay_armed:
                 raise PreflightError("RELAY_ARM_STATUS_TIMEOUT")
             rospy.wait_for_service(
+                "/baseline/brick_stability/mark_t0", timeout=self.timeout)
+            t0_response = self.mark_t0()
+            if not t0_response.success:
+                raise PreflightError("T0_LATCH_FAILED:{}".format(
+                    t0_response.message))
+            rospy.wait_for_service(
                 "/m1_aerial_viewpoint_mission/start", timeout=self.timeout)
             start_response = self.start_mission()
             if not start_response.success:
@@ -171,20 +173,6 @@ class SharedWorldPreflightGate:
         except (PreflightError, rospy.ROSException, rospy.ServiceException) as error:
             self._fail("STARTUP_REJECTED", str(error))
 
-    def _brick_in_optical_frame(self):
-        names = self.scenario.model_names
-        brick = self._model_pose(names["brick"])
-        optical = self.scenario.camera["optical_frame"]
-        transform = self.tf_buffer.lookup_transform(
-            optical, "world", rospy.Time(0), rospy.Duration(0.5))
-        translation = transform.transform.translation
-        rotation = transform.transform.rotation
-        matrix = quaternion_matrix(
-            (rotation.x, rotation.y, rotation.z, rotation.w))
-        matrix[:3, 3] = [translation.x, translation.y, translation.z]
-        point = matrix.dot(np.array([brick[0], brick[1], brick[2], 1.0]))
-        return tuple(float(value) for value in point[:3])
-
     def _release_sampling(self, message):
         with self.lock:
             if not self.relay_armed:
@@ -192,23 +180,15 @@ class SharedWorldPreflightGate:
             camera_info = self.camera_info
         if camera_info is None:
             raise PreflightError("CAMERA_INFO_MISSING")
-        p450_world_pose = self._model_pose(
-            self.scenario.model_names["p450"])
-        point = self._brick_in_optical_frame()
-        visibility = check_optical_visibility(
-            point, camera_info.K, camera_info.width, camera_info.height,
-            self.scenario.camera["pixel_margin"],
-            self.scenario.camera["min_depth"],
-            self.scenario.camera["max_depth"],
-        )
         with self.lock:
             if self.sampling_released:
                 return
             self.sampling_released = True
         self.state_pub.publish(message)
         self._publish(
-            "SAMPLING_RELEASED", visibility=visibility,
-            p450_world_pose=p450_world_pose,
+            "SAMPLING_RELEASED",
+            camera_info_stamp_ns=int(camera_info.header.stamp.to_nsec()),
+            camera_frame=camera_info.header.frame_id,
             commanded_local_pose=self.scenario.viewpoint_command,
             expected_world_pose=self.scenario.viewpoint,
         )
@@ -219,9 +199,8 @@ class SharedWorldPreflightGate:
         if message.data.startswith("SAMPLING:"):
             try:
                 self._release_sampling(message)
-            except (PreflightError, tf2_ros.TransformException,
-                    rospy.ServiceException) as error:
-                self._fail("VISIBILITY_REJECTED", str(error))
+            except (PreflightError, rospy.ServiceException) as error:
+                self._fail("SAMPLING_RELEASE_REJECTED", str(error))
             return
         self.state_pub.publish(message)
         if message.data.startswith("FAILED:"):

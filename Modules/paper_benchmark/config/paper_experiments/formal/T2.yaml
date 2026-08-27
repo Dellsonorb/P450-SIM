@@ -1,0 +1,21 @@
+schema_version: 1
+scenario_id: formal_t2_enclosed_task_region
+split: evaluation
+family: T2
+random_seed: 1005
+environment:
+  environment_type: full_width_safety_barrier
+  obstacle_density: high
+  occlusion_class: O1
+  traversability_class: T2
+  brick: {frame: world, pose: [1.58, -0.10, 0.0575, 0.261799], orientation_mode: side_up, dimensions: [0.240, 0.115, 0.053]}
+  obstacles:
+    - {id: formal_t2_screen, role: occlusion, geometry: box, pose: [0.80, 0.54, 0.80, 0.00], size: [0.08, 0.16, 0.40]}
+    - {id: formal_t2_barrier, role: traversal, geometry: box, pose: [0.76, -0.05, 0.40, 0.00], size: [0.20, 2.70, 0.80]}
+perception:
+  sensor_config: p450_d435_mid360_frozen
+  uav_viewpoint_sequence:
+    - {id: north_center, world_pose: [1.58, 1.70, 1.26, -1.350796]}
+    - {id: north_east, world_pose: [2.23, 1.60, 1.26, -1.715998]}
+    - {id: east, world_pose: [4.63, -0.10, 1.26, 3.141593]}
+expected_scientific_property: The full-width barrier leaves no padded BUNKER passage into the offset task region.

@@ -7,9 +7,9 @@ import threading
 
 import rospy
 from gazebo_msgs.msg import ModelStates
-from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
+from std_srvs.srv import TriggerResponse
 from tf.transformations import euler_from_quaternion
 
 from system_baseline_freeze.stability import (
@@ -44,21 +44,16 @@ class BrickStabilityGateNode:
         self.gate = BrickStabilityGate(self.config)
         self.lock = threading.RLock()
         self.last_publish_ros = None
-        self.ready_seen = False
-        self.abort_requested = False
+        self.t0_latched = False
         self.status_pub = rospy.Publisher(
             "/baseline/brick_stability/status", String,
             queue_size=1, latch=True)
-        self.abort_client = rospy.ServiceProxy(
-            "/m1_aerial_viewpoint_mission/abort", Trigger)
-        self.subscribers = (
-            rospy.Subscriber(
-                "/gazebo/model_states", ModelStates,
-                self._models_cb, queue_size=3),
-            rospy.Subscriber(
-                "/m3/coarse_pose", PoseStamped,
-                self._coarse_cb, queue_size=1),
-        )
+        self.model_subscriber = rospy.Subscriber(
+            "/gazebo/model_states", ModelStates,
+            self._models_cb, queue_size=3)
+        self.mark_t0_service = rospy.Service(
+            "/baseline/brick_stability/mark_t0", Trigger,
+            self._mark_t0_cb)
         self.timer = rospy.Timer(
             rospy.Duration(max(0.02, self.config.max_update_age * 0.4)),
             self._timer_cb)
@@ -79,28 +74,13 @@ class BrickStabilityGateNode:
         })
         self.status_pub.publish(String(data=json.dumps(payload, sort_keys=True)))
         self.last_publish_ros = now
-        if result.state == "READY":
-            self.ready_seen = True
-        if result.state == "FAILED" and self.ready_seen:
-            self._abort_aerial()
-
-    def _abort_aerial(self):
-        if self.abort_requested:
-            return
-        try:
-            rospy.wait_for_service(
-                "/m1_aerial_viewpoint_mission/abort", timeout=0.10)
-            response = self.abort_client()
-            if response.success:
-                self.abort_requested = True
-                rospy.logerr("[BRICK_STABILITY] aerial abort: %s", response.message)
-        except (rospy.ROSException, rospy.ServiceException):
-            rospy.logwarn_throttle(
-                1.0, "[BRICK_STABILITY] abort service not ready")
+        return payload
 
     def _models_cb(self, message):
         now = rospy.Time.now().to_sec()
         with self.lock:
+            if self.t0_latched:
+                return
             try:
                 index = message.name.index(self.model_name)
             except ValueError:
@@ -131,13 +111,26 @@ class BrickStabilityGateNode:
 
     def _timer_cb(self, _event):
         with self.lock:
+            if self.t0_latched:
+                return
             result = self.gate.poll(rospy.Time.now().to_sec())
             self._publish(result, force=result.state == "FAILED")
 
-    def _coarse_cb(self, _message):
+    def _mark_t0_cb(self, _request):
         with self.lock:
-            result = self.gate.complete(rospy.Time.now().to_sec())
+            if self.t0_latched:
+                return TriggerResponse(success=True, message="T0_ALREADY_LATCHED")
+            result = self.gate.mark_t0(rospy.Time.now().to_sec())
+            if result.state != "COMPLETE":
+                self._publish(result, force=True)
+                return TriggerResponse(
+                    success=False,
+                    message="BRICK_STABILITY_NOT_READY:" + result.reason)
+            self.t0_latched = True
+            self.model_subscriber.unregister()
+            self.timer.shutdown()
             self._publish(result, force=True)
+            return TriggerResponse(success=True, message="T0_LATCHED")
 
 
 if __name__ == "__main__":

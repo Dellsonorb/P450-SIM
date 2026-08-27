@@ -6,7 +6,7 @@ methods:
     adapter: pose_only_uav
   aerial_bev:
     adapter: aerial_bev_single_candidate
-  irm:
-    adapter: irm_base_placement
+  rbp:
+    adapter: reachability_based_base_placement
   task_aware:
     adapter: task_aware

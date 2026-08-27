@@ -35,7 +35,7 @@ METHOD_STRATEGIES = {
     "ground_only": "ground",
     "pose_only_uav": "aerial",
     "aerial_bev": "aerial",
-    "irm": "aerial",
+    "rbp": "aerial",
 }
 
 
@@ -75,9 +75,9 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         self.downstream_package = "paper_benchmark"
         if self.benchmark_method == "aerial_bev":
             self.downstream_launch = "aerial_bev_ground_downstream.launch"
-        elif self.benchmark_method == "irm":
+        elif self.benchmark_method == "rbp":
             self.downstream_package = "irm_base_placement"
-            self.downstream_launch = "irm_ground_downstream.launch"
+            self.downstream_launch = "rbp_ground_downstream.launch"
         else:
             self.downstream_launch = "pose_only_ground_downstream.launch"
         self.method_runtime_audit = {
@@ -86,11 +86,11 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             "candidate_policy": (
                 "pose_only_single_candidate" if
                 self.benchmark_method in ("pose_only_uav", "aerial_bev") else
-                "inverse_reachability" if self.benchmark_method == "irm" else
+                "sampled_reachability_ik" if self.benchmark_method == "rbp" else
                 "ground_initial_discovery"),
             "m4_candidate_generation_enabled": False,
             "m5_mapper_required": self.benchmark_method == "aerial_bev",
-            "irm_map_required": self.benchmark_method == "irm",
+            "reachability_map_required": self.benchmark_method == "rbp",
         }
 
     def _subscribe(self):
@@ -114,7 +114,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             launch_file = "ground_discovery_side_up.launch"
             package = "paper_benchmark"
         elif (name == "source" and
-              self.benchmark_method in ("pose_only_uav", "irm") and
+              self.benchmark_method in ("pose_only_uav", "rbp") and
               launch_file == "m5_step3_aerial_source.launch"):
             launch_file = "multiview_pose_source.launch"
             package = "paper_benchmark"
@@ -122,10 +122,14 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
 
     def _start_downstream(self):
         super()._start_downstream()
-        if self.benchmark_method == "irm":
+        if self.benchmark_method == "rbp":
             self._wait(
                 lambda: (self.approach_status or {}).get("state") == "READY",
-                self.timeouts["downstream_ready"], "irm_approach_ready")
+                self.timeouts["downstream_ready"], "rbp_approach_ready")
+
+    def _mark_information_t0(self):
+        """Expose the inherited one-way scientific boundary in this adapter."""
+        return super()._mark_information_t0()
 
     def _run_ground_source(self):
         self._phase("WAITING_BRICK_STABILITY")
@@ -133,7 +137,9 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             self._stability_ready, self.timeouts["ground_discovery"],
             "brick_stability_preflight")
         self._phase("BRICK_STABILITY_READY")
-        self.stability_enforced = True
+        self.brick_stability_at_release = self._require_stability_ready()
+        self._prepare_static_environment()
+        self._mark_information_t0()
         return super()._run_ground_source()
 
     def _run_pose_only_aerial_source(self):
@@ -198,20 +204,19 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
             self._stability_ready, self.timeouts["aerial_acquisition"],
             "brick_stability_preflight")
         self._phase("BRICK_STABILITY_READY")
-        self.stability_enforced = True
-        if self.benchmark_method in ("pose_only_uav", "irm"):
+        self.brick_stability_at_release = self._require_stability_ready()
+        self._prepare_static_environment()
+        if self.benchmark_method in ("pose_only_uav", "rbp"):
             return self._run_pose_only_aerial_source()
         return super()._run_aerial_source()
 
     def _publish_coarse_once(self):
         if self.benchmark_method != "ground_only":
             return super()._publish_coarse_once()
-        self.brick_stability_at_release = self._require_stability_ready()
         # Bypass only the aerial RGB frontend audit.  One-shot publication,
         # subscriber readiness, and every frozen downstream contract remain
         # the inherited M3 implementation.
         M5Step3TrialOrchestrator._publish_coarse_once(self)
-        self.stability_enforced = False
 
     def _run_downstream(self):
         if self.benchmark_method == "aerial_bev":
@@ -227,7 +232,7 @@ class PaperTrialOrchestrator(BaselineTrialOrchestrator):
         result["benchmark_method"] = self.benchmark_method
         result["method_runtime_audit"] = copy.deepcopy(
             self.method_runtime_audit)
-        if self.benchmark_method in ("pose_only_uav", "irm"):
+        if self.benchmark_method in ("pose_only_uav", "rbp"):
             result["viewpoint_sequence_status"] = copy.deepcopy(
                 self.pose_only_ready_sequence)
             result["expected_viewpoint_ids"] = list(

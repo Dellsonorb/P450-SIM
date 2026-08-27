@@ -19,7 +19,7 @@ bound to the exact clean commits recorded by each trial.
   default identity transform is accepted by the aerial-ground bridge.
 - `manifests/source-lock.json` locks PX4, `sitl_gazebo`, exported P450 and Ground
   authority/source identities. `manifests/paper-artifact-lock.json` binds the
-  runner, adapters, launch files, scenarios, IRM map/generator and critical
+  runner, adapters, launch files, scenarios, RBP table/generator and critical
   frozen method parameters.
 - Bootstrap cannot make undeclared system upgrades. The environment verifier
   reports required failures separately from optional GUI/GPU/submodule warnings.
@@ -52,7 +52,7 @@ downstream. All completed paper-grade, fresh-process trials at clean S1 commit
 | `aerial_bev` | SUCCESS | PASS | PASS | PASS / 0.14592 m |
 | `task_aware` | SUCCESS | PASS | PASS | PASS / 0.14447 m |
 
-The external classical `irm` baseline was dynamically tested at clean commit
+The external `rbp` baseline (recorded under the former `irm` label) was dynamically tested at clean commit
 `bde79745cb961d90dc55d5f7ca33680ae5b81e1c`:
 
 - Clear: `paper_grade=true`, `SUCCESS`, 36 candidates, selected
@@ -72,7 +72,7 @@ summaries linked from `docs/PAPER_ARTIFACT.md`.
 
 - S1 was locally merged to `main` as `ef61670`; its feature branch was retained.
 - Paper-release infrastructure is isolated from frozen M1-M5 and Ground
-  algorithms. IRM is a separate external baseline and does not consume M4/M5
+  algorithms. RBP is a separate external baseline and does not consume M4/M5
   scores or Ground D435 observability scoring.
 - The Ground authority commit remains
   `72bea5be3a5d7944ee7413ca2bdcdab51baf6400`; the exported Ground snapshot is
@@ -100,7 +100,7 @@ The release content was verified on 2026-08-27 with these results:
   `git diff --check` PASS.
 - `Scripts/build_paper_baseline.sh`: PASS for the pinned PX4 SITL binary,
   Prometheus/common/simulator packages, complete Ground Noetic compatibility
-  overlay, M1-M5 consumers, deterministic IRM C++ service and benchmark runner.
+  overlay, M1-M5 consumers, deterministic RBP C++ service and benchmark runner.
 - `Scripts/verify_environment.py --json`: 13 PASS, zero FAIL and two WARN.
   Warnings were optional-submodule command status and 7.6 GiB free disk; neither
   is a required runtime failure. PX4 and `sitl_gazebo` commits, ROS packages,

@@ -72,7 +72,7 @@ class ReleaseLayoutTest(unittest.TestCase):
 
     def test_release_build_sources_ground_before_ground_consumers(self):
         script = (ROOT / "Scripts/build_paper_baseline.sh").read_text()
-        overlay_build = script.index("prepare_ground_noetic_overlay.py")
+        overlay_build = script.index("prepare_scientific_ground_overlay.py")
         overlay_source = script.index(
             "system_baseline_ground_noetic_overlay/devel/setup.bash")
         ground_consumer = script.index(
@@ -138,21 +138,54 @@ class ReleaseLayoutTest(unittest.TestCase):
         }
         self.assertEqual(required - locked, set())
 
-    def test_paper_artifact_lock_covers_external_irm_method(self):
+    def test_paper_artifact_lock_covers_external_rbp_method(self):
         locked = set(json.loads(
             (ROOT / "manifests/paper-artifact-lock.json").read_text())["files"])
         required = {
-            "Modules/baselines/irm_base_placement/config/aubo_i5_side_up_irm.json",
-            "Modules/baselines/irm_base_placement/config/irm_base_placement.yaml",
-            "Modules/baselines/irm_base_placement/config/irm_smoke_scenarios.yaml",
+            "Modules/baselines/irm_base_placement/config/aubo_i5_side_up_rbp.json",
+            "Modules/baselines/irm_base_placement/config/rbp_base_placement.yaml",
+            "Modules/baselines/irm_base_placement/config/rbp_smoke_scenarios.yaml",
             "Modules/baselines/irm_base_placement/src/irm_base_placement/model.py",
             "Modules/baselines/irm_base_placement/src/irm_base_placement/map_generation.py",
             "Modules/baselines/irm_base_placement/src/deterministic_ik_service.cpp",
-            "Modules/baselines/irm_base_placement/scripts/irm_base_placement_node.py",
+            "Modules/baselines/irm_base_placement/scripts/rbp_base_placement_node.py",
             "Modules/baselines/irm_base_placement/scripts/generate_reachability_map.py",
             "Modules/baselines/irm_base_placement/launch/generate_reachability_map.launch",
-            "Modules/baselines/irm_base_placement/launch/irm_ground_downstream.launch",
+            "Modules/baselines/irm_base_placement/launch/rbp_ground_downstream.launch",
         }
+        self.assertEqual(required - locked, set())
+
+    def test_paper_artifact_lock_covers_scientific_freeze_contracts(self):
+        locked = set(json.loads(
+            (ROOT / "manifests/paper-artifact-lock.json").read_text())["files"])
+        required = {
+            "Scripts/build_paper_baseline.sh",
+            "docs/GT_INFORMATION_POLICY.md",
+            "docs/FINAL_SCIENTIFIC_FREEZE_AUDIT.md",
+            "Modules/aerial_ground_bridge/scripts/shared_world_preflight_gate.py",
+            "Modules/paper_benchmark/config/gt_consumers.yaml",
+            "Modules/paper_benchmark/scripts/audit_ground_truth_consumers.py",
+            "Modules/paper_benchmark/scripts/audit_rbp_naming.py",
+            "Modules/paper_benchmark/src/paper_benchmark/gt_policy.py",
+            "Modules/paper_benchmark/src/paper_benchmark/paper_experiment.py",
+            "Modules/paper_benchmark/src/paper_benchmark/analysis.py",
+            "Modules/paper_benchmark/src/paper_benchmark/plotting.py",
+            "Modules/paper_benchmark/analysis/analyze_benchmark.py",
+            "Modules/paper_benchmark/analysis/plot_benchmark.py",
+            "Modules/system_baseline_freeze/scripts/startup_stow_node.py",
+            "Modules/system_baseline_freeze/scripts/brick_stability_gate_node.py",
+            "Modules/system_baseline_freeze/scripts/baseline_trial_orchestrator.py",
+            "Modules/system_baseline_freeze/scripts/ground_pick_node_scientific.py",
+            "Modules/system_baseline_freeze/scripts/trial_ground_truth_evaluator.py",
+            "Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py",
+            "Modules/system_baseline_freeze/compat/noetic/guarded_attachment_gt_isolation.patch",
+            "Modules/system_baseline_freeze/compat/noetic/brick_pick_gt_isolation.patch",
+        }
+        for split in ("pilot", "formal"):
+            for family in ("O0T0", "O1T0", "O0T1", "O1T1", "T2"):
+                required.add(
+                    "Modules/paper_benchmark/config/paper_experiments/"
+                    f"{split}/{family}.yaml")
         self.assertEqual(required - locked, set())
 
     def test_generated_and_nested_git_directories_are_absent(self):

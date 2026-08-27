@@ -1,4 +1,4 @@
-"""Pure, auditable inverse-reachability representation and ranking."""
+"""Pure, auditable sampled-reachability representation and ranking."""
 
 from __future__ import annotations
 
@@ -275,7 +275,7 @@ def generate_candidates(brick_pose: Sequence[float], reachability: ReachabilityM
 
 
 def rank_feasible(values: Iterable[Tuple[Candidate, float, float]]):
-    """Classical IRM order: reachability, joint margin, then travel/turn."""
+    """RBP order: sampled reachability, joint margin, then travel/turn."""
     return sorted(
         values,
         key=lambda item: (-item[0].reachability, -item[0].joint_margin,

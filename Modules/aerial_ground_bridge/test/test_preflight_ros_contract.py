@@ -8,24 +8,30 @@ PACKAGE = pathlib.Path(__file__).resolve().parents[1]
 
 
 class PreflightRosContractTest(unittest.TestCase):
-    def test_gate_requires_armed_before_start_and_visibility_before_sampling(self):
+    def test_gate_requires_armed_and_t0_before_start_without_runtime_target_gt(self):
         source = (PACKAGE / "scripts" / "shared_world_preflight_gate.py").read_text()
-        arm = source.index("/m2/one_shot_relay/arm")
-        start = source.index("/m1_aerial_viewpoint_mission/start")
+        coordinate = source.split("def _coordinate_start", 1)[1].split(
+            "def _release_sampling", 1)[0]
+        arm = coordinate.index("self.arm_relay()")
+        t0 = coordinate.index("self.mark_t0()")
+        start = coordinate.index("self.start_mission()")
         self.assertLess(arm, start)
+        self.assertLess(t0, start)
         for token in (
             "/m2/raw_viewpoint_state",
             "/m1/viewpoint_state",
             "SAMPLING:",
             "/gazebo/get_model_state",
             "camera/color/camera_info",
-            "lookup_transform",
-            "check_optical_visibility",
-            "p450_world_pose",
             "relay_armed",
             "PREFLIGHT_FAILED",
         ):
             self.assertIn(token, source)
+        runtime = source.split("def _release_sampling", 1)[1].split(
+            "def _raw_state_cb", 1)[0]
+        self.assertNotIn("get_model_state", runtime)
+        self.assertNotIn("lookup_transform", runtime)
+        self.assertNotIn("check_optical_visibility", runtime)
 
     def test_gate_is_installed_and_dependencies_are_declared(self):
         cmake = (PACKAGE / "CMakeLists.txt").read_text()

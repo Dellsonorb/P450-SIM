@@ -17,7 +17,7 @@ target_link_libraries(deterministic_ik_service ${catkin_LIBRARIES})
 
 catkin_install_python(PROGRAMS
   scripts/generate_reachability_map.py
-  scripts/irm_base_placement_node.py
+  scripts/rbp_base_placement_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 

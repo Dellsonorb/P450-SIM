@@ -13,12 +13,12 @@ The v1 schemas define five controlled baseline adapters:
 | `ground_only` | Ground initial discovery → frozen downstream | `clear_nominal_side_up` |
 | `pose_only_uav` | P450 pose → one frozen Pose-only approach → downstream | `clear_nominal_side_up` |
 | `aerial_bev` | the same one Pose-only approach, audited/gated by `AerialEvidenceEvaluator` | `clear_nominal_side_up` |
-| `irm` | P450 pose → AUBO i5 inverse-reachability candidates → common Ground safety/downstream | directed clear + obstacle only |
+| `rbp` | P450 pose → sampled AUBO i5 IK/reachability candidates → common Ground safety/downstream | directed clear + obstacle only |
 | `task_aware` | P450 pose + M5 evidence + M4 multi-candidate selection → downstream | `clear_nominal_side_up` |
 
 `aerial_bev` never invokes M4 multi-candidate generation or the task-aware
 scorer. YAML selects a registered adapter; it cannot provide a shell command.
-The external `irm` adapter never starts M5/M4 and ranks only offline MoveIt IK
+The external `rbp` adapter never starts M5/M4 and ranks only offline MoveIt IK
 reachability/joint margin before Ground travel tie-breaks.
 
 ## Validate inputs
@@ -104,5 +104,42 @@ Runtime/bootstrap/teardown failures are recorded separately as
 `INFRASTRUCTURE_FAILED`; they are never counted as an algorithm failure.
 
 The runner intentionally has no distributed scheduler, Docker orchestration,
-paper-scale statistics, or new capture framework. Existing visual evidence
+or new capture framework. Existing visual evidence
 emitted by the frozen runtime is retained and hashed when present.
+
+## Frozen experiment splits
+
+`config/paper_experiments/pilot/` is the development split and
+`config/paper_experiments/formal/` is the evaluation split. Each contains the
+five canonical families `O0T0`, `O1T0`, `O0T1`, `O1T1`, and `T2`. The formal
+files become immutable at the candidate freeze and must never be used to tune
+M4, RBP, perception, or Ground parameters. These configurations have not been
+run by this freeze task.
+
+## Statistics and plots
+
+After paper-grade trial directories have been copied to the new artifact SSD:
+
+```bash
+export PYTHONPATH="$PWD/Modules/paper_benchmark/src"
+
+python3 Modules/paper_benchmark/analysis/analyze_benchmark.py \
+  /media/$USER/P450_PAPER/trials \
+  --output-dir /media/$USER/P450_PAPER/analysis/freeze-01
+
+python3 Modules/paper_benchmark/analysis/plot_benchmark.py \
+  --analysis-dir /media/$USER/P450_PAPER/analysis/freeze-01 \
+  --output-dir /media/$USER/P450_PAPER/figures/freeze-01
+```
+
+The analyzer writes `summary.csv`, `method_summary.csv`,
+`scenario_summary.csv`, `stage_success.csv`, and
+`failure_distribution.csv`. Empty measurements remain empty/`null`, not zero.
+Non-paper-grade, infrastructure-failed, and invalid trials are retained in the
+trial table but excluded from scientific denominators. Binomial rates include
+success counts, valid totals, and 95% Wilson intervals. The plotter reads these
+tables and emits five figure classes as both PDF and PNG; no current smoke
+number is embedded in plotting code.
+
+Ground-truth policy and its executable consumer inventory are documented in
+[`../../docs/GT_INFORMATION_POLICY.md`](../../docs/GT_INFORMATION_POLICY.md).

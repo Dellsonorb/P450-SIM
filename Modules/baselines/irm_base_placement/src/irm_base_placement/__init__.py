@@ -1,1 +1,1 @@
-"""Classical inverse-reachability base placement baseline."""
+"""Reachability-Based Base Placement (RBP) baseline."""

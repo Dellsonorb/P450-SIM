@@ -28,7 +28,7 @@ public:
     if (!model_)
       throw std::runtime_error("robot model is unavailable");
     server_ = node_.advertiseService(
-        "/irm/deterministic_compute_ik",
+        "/rbp/deterministic_compute_ik",
         &DeterministicIkService::solve, this);
   }
 
@@ -137,7 +137,7 @@ private:
 
 int main(int argc, char** argv)
 {
-  ros::init(argc, argv, "irm_deterministic_ik_service");
+  ros::init(argc, argv, "rbp_deterministic_ik_service");
   try
   {
     DeterministicIkService service;
@@ -145,7 +145,7 @@ int main(int argc, char** argv)
   }
   catch (const std::exception& error)
   {
-    ROS_FATAL_STREAM("IRM deterministic IK startup failed: " << error.what());
+    ROS_FATAL_STREAM("RBP deterministic IK startup failed: " << error.what());
     return 1;
   }
   return 0;

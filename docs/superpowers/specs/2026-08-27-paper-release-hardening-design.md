@@ -17,7 +17,8 @@ infrastructure is mixed into the stable branch:
 1. finish S1 and locally merge it into `main`;
 2. create `feature/paper-release-hardening` for portability and repository
    presentation work;
-3. create `feature/irm-baseline` for the isolated external comparison.
+3. create `feature/irm-baseline` for the isolated external comparison (later
+   reclassified without algorithm changes as RBP).
 
 No phase pushes, rewrites history, deletes historical evidence, creates a tag,
 or uploads artifacts.
@@ -112,17 +113,17 @@ The paper artifact lock records source commits and hashes for the canonical
 scenario, baseline config, sensor settings, frozen method parameters, and
 runner.
 
-## IRM external baseline
+## RBP external baseline (terminology correction)
 
-IRM is isolated under `Modules/baselines/irm_base_placement`. It builds an
-offline inverse-reachability representation from the pinned AUBO i5 robot
+RBP is isolated under the legacy path `Modules/baselines/irm_base_placement`.
+It builds an offline sampled IK/reachability representation from the pinned AUBO i5 robot
 model and maps a side-up grasp target to BUNKER base-pose candidates. Runtime
 selection is based on manipulation reachability, followed only by the common
 Ground footprint/costmap/make-plan safety filters. It consumes neither M5
 aerial evidence nor M4 scoring, Ground D435 observability scoring, or any
 task-aware multi-factor score.
 
-The IRM adapter emits the same Approach Pose interface as other methods and
+The RBP adapter emits the same Approach Pose interface as other methods and
 uses the same frozen Navigation/Refine/Pick downstream. Acceptance is limited
 to unit tests, a reachability visualization, one clear smoke, and one obstacle
 smoke. It is added to the strict baseline registry only after those checks.

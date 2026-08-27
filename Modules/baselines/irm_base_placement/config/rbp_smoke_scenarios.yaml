@@ -2,7 +2,7 @@ expected_count: 2
 strategies: [aerial]
 expectations:
   clear_nominal_side_up: e2e_success
-  irm_side_obstacle_side_up: e2e_success
+  rbp_side_obstacle_side_up: e2e_success
 scenarios:
   - id: clear_nominal_side_up
     condition: O0T0
@@ -14,7 +14,7 @@ scenarios:
     ground_view_origin: [0.55, 0.0, 1.05]
     obstacles: []
 
-  - id: irm_side_obstacle_side_up
+  - id: rbp_side_obstacle_side_up
     condition: O0T1
     bunker_pose: [0.0, 0.0, 0.36, 0.0]
     brick_pose: [1.80, 0.00, 0.0575, 0.00]
@@ -23,7 +23,7 @@ scenarios:
     viewpoint_command_pose: [0.0, 0.0, 1.05, -1.350796]
     ground_view_origin: [0.55, 0.0, 1.05]
     obstacles:
-      - model: irm_direct_blocker
+      - model: rbp_direct_blocker
         role: traversal
         pose: [1.25, 0.45, 0.35, 0.00]
         size: [0.18, 0.20, 0.70]

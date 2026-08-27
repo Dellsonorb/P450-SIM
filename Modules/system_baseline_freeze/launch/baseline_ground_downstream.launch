@@ -130,8 +130,10 @@
     <rosparam param="target_positions">[0.0, -0.3, -0.6, 0.0, 1.5, 0.0]</rosparam>
     <param name="travel_stow_projection" value="CHASSIS_CONTAINED"/>
     <rosparam param="brick_dimensions">[0.240, 0.053, 0.115]</rosparam>
-    <param name="reference_entity" value="bunker_aubo"/>
     <param name="reference_frame" value="base_link"/>
+    <param name="task_brick_pose_topic"
+           value="/ground_pick/refined_brick_pose"/>
+    <param name="task_pose_max_age" value="1.0"/>
     <param name="planning_time" value="8.0"/>
     <param name="planning_attempts" value="8"/>
     <param name="velocity_scaling" value="0.15"/>
@@ -184,8 +186,8 @@
   <node name="pick_log_contract_adapter" pkg="system_baseline_freeze"
         type="pick_log_contract_adapter.py" output="screen" required="true"/>
 
-  <node name="ground_pick_orchestrator" pkg="ground_pick_orchestrator"
-        type="ground_pick_node.py" output="screen" required="true">
+  <node name="ground_pick_orchestrator" pkg="system_baseline_freeze"
+        type="ground_pick_node_scientific.py" output="screen" required="true">
     <rosparam command="load"
               file="$(find ground_pick_orchestrator)/config/mission.yaml"/>
     <!-- Compatibility wall-clock envelope only: the unchanged 8.7 s ROS-time

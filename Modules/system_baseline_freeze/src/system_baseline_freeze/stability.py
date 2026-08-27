@@ -67,6 +67,7 @@ class BrickStabilityGate:
         self.reason = "NO_OBSERVATION"
         self.stable_since = None
         self.last_observation = None
+        self.t0_ros_time = None
 
     def _audit(self, observation=None, now=None):
         audit = {
@@ -74,6 +75,7 @@ class BrickStabilityGate:
             "reason": self.reason,
             "stable_since": self.stable_since,
             "stable_duration": 0.0,
+            "t0_ros_time": self.t0_ros_time,
         }
         if now is not None and self.stable_since is not None:
             audit["stable_duration"] = max(0.0, float(now) - self.stable_since)
@@ -178,4 +180,16 @@ class BrickStabilityGate:
         if self.state == "READY":
             self.state = "COMPLETE"
             self.reason = "COARSE_RELEASED"
+        return self._result(self.last_observation, now)
+
+    def mark_t0(self, now):
+        """Latch the PRE_TRIAL/ROBOT_EXECUTION boundary exactly once."""
+        if self.state == "COMPLETE":
+            return self._result(self.last_observation, now)
+        if self.state != "READY":
+            self.reason = "T0_REQUIRES_READY"
+            return self._result(self.last_observation, now)
+        self.t0_ros_time = float(now)
+        self.state = "COMPLETE"
+        self.reason = "T0_LATCHED"
         return self._result(self.last_observation, now)

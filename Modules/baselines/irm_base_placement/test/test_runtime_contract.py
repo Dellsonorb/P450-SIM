@@ -14,17 +14,24 @@ REPO = ROOT.parents[2]
 
 
 class RuntimeContractTest(unittest.TestCase):
+    def test_public_runtime_identity_is_rbp_not_classical_irm(self):
+        source = (ROOT / "scripts/rbp_base_placement_node.py").read_text()
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn('"baseline": "rbp"', source)
+        self.assertIn("Reachability-Based Base Placement (RBP)", readme)
+        self.assertNotIn("classical IRM", readme)
+
     def test_launch_replaces_only_approach_and_has_no_m4_m5(self):
-        launch = (ROOT / "launch/irm_ground_downstream.launch").read_text()
+        launch = (ROOT / "launch/rbp_ground_downstream.launch").read_text()
         ET.fromstring(launch)
         self.assertIn("baseline_ground_downstream.launch", launch)
-        self.assertIn("irm_base_placement_node.py", launch)
+        self.assertIn("rbp_base_placement_node.py", launch)
         self.assertNotIn("task_aware_approach", launch)
         self.assertNotIn("aerial_traversability", launch)
         self.assertNotIn("observability", launch.lower())
 
     def test_runtime_node_uses_ground_safety_not_m4_scoring(self):
-        source = (ROOT / "scripts/irm_base_placement_node.py").read_text()
+        source = (ROOT / "scripts/rbp_base_placement_node.py").read_text()
         for forbidden in ("task_aware_approach", "aerial_traversability",
                           "ScoringWeights", "ObservabilityMetrics"):
             self.assertNotIn(forbidden, source)
@@ -33,7 +40,7 @@ class RuntimeContractTest(unittest.TestCase):
             self.assertIn(required, source)
 
     def test_selected_candidate_is_revalidated_before_publication(self):
-        source = (ROOT / "scripts/irm_base_placement_node.py").read_text()
+        source = (ROOT / "scripts/rbp_base_placement_node.py").read_text()
         self.assertRegex(source, re.compile(r"_evaluate\(\s+\(selected,"))
         self.assertIn("CANDIDATE_INVALIDATED_ON_REVALIDATION", source)
         revalidation = source.index("revalidated, revalidation_audit")
@@ -41,16 +48,16 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertLess(revalidation, publication)
 
     def test_real_map_names_actual_aubo_chain(self):
-        text = (ROOT / "config/aubo_i5_side_up_irm.json").read_text()
+        text = (ROOT / "config/aubo_i5_side_up_rbp.json").read_text()
         self.assertIn('"model": "AUBO i5"', text)
         self.assertIn('"base_frame": "aubo_i5_base_link"', text)
         self.assertIn('"tip_frame": "gripper_tcp_link"', text)
 
     def test_runtime_threshold_keeps_multiple_collision_checked_candidates(self):
         document = json.loads(
-            (ROOT / "config/aubo_i5_side_up_irm.json").read_text())
+            (ROOT / "config/aubo_i5_side_up_rbp.json").read_text())
         configuration = yaml.safe_load(
-            (ROOT / "config/irm_base_placement.yaml").read_text())
+            (ROOT / "config/rbp_base_placement.yaml").read_text())
         threshold = float(configuration["minimum_reachability"])
         candidates = [item for item in document["samples"]
                       if float(item["reachability"]) >= threshold]
@@ -58,9 +65,9 @@ class RuntimeContractTest(unittest.TestCase):
 
     def test_checked_map_covers_front_facing_and_multiple_base_angles(self):
         document = json.loads(
-            (ROOT / "config/aubo_i5_side_up_irm.json").read_text())
+            (ROOT / "config/aubo_i5_side_up_rbp.json").read_text())
         configuration = yaml.safe_load(
-            (ROOT / "config/irm_base_placement.yaml").read_text())
+            (ROOT / "config/rbp_base_placement.yaml").read_text())
         threshold = float(configuration["minimum_reachability"])
         yaws = [float(item["relative_tool_yaw"])
                 for item in document["samples"]
@@ -78,17 +85,17 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn("request.ik_request.timeout = rospy.Duration(0.0)", source)
         self.assertIn("validity_request.robot_state = response.solution", source)
         self.assertIn("validity = state_validity(validity_request)", source)
-        self.assertIn("/irm/deterministic_compute_ik", source)
+        self.assertIn("/rbp/deterministic_compute_ik", source)
         self.assertIn("getPositionIK", server)
         self.assertNotIn("searchPositionIK", server)
         self.assertIn("deterministic_ik_service", launch)
 
     def test_obstacle_smoke_geometry_intersects_navigation_laser_plane(self):
         matrix = yaml.safe_load(
-            (ROOT / "config/irm_smoke_scenarios.yaml").read_text())
+            (ROOT / "config/rbp_smoke_scenarios.yaml").read_text())
         scenario = next(
             item for item in matrix["scenarios"]
-            if item["id"] == "irm_side_obstacle_side_up")
+            if item["id"] == "rbp_side_obstacle_side_up")
         obstacle = scenario["obstacles"][0]
         laser_height = float(scenario["bunker_pose"][2]) + 0.25
         obstacle_bottom = obstacle["pose"][2] - obstacle["size"][2] * 0.5
@@ -96,12 +103,12 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertLessEqual(obstacle_bottom, laser_height)
         self.assertGreaterEqual(obstacle_top, laser_height + 0.02)
 
-    def test_obstacle_smoke_blocks_direct_but_leaves_lateral_irm_path(self):
+    def test_obstacle_smoke_blocks_direct_but_leaves_lateral_rbp_path(self):
         matrix = yaml.safe_load(
-            (ROOT / "config/irm_smoke_scenarios.yaml").read_text())
+            (ROOT / "config/rbp_smoke_scenarios.yaml").read_text())
         scenario = next(
             item for item in matrix["scenarios"]
-            if item["id"] == "irm_side_obstacle_side_up")
+            if item["id"] == "rbp_side_obstacle_side_up")
         obstacle = scenario["obstacles"][0]
         obstacle_x, obstacle_y = obstacle["pose"][:2]
         obstacle_half_x = obstacle["size"][0] * 0.5

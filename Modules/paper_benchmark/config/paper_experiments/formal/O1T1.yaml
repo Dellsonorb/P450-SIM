@@ -1,0 +1,21 @@
+schema_version: 1
+scenario_id: formal_o1t1_occluded_direct_blocked
+split: evaluation
+family: O1T1
+random_seed: 1004
+environment:
+  environment_type: separated_screen_and_direct_blocker
+  obstacle_density: medium
+  occlusion_class: O1
+  traversability_class: T1
+  brick: {frame: world, pose: [1.96, 0.08, 0.0575, 0.610865], orientation_mode: side_up, dimensions: [0.240, 0.115, 0.053]}
+  obstacles:
+    - {id: formal_o1t1_screen, role: occlusion, geometry: box, pose: [0.88, 0.66, 0.80, 0.00], size: [0.08, 0.16, 0.40]}
+    - {id: formal_o1t1_upper_blocker, role: traversal, geometry: box, pose: [1.54, 0.48, 0.40, 0.00], size: [0.18, 0.42, 0.80]}
+perception:
+  sensor_config: p450_d435_mid360_frozen
+  uav_viewpoint_sequence:
+    - {id: north_center, world_pose: [1.96, 1.88, 1.26, -1.350796]}
+    - {id: north_east, world_pose: [2.61, 1.78, 1.26, -1.715998]}
+    - {id: east, world_pose: [5.01, 0.08, 1.26, 3.141593]}
+expected_scientific_property: A sightline-only screen and a spatially separate upper task blocker instantiate independent O1 and T1 factors.

@@ -18,7 +18,7 @@ ADAPTERS = {
     "ground_only": "ground_only",
     "pose_only_uav": "pose_only_uav",
     "aerial_bev": "aerial_bev_single_candidate",
-    "irm": "irm_base_placement",
+    "rbp": "reachability_based_base_placement",
     "task_aware": "task_aware",
 }
 BRICK_DIMENSIONS = (0.240, 0.115, 0.053)

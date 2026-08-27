@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the checked-in AUBO i5 IRM table from MoveIt /compute_ik."""
+"""Generate the checked-in AUBO i5 RBP table from MoveIt /compute_ik."""
 
 import argparse
 import hashlib
@@ -102,7 +102,7 @@ def main():
     parser.add_argument("--service-timeout", type=float, default=30.0)
     arguments = parser.parse_args(rospy.myargv()[1:])
 
-    rospy.init_node("irm_reachability_map_generator", anonymous=True)
+    rospy.init_node("rbp_reachability_map_generator", anonymous=True)
     urdf = rospy.get_param("/robot_description")
     identity = kinematic_identity(
         urdf, arguments.base_frame, arguments.tip_frame)
@@ -111,11 +111,11 @@ def main():
     radii = tuple(float(item) for item in arguments.radii.split(","))
     specifications = _specifications(radii, arguments.yaw_step_degrees)
     rospy.wait_for_service(
-        "/irm/deterministic_compute_ik", timeout=arguments.service_timeout)
+        "/rbp/deterministic_compute_ik", timeout=arguments.service_timeout)
     rospy.wait_for_service(
         "/check_state_validity", timeout=arguments.service_timeout)
     compute_ik = rospy.ServiceProxy(
-        "/irm/deterministic_compute_ik", GetPositionIK)
+        "/rbp/deterministic_compute_ik", GetPositionIK)
     state_validity = rospy.ServiceProxy(
         "/check_state_validity", GetStateValidity)
     pregrasp_solutions = {}
@@ -167,7 +167,7 @@ def main():
     samples = build_reachability_samples(
         specifications, arguments.seed_count, evaluate)
     if not samples:
-        raise RuntimeError("MoveIt did not find any complete IRM sample")
+        raise RuntimeError("MoveIt did not find any complete RBP sample")
     document = {
         "schema_version": 1,
         "robot": {

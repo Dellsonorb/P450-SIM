@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classical IRM base placement with frozen Ground safety/path authority."""
+"""Sampled reachability/IK base placement with frozen Ground safety authority."""
 
 import copy
 import json
@@ -74,7 +74,7 @@ def _interpolate(path, linear_step, angular_step):
     return tuple(result)
 
 
-class IrmBasePlacementNode:
+class RbpBasePlacementNode:
     def __init__(self):
         self.target_frame = rospy.get_param("~target_frame", "odom").lstrip("/")
         self.robot_frame = rospy.get_param("~robot_frame", "base_link").lstrip("/")
@@ -142,7 +142,7 @@ class IrmBasePlacementNode:
             rospy.get_param("~status_topic", "/bunker/approach_status"),
             String, queue_size=10, latch=True)
         self.markers = rospy.Publisher(
-            rospy.get_param("~marker_topic", "/irm/reachability_markers"),
+            rospy.get_param("~marker_topic", "/rbp/reachability_markers"),
             MarkerArray, queue_size=1, latch=True)
         self.lock = threading.RLock()
         self.costmap = None
@@ -164,7 +164,7 @@ class IrmBasePlacementNode:
 
     def _publish_status(self, state, reason="", **values):
         payload = {
-            "baseline": "irm",
+            "baseline": "rbp",
             "state": state,
             "reason": reason,
             "stamp": rospy.Time.now().to_sec(),
@@ -173,7 +173,7 @@ class IrmBasePlacementNode:
         }
         payload.update(values)
         self.status.publish(String(data=json.dumps(payload, sort_keys=True)))
-        rospy.loginfo("[IRM] %s", json.dumps(payload, sort_keys=True))
+        rospy.loginfo("[RBP] %s", json.dumps(payload, sort_keys=True))
 
     def _costmap_callback(self, message):
         try:
@@ -415,7 +415,7 @@ class IrmBasePlacementNode:
             marker = Marker()
             marker.header.frame_id = self.target_frame
             marker.header.stamp = stamp
-            marker.ns = "irm_candidates"
+            marker.ns = "rbp_candidates"
             marker.id = index
             marker.type = Marker.ARROW
             marker.action = Marker.ADD
@@ -436,7 +436,7 @@ class IrmBasePlacementNode:
         brick = Marker()
         brick.header.frame_id = self.target_frame
         brick.header.stamp = stamp
-        brick.ns = "irm_target"
+        brick.ns = "rbp_target"
         brick.id = 10000
         brick.type = Marker.CUBE
         brick.action = Marker.ADD
@@ -466,7 +466,7 @@ class IrmBasePlacementNode:
             if not ranked:
                 self._visualize(candidates, audit, "", brick)
                 self._publish_status(
-                    "REJECTED", "NO_SAFE_IRM_CANDIDATE",
+                    "REJECTED", "NO_SAFE_RBP_CANDIDATE",
                     candidate_count=len(candidates),
                     safe_candidate_count=0, candidates=audit)
                 return
@@ -523,7 +523,7 @@ class IrmBasePlacementNode:
                     "NAVIGATION_FAILED", "ACTION_STATE_{}".format(state),
                     **self.last_audit)
         except Exception as error:
-            rospy.logerr("[IRM] processing failed: %s", error)
+            rospy.logerr("[RBP] processing failed: %s", error)
             self._publish_status("REJECTED", "PROCESSING_ERROR",
                                  detail=str(error))
         finally:
@@ -532,6 +532,6 @@ class IrmBasePlacementNode:
 
 
 if __name__ == "__main__":
-    rospy.init_node("irm_base_placement")
-    IrmBasePlacementNode()
+    rospy.init_node("rbp_base_placement")
+    RbpBasePlacementNode()
     rospy.spin()

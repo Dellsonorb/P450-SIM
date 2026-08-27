@@ -35,12 +35,11 @@ for package in brick_aerial_perception aerial_ground_bridge aerial_traversabilit
 done
 
 export PYTHONPATH="${REPO_ROOT}/Modules/aerial_ground_bridge/src:${PYTHONPATH:-}"
-python3 "${REPO_ROOT}/Modules/aerial_ground_bridge/scripts/prepare_ground_noetic_overlay.py" \
+python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
   --config "${REPO_ROOT}/Modules/system_baseline_freeze/config/ground_overlay.yaml" \
   --overlay "${REPO_ROOT}/build/system_baseline_ground_noetic_overlay" \
   --bunker-mobile-manipulation-plugin \
-    "${REPO_ROOT}/Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp" \
-  --clean-build --build
+    "${REPO_ROOT}/Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp"
 source "${REPO_ROOT}/build/system_baseline_ground_noetic_overlay/devel/setup.bash" --extend
 
 # These packages consume the frozen Ground overlay (notably bunker_navigation),

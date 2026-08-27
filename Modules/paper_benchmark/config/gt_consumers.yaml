@@ -1,0 +1,140 @@
+schema_version: 1
+
+# Active paper-trial call graph. Retired smoke monitors are intentionally not
+# classified as current consumers; adding GT access to any file below fails
+# the audit until it is declared.
+scan_files:
+  - Modules/paper_benchmark/scripts/paper_trial_orchestrator.py
+  - Modules/paper_benchmark/scripts/aerial_bev_action_gate_node.py
+  - Modules/system_baseline_freeze/scripts/baseline_trial_orchestrator.py
+  - Modules/system_baseline_freeze/scripts/startup_stow_node.py
+  - Modules/system_baseline_freeze/scripts/ground_pick_node_scientific.py
+  - Modules/aerial_ground_bridge/scripts/shared_world_preflight_gate.py
+  - Modules/brick_aerial_perception/scripts/world_tf_bridge.py
+  - Modules/brick_aerial_perception/scripts/aerial_brick_pose_node.py
+  - Modules/aerial_traversability/scripts/aerial_traversability_node.py
+  - Modules/task_aware_approach/scripts/task_aware_approach_node.py
+  - Modules/task_aware_approach/scripts/task_aware_approach_multiview_node.py
+  - Modules/baselines/irm_base_placement/scripts/rbp_base_placement_node.py
+  - Ground/src/bunker_aubo_project/bunker_navigation/scripts/approach_pose_node.py
+  - Ground/src/bunker_aubo_project/bunker_navigation/scripts/heading_gate_node.py
+  - Ground/src/bunker_aubo_project/brick_rgbd_perception/scripts/brick_rgbd_node.py
+  - Ground/src/bunker_aubo_project/brick_rgbd_perception/scripts/brick_pose_estimator.py
+  - Ground/src/bunker_aubo_project/brick_visual_pick/scripts/brick_pose_gate.py
+  - Modules/uav_control/src/uav_estimator.cpp
+  - Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py
+  - Modules/ground_aerial_benchmark/scripts/m32_diagnostics.py
+  - Modules/system_baseline_freeze/scripts/brick_stability_gate_node.py
+  - Modules/system_baseline_freeze/scripts/trial_ground_truth_evaluator.py
+  - Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp
+
+consumers:
+  - id: shared_world_preflight_initial_geometry
+    file: Modules/aerial_ground_bridge/scripts/shared_world_preflight_gate.py
+    node: m2_shared_world_preflight_gate
+    interface: /gazebo/get_model_state
+    information: P450/BUNKER/Brick initial existence and geometry before t0
+    category: PRE_TRIAL
+    affects_decision: true
+    pattern: /gazebo/get_model_state
+    active: true
+
+  - id: brick_stability_pretrial
+    file: Modules/system_baseline_freeze/scripts/brick_stability_gate_node.py
+    node: brick_stability_gate
+    interface: /gazebo/model_states
+    information: Brick initial pose, tilt, speed, and settling before t0
+    category: PRE_TRIAL
+    affects_decision: true
+    pattern: /gazebo/model_states
+    active: true
+
+  - id: p450_world_tf_ego_localization
+    file: Modules/brick_aerial_perception/scripts/world_tf_bridge.py
+    node: m1_world_tf_bridge
+    interface: /uav1/prometheus/ground_truth
+    information: P450 ego pose used as the simulation perfect-localization TF
+    category: EGO_STATE
+    affects_decision: true
+    pattern: prometheus/ground_truth
+    active: true
+
+  - id: p450_control_ego_localization
+    file: Modules/uav_control/src/uav_estimator.cpp
+    node: uav_control_main_1
+    interface: /uav1/prometheus/ground_truth
+    information: P450 ego state used by the common simulation flight controller
+    category: EGO_STATE
+    affects_decision: true
+    pattern: prometheus/ground_truth
+    active: true
+
+  - id: trial_pretrial_model_validation
+    file: Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py
+    node: paper_trial_orchestrator
+    interface: /gazebo/get_model_state
+    information: model existence and initial snapshots before t0
+    category: PRE_TRIAL
+    affects_decision: true
+    pattern: /gazebo/get_model_state
+    active: true
+
+  - id: trial_ego_state
+    file: Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py
+    node: paper_trial_orchestrator
+    interface: /gazebo/get_model_state
+    information: P450/BUNKER ego pose for landing, path length, and robot readiness
+    category: EGO_STATE
+    affects_decision: true
+    pattern: /gazebo/get_model_state
+    active: true
+
+  - id: trial_terminal_evaluation
+    file: Modules/ground_aerial_benchmark/scripts/m3_trial_orchestrator.py
+    node: paper_trial_orchestrator
+    interface: /gazebo/get_model_state
+    information: terminal Brick/robot pose and metric snapshots in EVALUATOR phase
+    category: EVALUATOR
+    affects_decision: false
+    pattern: /gazebo/get_model_state
+    active: true
+
+  - id: m32_diagnostics_model_query
+    file: Modules/ground_aerial_benchmark/scripts/m32_diagnostics.py
+    node: baseline_ground_diagnostics
+    interface: /gazebo/get_model_state
+    information: output-only phase diagnostic snapshots
+    category: EVALUATOR
+    affects_decision: false
+    pattern: /gazebo/get_model_state
+    active: true
+
+  - id: m32_diagnostics_model_stream
+    file: Modules/ground_aerial_benchmark/scripts/m32_diagnostics.py
+    node: baseline_ground_diagnostics
+    interface: /gazebo/model_states
+    information: output-only Brick trajectory diagnostics
+    category: EVALUATOR
+    affects_decision: false
+    pattern: /gazebo/model_states
+    active: true
+
+  - id: terminal_ground_truth_evaluator
+    file: Modules/system_baseline_freeze/scripts/trial_ground_truth_evaluator.py
+    node: trial_ground_truth_evaluator
+    interface: /gazebo/model_states
+    information: terminal Brick displacement, lift, and retrieval outcome
+    category: EVALUATOR
+    affects_decision: false
+    pattern: /gazebo/model_states
+    active: true
+
+  - id: bunker_physical_plugin_ego_pose
+    file: Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp
+    node: bunker_physical_planar_handoff_plugin
+    interface: Gazebo Model::WorldPose()
+    information: BUNKER self pose for velocity actuation and odometry
+    category: EGO_STATE
+    affects_decision: true
+    pattern: model_->WorldPose()
+    active: true

@@ -1,4 +1,4 @@
-"""Controlled adapters for four frozen methods and the isolated IRM baseline."""
+"""Controlled adapters for four frozen methods and the isolated RBP baseline."""
 
 from __future__ import annotations
 
@@ -453,7 +453,7 @@ class InternalFrozenAdapter(TaskAwareAdapter):
                 "Modules/aerial_traversability",
                 "Modules/task_aware_approach",
             ))
-        if self.method == "irm":
+        if self.method == "rbp":
             roots.append("Modules/baselines/irm_base_placement")
         return tuple(roots)
 
@@ -580,13 +580,13 @@ class AerialBevAdapter(InternalFrozenAdapter):
     })
 
 
-class IrmAdapter(InternalFrozenAdapter):
-    method = "irm"
-    adapter_name = "irm_base_placement"
-    candidate_policy = "inverse_reachability"
+class RbpAdapter(InternalFrozenAdapter):
+    method = "rbp"
+    adapter_name = "reachability_based_base_placement"
+    candidate_policy = "sampled_reachability_ik"
     required_nodes = frozenset({
         "/gazebo", "/uav1/mavros", "/m1_aerial_brick_pose",
-        "/irm_base_placement", "/move_base", "/brick_pick_node",
+        "/rbp_base_placement", "/move_base", "/brick_pick_node",
         "/robot_state_publisher",
     })
 
@@ -595,10 +595,10 @@ class IrmAdapter(InternalFrozenAdapter):
             "brick": [1.30, 0.00, 0.0575, 0.00],
             "obstacles": [],
         },
-        "irm_side_obstacle_side_up": {
+        "rbp_side_obstacle_side_up": {
             "brick": [1.80, 0.00, 0.0575, 0.00],
             "obstacles": [{
-                "id": "irm_direct_blocker", "role": "traversal",
+                "id": "rbp_direct_blocker", "role": "traversal",
                 "geometry": "box", "pose": [1.25, 0.45, 0.35, 0.00],
                 "size": [0.18, 0.20, 0.70],
             }],
@@ -614,7 +614,7 @@ class IrmAdapter(InternalFrozenAdapter):
                 not self._equal_vector(brick.get("pose"), expected["brick"]) or
                 environment.get("obstacles") != expected["obstacles"]):
             raise AdapterError(
-                "IRM smoke requires one of the two fixed IRM geometries")
+                "RBP smoke requires one of the two fixed RBP geometries")
 
     def build_command(self, repo_root: pathlib.Path, trial_dir: pathlib.Path,
                       gui: bool) -> ProcessSpec:
@@ -627,7 +627,7 @@ class IrmAdapter(InternalFrozenAdapter):
                     encoding="utf-8"))
                 scenario_id = str(document["id"])
             except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
-                raise AdapterError("cannot bind IRM runner scenario") from exc
+                raise AdapterError("cannot bind RBP runner scenario") from exc
         command = list(specification.command)
         command[command.index("--scenario-id") + 1] = scenario_id
         return ProcessSpec(
@@ -654,16 +654,16 @@ class IrmAdapter(InternalFrozenAdapter):
                 rendered.get("brick_pose"),
                 scenario["environment"]["brick"]["pose"]),
             "obstacles": rendered.get("obstacles") == expected_obstacles,
-            "method": result.get("benchmark_method") == "irm",
+            "method": result.get("benchmark_method") == "rbp",
             "candidate_policy": (
                 (result.get("method_runtime_audit") or {}).get(
-                    "candidate_policy") == "inverse_reachability"),
-            "irm_selected": (
-                approach.get("baseline") == "irm" and
+                    "candidate_policy") == "sampled_reachability_ik"),
+            "rbp_selected": (
+                approach.get("baseline") == "rbp" and
                 isinstance(selected.get("id"), str) and
                 int(approach.get("candidate_count", 0)) > 1),
         }
-        if scenario["id"] == "irm_side_obstacle_side_up":
+        if scenario["id"] == "rbp_side_obstacle_side_up":
             checks["physical_obstacle_audited"] = (
                 (result.get("traversal_obstacle_audit") or {}).get(
                     "costmap_observed") is True)
@@ -674,16 +674,16 @@ class IrmAdapter(InternalFrozenAdapter):
         if not all(checks.values()):
             failed = ", ".join(key for key, value in checks.items() if not value)
             raise AdapterError(
-                "IRM runtime evidence does not match hashed scenario: " + failed)
+                "RBP runtime evidence does not match hashed scenario: " + failed)
         return {"complete": True, "scenario_id": scenario["id"],
-                "method": "irm", "checks": checks}
+                "method": "rbp", "checks": checks}
 
 
 class AdapterRegistry:
     def __init__(self):
         adapters = (
             GroundOnlyAdapter(), PoseOnlyUavAdapter(), AerialBevAdapter(),
-            IrmAdapter(), TaskAwareAdapter())
+            RbpAdapter(), TaskAwareAdapter())
         self._adapters: Dict[str, FrozenAdapter] = {
             adapter.method: adapter for adapter in adapters}
 

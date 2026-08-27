@@ -12,7 +12,6 @@ import rospy
 from actionlib_msgs.msg import GoalStatus
 from control_msgs.msg import (FollowJointTrajectoryAction,
                               FollowJointTrajectoryGoal)
-from gazebo_msgs.srv import GetModelState
 from geometry_msgs.msg import PoseStamped
 from moveit_msgs.msg import (AllowedCollisionEntry, PlanningScene,
                              PlanningSceneComponents)
@@ -76,11 +75,12 @@ class StartupStowNode:
             "~gripper_joint_upper", 0.93))
         self.gripper_limit_tolerance = float(rospy.get_param(
             "~gripper_limit_tolerance", 0.005))
-        self.brick_model = rospy.get_param("~brick_model", "brick")
-        self.reference_entity = rospy.get_param(
-            "~reference_entity", "bunker_aubo")
         self.reference_frame = rospy.get_param(
             "~reference_frame", "base_link")
+        self.task_brick_pose_topic = rospy.get_param(
+            "~task_brick_pose_topic", "/ground_pick/refined_brick_pose")
+        self.task_pose_max_age = float(rospy.get_param(
+            "~task_pose_max_age", 1.0))
         self.brick_dimensions = tuple(float(value) for value in
                                       rospy.get_param(
                                           "~brick_dimensions",
@@ -124,8 +124,10 @@ class StartupStowNode:
             self.status_topic, String, queue_size=2, latch=True)
         self.joint_subscriber = rospy.Subscriber(
             "/joint_states", JointState, self._joint_cb, queue_size=30)
-        self.get_model = rospy.ServiceProxy(
-            "/gazebo/get_model_state", GetModelState)
+        self.latest_task_brick_pose = None
+        self.task_pose_subscriber = rospy.Subscriber(
+            self.task_brick_pose_topic, PoseStamped,
+            self._task_pose_cb, queue_size=1)
         self.action = actionlib.SimpleActionClient(
             "/arm_controller/follow_joint_trajectory",
             FollowJointTrajectoryAction)
@@ -154,7 +156,7 @@ class StartupStowNode:
             self.gripper_max_duration, self.gripper_position_tolerance,
             self.gripper_velocity_tolerance,
             self.gripper_joint_lower, self.gripper_joint_upper,
-            self.gripper_limit_tolerance])
+            self.gripper_limit_tolerance, self.task_pose_max_age])
         if (len(self.joint_names) != 6 or len(set(self.joint_names)) != 6 or
                 len(self.target) != 6 or len(self.brick_dimensions) != 3 or
                 not all(math.isfinite(value) for value in numbers) or
@@ -170,6 +172,7 @@ class StartupStowNode:
                     self.gripper_min_duration, self.gripper_max_duration,
                     self.gripper_position_tolerance,
                     self.gripper_velocity_tolerance) <= 0.0 or
+                self.task_pose_max_age <= 0.0 or
                 self.gripper_min_duration > self.gripper_max_duration or
                 self.gripper_joint_lower >= self.gripper_joint_upper or
                 self.gripper_limit_tolerance < 0.0 or
@@ -199,6 +202,10 @@ class StartupStowNode:
             self.gripper_settled = self.gripper_settle.observe(
                 now, stamp, message.name, message.position, message.velocity)
             self.lock.notify_all()
+
+    def _task_pose_cb(self, message):
+        with self.lock:
+            self.latest_task_brick_pose = copy.deepcopy(message)
 
     def _wait_joint_sample(self, deadline):
         with self.lock:
@@ -337,27 +344,6 @@ class StartupStowNode:
         self._publish("PREOPENED", "GRIPPER_FJT_PREOPEN_VERIFIED")
 
     def _add_collision_guards(self, deadline):
-        rospy.wait_for_service(
-            "/gazebo/get_model_state",
-            timeout=max(0.1, deadline - time.monotonic()))
-        response = self.get_model(self.brick_model, self.reference_entity)
-        if not response.success:
-            raise RuntimeError("BRICK_RELATIVE_POSE_UNAVAILABLE:" +
-                               response.status_message)
-        brick = PoseStamped()
-        brick.header.frame_id = self.reference_frame
-        brick.header.stamp = rospy.Time.now()
-        brick.pose = response.pose
-        if not all(math.isfinite(value) for value in (
-                brick.pose.position.x, brick.pose.position.y,
-                brick.pose.position.z, brick.pose.orientation.x,
-                brick.pose.orientation.y, brick.pose.orientation.z,
-                brick.pose.orientation.w)):
-            raise RuntimeError("BRICK_RELATIVE_POSE_NONFINITE")
-        self.scene.add_box(
-            "baseline_startup_brick_guard", brick,
-            size=self.brick_dimensions)
-
         ground = PoseStamped()
         ground.header.frame_id = "aubo_i5_base_link"
         ground.header.stamp = rospy.Time.now()
@@ -367,16 +353,37 @@ class StartupStowNode:
         self.scene.add_box(
             "baseline_startup_ground_guard", ground,
             size=(3.2, 4.0, 0.10))
-        required = {
-            "baseline_startup_brick_guard",
-            "baseline_startup_ground_guard",
-        }
+        required = {"baseline_startup_ground_guard"}
+        with self.lock:
+            brick = copy.deepcopy(self.latest_task_brick_pose)
+        if brick is not None:
+            age = (rospy.Time.now() - brick.header.stamp).to_sec()
+            values = (
+                brick.pose.position.x, brick.pose.position.y,
+                brick.pose.position.z, brick.pose.orientation.x,
+                brick.pose.orientation.y, brick.pose.orientation.z,
+                brick.pose.orientation.w,
+            )
+            if (brick.header.frame_id != self.reference_frame or
+                    not 0.0 <= age <= self.task_pose_max_age or
+                    not all(math.isfinite(value) for value in values)):
+                raise RuntimeError("TASK_POSE_BRICK_GUARD_INVALID")
+            brick.header.stamp = rospy.Time.now()
+            self.scene.add_box(
+                "baseline_startup_brick_guard", brick,
+                size=self.brick_dimensions)
+            required.add("baseline_startup_brick_guard")
+            self.audit["brick_guard_source"] = "TASK_POSE"
+            self.audit["brick_guard_pose"] = [
+                brick.pose.position.x, brick.pose.position.y,
+                brick.pose.position.z]
+        else:
+            # The bootstrap stow is chassis-contained. Never substitute
+            # scenario or Gazebo target truth for a missing task pose.
+            self.audit["brick_guard_source"] = "TASK_POSE_UNAVAILABLE"
         while not rospy.is_shutdown() and time.monotonic() < deadline:
             if required.issubset(set(self.scene.get_known_object_names())):
                 self.audit["collision_guards"] = sorted(required)
-                self.audit["brick_guard_pose"] = [
-                    brick.pose.position.x, brick.pose.position.y,
-                    brick.pose.position.z]
                 return
             rospy.rostime.wallsleep(0.05)
         raise RuntimeError("PLANNING_SCENE_GUARD_TIMEOUT")

@@ -1,0 +1,20 @@
+schema_version: 1
+scenario_id: pilot_o1t0_occluded_corridor_clear
+split: development
+family: O1T0
+random_seed: 102
+environment:
+  environment_type: elevated_sightline_screen
+  obstacle_density: low
+  occlusion_class: O1
+  traversability_class: T0
+  brick: {frame: world, pose: [1.80, 0.00, 0.0575, 0.349066], orientation_mode: side_up, dimensions: [0.240, 0.115, 0.053]}
+  obstacles:
+    - {id: pilot_o1_screen, role: occlusion, geometry: box, pose: [0.80, 0.58, 0.80, 0.00], size: [0.08, 0.16, 0.40]}
+perception:
+  sensor_config: p450_d435_mid360_frozen
+  uav_viewpoint_sequence:
+    - {id: north_center, world_pose: [1.80, 1.80, 1.26, -1.350796]}
+    - {id: north_east, world_pose: [2.45, 1.70, 1.26, -1.715998]}
+    - {id: east, world_pose: [4.85, 0.00, 1.26, 3.141593]}
+expected_scientific_property: The elevated screen intersects the Ground camera sightline while remaining outside the padded direct base corridor.

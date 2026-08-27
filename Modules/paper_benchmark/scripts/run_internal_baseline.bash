@@ -14,7 +14,7 @@ OVERLAY_ROOT="${REPO_ROOT}/build/system_baseline_ground_noetic_overlay"
 OVERLAY_CONFIG="${REPO_ROOT}/Modules/system_baseline_freeze/config/ground_overlay.yaml"
 PHYSICAL_MOBILE_PLUGIN="${REPO_ROOT}/Modules/system_baseline_freeze/compat/noetic/physical_planar_handoff_plugin.cpp"
 MATRIX="${REPO_ROOT}/Modules/system_baseline_freeze/config/smoke_scenarios.yaml"
-IRM_MATRIX="${REPO_ROOT}/Modules/baselines/irm_base_placement/config/irm_smoke_scenarios.yaml"
+RBP_MATRIX="${REPO_ROOT}/Modules/baselines/irm_base_placement/config/rbp_smoke_scenarios.yaml"
 SYSTEM_PATH="/opt/ros/noetic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 METHOD=""
 SCENARIO_ID=""
@@ -48,13 +48,13 @@ done
 
 case "${METHOD}" in
   ground_only) STRATEGY="ground" ;;
-  pose_only_uav|aerial_bev|irm) STRATEGY="aerial" ;;
+  pose_only_uav|aerial_bev|rbp) STRATEGY="aerial" ;;
   *) printf 'unsupported internal baseline method: %s\n' "${METHOD}" >&2; exit 2 ;;
 esac
-if [[ "${METHOD}" == "irm" ]]; then
+if [[ "${METHOD}" == "rbp" ]]; then
   case "${SCENARIO_ID}" in
-    clear_nominal_side_up|irm_side_obstacle_side_up) MATRIX="${IRM_MATRIX}" ;;
-    *) printf 'unsupported IRM smoke scenario: %s\n' "${SCENARIO_ID}" >&2; exit 2 ;;
+    clear_nominal_side_up|rbp_side_obstacle_side_up) MATRIX="${RBP_MATRIX}" ;;
+    *) printf 'unsupported RBP smoke scenario: %s\n' "${SCENARIO_ID}" >&2; exit 2 ;;
   esac
 else
   test "${SCENARIO_ID}" = "clear_nominal_side_up"
@@ -85,21 +85,27 @@ source "${PROMETHEUS_ROOT}/devel/setup.bash" --extend
 source "${P450_BASE_DEVEL}/setup.bash" --extend
 
 NEED_OVERLAY_BUILD=false
-if ! python3 "${REPO_ROOT}/Modules/ground_aerial_benchmark/scripts/verify_m32_overlay.py" \
+if ! python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
     --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
+    --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
+    --verify-only \
     >"${RUN_ROOT}/overlay-verify-before.json" 2>&1; then
   NEED_OVERLAY_BUILD=true
 fi
 if [[ "${NEED_OVERLAY_BUILD}" == true ]]; then
-  python3 "${REPO_ROOT}/Modules/aerial_ground_bridge/scripts/prepare_ground_noetic_overlay.py" \
+  python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
     --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
     --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
-    --clean-build --build >"${RUN_ROOT}/overlay-build.log" 2>&1
+    >"${RUN_ROOT}/overlay-build.log" 2>&1
 fi
-python3 "${REPO_ROOT}/Modules/ground_aerial_benchmark/scripts/verify_m32_overlay.py" \
+python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
   --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
+  --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
+  --verify-only \
   >"${RUN_ROOT}/overlay-verified.json"
 cp "${OVERLAY_ROOT}/manifest.json" "${RUN_ROOT}/overlay-manifest.json"
+cp "${OVERLAY_ROOT}/scientific-isolation-manifest.json" \
+  "${RUN_ROOT}/scientific-isolation-manifest.json"
 GROUND_SOURCE_SHA="$(python3 - "${RUN_ROOT}/overlay-manifest.json" <<'PY'
 import json
 import pathlib
@@ -221,6 +227,7 @@ timeout --signal=INT --kill-after=25s 620s \
     result_file:="${RUN_ROOT}/result.json" \
     diagnostic_file:="${RUN_ROOT}/ground-diagnostics.json" \
     m5_audit_file:="${RUN_ROOT}/m5-audit.json" \
+    evaluator_file:="${RUN_ROOT}/evaluator.json" \
     provenance_file:="${RUN_ROOT}/provenance.json" \
     brick_x:="${BRICK_POSE[0]}" brick_y:="${BRICK_POSE[1]}" \
     brick_z:="${BRICK_POSE[2]}" brick_yaw:="${BRICK_POSE[3]}" \
@@ -239,6 +246,9 @@ if not result_path.is_file():
                "infrastructure_failure": "RESULT_MISSING"}
 else:
     result = json.loads(result_path.read_text(encoding="utf-8"))
+    evaluator_path = root / "evaluator.json"
+    evaluator = (json.loads(evaluator_path.read_text(encoding="utf-8"))
+                 if evaluator_path.is_file() else {})
     audit = result.get("method_runtime_audit") or {}
     checks = {
         "bounded_launch_exit": launch_exit in (0, 1, 124, 130),
@@ -248,7 +258,7 @@ else:
         "candidate_policy": (
             audit.get("m4_candidate_generation_enabled") is False and
             audit.get("candidate_policy") == (
-                "inverse_reachability" if method == "irm" else
+                "sampled_reachability_ik" if method == "rbp" else
                 "pose_only_single_candidate" if method in
                 ("pose_only_uav", "aerial_bev") else
                 "ground_initial_discovery")),
@@ -256,7 +266,11 @@ else:
         "refine_success": result.get("refine_success") is True,
         "planning_success": result.get("planning_success") is True,
         "grasp_success": result.get("grasp_success") is True,
-        "physical_lift": float(result.get("brick_lift", -1.0)) >= 0.10,
+        "runtime_task_state": evaluator.get("runtime_task_state") == "SUCCEEDED",
+        "evaluator_task_outcome": (
+            evaluator.get("evaluator_task_outcome") == "RETRIEVAL_SUCCESS" and
+            evaluator.get("invalid_trial") is False),
+        "physical_lift": float(evaluator.get("lift_height", -1.0)) >= 0.10,
     }
     if method == "ground_only":
         checks["ground_source"] = (
@@ -272,11 +286,11 @@ else:
         checks["aerial_bev_gate"] = (
             audit.get("m5_mapper_required") is True and
             isinstance(result.get("aerial_bev_evidence"), dict))
-    elif method == "irm":
+    elif method == "rbp":
         approach = result.get("approach_status") or {}
-        checks["irm_reachability"] = (
-            audit.get("irm_map_required") is True and
-            approach.get("baseline") == "irm" and
+        checks["rbp_reachability"] = (
+            audit.get("reachability_map_required") is True and
+            approach.get("baseline") == "rbp" and
             int(approach.get("candidate_count", 0)) > 1 and
             isinstance(approach.get("selected_candidate"), dict))
     payload = {"passed": all(checks.values()), "checks": checks,

@@ -38,6 +38,9 @@ def empty_metrics() -> Dict[str, Any]:
             "yaw_error": None,
             "path_length": None,
             "time": None,
+            "approach_selection_time": None,
+            "candidate_count": None,
+            "feasible_candidate_count": None,
         },
         "manipulation": {
             "refine_success": None,
@@ -189,6 +192,13 @@ def normalize_task_aware(raw_result: Mapping[str, Any],
         "yaw_error": _finite(navigation_error.get("yaw")),
         "path_length": _path_length(raw.get("navigation_trace")),
         "time": navigation_time,
+        "approach_selection_time": _finite(
+            raw.get("approach_selection_time")),
+        "candidate_count": _finite(
+            (raw.get("approach_status") or {}).get("candidate_count")),
+        "feasible_candidate_count": _finite(
+            (raw.get("approach_status") or {}).get(
+                "safe_candidate_count")),
     }
     metrics["manipulation"] = {
         "refine_success": _boolean(raw.get("refine_success")),

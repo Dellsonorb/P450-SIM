@@ -124,34 +124,27 @@ source /opt/ros/noetic/setup.bash
 source "${PROMETHEUS_ROOT}/devel/setup.bash" --extend
 source "${P450_BASE_DEVEL}/setup.bash" --extend
 NEED_OVERLAY_BUILD=false
-if ! python3 "${REPO_ROOT}/Modules/ground_aerial_benchmark/scripts/verify_m32_overlay.py" \
+if ! python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
     --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
+    --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
+    --verify-only \
     >"${RUN_ROOT}/overlay-verify-before.json" 2>&1; then
-  NEED_OVERLAY_BUILD=true
-elif ! python3 - "${OVERLAY_ROOT}/manifest.json" "${PHYSICAL_MOBILE_PLUGIN}" <<'PY'
-import hashlib, json, pathlib, sys
-manifest = json.loads(pathlib.Path(sys.argv[1]).read_text())
-replacement = manifest.get("compatibility_replacement") or {}
-expected = hashlib.sha256(pathlib.Path(sys.argv[2]).read_bytes()).hexdigest()
-raise SystemExit(0 if (
-    replacement.get("kind") == "BUNKER_MOBILE_MANIPULATION_GAZEBO11" and
-    replacement.get("replacement_sha256") == expected
-) else 1)
-PY
-then
   NEED_OVERLAY_BUILD=true
 fi
 if [[ "${NEED_OVERLAY_BUILD}" == true ]]; then
-  python3 "${REPO_ROOT}/Modules/aerial_ground_bridge/scripts/prepare_ground_noetic_overlay.py" \
+  python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
     --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
     --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
-    --clean-build --build \
     >"${RUN_ROOT}/overlay-build.log" 2>&1
 fi
-python3 "${REPO_ROOT}/Modules/ground_aerial_benchmark/scripts/verify_m32_overlay.py" \
+python3 "${REPO_ROOT}/Modules/system_baseline_freeze/scripts/prepare_scientific_ground_overlay.py" \
   --config "${OVERLAY_CONFIG}" --overlay "${OVERLAY_ROOT}" \
+  --bunker-mobile-manipulation-plugin "${PHYSICAL_MOBILE_PLUGIN}" \
+  --verify-only \
   >"${RUN_ROOT}/overlay-verified.json"
 cp "${OVERLAY_ROOT}/manifest.json" "${RUN_ROOT}/overlay-manifest.json"
+cp "${OVERLAY_ROOT}/scientific-isolation-manifest.json" \
+  "${RUN_ROOT}/scientific-isolation-manifest.json"
 source "${OVERLAY_ROOT}/devel/setup.bash" --extend
 source "${PX4_ROOT}/Tools/setup_gazebo.bash" \
   "${PX4_ROOT}" "${PX4_ROOT}/build/amovlab_sitl_default" >/dev/null
@@ -299,6 +292,7 @@ timeout --signal=INT --kill-after=25s 520s \
     m4_audit_file:="${RUN_ROOT}/m4-audit.json" \
     m5_audit_file:="${RUN_ROOT}/m5-audit.json" \
     provenance_file:="${RUN_ROOT}/provenance.json" \
+    evaluator_file:="${RUN_ROOT}/evaluator.json" \
     visual_evidence_dir:="${RUN_ROOT}/visual" \
     brick_x:="${BRICK_POSE[0]}" brick_y:="${BRICK_POSE[1]}" \
     brick_z:="${BRICK_POSE[2]}" brick_yaw:="${BRICK_POSE[3]}" \
@@ -314,6 +308,7 @@ from system_baseline_freeze.visual_evidence import validate_visual_manifest
 root = pathlib.Path(sys.argv[1]); scenario = sys.argv[2]; launch_exit = int(sys.argv[3])
 navigation_self_filter_config = pathlib.Path(sys.argv[4])
 result = json.loads((root / "result.json").read_text())
+evaluator = json.loads((root / "evaluator.json").read_text())
 provenance = json.loads((root / "provenance.json").read_text())
 m4_audit = json.loads((root / "m4-audit.json").read_text())
 visual_manifest_path = root / "visual" / "manifest.json"
@@ -402,18 +397,17 @@ if scenario == "occluded_reachable_side_up":
         occlusion_audit.get("persistent_for_navigation") is True and
         occlusion_audit.get("costmap_observed_after_source") is True and
         occlusion_audit.get("removed") is False and
-        isinstance(occlusion_audit.get("model_states_at_handoff"), dict) and
-        len(occlusion_audit["model_states_at_handoff"]) == 1 and
-        all(value is not None for value in
-            occlusion_audit["model_states_at_handoff"].values()))
+        occlusion_audit.get("evidence_source") == "GROUND_COSTMAP")
 if success_expected:
     checks.update({
-        "e2e_success": result.get("end_to_end_success") is True,
+        "runtime_task_success": evaluator.get("runtime_task_state") == "SUCCEEDED",
+        "e2e_success": evaluator.get("retrieval_success") is True,
         "navigation_success": result.get("navigation_success") is True,
         "refine_success": result.get("refine_success") is True,
         "planning_success": result.get("planning_success") is True,
         "grasp_success": result.get("grasp_success") is True,
-        "physical_lift": float(result.get("brick_lift", -1.0)) >= 0.10,
+        "physical_lift": float(evaluator.get("lift_height", -1.0)) >= 0.10,
+        "evaluator_valid": evaluator.get("invalid_trial") is False,
         "brick_stability_complete": stability_terminal.get("state") == "COMPLETE",
         "contact_qualified_attachment": (
             "contact-qualified brick attachment" in runtime_log and
@@ -428,7 +422,7 @@ if success_expected:
     })
 else:
     checks.update({
-        "e2e_rejected": result.get("end_to_end_success") is False,
+        "e2e_rejected": evaluator.get("retrieval_success") is False,
     })
     checks.update(safe_rejection_checks(result, m4_audit))
 payload = {

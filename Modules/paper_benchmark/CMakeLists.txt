@@ -9,6 +9,10 @@ catkin_install_python(PROGRAMS
   scripts/run_benchmark.py
   scripts/paper_trial_orchestrator.py
   scripts/aerial_bev_action_gate_node.py
+  scripts/audit_ground_truth_consumers.py
+  scripts/audit_rbp_naming.py
+  analysis/analyze_benchmark.py
+  analysis/plot_benchmark.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 

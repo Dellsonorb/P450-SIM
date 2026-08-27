@@ -1,4 +1,4 @@
-"""Pure conversion from deterministic MoveIt IK probes to IRM samples."""
+"""Pure conversion from deterministic MoveIt IK probes to RBP samples."""
 
 from __future__ import annotations
 

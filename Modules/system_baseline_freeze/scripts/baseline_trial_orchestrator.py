@@ -6,13 +6,14 @@ import math
 import pathlib
 import subprocess
 import sys
+import time
 
 import rospy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import OccupancyGrid
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
-from std_srvs.srv import Empty
+from std_srvs.srv import Empty, Trigger
 
 task_package = pathlib.Path(subprocess.check_output(
     ["rospack", "find", "task_aware_approach"], text=True).strip())
@@ -50,6 +51,11 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
         self.heading_gate_state = ""
         self.startup_stow_timeout = float(rospy.get_param(
             "~startup_stow_timeout", 80.0))
+        self.information_phase = "PRE_TRIAL_VALIDATION"
+        self.information_t0 = None
+        self.static_environment_prepared = False
+        self.static_environment_audit = None
+        self.persistent_occlusion_ready = False
         super().__init__()
         self.downstream_package = "system_baseline_freeze"
         self.downstream_launch = "baseline_m5_downstream.launch"
@@ -261,6 +267,20 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
             self.brick_stability_history.append(copy.deepcopy(payload))
             if len(self.brick_stability_history) > 2048:
                 del self.brick_stability_history[0]
+            if (payload.get("state") == "COMPLETE" and
+                    payload.get("reason") == "T0_LATCHED" and
+                    self.information_t0 is None):
+                # Aerial launches perform their final PRE_TRIAL model check in
+                # shared_world_preflight_gate, which atomically latches the
+                # stability service before starting the P450 mission.
+                self.information_t0 = {
+                    "state": "ROBOT_EXECUTION",
+                    "t0_ros_time": payload.get("t0_ros_time"),
+                    "pretrial_stability": copy.deepcopy(payload),
+                    "service_message":
+                        "T0_LATCHED_BY_SHARED_WORLD_PREFLIGHT",
+                }
+                self.information_phase = "ROBOT_EXECUTION"
 
     def _startup_stow_cb(self, message):
         try:
@@ -363,6 +383,8 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
             return False
 
     def _accepted_aerial_pose(self):
+        if self.information_phase != "ROBOT_EXECUTION":
+            return None
         accepted = super()._accepted_aerial_pose()
         if accepted is None:
             return None
@@ -405,6 +427,47 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
             reason = (status or {}).get("reason", "NO_STATUS")
             raise RuntimeError("BRICK_STABILITY_FAILED: {}".format(reason))
         return status
+
+    def _mark_information_t0(self):
+        if self.information_t0 is not None:
+            return self.information_t0
+        pretrial = self._require_stability_ready()
+        rospy.wait_for_service(
+            "/baseline/brick_stability/mark_t0",
+            timeout=self.timeouts["world_ready"])
+        response = rospy.ServiceProxy(
+            "/baseline/brick_stability/mark_t0", Trigger)()
+        if not response.success:
+            raise RuntimeError("INFORMATION_T0_REJECTED: {}".format(
+                response.message))
+        self.information_t0 = {
+            "state": "ROBOT_EXECUTION",
+            "t0_ros_time": rospy.Time.now().to_sec(),
+            "pretrial_stability": pretrial,
+            "service_message": response.message,
+        }
+        self.information_phase = "ROBOT_EXECUTION"
+        self.brick_stability_at_release = copy.deepcopy(pretrial)
+        self.stability_enforced = False
+        self._phase("INFORMATION_T0_LATCHED")
+        return self.information_t0
+
+    def _target_truth_models(self):
+        models = {"brick", "side_up_fixture"}
+        scenario = getattr(self, "scenario", None)
+        for obstacle in getattr(scenario, "obstacles", ()):
+            models.add(obstacle.model)
+        model_names = getattr(scenario, "model_names", {})
+        if isinstance(model_names, dict) and model_names.get("brick"):
+            models.add(model_names["brick"])
+        return models
+
+    def _model_state(self, name):
+        if (self.information_phase == "ROBOT_EXECUTION" and
+                name in self._target_truth_models()):
+            raise RuntimeError(
+                "TARGET_GT_FORBIDDEN_AFTER_T0: {}".format(name))
+        return super()._model_state(name)
 
     def _require_frontend_audit(self):
         with self.lock:
@@ -467,10 +530,6 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
         self._wait(
             self._startup_stow_ready, self.startup_stow_timeout,
             "startup_stow_ready")
-        # The physical Brick monitor remains authoritative while the robot is
-        # spawned, planned and driven through FJT.  A stow success can never
-        # override a simultaneous tip/contact failure.
-        self._require_stability_ready()
         self._phase("STARTUP_STOW_READY")
 
     def _run_aerial_source(self):
@@ -479,8 +538,91 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
             self._stability_ready, self.timeouts["aerial_acquisition"],
             "brick_stability_preflight")
         self._phase("BRICK_STABILITY_READY")
-        self.stability_enforced = True
+        self._prepare_static_environment()
+        # The source launch's shared_world_preflight gate performs the last
+        # model-geometry check and then latches t0 before mission start.
         return super()._run_aerial_source()
+
+    def _run_ground_source(self):
+        self._phase("WAITING_BRICK_STABILITY")
+        self._wait(
+            self._stability_ready, self.timeouts["ground_discovery"],
+            "brick_stability_preflight")
+        self._phase("BRICK_STABILITY_READY")
+        self._prepare_static_environment()
+        self._mark_information_t0()
+        return super()._run_ground_source()
+
+    def _prepare_static_environment(self):
+        """Freeze task geometry before the one-way t0 boundary.
+
+        The inherited research harness historically spawned a traversal box
+        or deleted an occluder after perception.  That is useful for a staged
+        demo but is not a scientifically valid trial.  Final-baseline trials
+        create/verify every configured obstacle while Ground Truth is still
+        in PRE_TRIAL scope, then leave the world immutable during execution.
+        """
+        if self.static_environment_prepared:
+            return
+        obstacle_states = {}
+        for obstacle in getattr(self.scenario, "obstacles", ()):
+            obstacle_states[obstacle.model] = self._model_state(obstacle.model)
+        traversal = self._traversal_obstacle()
+        if traversal is not None and obstacle_states.get(traversal.model) is None:
+            saved_finished = self.source_finished
+            self.source_finished = time.monotonic()
+            try:
+                super()._spawn_traversal_obstacle()
+            finally:
+                self.source_finished = saved_finished
+            obstacle_states[traversal.model] = self._model_state(traversal.model)
+        missing = sorted(
+            name for name, state in obstacle_states.items() if state is None)
+        if missing:
+            raise RuntimeError(
+                "PRE_TRIAL_OBSTACLE_MISSING: {}".format(",".join(missing)))
+        self.static_environment_audit = {
+            "phase": "PRE_TRIAL_VALIDATION",
+            "immutable_after_t0": True,
+            "obstacles": obstacle_states,
+        }
+        self.static_environment_prepared = True
+        self._phase("STATIC_ENVIRONMENT_READY")
+
+    def _remove_occlusion_obstacles(self):
+        """Preserve the pre-trial world; never mutate it after t0."""
+        obstacles = self._occlusion_obstacles()
+        self.occlusion_obstacle_audit.update({
+            "required": bool(obstacles),
+            "removed": False,
+            "static_environment": True,
+        })
+
+    def _spawn_traversal_obstacle(self):
+        """Runtime call-site becomes an audit-only no-op after pre-staging."""
+        if not self.static_environment_prepared:
+            raise RuntimeError("STATIC_ENVIRONMENT_NOT_PREPARED")
+        obstacle = self._traversal_obstacle()
+        if obstacle is None:
+            self.traversal_obstacle_audit = {"required": False}
+            return
+        self.traversal_obstacle_audit.update({
+            "required": True,
+            "model": obstacle.model,
+            "expected_pose": list(obstacle.pose),
+            "expected_size": list(obstacle.size),
+            "spawn_phase": "PRE_TRIAL_VALIDATION",
+            "static_environment": True,
+        })
+
+    def _wait_occlusion_costmap_clear(self):
+        # Occluders are part of the immutable scientific scene.  Their
+        # post-t0 existence is established only by Ground sensor/costmap
+        # evidence, never by a Gazebo model-state decision query.
+        if self._occlusion_obstacles():
+            self._wait_persistent_occlusion_evidence()
+            return
+        return super()._wait_occlusion_costmap_clear()
 
     def _wait_persistent_occlusion_evidence(self):
         """Keep Final Readiness O1 geometry authoritative for navigation.
@@ -492,15 +634,11 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
         before M4 receives the one-shot coarse pose.
         """
         obstacles = self._occlusion_obstacles()
-        if not obstacles:
+        if not obstacles or self.persistent_occlusion_ready:
             return
         after_wall = self.source_finished
         if after_wall is None:
             raise RuntimeError("persistent occlusion source time unavailable")
-        self._wait(
-            lambda: all(self._model_state(item.model) is not None
-                        for item in obstacles),
-            10.0, "persistent_occlusion_model")
         rospy.wait_for_message("/scan", LaserScan, timeout=5.0)
         self._wait(
             lambda: all(self._costmap_contains(item, after_wall)
@@ -508,21 +646,19 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
             12.0, "persistent_occlusion_costmap")
         self.occlusion_obstacle_audit.update({
             "persistent_for_navigation": True,
-            "model_states_at_handoff": {
-                item.model: self._model_state(item.model)
-                for item in obstacles
-            },
             "costmap_observed_after_source": True,
             "costmap_frame": self.latest_costmap.header.frame_id,
+            "evidence_source": "GROUND_COSTMAP",
         })
+        self.persistent_occlusion_ready = True
         self._phase("PERSISTENT_OCCLUSION_READY")
 
     def _publish_coarse_once(self):
         self._require_frontend_audit()
-        self.brick_stability_at_release = self._require_stability_ready()
+        self.brick_stability_at_release = copy.deepcopy(
+            (self.information_t0 or {}).get("pretrial_stability"))
         self._wait_persistent_occlusion_evidence()
         super()._publish_coarse_once()
-        self.stability_enforced = False
 
     def _start_child(self, name, launch_file, arguments=None, package=None):
         arguments = list(arguments or [])
@@ -536,6 +672,9 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
         return super()._start_child(name, launch_file, arguments, package)
 
     def _build_result(self):
+        # Everything below this boundary is terminal, output-only evaluation;
+        # no command or state-machine transition consumes the returned data.
+        self.information_phase = "EVALUATOR"
         result = super()._build_result()
         approach = result.get("approach_status") or {}
         candidates = list(approach.get("rejected_candidates") or [])
@@ -577,6 +716,9 @@ class BaselineTrialOrchestrator(M5Step3TrialOrchestrator):
         result["brick_stability_at_release"] = self.brick_stability_at_release
         result["brick_stability_status"] = self.brick_stability_status
         result["brick_stability_history"] = self.brick_stability_history
+        result["information_t0"] = self.information_t0
+        result["information_phase"] = self.information_phase
+        result["static_environment_audit"] = self.static_environment_audit
         result["startup_stow_status"] = self.startup_stow_status
         result["startup_stow_history"] = self.startup_stow_history
         result["simulation_start_status"] = self.simulation_start_status

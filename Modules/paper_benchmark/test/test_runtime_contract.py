@@ -35,16 +35,17 @@ class RuntimeContractTest(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
             self.assertEqual(ET.parse(path).getroot().tag, "launch")
 
-    def test_orchestrator_maps_frozen_internal_and_isolated_irm_compositions(self):
+    def test_orchestrator_maps_frozen_internal_and_isolated_rbp_compositions(self):
         source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
             encoding="utf-8")
         self.assertIn('"ground_only": "ground"', source)
         self.assertIn('"pose_only_uav": "aerial"', source)
         self.assertIn('"aerial_bev": "aerial"', source)
-        self.assertIn('"irm": "aerial"', source)
+        self.assertIn('"rbp": "aerial"', source)
         self.assertIn('"pose_only_ground_downstream.launch"', source)
         self.assertIn('"aerial_bev_ground_downstream.launch"', source)
-        self.assertIn('"irm_ground_downstream.launch"', source)
+        self.assertIn('"rbp_ground_downstream.launch"', source)
+        self.assertNotIn('"irm": "aerial"', source)
         self.assertIn('"ground_discovery_side_up.launch"', source)
         self.assertIn('"multiview_pose_source.launch"', source)
         self.assertIn("unsupported paper benchmark method", source)
@@ -133,6 +134,22 @@ class RuntimeContractTest(unittest.TestCase):
         self.assertIn('overlay-manifest.json', source)
         self.assertIn(
             '"ground_source_sha256": "${GROUND_SOURCE_SHA}"', source)
+
+    def test_ground_orchestrator_and_aerial_preflight_latch_t0_before_source(self):
+        source = (ROOT / "scripts/paper_trial_orchestrator.py").read_text(
+            encoding="utf-8")
+        preflight = (ROOT.parent / "aerial_ground_bridge" / "scripts" /
+                     "shared_world_preflight_gate.py").read_text(
+                         encoding="utf-8")
+        self.assertIn("def _mark_information_t0", source)
+        ground = source.split("def _run_ground_source", 1)[1].split(
+            "def _run_pose_only_aerial_source", 1)[0]
+        self.assertLess(ground.index("_mark_information_t0"),
+                        ground.index("super()._run_ground_source"))
+        coordinate = preflight.split("def _coordinate_start", 1)[1].split(
+            "def _release_sampling", 1)[0]
+        self.assertLess(coordinate.index("self.mark_t0()"),
+                        coordinate.index("self.start_mission()"))
 
 
 if __name__ == "__main__":

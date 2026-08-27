@@ -20,6 +20,7 @@
   <exec_depend>ground_aerial_benchmark</exec_depend>
   <exec_depend>laser_filters</exec_depend>
   <exec_depend>moveit_commander</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
   <exec_depend>robot_body_filter</exec_depend>
   <depend>rospy</depend>
   <depend>rosgraph_msgs</depend>

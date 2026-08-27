@@ -1,7 +1,7 @@
 input_topic: /m2/approach_known_brick_pose
 output_topic: /bunker/approach_pose
 status_topic: /bunker/approach_status
-marker_topic: /irm/reachability_markers
+marker_topic: /rbp/reachability_markers
 target_frame: odom
 robot_frame: base_link
 costmap_topic: /move_base/global_costmap/costmap

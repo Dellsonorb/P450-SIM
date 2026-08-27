@@ -1,0 +1,112 @@
+--- guarded_brick_attachment.cpp
++++ guarded_brick_attachment.cpp
+@@ -40,8 +40,6 @@
+     required_opening_ = readDouble(sdf, "requiredOpening", 0.115);
+     maximum_opening_ = readDouble(sdf, "maximumOpening", 0.0952);
+     maximum_penetration_ = readDouble(sdf, "maximumPenetration", 0.003);
+-    distance_threshold_ = readDouble(sdf, "distanceThreshold", 0.35);
+-    region_half_width_ = readDouble(sdf, "regionHalfWidth", 0.18);
+     nh_.reset(new ros::NodeHandle());
+     service_ = nh_->advertiseService(service_name_,
+         &GuardedBrickAttachment::request, this);
+@@ -121,16 +121,6 @@
+     const ignition::math::Vector3d pad_axis = right_position - left_position;
+     const double squared_pad_separation = pad_axis.SquaredLength();
+     evidence.pad_center_separation = std::sqrt(squared_pad_separation);
+-    if (std::isfinite(squared_pad_separation) &&
+-        squared_pad_separation > 1e-10) {
+-      evidence.brick_axis_fraction =
+-          (brick->WorldPose().Pos() - left_position).Dot(pad_axis) /
+-          squared_pad_separation;
+-      evidence.brick_bracketed =
+-          std::isfinite(evidence.brick_axis_fraction) &&
+-          evidence.brick_axis_fraction >= 0.05 &&
+-          evidence.brick_axis_fraction <= 0.95;
+-    }
+     if (!evidence.geometry_feasible) {
+       const bunker_aubo_gazebo::AttachmentDecision decision =
+           bunker_aubo_gazebo::decideAttachment(evidence, maximum_penetration_);
+@@ -142,22 +132,11 @@
+       finish(false, audit.str());
+       return;
+     }
+-    const ignition::math::Vector3d delta = brick->WorldPose().Pos() - parent->WorldPose().Pos();
+-    const ignition::math::Vector3d local = parent->WorldPose().Rot().RotateVectorReverse(delta);
+-    // wrist_3_link's local Z is the tool approach axis in the AUBO model;
+-    // constrain the two lateral axes and the total reach independently.
+-    if (delta.Length() > distance_threshold_ || std::abs(local.X()) > region_half_width_ ||
+-        std::abs(local.Y()) > region_half_width_) {
+-      std::ostringstream message;
+-      message << "brick is outside guarded grasp region: distance=" << delta.Length()
+-              << " local=[" << local.X() << "," << local.Y() << ","
+-              << local.Z() << "]";
+-      finish(false, message.str());
+-      return;
+-    }
+     if (contact_manager_) {
+       ignition::math::Vector3d left_normal_sum(0.0, 0.0, 0.0);
+       ignition::math::Vector3d right_normal_sum(0.0, 0.0, 0.0);
++      ignition::math::Vector3d left_contact_position_sum(0.0, 0.0, 0.0);
++      ignition::math::Vector3d right_contact_position_sum(0.0, 0.0, 0.0);
+       const unsigned int count = contact_manager_->GetContactCount();
+       for (unsigned int index = 0; index < count; ++index) {
+         const physics::Contact* contact = contact_manager_->GetContact(index);
+@@ -180,11 +159,13 @@
+             evidence.left_contact = true;
+             ++evidence.left_contact_count;
+             left_normal_sum += normal;
++            left_contact_position_sum += contact->positions[point];
+           }
+           if (other == right_pad_link_name_) {
+             evidence.right_contact = true;
+             ++evidence.right_contact_count;
+             right_normal_sum += normal;
++            right_contact_position_sum += contact->positions[point];
+           }
+           evidence.maximum_penetration = std::max(
+               evidence.maximum_penetration, contact->depths[point]);
+@@ -199,6 +180,34 @@
+         evidence.opposed_contact_normals =
+             left_normal_sum.Dot(right_normal_sum) < -0.5;
+       }
++      // Contact enclosure replaces the forbidden Brick WorldPose decision.
++      // Both measured contact centroids must lie inside the two pad centers,
++      // surround their own midpoint, and retain the existing 5--95% guard.
++      if (evidence.left_contact_count > 0 &&
++          evidence.right_contact_count > 0 &&
++          std::isfinite(squared_pad_separation) &&
++          squared_pad_separation > 1e-10) {
++        const ignition::math::Vector3d left_contact =
++            left_contact_position_sum / evidence.left_contact_count;
++        const ignition::math::Vector3d right_contact =
++            right_contact_position_sum / evidence.right_contact_count;
++        const double left_fraction =
++            (left_contact - left_position).Dot(pad_axis) /
++            squared_pad_separation;
++        const double right_fraction =
++            (right_contact - left_position).Dot(pad_axis) /
++            squared_pad_separation;
++        evidence.brick_axis_fraction = 0.5 *
++            (left_fraction + right_fraction);
++        evidence.brick_bracketed =
++            std::isfinite(left_fraction) && std::isfinite(right_fraction) &&
++            left_fraction < evidence.brick_axis_fraction &&
++            evidence.brick_axis_fraction < right_fraction &&
++            evidence.brick_axis_fraction >= 0.05 &&
++            evidence.brick_axis_fraction <= 0.95 &&
++            evidence.opposed_contact_normals &&
++            evidence.maximum_penetration <= maximum_penetration_;
++      }
+     }
+     const bunker_aubo_gazebo::AttachmentDecision decision =
+         bunker_aubo_gazebo::decideAttachment(evidence, maximum_penetration_);
+@@ -236,8 +245,7 @@
+   std::string parent_link_name_, brick_model_name_, brick_link_name_;
+   std::string left_pad_link_name_, right_pad_link_name_;
+   std::string gripper_joint_name_, service_name_;
+-  double closed_threshold_{0.5}, distance_threshold_{0.35}, region_half_width_{0.18};
+-  double open_threshold_{0.05}, required_opening_{0.115};
++  double closed_threshold_{0.5}, open_threshold_{0.05}, required_opening_{0.115};
+   double maximum_opening_{0.0952}, maximum_penetration_{0.003};
+   std::mutex mutex_;
+   std::condition_variable condition_;

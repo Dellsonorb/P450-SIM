@@ -65,6 +65,25 @@ class BaselineContractTest(unittest.TestCase):
         )[0]
         self.assertIn("_wait_persistent_occlusion_evidence", release)
         self.assertNotIn("_remove_occlusion_obstacles", release)
+        evidence = source.split(
+            "def _wait_persistent_occlusion_evidence", 1)[1].split(
+                "def _publish_coarse_once", 1)[0]
+        self.assertNotIn("_model_state", evidence)
+        self.assertIn("_costmap_contains", evidence)
+        self.assertIn('"evidence_source": "GROUND_COSTMAP"', evidence)
+
+        ground_body = source.split("def _run_ground_source", 1)[1].split(
+            "\n    def ", 1)[0]
+        self.assertLess(ground_body.index("_prepare_static_environment"),
+                        ground_body.index("_mark_information_t0"))
+        aerial_body = source.split("def _run_aerial_source", 1)[1].split(
+            "\n    def ", 1)[0]
+        self.assertIn("_prepare_static_environment", aerial_body)
+        self.assertNotIn("_mark_information_t0", aerial_body)
+        self.assertIn("shared_world_preflight", source)
+        self.assertIn("def _remove_occlusion_obstacles", source)
+        self.assertIn('"removed": False', source)
+        self.assertIn("def _spawn_traversal_obstacle", source)
 
     def test_ground_launch_uses_physical_side_up_chain_without_teleport_relay(self):
         launch = (ROOT / "launch/baseline_ground_downstream.launch").read_text()
@@ -438,14 +457,16 @@ class BaselineContractTest(unittest.TestCase):
         self.assertLess(2.0 * min(y_inner_faces), 0.069)
         self.assertGreater(2.0 * min(x_inner_edges), 0.10)
 
-    def test_stability_monitor_is_read_only_and_can_only_abort_aerial_mission(self):
+    def test_stability_monitor_is_pretrial_only_and_closes_at_t0(self):
         source = (ROOT / "scripts" / "brick_stability_gate_node.py").read_text()
         launch = (ROOT / "launch" / "baseline_trial.launch").read_text()
         for token in (
                 "ModelStates", "BrickStabilityGate", "latch=True",
-                '"/m1_aerial_viewpoint_mission/abort"', '"/m3/coarse_pose"',
-                "Trigger"):
+                '"/baseline/brick_stability/mark_t0"',
+                "mark_t0", "subscriber.unregister()", "Trigger"):
             self.assertIn(token, source)
+        self.assertNotIn('"/m1_aerial_viewpoint_mission/abort"', source)
+        self.assertNotIn('"/m3/coarse_pose"', source)
         for forbidden in (
                 "SetModelState", "SetModelConfiguration", "SpawnModel",
                 "DeleteModel", "SetJoint", "SetPosition"):
@@ -467,8 +488,9 @@ class BaselineContractTest(unittest.TestCase):
             "def _build_result", 1)[0]
         self.assertLess(release.index("_require_frontend_audit"),
                         release.index("super()._publish_coarse_once"))
-        self.assertLess(release.index("_require_stability_ready"),
-                        release.index("super()._publish_coarse_once"))
+        self.assertIn("brick_stability_at_release", release)
+        self.assertNotIn("_require_stability_ready()", release)
+        self.assertIn("_mark_information_t0", source)
 
     def test_orchestrator_records_exact_aerial_occupied_cell_coordinates(self):
         source = (ROOT / "scripts" / "baseline_trial_orchestrator.py").read_text()
@@ -525,8 +547,10 @@ class BaselineContractTest(unittest.TestCase):
         self.assertIn('post_action_settle_timeout" value="10.0"', launch)
         self.assertIn("time.monotonic() + self.post_action_settle_timeout",
                       node)
-        self.assertIn('reference_entity" value="bunker_aubo"', launch)
         self.assertIn('reference_frame" value="base_link"', launch)
+        self.assertIn(
+            'task_brick_pose_topic"\n           '
+            'value="/ground_pick/refined_brick_pose"', launch)
         self.assertIn('velocity_tolerance" value="0.05"', launch)
         self.assertIn('startup_timeout" value="75.0"', launch)
         self.assertIn('gripper_joint_lower" value="0.0"', launch)
@@ -536,15 +560,19 @@ class BaselineContractTest(unittest.TestCase):
             "\ndef main():", 1)[0]
         self.assertIn("validate_gripper_preopen_start", node_run)
         self.assertNotIn("_wait_gripper_capture", node_run)
-        self.assertIn('brick.header.frame_id = self.reference_frame', node)
+        self.assertNotIn("GetModelState", node)
+        self.assertNotIn("/gazebo/get_model_state", node)
+        self.assertIn("self.latest_task_brick_pose", node)
+        self.assertIn('self.audit["brick_guard_source"] = "TASK_POSE"', node)
+        self.assertIn('"TASK_POSE_UNAVAILABLE"', node)
         self.assertNotIn('bunker_aubo::aubo_i5_base_link', node)
         self.assertIn('"/baseline/startup_stow/status"', orchestrator)
         start = orchestrator.split("def _start_downstream", 1)[1].split(
             "def _run_aerial_source", 1)[0]
         self.assertLess(start.index("super()._start_downstream()"),
                         start.index("startup_stow_ready"))
-        self.assertLess(start.index("startup_stow_ready"),
-                        start.index("_require_stability_ready"))
+        self.assertNotIn("_require_stability_ready", start)
+        self.assertIn("T0_LATCHED_BY_SHARED_WORLD_PREFLIGHT", orchestrator)
 
     def test_baseline_records_bounded_raw_m1_frontend_history(self):
         orchestrator = (

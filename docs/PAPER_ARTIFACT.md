@@ -6,7 +6,7 @@ The paper artifact freezes one common Ground downstream:
 
 `Approach → move_base navigation → stable stop → D435 refine → MoveIt/AG95 pick → lift`
 
-Four internal adapters and one external classical comparison change only the
+Four internal adapters and one external reachability-based comparison change only the
 initial coarse perception/evidence and approach policy:
 
 1. `ground_only`: Ground D435 discovery and the frozen single-candidate
@@ -14,7 +14,7 @@ initial coarse perception/evidence and approach policy:
 2. `pose_only_uav`: P450 pose and the same frozen single candidate.
 3. `aerial_bev`: P450 pose plus M5 evidence applied to that one candidate;
    occupied is a hard rejection and no M4 fallback is allowed.
-4. `irm`: P450 pose plus an offline MoveIt/AUBO i5 inverse-reachability table,
+4. `rbp`: P450 pose plus an offline sampled MoveIt/AUBO i5 IK/reachability table,
    followed by common Ground safety/path filters. It uses neither M5 nor M4.
 5. `task_aware`: P450 pose plus M5 BEV and M4 multi-candidate selection.
 
@@ -59,10 +59,12 @@ All four internal methods completed the common clear side-up trial in
 paper-grade full-isolation mode at S1 commit `3de1109`. The compact record is
 [`Modules/paper_benchmark/docs/results/s1-four-baselines-3de1109/summary.json`](../Modules/paper_benchmark/docs/results/s1-four-baselines-3de1109/summary.json).
 
-The external IRM baseline completed clear navigation, refine, physical grasp
+The external RBP baseline completed clear navigation, refine, physical grasp
 and a `0.14525 m` lift at commit `bde7974`. Its obstacle smoke was also a valid
 paper-grade trial: obstacle observation, collision filtering, lateral approach,
 navigation and refine passed, while the frozen Cartesian arrival gate rejected
 the grasp twice at approximately `10.0 mm`. That scientific failure is not
 relabelled as an infrastructure failure or hidden by threshold changes. See
 [`Modules/baselines/irm_base_placement/docs/results/paper-release-bde7974/summary.json`](../Modules/baselines/irm_base_placement/docs/results/paper-release-bde7974/summary.json).
+That immutable evidence uses the former `irm` label; this audit reclassifies
+the unchanged method as Reachability-Based Base Placement (RBP).
